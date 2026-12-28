@@ -846,12 +846,12 @@
       .book-side-tab-prev { position: absolute; left: 2px; bottom: 54px; z-index: 15; }
       .book-side-tab-next { position: absolute; right: 2px; bottom: 54px; z-index: 15; }
     }
-    /* ONLY switch to 2-page side-by-side spread on landscape tablet/desktop >= 1024px! */
+    /* ONLY switch to 2-page side-by-side spread on landscape tablet/desktop >= 1024px when viewing Today! */
     @media (min-width: 1024px) and (orientation: landscape) {
       .spiral-book-shell { max-width: 1060px; }
-      .spiral-book-outer { padding: 10px 12px 14px 12px; }
-      .book-left-spiral { display: none; }
-      .book-center-spiral {
+      .spiral-book-shell.plan-mode-today .spiral-book-outer { padding: 10px 12px 14px 12px; }
+      .spiral-book-shell.plan-mode-today .book-left-spiral { display: none; }
+      .spiral-book-shell.plan-mode-today .book-center-spiral {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
@@ -864,10 +864,19 @@
         z-index: 12;
         pointer-events: none;
       }
-      .book-pages-grid {
+      .spiral-book-shell.plan-mode-today .book-pages-grid {
         grid-template-columns: 1fr 1fr;
         gap: 46px;
         padding: 18px 24px 26px 24px;
+      }
+    }
+    /* Padding for single-page spiral book sub-views (Week, Calendar, Diet) so left spiral rings never overlap content */
+    .book-single-pane {
+      padding: 16px 16px 28px 28px;
+    }
+    @media (min-width: 640px) {
+      .book-single-pane {
+        padding: 18px 22px 30px 32px;
       }
     }
     /* Subtle bottom-right curved dog-ear corner fold */
@@ -886,31 +895,46 @@
     }
     .book-dog-ear:hover { width: 38px; height: 38px; }
 
-    /* 3D Page-Turn Flip Leaf Overlay */
+    /* Tactile 3D Page-Turn Flip Leaf Overlay (Used for Day Flips AND Plan Tab Switches!) */
     .book-flip-leaf {
       position: absolute;
       inset: 0;
       z-index: 25;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(107,63,82,0.12) 0%, #FFFDF8 12%, #FFF9F2 88%, rgba(107,63,82,0.12) 100%);
+      border-radius: 14px;
+      background-color: #FFFDF8;
+      background-image:
+        linear-gradient(90deg, rgba(107,63,82,0.16) 0%, rgba(255,250,240,0.92) 10%, #FFFDF8 50%, rgba(255,245,225,0.95) 86%, rgba(107,63,82,0.18) 100%),
+        repeating-linear-gradient(transparent, transparent 29px, #F3DCE4 29px, #F3DCE4 30.5px);
+      background-position: 0 0, 0 18px;
+      box-shadow: 12px 0 28px rgba(78, 42, 58, 0.22);
       transform-origin: left center;
       -webkit-transform-origin: left center;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       opacity: 0;
+      will-change: transform, opacity;
     }
     @keyframes flipNextLeaf {
-      0% { opacity: 0.95; transform: rotateY(0deg); }
-      100% { opacity: 0; transform: rotateY(-130deg); }
+      0% { opacity: 0.98; transform: rotateY(0deg) skewY(0deg); box-shadow: 4px 0 12px rgba(78,42,58,0.14); }
+      45% { opacity: 0.96; transform: rotateY(-76deg) skewY(-1.5deg); box-shadow: 24px 0 38px rgba(78,42,58,0.28); }
+      100% { opacity: 0; transform: rotateY(-158deg) skewY(0deg); box-shadow: 0 0 8px rgba(78,42,58,0.06); }
     }
     @keyframes flipPrevLeaf {
-      0% { opacity: 0.95; transform: rotateY(-130deg); }
-      100% { opacity: 0; transform: rotateY(0deg); }
+      0% { opacity: 0.96; transform: rotateY(-158deg) skewY(0deg); box-shadow: 0 0 8px rgba(78,42,58,0.06); }
+      55% { opacity: 0.96; transform: rotateY(-72deg) skewY(1.5deg); box-shadow: 24px 0 38px rgba(78,42,58,0.28); }
+      100% { opacity: 0; transform: rotateY(0deg) skewY(0deg); box-shadow: 4px 0 12px rgba(78,42,58,0.14); }
     }
-    .book-flip-leaf.anim-next { animation: flipNextLeaf 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .book-flip-leaf.anim-prev { animation: flipPrevLeaf 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .book-flip-leaf.anim-fade { animation: fadeFlip 0.25s ease forwards; }
-    @keyframes fadeFlip { 0% { opacity: 0.65; } 100% { opacity: 0; } }
+    .book-flip-leaf.anim-next { animation: flipNextLeaf 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .book-flip-leaf.anim-prev { animation: flipPrevLeaf 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .book-flip-leaf.anim-fade { animation: fadeFlip 0.26s ease forwards; }
+    @keyframes fadeFlip { 0% { opacity: 0.72; } 100% { opacity: 0; } }
+    @keyframes pageRevealIn { 0% { opacity: 0.45; transform: translateX(8px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes pageRevealPrev { 0% { opacity: 0.45; transform: translateX(-8px); } 100% { opacity: 1; transform: translateX(0); } }
+    .book-page-reveal-next { animation: pageRevealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .book-page-reveal-prev { animation: pageRevealPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
 
     /* Circular Double-Ring Pink Saved ♡ Ink Stamp (matching photo-1.jpg!) */
     @keyframes stampPop { 0% { transform: scale(1.45) rotate(-16deg); opacity: 0; } 60% { transform: scale(0.94) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-10deg); opacity: 0.92; } }
@@ -1532,9 +1556,9 @@
         </div>
       </div>
 
-      <!-- PLAN SUB-TAB 1: TACTILE SPIRAL BOOK PLANNER (MATCHING PHOTO-1.JPG!) -->
-      <div id="planSubToday" class="spiral-book-shell">
-        <!-- Flanking < Prev and Next > Cream Tabs (on book sides on iPad, compact bar on tiny phones!) -->
+      <!-- UNIFIED TACTILE SPIRAL BOOK PLANNER FOR ALL 4 PLAN PAGES (TODAY | WEEK | CALENDAR | DIET)! -->
+      <div id="planBookShell" class="spiral-book-shell plan-mode-today">
+        <!-- Flanking < Prev and Next > Cream Tabs (Shown on Today page!) -->
         <div id="bookNavControls" class="flex items-center justify-between mb-2 md:mb-0">
           <button id="btnBookPrev" class="book-side-tab book-side-tab-prev">‹ Prev</button>
           <button id="btnBookNext" class="book-side-tab book-side-tab-next">Next ›</button>
@@ -1547,7 +1571,8 @@
             <div class="book-center-spiral" id="bookCenterSpiral"></div>
             <div id="bookFlipLeaf" class="book-flip-leaf"></div>
 
-            <div class="book-pages-grid">
+            <!-- PLAN SUB-TAB 1: TODAY -->
+            <div id="planSubToday" class="book-pages-grid">
               <!-- PAGE A (Top on portrait / Left on landscape): Date, Mood, Pet Care & Daily Quests -->
               <div class="space-y-3 min-w-0">
                 <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
@@ -1586,7 +1611,7 @@
                       <input id="tbTitle" type="text" required placeholder="Coding, Lunch, Feed Lily..." class="w-full text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
                     </div>
                     <div class="sm:col-span-2"><select id="tbHour" class="w-full text-xs font-bold px-1.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"></select></div>
-                    <div class="sm:col-span-2"><input id="tbMin" type="number" min="5" max="180" value="25" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div class="sm:col-span-2"><input id="tbMin" type="number" min="5" max="180" value="25" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
                     <div class="sm:col-span-2">
                       <select id="tbColor" class="w-full text-xs font-bold px-1.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
                         <option value="#FCEEF2">Blush</option><option value="#FFF6DC">Butter</option><option value="#EDF8F1">Mint</option><option value="#EBF4FF">Sky</option><option value="#F3EEFA">Lilac</option>
@@ -1661,272 +1686,279 @@
               </div>
             </div>
 
-            <!-- Interactive Dog-Ear Corner Fold (flips to Next day!) -->
-            <button id="btnDogEarNext" type="button" class="book-dog-ear border-0 p-0" title="Flip to next day"></button>
+            <!-- PLAN SUB-TAB 2: WEEK (Inside Same Tactile Spiral Book Template!) -->
+            <div id="planSubWeek" class="hidden book-single-pane space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2">
+                  <span data-icon-slot="week" data-icon-size="22"></span>
+                  <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockWeek">Week</span>
+                </div>
+                <span class="font-hand text-base text-[#946A7D]">weekly spread ♡</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="bg-[#FCEEF2] rounded-2xl p-2.5">
+                  <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="star" data-icon-size="14"></span> 1st Priority</div>
+                  <input id="prio1" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                </div>
+                <div class="bg-[#FFF6DC] rounded-2xl p-2.5">
+                  <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="coin" data-icon-size="14"></span> 2nd Priority</div>
+                  <input id="prio2" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                </div>
+                <div class="bg-[#EDF8F1] rounded-2xl p-2.5">
+                  <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="heart" data-icon-size="14"></span> Nice to Have</div>
+                  <input id="prio3" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                </div>
+              </div>
+              <div id="weekGrid" class="flex sm:grid sm:grid-cols-4 lg:grid-cols-7 gap-2.5 overflow-x-auto snap-x pb-1 no-scrollbar"></div>
+            </div>
+
+            <!-- PLAN SUB-TAB 3: DESK CALENDAR (Inside Same Tactile Spiral Book Template!) -->
+            <div id="planSubCalendar" class="hidden book-single-pane space-y-3">
+              <div class="flex items-center justify-between bg-[#FCEEF2]/80 rounded-full px-3 py-1.5">
+                <button id="calPrevMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">◀</button>
+                <span id="calMonthLabel" class="font-title text-sm text-[#4E2A3A]">December 2026</span>
+                <button id="calNextMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">▶</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-7 space-y-1.5">
+                  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-[#946A7D]">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                  </div>
+                  <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+                <div class="sm:col-span-5 bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between pb-1" style="border-bottom:1.5px dashed var(--dashed-line);">
+                      <span id="calSelectedLabel" class="font-title text-xs text-[#4E2A3A]">Selected Date</span>
+                      <button id="btnOpenDayInBook" class="soft-btn butter px-2.5 py-0.5 text-[10px] font-extrabold">Open Page →</button>
+                    </div>
+                    <div id="calDayEvents" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+                    <form id="calEventForm" class="space-y-2 pt-2" style="border-top:1.5px dashed var(--dashed-line);">
+                      <input id="calEventTitle" type="text" required placeholder="Add event title..." class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <div id="calColorSwatches" class="grid grid-cols-8 gap-1"></div>
+                      <button type="submit" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">+ Add Event</button>
+                    </form>
+                  </div>
+                  <div class="pt-2" style="border-top:1.5px dashed var(--dashed-line);">
+                    <label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Monthly notes</label>
+                    <textarea id="calMonthNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PLAN SUB-TAB 4: DIET & WELLNESS PLANNER (Inside Same Tactile Spiral Book Template — Zero Border Soup!) -->
+            <div id="planSubDiet" class="hidden book-single-pane space-y-4">
+
+              <!-- 1. Today's Energy & Hydration Bento -->
+              <div class="space-y-3 pb-4" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                  <div class="flex items-center gap-2">
+                    <span data-icon-slot="eat" data-icon-size="22"></span>
+                    <h2 class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="energyHydration">Today's Energy & Hydration</h2>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btnDietOpenEat" class="soft-btn butter px-3 py-1 text-[10.5px] font-extrabold"><span data-icon-slot="eat" data-icon-size="14"></span><span data-i18n="poseEating">Eat</span></button>
+                    <button type="button" id="btnDietOpenFit" class="soft-btn mint px-3 py-1 text-[10.5px] font-extrabold"><span data-icon-slot="fit" data-icon-size="14"></span><span data-i18n="poseWorkout">Fit</span></button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                  <!-- Energy Summary & Macro Bars -->
+                  <div class="md:col-span-8 bg-[#FCEEF2]/70 rounded-2xl p-3 space-y-2.5 flex flex-col justify-between">
+                    <div class="grid grid-cols-4 gap-1.5 text-center">
+                      <div class="bg-[#FFFDFB] rounded-xl p-2">
+                        <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="targetKcal">Target</div>
+                        <div id="dietSumTarget" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">1600</div>
+                      </div>
+                      <div class="bg-[#FFFDFB] rounded-xl p-2">
+                        <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="eatenKcal">Eaten</div>
+                        <div id="dietSumEaten" class="pixel-font text-[11px] font-bold text-[#D95B86] mt-0.5">0</div>
+                      </div>
+                      <div class="bg-[#FFFDFB] rounded-xl p-2">
+                        <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="burnedKcal">Burned</div>
+                        <div id="dietSumBurned" class="pixel-font text-[11px] font-bold text-[#2D5A3E] mt-0.5">0</div>
+                      </div>
+                      <div class="bg-[#FFF6DC] rounded-xl p-2">
+                        <div class="text-[9px] font-extrabold text-[#7A5724]" data-i18n="remainingKcal">Left</div>
+                        <div id="dietSumLeft" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">1600</div>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                      <div class="space-y-0.5">
+                        <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="protein">Protein</span><span id="dietMacroP">0g</span></div>
+                        <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroPBar" class="h-full bg-[#F48DA9] rounded-full transition-all" style="width:0%"></div></div>
+                      </div>
+                      <div class="space-y-0.5">
+                        <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="carbs">Carbs</span><span id="dietMacroC">0g</span></div>
+                        <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroCBar" class="h-full bg-[#FFE18D] rounded-full transition-all" style="width:0%"></div></div>
+                      </div>
+                      <div class="space-y-0.5">
+                        <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="fat">Fat</span><span id="dietMacroF">0g</span></div>
+                        <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroFBar" class="h-full bg-[#CFC0F5] rounded-full transition-all" style="width:0%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Clickable Mini Animated Water Glass Preview -->
+                  <div class="md:col-span-4 rounded-2xl p-3 flex flex-row md:flex-col lg:flex-row items-center justify-between gap-2" style="background:#E8F7FE;">
+                    <button type="button" id="btnDietWaterWidget" class="flex items-center gap-2.5 bg-transparent border-0 p-0 cursor-pointer text-left flex-1 md:w-full lg:w-auto min-w-0">
+                      <div id="dietMiniGlassWrap" class="w-11 h-13 shrink-0"></div>
+                      <div class="min-w-0">
+                        <div class="font-title text-xs text-[#235C7A] truncate" data-i18n="waterTitle">Water</div>
+                        <div id="dietWaterTxt" class="pixel-font text-[10px] font-bold text-[#4E2A3A] mt-0.5 whitespace-nowrap">0 / 2000ml</div>
+                        <div id="dietWaterPct" class="text-[10px] font-extrabold text-[#4B89AA] truncate">0% · Tap glass</div>
+                      </div>
+                    </button>
+                    <button type="button" id="btnDietQuickWater" class="soft-btn bg-[#FFFDFB] px-2.5 py-1.5 text-[10px] font-extrabold shrink-0 md:w-full lg:w-auto" style="color:#235C7A;">+250ml</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Weight (BB) Tracker + TDEE + Interactive Trend Chart -->
+              <div class="space-y-3 pb-4" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span data-icon-slot="star" data-icon-size="20"></span>
+                    <h3 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="weightTracker">Weight (BB) Tracker</h3>
+                  </div>
+                  <div class="flex items-center gap-1 bg-[#FCEEF2] p-0.5 rounded-full">
+                    <button type="button" data-w-range="7" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">7D</button>
+                    <button type="button" data-w-range="30" class="w-range-btn soft-btn active px-2.5 py-0.5 text-[10px] font-extrabold">30D</button>
+                    <button type="button" data-w-range="90" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">90D</button>
+                    <button type="button" data-w-range="all" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">All</button>
+                  </div>
+                </div>
+
+                <!-- Quick Current Weight Log + Progress Bar -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-5 bg-[#FFF6DC]/85 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10.5px] font-extrabold text-[#7A5724]" data-i18n="currentWeight">Current Weight (kg)</span>
+                      <span id="dietWeightDeltaBadge" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#4E2A3A]">0.0 kg</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <input id="dietCurrentWeightInput" type="number" step="0.1" min="25" max="250" placeholder="54.2" class="w-full min-w-0 text-sm font-black px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                      <button type="button" id="btnLogWeightNow" class="soft-btn pink px-3.5 py-2 text-[11px] font-extrabold shrink-0">Log</button>
+                    </div>
+                    <div class="space-y-1 pt-0.5">
+                      <div class="flex justify-between text-[9.5px] font-bold text-[#946A7D]">
+                        <span id="dietStartLbl">Start: 56.0</span>
+                        <span id="dietProgressPct" class="text-[#D95B86] font-extrabold">0%</span>
+                        <span id="dietTargetLbl">Goal: 50.0</span>
+                      </div>
+                      <div class="h-2.5 rounded-full bg-[#FFFDFB] overflow-hidden">
+                        <div id="dietWeightProgBar" class="h-full rounded-full bg-gradient-to-r from-[#F8BBD0] to-[#9BD9B4] transition-all duration-300" style="width:0%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Interactive SVG Weight Trend Line Chart -->
+                  <div class="sm:col-span-7 bg-[#FFFDFB] rounded-2xl p-2.5 relative" style="border:1.5px dashed var(--dashed-line);">
+                    <div class="flex items-center justify-between mb-1 px-1">
+                      <span class="text-[10px] font-extrabold text-[#946A7D]">Trend (kg) · <span class="text-[#5DA87D]">-- Target</span></span>
+                      <span id="dietChartTooltip" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#4E2A3A]">Tap a dot</span>
+                    </div>
+                    <div id="dietWeightChartWrap" class="w-full h-[145px]"></div>
+                  </div>
+                </div>
+
+                <!-- Collapsible Profile & TDEE Calculator (Mifflin-St Jeor + Custom Kcal Override) -->
+                <details class="bg-[#F3EEFA]/75 rounded-2xl p-3">
+                  <summary class="cursor-pointer font-title text-xs text-[#4E2A3A] flex items-center justify-between list-none">
+                    <span data-i18n="estTdee">Est. Daily Need (TDEE) & Goals</span>
+                    <span id="dietTdeeSummaryPill" class="pixel-font text-[9.5px] px-2.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">TDEE ~1750 kcal</span>
+                  </summary>
+                  <div class="pt-3 space-y-2.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="startWeight">Start (kg)</label><input id="dietStartW" type="number" step="0.1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="targetWeight">Target (kg)</label><input id="dietTargetW" type="number" step="0.1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Height (cm)</label><input id="dietHeight" type="number" step="1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Age</label><input id="dietAge" type="number" step="1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Sex</label><select id="dietSex" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"><option value="f">Female</option><option value="m">Male</option></select></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Activity</label><select id="dietActivity" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"><option value="1.2">Sedentary</option><option value="1.375">Light (1-3d)</option><option value="1.55">Moderate (3-5d)</option><option value="1.725">Active (6-7d)</option></select></div>
+                    </div>
+                    <div class="bg-[#FFFDFB] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-[11px] font-bold text-[#4E2A3A]">
+                        <span id="dietBmrTdeeLine">BMR ~1280 · TDEE ~1760 kcal</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <label class="text-[10px] font-extrabold text-[#946A7D]">Daily Target:</label>
+                        <input id="dietCustomKcal" type="number" step="50" min="800" max="5000" class="w-24 text-xs font-black px-2.5 py-1 bg-[#FCEEF2] rounded-xl border-0 outline-none text-center" />
+                      </div>
+                    </div>
+                    <div id="dietLowKcalNudge" class="hidden rounded-xl bg-[#FFF6DC] px-3 py-2 text-[10.5px] font-bold text-[#7A5724]">
+                      ♡ Gentle reminder: targets below 1200 kcal can feel tough on energy & mood. Take good care of yourself!
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- 3. Body Measurements (Collapsible, Dated, w/ Deltas) -->
+              <div class="pb-4" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                <details id="dietMeasureDetails" class="bg-[#EDF8F1]/65 rounded-2xl p-3">
+                  <summary class="cursor-pointer font-title text-[14px] text-[#4E2A3A] flex items-center justify-between list-none">
+                    <span class="flex items-center gap-2"><span data-icon-slot="checklist" data-icon-size="18"></span><span data-i18n="measurements">Body Measurements (cm)</span></span>
+                    <span id="dietMeasureLatestBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#2D5A3E]">Tap to log</span>
+                  </summary>
+                  <div class="pt-3 space-y-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Waist</label><input id="measWaist" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Hips</label><input id="measHips" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Bust / Chest</label><input id="measBust" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Arm</label><input id="measArm" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                      <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Thigh</label><input id="measThigh" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    </div>
+                    <button type="button" id="btnSaveMeasurements" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Measurements</button>
+                    <div id="dietMeasureHistory" class="space-y-1.5"></div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- 4. Meal Planner & Quick Grocery Checklist -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pb-4" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                <div class="bg-[#FCEEF2]/55 rounded-2xl p-3 space-y-2.5 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                    <span class="font-title text-[14px] text-[#4E2A3A]" data-i18n="mealPlanner">Meal Planner</span>
+                    <input id="dietPlanDate" type="date" class="text-[11px] font-bold px-2.5 py-1 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />
+                  </div>
+                  <div id="dietMealPlanSlots" class="space-y-2"></div>
+                </div>
+
+                <div class="bg-[#EDF8F1]/60 rounded-2xl p-3 space-y-2.5 min-w-0 overflow-hidden">
+                  <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                    <span class="font-title text-[14px] text-[#4E2A3A]" data-i18n="groceryList">Quick Grocery</span>
+                    <button type="button" id="btnClearDoneGrocery" class="text-[10px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer shrink-0">Clear checked</button>
+                  </div>
+                  <form id="groceryAddForm" class="flex items-center gap-1.5 min-w-0">
+                    <input id="groceryInput" type="text" required placeholder="Eggs, chicken breast, avocado..." class="flex-1 min-w-0 w-0 text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none" />
+                    <button type="submit" class="soft-btn mint px-3 py-1.5 text-[11px] font-extrabold shrink-0">+ Add</button>
+                  </form>
+                  <div id="dietGroceryList" class="max-h-56 overflow-y-auto"></div>
+                </div>
+              </div>
+
+              <!-- 5. Progress Check-In Photos (IndexedDB diet_photos + Blurred Privacy Overlay!) -->
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+                  <div>
+                    <h3 class="font-title text-[14px] m-0 text-[#4E2A3A]" data-i18n="progressPhotos">Progress Check-In Photos</h3>
+                    <div class="text-[10px] font-bold text-[#946A7D]">Stored privately on your device (IndexedDB) · Blurred by default</div>
+                  </div>
+                  <label class="soft-btn pink px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
+                    + Add Check-In
+                    <input id="dietPhotoUpload" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+                <div id="dietPhotosGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+              </div>
+
+            </div>
+
+            <!-- Interactive Dog-Ear Corner Fold (flips to Next day on Today, or Next page tab on Week/Calendar/Diet!) -->
+            <button id="btnDogEarNext" type="button" class="book-dog-ear border-0 p-0" title="Flip page"></button>
           </div>
         </div>
-      </div>
-
-      <!-- PLAN SUB-TAB 2: WEEK (7 Pastel Sticky-Note Day Cards) -->
-      <div id="planSubWeek" class="hidden cozy-card p-3.5 sm:p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div class="bg-[#FCEEF2] rounded-2xl p-2.5">
-            <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="star" data-icon-size="14"></span> 1st Priority</div>
-            <input id="prio1" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-          </div>
-          <div class="bg-[#FFF6DC] rounded-2xl p-2.5">
-            <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="coin" data-icon-size="14"></span> 2nd Priority</div>
-            <input id="prio2" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-          </div>
-          <div class="bg-[#EDF8F1] rounded-2xl p-2.5">
-            <div class="text-[10px] font-extrabold text-[#946A7D] flex items-center gap-1"><span data-icon-slot="heart" data-icon-size="14"></span> Nice to Have</div>
-            <input id="prio3" type="text" class="w-full mt-1 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-          </div>
-        </div>
-        <div id="weekGrid" class="flex sm:grid sm:grid-cols-4 lg:grid-cols-7 gap-2.5 overflow-x-auto snap-x pb-1 no-scrollbar"></div>
-      </div>
-
-      <!-- PLAN SUB-TAB 3: DESK CALENDAR -->
-      <div id="planSubCalendar" class="hidden cozy-card p-3.5 sm:p-4 space-y-3">
-        <div class="flex items-center justify-between bg-[#FCEEF2]/70 rounded-full px-3 py-1.5">
-          <button id="calPrevMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">◀</button>
-          <span id="calMonthLabel" class="font-title text-sm text-[#4E2A3A]">December 2026</span>
-          <button id="calNextMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">▶</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-7 space-y-1.5">
-            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-[#946A7D]">
-              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-            <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
-          </div>
-          <div class="sm:col-span-5 bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between pb-1" style="border-bottom:1.5px dashed var(--dashed-line);">
-                <span id="calSelectedLabel" class="font-title text-xs text-[#4E2A3A]">Selected Date</span>
-                <button id="btnOpenDayInBook" class="soft-btn butter px-2.5 py-0.5 text-[10px] font-extrabold">Open Page →</button>
-              </div>
-              <div id="calDayEvents" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-              <form id="calEventForm" class="space-y-2 pt-2" style="border-top:1.5px dashed var(--dashed-line);">
-                <input id="calEventTitle" type="text" required placeholder="Add event title..." class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                <div id="calColorSwatches" class="grid grid-cols-8 gap-1"></div>
-                <button type="submit" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">+ Add Event</button>
-              </form>
-            </div>
-            <div class="pt-2" style="border-top:1.5px dashed var(--dashed-line);">
-              <label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Monthly notes</label>
-              <textarea id="calMonthNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PLAN SUB-TAB 4: DIET & WELLNESS PLANNER (SYNCED W/ WATER, EAT, FIT & XO CARDIO!) -->
-      <div id="planSubDiet" class="hidden space-y-3.5 max-w-4xl mx-auto">
-
-        <!-- 1. Today's Energy & Hydration Bento -->
-        <div class="cozy-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-            <div class="flex items-center gap-2">
-              <span data-icon-slot="eat" data-icon-size="22"></span>
-              <h2 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="energyHydration">Today's Energy & Hydration</h2>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="btnDietOpenEat" class="soft-btn butter px-3 py-1 text-[10.5px] font-extrabold"><span data-icon-slot="eat" data-icon-size="14"></span><span data-i18n="poseEating">Eat</span></button>
-              <button type="button" id="btnDietOpenFit" class="soft-btn mint px-3 py-1 text-[10.5px] font-extrabold"><span data-icon-slot="fit" data-icon-size="14"></span><span data-i18n="poseWorkout">Fit</span></button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
-            <!-- Energy Summary & Macro Bars -->
-            <div class="md:col-span-8 bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5 flex flex-col justify-between">
-              <div class="grid grid-cols-4 gap-1.5 text-center">
-                <div class="bg-[#FFFDFB] rounded-xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="targetKcal">Target</div>
-                  <div id="dietSumTarget" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">1600</div>
-                </div>
-                <div class="bg-[#FFFDFB] rounded-xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="eatenKcal">Eaten</div>
-                  <div id="dietSumEaten" class="pixel-font text-[11px] font-bold text-[#D95B86] mt-0.5">0</div>
-                </div>
-                <div class="bg-[#FFFDFB] rounded-xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="burnedKcal">Burned</div>
-                  <div id="dietSumBurned" class="pixel-font text-[11px] font-bold text-[#2D5A3E] mt-0.5">0</div>
-                </div>
-                <div class="bg-[#FFF6DC] rounded-xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#7A5724]" data-i18n="remainingKcal">Left</div>
-                  <div id="dietSumLeft" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">1600</div>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <div class="space-y-0.5">
-                  <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="protein">Protein</span><span id="dietMacroP">0g</span></div>
-                  <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroPBar" class="h-full bg-[#F48DA9] rounded-full transition-all" style="width:0%"></div></div>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="carbs">Carbs</span><span id="dietMacroC">0g</span></div>
-                  <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroCBar" class="h-full bg-[#FFE18D] rounded-full transition-all" style="width:0%"></div></div>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="flex justify-between text-[9.5px] font-extrabold text-[#4E2A3A]"><span data-i18n="fat">Fat</span><span id="dietMacroF">0g</span></div>
-                  <div class="h-2 rounded-full bg-[#FFFDFB] overflow-hidden"><div id="dietMacroFBar" class="h-full bg-[#CFC0F5] rounded-full transition-all" style="width:0%"></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Clickable Mini Animated Water Glass Preview -->
-            <div class="md:col-span-4 rounded-2xl p-3 flex items-center justify-between gap-2.5" style="background:#E8F7FE;">
-              <button type="button" id="btnDietWaterWidget" class="flex items-center gap-2.5 bg-transparent border-0 p-0 cursor-pointer text-left flex-1 min-w-0">
-                <div id="dietMiniGlassWrap" class="w-12 h-14 shrink-0"></div>
-                <div class="min-w-0">
-                  <div class="font-title text-xs text-[#235C7A]" data-i18n="waterTitle">Water</div>
-                  <div id="dietWaterTxt" class="pixel-font text-[10px] font-bold text-[#4E2A3A] mt-0.5">0 / 2000ml</div>
-                  <div id="dietWaterPct" class="text-[10px] font-extrabold text-[#4B89AA]">0% · Tap glass</div>
-                </div>
-              </button>
-              <button type="button" id="btnDietQuickWater" class="soft-btn bg-[#FFFDFB] px-2.5 py-1.5 text-[10px] font-extrabold shrink-0" style="color:#235C7A;">+250ml</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Weight (BB) Tracker + TDEE + Interactive Trend Chart -->
-        <div class="cozy-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-            <div class="flex items-center gap-2">
-              <span data-icon-slot="star" data-icon-size="20"></span>
-              <h3 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="weightTracker">Weight (BB) Tracker</h3>
-            </div>
-            <div class="flex items-center gap-1 bg-[#FCEEF2] p-0.5 rounded-full">
-              <button type="button" data-w-range="7" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">7D</button>
-              <button type="button" data-w-range="30" class="w-range-btn soft-btn active px-2.5 py-0.5 text-[10px] font-extrabold">30D</button>
-              <button type="button" data-w-range="90" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">90D</button>
-              <button type="button" data-w-range="all" class="w-range-btn soft-btn bg-transparent px-2.5 py-0.5 text-[10px] font-extrabold">All</button>
-            </div>
-          </div>
-
-          <!-- Quick Current Weight Log + Progress Bar -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            <div class="sm:col-span-5 bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[10.5px] font-extrabold text-[#7A5724]" data-i18n="currentWeight">Current Weight (kg)</span>
-                <span id="dietWeightDeltaBadge" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#4E2A3A]">0.0 kg</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="dietCurrentWeightInput" type="number" step="0.1" min="25" max="250" placeholder="54.2" class="w-full text-sm font-black px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
-                <button type="button" id="btnLogWeightNow" class="soft-btn pink px-3.5 py-2 text-[11px] font-extrabold shrink-0">Log</button>
-              </div>
-              <div class="space-y-1 pt-0.5">
-                <div class="flex justify-between text-[9.5px] font-bold text-[#946A7D]">
-                  <span id="dietStartLbl">Start: 56.0</span>
-                  <span id="dietProgressPct" class="text-[#D95B86] font-extrabold">0%</span>
-                  <span id="dietTargetLbl">Goal: 50.0</span>
-                </div>
-                <div class="h-2.5 rounded-full bg-[#FFFDFB] overflow-hidden">
-                  <div id="dietWeightProgBar" class="h-full rounded-full bg-gradient-to-r from-[#F8BBD0] to-[#9BD9B4] transition-all duration-300" style="width:0%"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive SVG Weight Trend Line Chart -->
-            <div class="sm:col-span-7 bg-[#FFFDF8] rounded-2xl p-2.5 relative" style="border:1.5px dashed var(--dashed-line);">
-              <div class="flex items-center justify-between mb-1 px-1">
-                <span class="text-[10px] font-extrabold text-[#946A7D]">Trend (kg) · <span class="text-[#5DA87D]">-- Target</span></span>
-                <span id="dietChartTooltip" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#4E2A3A]">Tap a dot</span>
-              </div>
-              <div id="dietWeightChartWrap" class="w-full h-[145px]"></div>
-            </div>
-          </div>
-
-          <!-- Collapsible Profile & TDEE Calculator (Mifflin-St Jeor + Custom Kcal Override) -->
-          <details class="bg-[#F3EEFA]/65 rounded-2xl p-3">
-            <summary class="cursor-pointer font-title text-xs text-[#4E2A3A] flex items-center justify-between list-none">
-              <span data-i18n="estTdee">Est. Daily Need (TDEE) & Goals</span>
-              <span id="dietTdeeSummaryPill" class="pixel-font text-[9.5px] px-2.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">TDEE ~1750 kcal</span>
-            </summary>
-            <div class="pt-3 space-y-2.5">
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="startWeight">Start (kg)</label><input id="dietStartW" type="number" step="0.1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="targetWeight">Target (kg)</label><input id="dietTargetW" type="number" step="0.1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Height (cm)</label><input id="dietHeight" type="number" step="1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Age</label><input id="dietAge" type="number" step="1" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Sex</label><select id="dietSex" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"><option value="f">Female</option><option value="m">Male</option></select></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Activity</label><select id="dietActivity" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"><option value="1.2">Sedentary</option><option value="1.375">Light (1-3d)</option><option value="1.55">Moderate (3-5d)</option><option value="1.725">Active (6-7d)</option></select></div>
-              </div>
-              <div class="bg-[#FFFDFB] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-[#4E2A3A]">
-                  <span id="dietBmrTdeeLine">BMR ~1280 · TDEE ~1760 kcal</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <label class="text-[10px] font-extrabold text-[#946A7D]">Daily Target:</label>
-                  <input id="dietCustomKcal" type="number" step="50" min="800" max="5000" class="w-24 text-xs font-black px-2.5 py-1 bg-[#FCEEF2] rounded-xl border-0 outline-none text-center" />
-                </div>
-              </div>
-              <div id="dietLowKcalNudge" class="hidden rounded-xl bg-[#FFF6DC] px-3 py-2 text-[10.5px] font-bold text-[#7A5724]">
-                ♡ Gentle reminder: targets below 1200 kcal can feel tough on energy & mood. Take good care of yourself!
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- 3. Body Measurements (Collapsible, Dated, w/ Deltas) -->
-        <div class="cozy-card p-3.5 sm:p-4">
-          <details id="dietMeasureDetails">
-            <summary class="cursor-pointer font-title text-[14px] text-[#4E2A3A] flex items-center justify-between list-none">
-              <span class="flex items-center gap-2"><span data-icon-slot="checklist" data-icon-size="18"></span><span data-i18n="measurements">Body Measurements (cm)</span></span>
-              <span id="dietMeasureLatestBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E]">Tap to log</span>
-            </summary>
-            <div class="pt-3 space-y-3">
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Waist</label><input id="measWaist" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Hips</label><input id="measHips" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Bust / Chest</label><input id="measBust" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Arm</label><input id="measArm" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" /></div>
-                <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Thigh</label><input id="measThigh" type="number" step="0.1" placeholder="cm" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" /></div>
-              </div>
-              <button type="button" id="btnSaveMeasurements" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Measurements</button>
-              <div id="dietMeasureHistory" class="space-y-1.5"></div>
-            </div>
-          </details>
-        </div>
-
-        <!-- 4. Meal Planner & Quick Grocery Checklist -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="cozy-card p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-              <span class="font-title text-[14px] text-[#4E2A3A]" data-i18n="mealPlanner">Meal Planner</span>
-              <input id="dietPlanDate" type="date" class="text-[11px] font-bold px-2.5 py-1 bg-[#FCEEF2] rounded-full border-0 outline-none text-[#4E2A3A]" />
-            </div>
-            <div id="dietMealPlanSlots" class="space-y-2"></div>
-          </div>
-
-          <div class="cozy-card p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-              <span class="font-title text-[14px] text-[#4E2A3A]" data-i18n="groceryList">Quick Grocery</span>
-              <button type="button" id="btnClearDoneGrocery" class="text-[10px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Clear checked</button>
-            </div>
-            <form id="groceryAddForm" class="flex gap-1.5">
-              <input id="groceryInput" type="text" required placeholder="Eggs, chicken breast, avocado..." class="flex-1 text-xs font-semibold px-3 py-1.5 bg-[#EDF8F1] rounded-full border-0 outline-none" />
-              <button type="submit" class="soft-btn mint px-3 py-1.5 text-[11px] font-extrabold shrink-0">+ Add</button>
-            </form>
-            <div id="dietGroceryList" class="max-h-56 overflow-y-auto"></div>
-          </div>
-        </div>
-
-        <!-- 5. Progress Check-In Photos (IndexedDB diet_photos + Blurred Privacy Overlay!) -->
-        <div class="cozy-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-            <div>
-              <h3 class="font-title text-[14px] m-0 text-[#4E2A3A]" data-i18n="progressPhotos">Progress Check-In Photos</h3>
-              <div class="text-[10px] font-bold text-[#946A7D]">Stored privately on your device (IndexedDB) · Blurred by default</div>
-            </div>
-            <label class="soft-btn pink px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
-              + Add Check-In
-              <input id="dietPhotoUpload" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-          <div id="dietPhotosGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-        </div>
-
       </div>
     </section>
 
@@ -5796,19 +5828,41 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("tabPanePets").classList.toggle("hidden", tab !== "pets");
       document.getElementById("tabPaneJournal").classList.toggle("hidden", tab !== "journal");
       document.querySelectorAll("[data-main-tab]").forEach(b => b.classList.toggle("active", b.dataset.mainTab === tab));
-      if (tab === "plan") switchPlanSub(sub || activePlanSub);
+      if (tab === "plan") switchPlanSub(sub || activePlanSub, false);
       if (tab === "pets") renderPets();
       if (tab === "journal") switchJournalSub(sub || activeJournalSub);
       if (tab === "home") { renderHabits(); renderQuestPill(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function switchPlanSub(sub) {
+    const PLAN_SUB_ORDER = ["today", "week", "calendar", "diet"];
+    function switchPlanSub(sub, animateFlip = true) {
+      const prevSub = activePlanSub;
       activePlanSub = sub;
-      document.getElementById("planSubToday").classList.toggle("hidden", sub !== "today");
-      document.getElementById("planSubWeek").classList.toggle("hidden", sub !== "week");
-      document.getElementById("planSubCalendar").classList.toggle("hidden", sub !== "calendar");
-      document.getElementById("planSubDiet")?.classList.toggle("hidden", sub !== "diet");
-      document.getElementById("bookNavControls").classList.toggle("hidden", sub !== "today");
+      const paneMap = {
+        today: document.getElementById("planSubToday"),
+        week: document.getElementById("planSubWeek"),
+        calendar: document.getElementById("planSubCalendar"),
+        diet: document.getElementById("planSubDiet")
+      };
+      Object.entries(paneMap).forEach(([k, el]) => { if (el) el.classList.toggle("hidden", k !== sub); });
+      document.getElementById("planBookShell")?.classList.toggle("plan-mode-today", sub === "today");
+      document.getElementById("bookNavControls")?.classList.toggle("hidden", sub !== "today");
+
+      const stage = document.getElementById("bookPaperStage");
+      if (stage) {
+        if (sub === "today") {
+          if (typeof applyBookPaperStyle === "function") applyBookPaperStyle();
+        } else {
+          stage.classList.remove("paper-ruled", "paper-blank");
+          stage.classList.add("paper-dot");
+        }
+      }
+
+      if (animateFlip && prevSub && prevSub !== sub && typeof triggerBookFlipAnim === "function") {
+        const dir = PLAN_SUB_ORDER.indexOf(sub) >= PLAN_SUB_ORDER.indexOf(prevSub) ? "next" : "prev";
+        triggerBookFlipAnim(dir, paneMap[sub]);
+      }
+
       document.querySelectorAll("[data-plan-sub]").forEach(b => {
         const on = b.dataset.planSub === sub;
         b.classList.toggle("active", on); b.classList.toggle("bg-transparent", !on);
@@ -5835,7 +5889,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     document.querySelectorAll("[data-main-tab]").forEach(b => b.addEventListener("click", () => { sfx.click(); closeAllWins(); switchMainTab(b.dataset.mainTab); }));
-    document.querySelectorAll("[data-plan-sub]").forEach(b => b.addEventListener("click", () => { sfx.click(); switchPlanSub(b.dataset.planSub); }));
+    document.querySelectorAll("[data-plan-sub]").forEach(b => b.addEventListener("click", () => { switchPlanSub(b.dataset.planSub, true); }));
     document.querySelectorAll("[data-journal-sub]").forEach(b => b.addEventListener("click", () => { sfx.click(); switchJournalSub(b.dataset.journalSub); }));
 
     function syncSettingsUI() {
@@ -7665,16 +7719,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       showToast("Saved ♡");
     });
 
+    function triggerBookFlipAnim(flipDir = "next", targetPaneEl = null) {
+      const leaf = document.getElementById("bookFlipLeaf");
+      if (leaf) {
+        leaf.classList.remove("anim-next", "anim-prev", "anim-fade");
+        void leaf.offsetWidth;
+        leaf.classList.add(state.book?.reducedMotion ? "anim-fade" : (flipDir === "next" ? "anim-next" : "anim-prev"));
+      }
+      if (targetPaneEl && !state.book?.reducedMotion) {
+        targetPaneEl.classList.remove("book-page-reveal-next", "book-page-reveal-prev");
+        void targetPaneEl.offsetWidth;
+        targetPaneEl.classList.add(flipDir === "next" ? "book-page-reveal-next" : "book-page-reveal-prev");
+      }
+      playPageFlipSfx();
+    }
+
     function loadBookPage(iso, flipDir = null) {
       bookCurrentDateIso = iso || todayIso();
       if (flipDir) {
-        const leaf = document.getElementById("bookFlipLeaf");
-        if (leaf) {
-          leaf.classList.remove("anim-next", "anim-prev", "anim-fade");
-          void leaf.offsetWidth;
-          leaf.classList.add(state.book?.reducedMotion ? "anim-fade" : (flipDir === "next" ? "anim-next" : "anim-prev"));
-        }
-        playPageFlipSfx();
+        triggerBookFlipAnim(flipDir, document.getElementById("planSubToday"));
       }
       const [y, m, d] = bookCurrentDateIso.split("-").map(Number);
       const dt = new Date(y, (m || 1) - 1, d || 1);
@@ -7695,24 +7758,32 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     document.getElementById("btnBookPrev")?.addEventListener("click", () => loadBookPage(shiftIsoDate(bookCurrentDateIso, -1), "prev"));
     document.getElementById("btnBookNext")?.addEventListener("click", () => loadBookPage(shiftIsoDate(bookCurrentDateIso, 1), "next"));
-    document.getElementById("btnDogEarNext")?.addEventListener("click", () => loadBookPage(shiftIsoDate(bookCurrentDateIso, 1), "next"));
+    document.getElementById("btnDogEarNext")?.addEventListener("click", () => {
+      if (activePlanSub === "today") {
+        loadBookPage(shiftIsoDate(bookCurrentDateIso, 1), "next");
+      } else {
+        const idx = PLAN_SUB_ORDER.indexOf(activePlanSub);
+        const nextSub = PLAN_SUB_ORDER[(idx + 1) % PLAN_SUB_ORDER.length];
+        switchPlanSub(nextSub, true);
+      }
+    });
     document.getElementById("btnToggleScheduleDrawer")?.addEventListener("click", () => {
       sfx.click();
       document.getElementById("bookScheduleDrawer")?.classList.toggle("hidden");
       renderTodayTimeline();
     });
 
-    // Edge horizontal swipe on Spiral Book (DISABLED when Draw mode is active!)
+    // Edge horizontal swipe on Spiral Book (Active on Today page, DISABLED in Draw/Sticker mode or scrollable tables!)
     let bookSwipeStart = null;
     const bookPaperStage = document.getElementById("bookPaperStage");
     if (bookPaperStage) {
       bookPaperStage.addEventListener("touchstart", e => {
-        if (activeNoteMode === "draw" || activeNoteMode === "sticker") return;
+        if (activePlanSub !== "today" || activeNoteMode === "draw" || activeNoteMode === "sticker") return;
         const t = e.touches[0];
         bookSwipeStart = { x: t.clientX, y: t.clientY, ms: Date.now() };
       }, { passive: true });
       bookPaperStage.addEventListener("touchend", e => {
-        if (!bookSwipeStart || activeNoteMode === "draw" || activeNoteMode === "sticker") return;
+        if (!bookSwipeStart || activePlanSub !== "today" || activeNoteMode === "draw" || activeNoteMode === "sticker") return;
         const t = e.changedTouches[0];
         const dx = t.clientX - bookSwipeStart.x, dy = t.clientY - bookSwipeStart.y;
         const dt = Date.now() - bookSwipeStart.ms;
