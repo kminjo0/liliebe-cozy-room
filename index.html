@@ -274,6 +274,13 @@
     #plannerIntroOverlay.hidden-intro {
       display: none !important;
     }
+    @keyframes lockSnap {
+      0% { transform: translateY(-50%) scale(1); }
+      45% { transform: translateY(-50%) scale(1.14) rotate(-4deg); }
+      75% { transform: translateY(-50%) scale(0.95) rotate(2deg); }
+      100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+    }
+    .padlock-clasp.lock-snap { animation: lockSnap 0.36s ease-out; }
     .intro-top-lace {
       position: absolute;
       top: 0;
@@ -1085,8 +1092,16 @@
         </button>
       </div>
 
-      <!-- Row 2: 5 Tidy Uniform Square-Rounded Utility Icon Buttons -->
+      <!-- Row 2: Tidy Uniform Square-Rounded Utility Icon Buttons (including 1-tap Close & Lock Book!) -->
       <div class="flex items-center justify-center gap-2">
+        <button id="btnLockPlanner" class="hdr-util-btn bg-[#FFF0F6]" title="Tutup & Kunci Buku (Planner Intro)">
+          <svg viewBox="0 0 32 32" width="21" height="21" aria-hidden="true">
+            <path d="M11 13 V9.5 A5 5 0 0 1 21 9.5 V13" fill="none" stroke="#D9A34A" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 27 C9.5 22.3 6 18.2 6 14 A4.8 4.8 0 0 1 16 11.7 A4.8 4.8 0 0 1 26 14 C26 18.2 22.5 22.3 16 27 Z" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.8"/>
+            <circle cx="16" cy="17.2" r="1.7" fill="#6B3F52"/>
+            <path d="M15.2 18.2 L16.8 18.2 L17.3 21.5 L14.7 21.5 Z" fill="#6B3F52"/>
+          </svg>
+        </button>
         <button id="btnUtilPets" class="hdr-util-btn bg-[#EDF8F1]" title="Pets & Terrarium">
           <span data-icon-slot="liebe" data-icon-size="22"></span>
           <span id="utilPetBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#C8F28B] border border-[#3E2030] pixel-font text-[8px] font-bold text-[#2F5123] flex items-center justify-center">2</span>
@@ -4943,8 +4958,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     document.getElementById("chkAutoCam").addEventListener("change", e => { state.autoCam = e.target.checked; document.getElementById("camFollowLabel").textContent = state.autoCam ? "Auto" : "Fixed"; saveState(); });
 
-    // Planner Intro Settings Listeners
-    document.getElementById("btnReplayIntro").addEventListener("click", () => { sfx.click(); closeAllWins(); openPlannerIntro(false); });
+    // Planner Intro Settings & 1-Tap Header Close/Lock Book Listeners
+    document.getElementById("btnLockPlanner")?.addEventListener("click", () => { sfx.click(); closeBookToIntro(); });
+    document.getElementById("btnReplayIntro").addEventListener("click", () => { sfx.click(); closeBookToIntro(); });
     document.getElementById("selIntroFreq").addEventListener("change", e => { state.intro.freq = e.target.value; saveState(); });
     document.getElementById("chkShowCoverTitle").addEventListener("change", e => {
       state.intro.showCoverTitle = e.target.checked; saveState();
@@ -5893,7 +5909,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }, 240);
     }
 
+    let introHideTimer = null;
+    let introCloseTimers = [];
+    function clearIntroTimers() {
+      clearTimeout(introHideTimer);
+      introCloseTimers.forEach(t => clearTimeout(t));
+      introCloseTimers = [];
+    }
+    function playLockClickSfx() {
+      if (!state.soundEnabled) return;
+      tone(520, 0, 0.045, "square", 0.032, 340);
+      tone(784, 0.05, 0.09, "triangle", 0.042, 659);
+      tone(523.25, 0.12, 0.14, "sine", 0.04);
+    }
+
     function enterRoomFromIntro() {
+      clearIntroTimers();
       stopBlowMic();
       stopHoldPadlock();
       const ov = document.getElementById("plannerIntroOverlay");
@@ -5901,7 +5932,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sfx.click();
       ov.classList.add("entering-room");
       document.body.classList.remove("intro-locked");
-      setTimeout(() => {
+      introHideTimer = setTimeout(() => {
         introState.active = false;
         cancelAnimationFrame(introState.dustRaf);
         ov.classList.add("hidden-intro");
@@ -5910,14 +5941,73 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }, 540);
     }
 
+    // 3-Step 3D Book-Closing Animation (Room -> Open Inner Spread -> Swing Cover Shut -> Snap Padlock!)
+    function closeBookToIntro() {
+      const ov = document.getElementById("plannerIntroOverlay");
+      if (!ov) return;
+      clearIntroTimers();
+      stopBlowMic();
+      stopHoldPadlock();
+      closeAllWins();
+      introState.active = true;
+      introState.unlocked = true; // Temporarily ignore unlock input while cover is swinging shut
+      clearHeartDrawing();
+      setChargeRing(0);
+
+      syncIntroCoverAppearance();
+      populateIntroInnerSpread();
+
+      const cover = document.getElementById("introFrontCover");
+      const book = document.getElementById("introBook3D");
+      const clasp = document.getElementById("introPadlockClasp");
+      const ctrl = document.getElementById("introBottomControls");
+      document.getElementById("introNfcPill")?.classList.add("hidden");
+
+      // Step 1: Prepare overlay in the OPEN book spread state, then zoom/fade smoothly in from the room
+      cover?.classList.add("flipped");
+      book?.classList.add("book-open");
+      clasp?.classList.add("unlocked");
+      clasp?.classList.remove("lock-snap");
+      ctrl?.classList.add("opacity-0", "pointer-events-none");
+
+      ov.classList.add("entering-room");
+      ov.classList.remove("hidden-intro");
+      document.body.classList.add("intro-locked");
+      startIntroDustLoop();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ov.classList.remove("entering-room");
+        });
+      });
+
+      // Step 2: Swing 3D hardcover shut (left -> right) with crisp paper flip sound!
+      introCloseTimers.push(setTimeout(() => {
+        playPageFlipSfx();
+        cover?.classList.remove("flipped");
+        book?.classList.remove("book-open");
+      }, 320));
+
+      // Step 3: Slide clasp & heart padlock shut with lock-snap bounce + chime + reveal unlock controls!
+      introCloseTimers.push(setTimeout(() => {
+        clasp?.classList.remove("unlocked");
+        clasp?.classList.add("lock-snap");
+        playLockClickSfx();
+        ctrl?.classList.remove("opacity-0", "pointer-events-none");
+        introState.unlocked = false;
+        resizeHeartCanvas();
+      }, 1020));
+    }
+
     function openPlannerIntro(isNfc = false) {
       const ov = document.getElementById("plannerIntroOverlay");
       if (!ov) return;
+      clearIntroTimers();
       introState.active = true;
       introState.unlocked = false;
       clearHeartDrawing();
       setChargeRing(0);
-      document.getElementById("introPadlockClasp")?.classList.remove("unlocked");
+      document.getElementById("introPadlockClasp")?.classList.remove("unlocked", "lock-snap");
       document.getElementById("introFrontCover")?.classList.remove("flipped");
       document.getElementById("introBook3D")?.classList.remove("book-open");
       document.getElementById("introBottomControls")?.classList.remove("opacity-0", "pointer-events-none");
@@ -5930,9 +6020,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       requestAnimationFrame(() => { resizeHeartCanvas(); startIntroDustLoop(); });
 
       if (isNfc) {
-        setTimeout(() => {
+        introCloseTimers.push(setTimeout(() => {
           if (introState.active && !introState.unlocked) triggerIntroUnlock("nfc");
-        }, 440);
+        }, 440));
       }
     }
 
