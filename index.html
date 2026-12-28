@@ -276,63 +276,64 @@
     @keyframes checkDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
     .svg-check-path { stroke-dasharray: 24; stroke-dashoffset: 0; animation: checkDraw 0.28s ease-out forwards; }
 
-    /* ================= TRUE 3D HARDCOVER BOOK INTRO (FULL-SCREEN IPAD + DIRECT-TO-ROOM!) ================= */
+    /* ================= ILLUSTRATED 3D PLANNER INTRO (COVER-FRONT.PNG + MID-OPEN SWING + DIVE-ZOOM TO LIVE 3D ROOM!) ================= */
     #plannerIntroOverlay {
-      --book-h: min(67dvh, 590px);
-      --book-w: min(82vw, calc(var(--book-h) * 0.74), 380px);
-      --book-d: 26px;
+      --book-w: min(84vw, 350px, 58dvh);
       position: fixed;
       inset: 0;
       z-index: 9999;
       height: 100dvh;
       width: 100%;
       overflow: hidden;
-      overscroll-behavior-y: none;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: max(60px, calc(50px + env(safe-area-inset-top)));
-      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      padding-top: max(62px, calc(50px + env(safe-area-inset-top)));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
       background-color: #FFF1F5;
       background-image:
-        radial-gradient(circle at 50% 44%, rgba(255, 253, 251, 0.58) 0%, transparent 62%),
+        radial-gradient(circle at 50% 45%, rgba(255, 253, 251, 0.56) 0%, transparent 64%),
         linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
         linear-gradient(0deg, var(--gingham-stripe) 50%, transparent 50%);
       background-size: 100% 100%, 28px 28px, 28px 28px;
-      transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.66s cubic-bezier(0.22, 1, 0.36, 1), filter 0.66s ease;
-      will-change: transform, opacity;
+      transition: opacity 0.44s ease;
+      will-change: opacity;
     }
     @media (min-width: 640px) {
       #plannerIntroOverlay {
-        --book-h: min(74dvh, 880px);
-        --book-w: min(82vw, calc(var(--book-h) * 0.76), 650px);
-        --book-d: 38px;
+        --book-w: min(70vw, 480px, 60dvh);
       }
     }
     @media (min-width: 1024px) and (orientation: landscape) {
       #plannerIntroOverlay {
-        --book-h: min(72dvh, 740px);
-        --book-w: min(54vw, calc(var(--book-h) * 0.75), 550px);
-        --book-d: 34px;
+        --book-w: min(38vw, 440px, 60dvh);
       }
     }
-    #plannerIntroOverlay.entering-room {
-      transform: scale(1.22);
+    #plannerIntroOverlay.dissolving {
       opacity: 0;
-      filter: blur(2px);
       pointer-events: none;
     }
     #plannerIntroOverlay.hidden-intro {
       display: none !important;
     }
-    @keyframes lockSnap {
-      0% { transform: translateY(-50%) translateZ(calc(var(--book-d) * 0.5 + 10px)) scale(1); }
-      45% { transform: translateY(-50%) translateZ(calc(var(--book-d) * 0.5 + 16px)) scale(1.14) rotate(-4deg); }
-      75% { transform: translateY(-50%) translateZ(calc(var(--book-d) * 0.5 + 10px)) scale(0.95) rotate(2deg); }
-      100% { transform: translateY(-50%) translateZ(calc(var(--book-d) * 0.5 + 10px)) scale(1) rotate(0deg); }
+    /* Warm-cream/blush light wash veil blooming briefly over the dive-zoom peak */
+    #introLightWash {
+      position: absolute;
+      inset: 0;
+      z-index: 32;
+      background: radial-gradient(circle at 54% 48%, rgba(255, 250, 244, 0.96) 0%, rgba(255, 244, 240, 0.92) 55%, rgba(255, 232, 240, 0.88) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease-in-out;
     }
-    .padlock-clasp.lock-snap { animation: lockSnap 0.38s ease-out; }
+    #introLightWash.bloom { opacity: 1; }
+
     .intro-top-lace {
       position: absolute;
       top: 0;
@@ -361,217 +362,129 @@
       background-size: 20px 12px;
       background-repeat: repeat-x;
     }
-    /* 3D Perspective Stage */
+
+    /* 3D Perspective Stage (NO overflow:hidden on rotating 3D parents for Safari preserve-3d!) */
     .intro-book-scene {
       position: relative;
       width: var(--book-w);
-      height: var(--book-h);
-      perspective: 1850px;
-      -webkit-perspective: 1850px;
+      aspect-ratio: 3 / 4;
+      perspective: 1800px;
+      -webkit-perspective: 1800px;
       z-index: 10;
       flex-shrink: 0;
     }
     .intro-book-ground-shadow {
       position: absolute;
-      bottom: -26px;
-      left: 53%;
-      width: 98%;
-      height: 40px;
+      bottom: -18px;
+      left: 50%;
+      width: 92%;
+      height: 32px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(78, 42, 58, 0.36) 0%, rgba(107, 63, 82, 0.16) 52%, transparent 76%);
+      background: radial-gradient(ellipse at center, rgba(78, 42, 58, 0.26) 0%, rgba(107, 63, 82, 0.1) 54%, transparent 76%);
       filter: blur(7px);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.6s ease, opacity 0.45s ease;
       pointer-events: none;
       z-index: 1;
     }
-    .intro-book-scene.spread-open .intro-book-ground-shadow {
-      transform: translateX(-50%) scale(1.2);
-      opacity: 0.35;
+    .intro-book-scene.diving .intro-book-ground-shadow {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.4);
     }
-    /* True 3D Book Volume Container (Angled 3D Showcase Pose -> Straightens Smoothly on Open!) */
+
+    /* Single Centered 3D Book Wrapper */
     .intro-book-3d {
-      --tilt-x: 0deg;
-      --tilt-y: 0deg;
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transform: rotateX(calc(9deg + var(--tilt-x))) rotateY(calc(-18deg + var(--tilt-y))) rotateZ(-1.2deg);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 2;
       will-change: transform;
     }
-    .intro-book-3d.tilting {
-      transition: transform 0.14s ease-out;
+    .intro-book-3d.book-lift {
+      transform: scale(1.03);
     }
-    .intro-book-3d.book-open {
-      transform: rotateX(1deg) rotateY(-2deg) rotateZ(0deg) scale(1.06);
-      transition: transform 0.98s cubic-bezier(0.22, 1, 0.36, 1);
+    .intro-book-3d.dive-zoom {
+      transform: translate(8%, -3%) scale(2.85);
+      transition: transform 0.72s cubic-bezier(0.32, 0, 0.2, 1);
     }
-    /* FACE 1: Real 3D Back Hardcover Board at -D/2 */
-    .intro-book-backboard {
+
+    /* SOFTLY GLOWING WARM-CREAM / PEACH LIGHT PORTAL INSIDE RIGHT SIDE OF OPENING BOOK (NO text/cards/buttons!) */
+    .intro-glow-portal {
       position: absolute;
-      inset: 0;
-      border-radius: 12px 26px 26px 12px;
-      background: linear-gradient(145deg, #EEA0BC 0%, #DB82A2 100%);
-      border: 2.5px solid var(--plum-frame);
-      transform: translateZ(calc(var(--book-d) * -0.5));
-      box-shadow: 22px 28px 42px rgba(78, 42, 58, 0.32);
-      pointer-events: none;
-    }
-    /* FACE 2: Real 3D Right Fore-Edge (Recessed Stacked Paper Pages Wall — Outward +X Normal!) */
-    .intro-book-edge-right {
-      position: absolute;
-      top: 10px;
-      bottom: 10px;
-      left: calc(100% - 4px);
-      width: calc(var(--book-d) - 2px);
-      transform-origin: left center;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 1px)) rotateY(90deg);
-      background-color: #FAF1E6;
-      background-image:
-        linear-gradient(90deg, rgba(107,63,82,0.18) 0%, rgba(255,255,255,0.25) 16%, transparent 50%, rgba(107,63,82,0.22) 100%),
-        repeating-linear-gradient(90deg, #FFFBF5 0px, #FFFBF5 2.2px, #E4CFC2 2.2px, #E4CFC2 3.8px);
-      border-top: 1.5px solid rgba(107, 63, 82, 0.55);
-      border-bottom: 1.5px solid rgba(107, 63, 82, 0.55);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-    /* FACE 3: Real 3D Bottom Paper Block Wall (Outward +Y Normal!) */
-    .intro-book-edge-bottom {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      top: calc(100% - 4px);
-      height: calc(var(--book-d) - 2px);
-      transform-origin: center top;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 1px)) rotateX(-90deg);
-      background-color: #EFE2D6;
-      background-image:
-        linear-gradient(180deg, rgba(107,63,82,0.24) 0%, transparent 28%, rgba(107,63,82,0.18) 100%),
-        repeating-linear-gradient(0deg, #FBF3EA 0px, #FBF3EA 2.2px, #DCC4B5 2.2px, #DCC4B5 3.8px);
-      border-left: 1.5px solid rgba(107, 63, 82, 0.55);
-      border-right: 1.5px solid rgba(107, 63, 82, 0.55);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-    /* FACE 4: Real 3D Top Paper Block Wall (Outward -Y Normal!) */
-    .intro-book-edge-top {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      top: 4px;
-      height: calc(var(--book-d) - 2px);
-      transform-origin: center top;
-      transform: translateZ(calc(var(--book-d) * -0.5 + 1px)) rotateX(90deg);
-      background-color: #F7ECE1;
-      background-image:
-        linear-gradient(180deg, rgba(107,63,82,0.14) 0%, transparent 40%, rgba(107,63,82,0.16) 100%),
-        repeating-linear-gradient(0deg, #FFFBF5 0px, #FFFBF5 2.2px, #E4CFC2 2.2px, #E4CFC2 3.8px);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-    /* FACE 5: Real 3D Left Hardcover Spine Wall (Outward -X Normal!) */
-    .intro-book-edge-spine {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 0;
-      width: var(--book-d);
-      transform-origin: left center;
-      transform: translateZ(calc(var(--book-d) * -0.5)) rotateY(-90deg);
-      background: linear-gradient(90deg, #DF85A5 0%, #F8B9D0 48%, #D67A9B 100%);
-      border-top: 2.5px solid var(--plum-frame);
-      border-bottom: 2.5px solid var(--plum-frame);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-    /* Satin Pink Ribbon Bookmark hanging out from the real 3D page block! */
-    .intro-ribbon-3d {
-      position: absolute;
-      bottom: -36px;
-      right: 12%;
-      width: clamp(28px, 4.6vw, 40px);
-      height: clamp(40px, 6.2vw, 54px);
-      background: linear-gradient(180deg, #F698B8 0%, #E2698E 100%);
+      left: 9%;
+      right: 4.5%;
+      top: 1.4%;
+      bottom: 7.5%;
+      border-radius: 8px 22px 22px 8px;
+      background: linear-gradient(145deg, #FAD0DF 0%, #F3B0C7 100%);
       border: 2px solid var(--plum-frame);
-      border-top: none;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-      transform: translateZ(calc(var(--book-d) * -0.15));
-      filter: drop-shadow(0 6px 8px rgba(78, 42, 58, 0.22));
+      padding: 8px 9px 9px 0;
+      transform: translateZ(0px);
+      box-shadow:
+        4px 4px 0 #F5EBE0,
+        5px 5px 0 rgba(107, 63, 82, 0.24),
+        0 14px 32px rgba(244, 141, 169, 0.26);
+      opacity: 0;
+      transition: opacity 0.18s ease;
       pointer-events: none;
     }
-    /* INSIDE PARCHMENT PORTAL (Brief dreamy shimmer seen while cover & flyleaves sweep straight into live 3D Room!) */
-    .intro-inner-spread {
-      position: absolute;
-      inset: 0;
-      border-radius: 10px 25px 25px 10px;
-      background: #F6BCD0;
-      border: 2.5px solid var(--plum-frame);
-      padding: 8px 9px 10px 0;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 3px));
-      overflow: hidden;
+    .intro-book-3d.swinging .intro-glow-portal,
+    .intro-book-3d.dive-zoom .intro-glow-portal {
+      opacity: 1;
     }
-    .intro-right-paper {
+    .intro-glow-surface {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 4px 18px 18px 4px;
-      background-color: var(--paper-cream);
-      border: 1.5px solid rgba(107, 63, 82, 0.2);
-      border-left: none;
-      background-image:
-        radial-gradient(circle at 50% 46%, rgba(255, 240, 196, 0.52) 0%, rgba(252, 232, 240, 0.28) 44%, transparent 72%),
-        linear-gradient(to right, rgba(107,63,82,0.2) 0%, rgba(107,63,82,0.06) 8%, transparent 22%),
-        repeating-linear-gradient(transparent, transparent 31px, #F3DCE4 31px, #F3DCE4 32.5px);
-      background-position: 0 0, 0 0, 0 46px;
-      padding: 24px 24px 24px 36px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      border-radius: 3px 15px 15px 3px;
+      background:
+        radial-gradient(ellipse at 32% 50%, rgba(255, 253, 245, 0.98) 0%, rgba(255, 241, 214, 0.94) 36%, rgba(255, 224, 232, 0.92) 72%, rgba(252, 206, 222, 0.92) 100%);
+      box-shadow:
+        inset 14px 0 28px rgba(255, 220, 150, 0.6),
+        inset 0 0 36px rgba(255, 255, 255, 0.85);
       overflow: hidden;
     }
-    /* Dynamic lighting shadow cast by cover lifting off the inner page */
-    .intro-open-shadow {
+    /* Luminous Peach-Gold & Baby-Pink Fairy-Dust Beam Radiating Out of the Opening Seam! */
+    .intro-seam-beam {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(56,30,50,0.34) 0%, rgba(56,30,50,0.12) 48%, transparent 100%);
+      left: -20%;
+      top: -12%;
+      width: 130%;
+      height: 124%;
+      background:
+        radial-gradient(ellipse at 18% 50%, rgba(255, 252, 235, 0.95) 0%, rgba(255, 226, 170, 0.65) 28%, rgba(255, 186, 214, 0.34) 54%, transparent 78%);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .intro-book-3d.swinging .intro-seam-beam,
+    .intro-book-3d.dive-zoom .intro-seam-beam {
       opacity: 1;
-      transition: opacity 0.78s ease 0.08s;
-      pointer-events: none;
-      z-index: 6;
+      transform: scale(1.18);
     }
-    .intro-book-3d.book-open .intro-open-shadow { opacity: 0; }
-    .intro-punch-col {
-      position: absolute;
-      top: 22px;
-      bottom: 22px;
-      width: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 5;
+
+    /* 2 STAGGERED CURVED WARM-CREAM RULED FLYLEAF SHEETS (+90ms & +180ms) */
+    @keyframes flyleafBend {
+      0% { opacity: 0; transform: translateX(-60%); }
+      35% { opacity: 0.95; }
+      75% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateX(65%); }
     }
-    .intro-punch-col.left { left: 10px; }
-    .intro-punch-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #E9D7DF;
-      border: 1px solid rgba(107, 63, 82, 0.32);
-      box-shadow: inset 0 1px 2px rgba(78, 42, 58, 0.25);
-    }
-    /* 3 Silky Cream Flyleaf Sheets turning sequentially in real 3D space! */
     .intro-flyleaf {
       position: absolute;
-      inset: 8px 9px 10px 2px;
-      border-radius: 4px 18px 18px 4px;
-      background: linear-gradient(90deg, #F3E4EC 0%, #FFFDF8 14%, #FFFDF8 86%, #F6E6EE 100%);
+      left: 9%;
+      right: 5.5%;
+      top: 2.6%;
+      bottom: 8.8%;
+      border-radius: 3px 15px 15px 3px;
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #F3DCE4 27px, #F3DCE4 28.5px);
+      background-position: 0 38px;
       border: 1.5px solid rgba(107, 63, 82, 0.22);
       transform-origin: left center;
       -webkit-transform-origin: left center;
@@ -583,118 +496,203 @@
       opacity: 0;
       will-change: transform, opacity;
     }
-    .intro-flyleaf-1 { transform: translateZ(calc(var(--book-d) * 0.5 - 1px)) rotateY(0deg); }
-    .intro-flyleaf-2 { transform: translateZ(calc(var(--book-d) * 0.5 - 1.6px)) rotateY(0deg); }
-    .intro-flyleaf-3 { transform: translateZ(calc(var(--book-d) * 0.5 - 2.2px)) rotateY(0deg); }
-    .intro-flyleaf-1.flipped {
+    .intro-flyleaf::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(105deg, transparent 0%, rgba(255,245,220,0.52) 45%, rgba(107,63,82,0.16) 76%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-flyleaf-1 { transform: translateZ(2px) rotateY(0deg); }
+    .intro-flyleaf-2 { transform: translateZ(1px) rotateY(0deg); }
+    .intro-flyleaf-1.swing-open {
       opacity: 0.96;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 1px)) rotateY(-164deg);
-      transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, opacity 0.26s ease 0.65s;
+      transform: translateZ(2px) rotateY(-105deg);
+      transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.09s, opacity 0.22s ease 0.05s;
     }
-    .intro-flyleaf-2.flipped {
+    .intro-flyleaf-1.swing-open::after { animation: flyleafBend 0.85s ease-in-out 0.09s both; }
+    .intro-flyleaf-2.swing-open {
       opacity: 0.94;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 1.6px)) rotateY(-158deg);
-      transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, opacity 0.26s ease 0.72s;
+      transform: translateZ(1px) rotateY(-85deg);
+      transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.22s ease 0.14s;
     }
-    .intro-flyleaf-3.flipped {
-      opacity: 0.92;
-      transform: translateZ(calc(var(--book-d) * 0.5 - 2.2px)) rotateY(-152deg);
-      transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, opacity 0.26s ease 0.78s;
-    }
-    /* FACE 6: Thick Glossy 3D Front Hardcover swinging around Left Spine! */
+    .intro-flyleaf-2.swing-open::after { animation: flyleafBend 0.85s ease-in-out 0.18s both; }
+
+    /* FLIPPING 3D FRONT COVER (Real ./cover-front.png with 3D Heart Crystal Gem!) */
     .intro-front-cover {
       position: absolute;
       inset: 0;
-      transform-origin: left center;
-      -webkit-transform-origin: left center;
+      transform-origin: 9% center;
+      -webkit-transform-origin: 9% center;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transform: translateZ(calc(var(--book-d) * 0.5)) rotateY(0deg);
-      transition: transform 1.04s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(3px) rotateY(0deg);
+      transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    .intro-front-cover.flipped {
-      transform: translateZ(calc(var(--book-d) * 0.5)) rotateY(-168deg);
+    .intro-front-cover.swing-open {
+      transform: translateZ(3px) rotateY(-125deg);
       pointer-events: none;
     }
     .intro-cover-face {
       position: absolute;
       inset: 0;
-      border-radius: 10px 26px 26px 10px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background:
-        radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.52) 0%, transparent 48%),
-        linear-gradient(148deg, #FFE6F0 0%, #FBBFD4 48%, #F29AB7 100%);
-      border: 2.5px solid var(--plum-frame);
-      box-shadow:
-        inset 0 3px 9px rgba(255, 255, 255, 0.86),
-        inset -6px -8px 18px rgba(176, 78, 118, 0.26),
-        inset 14px 0 20px rgba(130, 58, 92, 0.16);
-      overflow: hidden;
     }
-    /* Reverse inside of front hardcover seen while swinging open */
-    .intro-cover-back {
+    /* Clean Soft Inside Back of Front Cover seen briefly while swinging past -90deg */
+    .intro-cover-inside {
       position: absolute;
-      inset: 0;
-      border-radius: 26px 10px 10px 26px;
+      left: 9%;
+      right: 4.5%;
+      top: 1.4%;
+      bottom: 7.5%;
+      border-radius: 22px 8px 8px 22px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform: rotateY(180deg);
-      background: #F6BCD0;
-      border: 2.5px solid var(--plum-frame);
-      padding: 8px 0 10px 9px;
-      overflow: hidden;
+      background: linear-gradient(215deg, #FAD0DF 0%, #F4B3C9 100%);
+      border: 2px solid var(--plum-frame);
+      padding: 8px 0 9px 9px;
+      pointer-events: none;
     }
-    .intro-left-paper {
+    .intro-cover-inside-liner {
       width: 100%;
       height: 100%;
-      border-radius: 18px 4px 4px 18px;
+      border-radius: 15px 3px 3px 15px;
       background-color: #FFF9FB;
-      background-image:
-        linear-gradient(to left, rgba(107,63,82,0.16) 0%, transparent 18%),
-        radial-gradient(#E8C5D4 1.25px, transparent 1.25px);
-      background-size: 100% 100%, 18px 18px;
-      border: 1.5px solid rgba(107, 63, 82, 0.2);
+      background-image: radial-gradient(#E8C5D4 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      border: 1.5px solid rgba(107, 63, 82, 0.18);
       border-right: none;
     }
-    /* Reduced Motion Override */
-    #plannerIntroOverlay.reduced-motion .intro-book-3d { transform: none; transition: opacity 0.35s ease; }
-    #plannerIntroOverlay.reduced-motion .intro-front-cover { transition: opacity 0.35s ease; }
-    #plannerIntroOverlay.reduced-motion .intro-front-cover.flipped { transform: translateZ(calc(var(--book-d) * 0.5)); opacity: 0; }
-    #plannerIntroOverlay.reduced-motion .intro-flyleaf { display: none; }
+    .intro-cover-img-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 16px 26px rgba(78, 42, 58, 0.22));
+    }
+    .intro-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    /* Clean Glossy Pink Vinyl Fallback ONLY if cover-front.png & IndexedDB cover both fail */
+    .intro-cover-fallback {
+      position: absolute;
+      left: 9%;
+      right: 4.5%;
+      top: 1.4%;
+      bottom: 7.5%;
+      border-radius: 10px 24px 24px 10px;
+      background: linear-gradient(148deg, #FFE4EE 0%, #FBBFD4 48%, #F29AB7 100%);
+      border: 2.5px solid var(--plum-frame);
+      box-shadow: inset 0 3px 9px rgba(255,255,255,0.8), 0 12px 24px rgba(78,42,58,0.2);
+    }
 
+    /* Subtle Periodic Diagonal Glossy Sheen clipped cleanly to the pink vinyl cover silhouette */
+    .cover-sheen-clip {
+      position: absolute;
+      left: 11%;
+      right: 9%;
+      top: 2.5%;
+      bottom: 9%;
+      border-radius: 10px 22px 22px 10px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 4;
+    }
     @keyframes coverSheen {
-      0%, 70% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
-      82% { opacity: 0.52; }
-      100% { transform: translateX(220%) skewX(-24deg); opacity: 0; }
+      0%, 72% { transform: translateX(-145%) skewX(-24deg); opacity: 0; }
+      84% { opacity: 0.42; }
+      100% { transform: translateX(225%) skewX(-24deg); opacity: 0; }
     }
     .cover-sheen {
       position: absolute;
       top: -10%;
       left: 0;
-      width: 45%;
+      width: 44%;
       height: 120%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.68), transparent);
-      animation: coverSheen 5.2s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.62), transparent);
+      animation: coverSheen 5.6s ease-in-out infinite;
       pointer-events: none;
     }
-    /* 3D Double-Wire Silver-Pearl Spiral Binder Coils protruding along Left Spine */
-    .spiral-spine {
+
+    /* Padlock Hitbox & Sparkle Charge Ring aligned directly over the illustrated heart padlock! */
+    @keyframes padlockPop {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.16) rotate(-8deg); }
+      70% { transform: scale(1.06) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .padlock-hitbox {
       position: absolute;
-      left: -16px;
-      top: 20px;
-      bottom: 20px;
-      width: 34px;
+      left: 70%;
+      top: 45%;
+      width: 22%;
+      height: 19%;
+      border-radius: 999px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateZ(calc(var(--book-d) * 0.5 + 4px));
+      align-items: center;
+      justify-content: center;
+      z-index: 22;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .padlock-hitbox.pop-wobble { animation: padlockPop 0.34s ease-out; }
+    @keyframes sparkFlash {
+      0% { opacity: 0; transform: scale(0.35); }
+      45% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 0; transform: scale(1.7); }
+    }
+    .padlock-spark-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 240, 175, 0.94) 0%, rgba(255, 182, 213, 0.58) 45%, transparent 72%);
+      opacity: 0;
       pointer-events: none;
     }
+    .padlock-hitbox.pop-wobble .padlock-spark-ring { animation: sparkFlash 0.42s ease-out forwards; }
+
+    /* Lower Cover Transparent Heart Drawing Zone (Below Rose-Gold Medallion, Left of Padlock!) */
+    .heart-draw-canvas {
+      position: absolute;
+      left: 17%;
+      top: 50%;
+      width: 53%;
+      height: 36%;
+      z-index: 16;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @keyframes heartGuidePulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 245, 214, 0.72)); }
+      50% { opacity: 0.86; transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(255, 253, 242, 0.95)); }
+    }
+    .heart-guide-svg { animation: heartGuidePulse 2.5s ease-in-out infinite; pointer-events: none; }
+    @keyframes wrongWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+    .wiggle-err { animation: wrongWiggle 0.35s ease-in-out; }
+
+    /* Reduced Motion Override (Calm sparkle pulse + 450ms crossfade directly into live 3D room!) */
+    #plannerIntroOverlay.reduced-motion .intro-book-3d { transform: none !important; transition: opacity 0.45s ease; }
+    #plannerIntroOverlay.reduced-motion .intro-front-cover { transform: none !important; transition: opacity 0.45s ease; }
+    #plannerIntroOverlay.reduced-motion .intro-flyleaf { display: none; }
+    #plannerIntroOverlay.reduced-motion .cover-sheen { animation: none; opacity: 0; }
+
+    /* Spiral rings used by Plan -> Today Spiral Notebook */
     .spiral-ring {
       position: relative;
-      width: 32px;
+      width: 30px;
       height: 14px;
       display: flex;
       flex-direction: column;
@@ -703,63 +701,13 @@
     .spiral-ring::before, .spiral-ring::after {
       content: "";
       display: block;
-      width: 30px;
-      height: 5.8px;
+      width: 28px;
+      height: 5.5px;
       border-radius: 999px;
       background: linear-gradient(180deg, #FFFFFF 0%, #E6DCE4 46%, #A894A4 86%, #FBF5FA 100%);
       border: 1.3px solid #6B3F52;
-      box-shadow: 0 2px 3px rgba(78, 42, 58, 0.3);
+      box-shadow: 0 2px 3px rgba(78, 42, 58, 0.28);
     }
-    /* Ornate Scalloped Cream-Gold Filigree Centerpiece Plaque (Scales Lushly on iPad!) */
-    .crystal-plaque {
-      position: relative;
-      width: 76%;
-      margin: clamp(22px, 5.2dvh, 56px) auto 0;
-      padding: 8px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 8px 14px rgba(130, 62, 94, 0.22));
-    }
-    @keyframes gemPulse { 0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 10px rgba(244, 141, 169, 0.48)); } 50% { transform: scale(1.06); filter: drop-shadow(0 6px 18px rgba(255, 225, 141, 0.9)); } }
-    .crystal-gem-svg { animation: gemPulse 3.2s ease-in-out infinite; }
-
-    /* Raised 3D Clasp Strap + Heart Padlock + Golden Key + Swaying Liebe Charm */
-    @keyframes charmSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
-    .padlock-clasp {
-      position: absolute;
-      right: -10px;
-      top: 52%;
-      transform: translateY(-50%) translateZ(calc(var(--book-d) * 0.5 + 10px));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 28;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      filter: drop-shadow(0 8px 12px rgba(78, 42, 58, 0.26));
-    }
-    .padlock-clasp.unlocked {
-      transform: translate(72px, -50%) translateZ(calc(var(--book-d) * 0.5 + 16px)) scale(0.84);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .padlock-charm { transform-origin: top center; animation: charmSway 2.8s ease-in-out infinite; }
-    .heart-draw-canvas {
-      position: absolute;
-      left: 20px;
-      right: 58px;
-      bottom: 20px;
-      height: 50%;
-      z-index: 16;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    @keyframes heartGuidePulse { 0%, 100% { opacity: 0.65; transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 240, 175, 0.75)); } 50% { opacity: 1; transform: scale(1.04); filter: drop-shadow(0 0 20px rgba(255, 253, 240, 0.95)); } }
-    .heart-guide-svg { animation: heartGuidePulse 2.4s ease-in-out infinite; pointer-events: none; }
-    @keyframes wrongWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
-    .wiggle-err { animation: wrongWiggle 0.35s ease-in-out; }
 
     /* ================= WATER GLASS WAVE, POUR & BLUR PRIVACY PHOTOS ================= */
     @keyframes waterWaveDrift {
@@ -1200,117 +1148,49 @@
       ✦ Magic Charm Detected! ✦
     </div>
 
-    <!-- True 6-Face 3D Hardcover Spiral Book (Full-Screen on iPad + Seamless Direct-to-Room Flip!) -->
+    <!-- Warm-cream/blush light wash veil blooming briefly over the dive-zoom peak -->
+    <div id="introLightWash" aria-hidden="true"></div>
+
+    <!-- Single Centered Illustrated 3D Hardcover Book (./cover-front.png + Direct Mid-Open Swing -> Dive Into Live 3D Room!) -->
     <div id="introBookScene" class="intro-book-scene">
       <div class="intro-book-ground-shadow"></div>
       <div id="introBook3D" class="intro-book-3d">
-        <!-- Real 3D Volume Faces: Back Board, Right/Bottom/Top Stacked Paper Walls, Left Hardcover Spine -->
-        <div class="intro-book-backboard"></div>
-        <div class="intro-book-edge-right"></div>
-        <div class="intro-book-edge-bottom"></div>
-        <div class="intro-book-edge-top"></div>
-        <div class="intro-book-edge-spine"></div>
-
-        <!-- Satin Pink Ribbon Bookmark hanging out from the 3D page block -->
-        <div class="intro-ribbon-3d"></div>
-
-        <!-- 3D Double-Wire Silver-Pearl Spiral Rings protruding along Left Spine -->
-        <div class="spiral-spine" id="introSpiralSpine"></div>
-
-        <!-- INNER PARCHMENT PORTAL (Brief dreamy glow as pages fan open directly into the live 3D Room!) -->
-        <div class="intro-inner-spread">
-          <div class="intro-right-paper">
-            <div class="intro-open-shadow"></div>
-            <div class="intro-punch-col left" id="introRightPunches"></div>
-            <div class="relative z-[2] flex flex-col items-center justify-center gap-3 px-4">
-              <span id="introInnerDate" class="pixel-font text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full bg-[#FCEEF2] text-[#6B3F52] shadow-sm">MON, DEC 28</span>
-              <span data-icon-slot="bow" data-icon-size="36"></span>
-              <div id="introPortalGreeting" class="font-hand text-3xl sm:text-4xl text-[#4E2A3A] leading-tight">Welcome home ♡</div>
-              <svg viewBox="0 0 120 24" width="96" height="20" aria-hidden="true" class="opacity-85">
-                <path d="M18 12 L21 6 L24 12 L30 15 L24 18 L21 24 L18 18 L12 15 Z" fill="#FFE18D"/>
-                <path d="M60 4 L63 10 L69 12 L63 14 L60 20 L57 14 L51 12 L57 10 Z" fill="#F48DA9"/>
-                <path d="M98 10 L100 6 L102 10 L106 12 L102 14 L100 18 L98 14 L94 12 Z" fill="#FFE18D"/>
-              </svg>
-            </div>
+        <!-- Softly Glowing Warm-Cream / Peach Light Surface inside the Opening Book (NO text/cards/buttons!) -->
+        <div class="intro-glow-portal">
+          <div class="intro-glow-surface">
+            <div class="intro-seam-beam"></div>
           </div>
         </div>
 
-        <!-- 3 SILKY CREAM FLYLEAF SHEETS (Fan open sequentially in real 3D behind the front cover!) -->
-        <div id="introFlyleaf3" class="intro-flyleaf intro-flyleaf-3"></div>
+        <!-- 2 Staggered Curved Warm-Cream Ruled Flyleaf Sheets (+90ms & +180ms behind cover!) -->
         <div id="introFlyleaf2" class="intro-flyleaf intro-flyleaf-2"></div>
         <div id="introFlyleaf1" class="intro-flyleaf intro-flyleaf-1"></div>
 
-        <!-- FLIPPING 3D FRONT HARDCOVER -->
+        <!-- FLIPPING 3D FRONT COVER -->
         <div id="introFrontCover" class="intro-front-cover">
           <div class="intro-cover-face">
-            <div class="cover-sheen"></div>
-            <!-- Cream dashed stitched border -->
-            <div class="absolute inset-3 sm:inset-4 rounded-[10px_22px_22px_10px] border-2 border-dashed border-[#FFFDFB]/85 pointer-events-none"></div>
+            <!-- Real Illustrated 3D Heart-Gem Cover PNG (Fallback CSS Vinyl Card ONLY if PNG fails!) -->
+            <div class="intro-cover-img-wrap">
+              <img id="introCoverImg" src="./cover-front.png" alt="Liliebe's Cozy Planner Cover" draggable="false" class="intro-cover-img" />
+            </div>
+            <div id="introCoverFallback" class="intro-cover-fallback hidden"></div>
 
-            <!-- Corner cute stickers -->
-            <span data-icon-slot="bow" data-icon-size="32" class="absolute top-4 sm:top-6 left-6 sm:left-8 -rotate-12 pointer-events-none"></span>
-            <span class="absolute top-4 sm:top-6 right-5 sm:right-7 pointer-events-none">
-              <svg viewBox="0 0 32 32" class="w-6 h-6 sm:w-8 sm:h-8"><path d="M16 7C11 7 7 11 8 17c1 6 5 11 8 11s7-5 8-11c1-6-3-10-8-10Z" fill="#F2728F" stroke="#6B3F52" stroke-width="1.8"/><path d="M11 8c1.5-2 3-3 5-3s3.5 1 5 3c-2 .8-3.5.5-5-.5-1.5 1-3 1.3-5 .5Z" fill="#8CD496" stroke="#6B3F52" stroke-width="1.4"/><circle cx="13" cy="14" r="1" fill="#FFFDFB"/><circle cx="19" cy="14" r="1" fill="#FFFDFB"/><circle cx="16" cy="19" r="1" fill="#FFFDFB"/><circle cx="13" cy="22" r=".9" fill="#FFFDFB"/><circle cx="19" cy="22" r=".9" fill="#FFFDFB"/></svg>
-            </span>
-            <span class="absolute bottom-5 sm:bottom-7 left-6 sm:left-8 rotate-6 pointer-events-none">
-              <svg viewBox="0 0 32 32" class="w-6 h-6 sm:w-8 sm:h-8"><path d="M16 7C11 7 7 11 8 17c1 6 5 11 8 11s7-5 8-11c1-6-3-10-8-10Z" fill="#F2728F" stroke="#6B3F52" stroke-width="1.8"/><path d="M11 8c1.5-2 3-3 5-3s3.5 1 5 3c-2 .8-3.5.5-5-.5-1.5 1-3 1.3-5 .5Z" fill="#8CD496" stroke="#6B3F52" stroke-width="1.4"/><circle cx="13" cy="14" r="1" fill="#FFFDFB"/><circle cx="19" cy="14" r="1" fill="#FFFDFB"/><circle cx="16" cy="19" r="1" fill="#FFFDFB"/></svg>
-            </span>
-            <span data-icon-slot="bow" data-icon-size="28" class="absolute bottom-5 sm:bottom-7 right-6 sm:right-8 rotate-12 pointer-events-none"></span>
-
-            <!-- ORNATE SCALLOPED GOLD-FILIGREE PLAQUE + 8-POINT CRYSTAL GEM (WORDLESS BY DEFAULT!) -->
-            <div class="crystal-plaque">
-              <div id="introGemWrap" class="relative w-full flex items-center justify-center">
-                <svg viewBox="0 0 220 132" class="w-full h-auto max-w-[340px]" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="plaqueBg" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#FFFDF8"/>
-                      <stop offset="100%" stop-color="#FCECCD"/>
-                    </linearGradient>
-                    <linearGradient id="gemGrad1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#FFF6FA"/>
-                      <stop offset="45%" stop-color="#FFB7D2"/>
-                      <stop offset="100%" stop-color="#E56B96"/>
-                    </linearGradient>
-                    <linearGradient id="gemGrad2" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#FFE8F2"/>
-                      <stop offset="55%" stop-color="#F695B7"/>
-                      <stop offset="100%" stop-color="#D14E7D"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M40 20 Q58 10 80 18 Q110 4 140 18 Q162 10 180 20 Q202 26 202 48 Q214 66 202 84 Q202 106 180 112 Q162 122 140 114 Q110 128 80 114 Q58 122 40 112 Q18 106 18 84 Q6 66 18 48 Q18 26 40 20 Z"
-                    fill="url(#plaqueBg)" stroke="#D4A35A" stroke-width="3.2" stroke-linejoin="round"/>
-                  <path d="M44 26 Q60 18 80 24 Q110 12 140 24 Q160 18 176 26 Q194 31 194 50 Q204 66 194 82 Q194 101 176 106 Q160 114 140 108 Q110 120 80 108 Q60 114 44 106 Q26 101 26 82 Q16 66 26 50 Q26 31 44 26 Z"
-                    fill="none" stroke="#E5BE7D" stroke-width="1.4"/>
-                  <path d="M48 48 C36 42 36 62 50 58 M48 84 C36 90 36 70 50 74 M172 48 C184 42 184 62 170 58 M172 84 C184 90 184 70 170 74" fill="none" stroke="#D4A35A" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="58" cy="66" r="3" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1.2"/>
-                  <circle cx="162" cy="66" r="3" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1.2"/>
-                  <circle cx="66" cy="54" r="2" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1"/>
-                  <circle cx="154" cy="54" r="2" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1"/>
-                  <circle cx="66" cy="78" r="2" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1"/>
-                  <circle cx="154" cy="78" r="2" fill="#FFFDFB" stroke="#D4A35A" stroke-width="1"/>
-                  <g class="crystal-gem-svg" style="transform-origin:110px 66px;">
-                    <polygon points="110,24 121,49 148,40 135,66 148,92 121,83 110,108 99,83 72,92 85,66 72,40 99,49" fill="url(#gemGrad1)" stroke="#8B4360" stroke-width="2" stroke-linejoin="round"/>
-                    <polygon points="110,36 118,54 136,48 127,66 136,84 118,78 110,96 102,78 84,84 93,66 84,48 102,54" fill="url(#gemGrad2)" opacity="0.88"/>
-                    <polygon points="110,47 115,59 127,66 115,73 110,85 105,73 93,66 105,59" fill="#FFF7FA" opacity="0.78"/>
-                    <line x1="110" y1="24" x2="110" y2="108" stroke="#FFFDFB" stroke-width="1.1" opacity="0.65"/>
-                    <line x1="85" y1="66" x2="135" y2="66" stroke="#FFFDFB" stroke-width="1.1" opacity="0.65"/>
-                    <circle cx="103" cy="57" r="3.4" fill="#FFFFFF" opacity="0.92"/>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- Optional Cover Title (OFF by default — shown ONLY if Show Cover Title toggle is ON!) -->
-              <div id="introTitleWrap" class="hidden w-full rounded-[22px] bg-[#FFF8EB] border-2 border-[#D4A35A] px-4 py-5 text-center space-y-1.5 shadow-sm">
-                <div id="introCoverTitleTxt" class="font-title text-xl sm:text-2xl leading-tight text-[#4E2A3A] break-words">LILIEBE'S PLANNER</div>
-                <div id="introCoverSubTxt" class="text-xs sm:text-sm font-bold text-[#946A7D]">✦ secret cozy life ✦</div>
-              </div>
+            <!-- Subtle Periodic Diagonal Glossy Sheen clipped cleanly to the pink vinyl cover -->
+            <div class="cover-sheen-clip">
+              <div class="cover-sheen"></div>
             </div>
 
-            <!-- Glowing Dashed Cream-Yellow Heart Guide inside lower cover -->
-            <div id="introHeartGuideBox" class="absolute left-6 right-12 bottom-[11%] flex flex-col items-center justify-center pointer-events-none">
-              <svg id="introHeartGuideSvg" viewBox="0 0 140 126" class="heart-guide-svg w-[clamp(124px,26vw,210px)] h-auto">
+            <!-- Optional Cover Title Plaque (OFF by default — floats softly over medallion ONLY when Show Cover Title is ON!) -->
+            <div id="introTitleWrap" class="hidden absolute left-[20%] right-[17%] top-[19%] z-[12] rounded-[22px] bg-[#FFF8EB]/95 border-2 border-[#D4A35A] px-3 py-3 text-center space-y-1 shadow-md pointer-events-none">
+              <div id="introCoverTitleTxt" class="font-title text-base sm:text-xl leading-tight text-[#4E2A3A] break-words">LILIEBE'S PLANNER</div>
+              <div id="introCoverSubTxt" class="text-[10px] sm:text-xs font-bold text-[#946A7D]">✦ secret cozy life ✦</div>
+            </div>
+
+            <!-- Faint Pulsing Dashed Cream-Pink Heart Outline Guide positioned cleanly over the blank lower-middle vinyl -->
+            <div id="introHeartGuideBox" class="absolute left-[18%] top-[52%] w-[51%] h-[33%] flex items-center justify-center pointer-events-none z-[14]">
+              <svg id="introHeartGuideSvg" viewBox="0 0 140 126" class="heart-guide-svg w-[64%] max-w-[156px] h-auto">
                 <path d="M70 108 C32 81 16 57 16 37 C16 20 30 11 45 11 C57 11 65 18 70 27 C75 18 83 11 95 11 C110 11 124 20 124 37 C124 57 108 81 70 108 Z"
-                  fill="rgba(255, 240, 210, 0.14)" stroke="#FFF6CF" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round"/>
+                  fill="rgba(255, 245, 224, 0.14)" stroke="#FFF7DC" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round"/>
                 <circle cx="22" cy="24" r="2.2" fill="#FFFDFB"/>
                 <circle cx="118" cy="28" r="2" fill="#FFE599"/>
                 <circle cx="34" cy="96" r="1.8" fill="#FFE599"/>
@@ -1319,42 +1199,28 @@
 
             <!-- DPR-Scaled Transparent Draw Heart Seal Canvas -->
             <canvas id="heartSealCanvas" class="heart-draw-canvas"></canvas>
-            <button id="btnClearHeart" type="button" class="hidden absolute bottom-3 right-4 z-[20] px-2.5 py-0.5 rounded-full bg-[#FFFDFB]/90 text-[10px] font-extrabold text-[#6B3F52] border-0 cursor-pointer">Clear</button>
+            <button id="btnClearHeart" type="button" class="hidden absolute bottom-[12%] left-[52%] z-[20] px-2.5 py-0.5 rounded-full bg-[#FFFDFB]/95 text-[10px] font-extrabold text-[#6B3F52] border-0 cursor-pointer shadow-sm">Clear</button>
+
+            <!-- Invisible Circular Hit Target + Sparkle Charge Ring aligned right over the illustrated Heart Padlock! -->
+            <button id="btnIntroPadlock" type="button" class="padlock-hitbox" title="Hold padlock to unlock" aria-label="Hold padlock to unlock">
+              <span class="padlock-spark-ring" aria-hidden="true"></span>
+              <svg id="introChargeSvg" viewBox="0 0 60 60" class="w-full h-full -rotate-90 pointer-events-none opacity-0 transition-opacity">
+                <circle cx="30" cy="30" r="25" fill="none" stroke="#FFFDFB" stroke-width="4" opacity="0.5"/>
+                <circle id="introChargeCircle" cx="30" cy="30" r="25" fill="none" stroke="#FFE18D" stroke-width="4.8" stroke-dasharray="157.08" stroke-dashoffset="157.08" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
 
-          <!-- CLEAN INSIDE OF FRONT HARDCOVER (Seen smoothly as the 3D cover swings open!) -->
-          <div class="intro-cover-back">
-            <div class="intro-left-paper"></div>
-          </div>
-        </div>
-
-        <!-- PROTRUDING 3D CLASP STRAP + HEART PADLOCK + GOLDEN KEY + SWAYING LIEBE CHARM (Direct child of #introBook3D so zero clipping!) -->
-        <div id="introPadlockClasp" class="padlock-clasp">
-          <div class="w-16 sm:w-20 h-9 sm:h-11 rounded-l-full bg-gradient-to-b from-[#FBC4D7] to-[#F39BB9] border-2 border-[#6B3F52] border-r-0 flex items-center pl-2.5 sm:pl-3 shadow-sm relative">
-            <span class="w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full bg-[#FFE18D] border-2 border-[#6B3F52]"></span>
-          </div>
-          <button id="btnIntroPadlock" type="button" class="relative -mt-3 -ml-1 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-transparent border-0 p-0 cursor-pointer flex items-center justify-center" title="Hold padlock to unlock">
-            <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
-              <path d="M22 25 V17 A10 10 0 0 1 42 17 V25" fill="none" stroke="#E5B968" stroke-width="5" stroke-linecap="round"/>
-              <path d="M32 56 C18 46 11 37 11 28 A10 10 0 0 1 32 23 A10 10 0 0 1 53 28 C53 37 46 46 32 56 Z" fill="#F8BBD0" stroke="#6B3F52" stroke-width="2.6"/>
-              <circle cx="32" cy="34" r="3.4" fill="#6B3F52"/>
-              <path d="M30.5 36 L33.5 36 L34.5 43 L29.5 43 Z" fill="#6B3F52"/>
-            </svg>
-            <svg id="introChargeSvg" viewBox="0 0 60 60" class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none opacity-0 transition-opacity">
-              <circle cx="30" cy="30" r="26" fill="none" stroke="#FFFDFB" stroke-width="4" opacity="0.45"/>
-              <circle id="introChargeCircle" cx="30" cy="30" r="26" fill="none" stroke="#FFE18D" stroke-width="4.5" stroke-dasharray="163.36" stroke-dashoffset="163.36" stroke-linecap="round"/>
-            </svg>
-          </button>
-          <div class="padlock-charm -mt-2 flex items-start gap-0.5 pointer-events-none">
-            <span data-icon-slot="liebe" data-icon-size="26"></span>
-            <svg viewBox="0 0 24 34" class="w-4 h-6 sm:w-5 sm:h-7 -ml-1 mt-0.5"><circle cx="12" cy="8" r="5" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.8"/><path d="M12 13 V30 M12 23 H17 M12 27 H16" stroke="#E0A94B" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <!-- Clean Soft Inside Back of Front Cover seen briefly while swinging open -->
+          <div class="intro-cover-inside">
+            <div class="intro-cover-inside-liner"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Compact Below-Book Interactive Controls (Fits Cleanly Inside 100dvh Under Full-Screen iPad 3D Book!) -->
-    <div id="introBottomControls" class="relative z-[25] mt-4 sm:mt-5 flex flex-col items-center gap-1.5 sm:gap-2 px-4 text-center transition-opacity duration-300">
+    <!-- Below-Book Interactive Controls (Cleanly Spaced Below the Illustrated Cover!) -->
+    <div id="introBottomControls" class="relative z-[25] mt-3 sm:mt-4 flex flex-col items-center gap-1.5 sm:gap-2 px-4 text-center transition-all duration-300">
       <div id="introDrawHintPill" class="px-4 py-1 rounded-full bg-[#FFFDFB]/95 border border-[#EED2DD] text-xs font-extrabold text-[#4E2A3A] shadow-sm">
         Draw a heart to unlock ♡
       </div>
@@ -1384,6 +1250,8 @@
       </div>
     </div>
   </div>
+  <!-- Lingering Post-Entry Fairy-Dust Sparkles drifting gently across the top of the room (~0.65s) -->
+  <canvas id="roomEntrySparkles" class="fixed inset-0 w-full h-full pointer-events-none z-[60] hidden"></canvas>
 
   <!-- =========================================================================
        TOP STARRY BERRY-PLUM HEADER BAND (2 COMPACT ROWS + SCALLOPED LACE TRIM)
@@ -2905,6 +2773,16 @@
             <div>
               <label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Notes Heading</label>
               <input id="setNotesHeading" type="text" maxlength="24" value="Daily Notes," class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+            </div>
+            <div class="pt-1 border-t border-dashed border-[#EED2DD] space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-[#4E2A3A]">Planner Cover PNG (Optional)</span>
+                <button id="btnResetCoverPng" type="button" class="soft-btn px-2.5 py-0.5 text-[10px] font-extrabold">Reset Cover</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="inputCoverPng" type="file" accept="image/png,image/webp,image/jpeg" class="text-[11px] font-bold text-[#6B3F52] flex-1 min-w-0" />
+              </div>
+              <div id="coverPngStatus" class="text-[10px] font-bold text-[#946A7D]">Default illustrated cover-front.png active ♡</div>
             </div>
           </div>
 
@@ -6409,30 +6287,62 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!el) return;
       el.innerHTML = Array.from({ length: count }, () => '<span class="spiral-ring"></span>').join("");
     }
-    function buildPunchHoles(containerId, count) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      el.innerHTML = Array.from({ length: count }, () => '<span class="intro-punch-dot"></span>').join("");
-    }
-    buildSpiralRings("introSpiralSpine", 12);
-    buildPunchHoles("introRightPunches", 12);
     buildSpiralRings("bookLeftSpiral", 12);
     buildSpiralRings("bookCenterSpiral", 12);
+
+    // Real Illustrated Cover PNG loader + IndexedDB Custom Cover Uploader + Graceful CSS Fallback
+    const introCoverImg = document.getElementById("introCoverImg");
+    const introCoverFallback = document.getElementById("introCoverFallback");
+    if (introCoverImg) {
+      introCoverImg.addEventListener("error", () => {
+        introCoverImg.classList.add("hidden");
+        introCoverFallback?.classList.remove("hidden");
+      });
+      introCoverImg.addEventListener("load", () => {
+        introCoverImg.classList.remove("hidden");
+        introCoverFallback?.classList.add("hidden");
+      });
+    }
+    function applyCustomCoverPng(dataUrl) {
+      if (!introCoverImg) return;
+      introCoverImg.classList.remove("hidden");
+      introCoverFallback?.classList.add("hidden");
+      introCoverImg.src = dataUrl || "./cover-front.png";
+      const st = document.getElementById("coverPngStatus");
+      if (st) st.textContent = dataUrl ? "Custom Planner Cover PNG saved in IndexedDB ♡" : "Default illustrated cover-front.png active ♡";
+    }
+    document.getElementById("inputCoverPng")?.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        const url = String(rd.result || "");
+        if (!url) return;
+        try { await idbSet("customCoverFront", url); } catch {}
+        applyCustomCoverPng(url);
+        showToast("Planner Cover PNG updated ♡");
+      };
+      rd.readAsDataURL(f);
+      e.target.value = "";
+    });
+    document.getElementById("btnResetCoverPng")?.addEventListener("click", async () => {
+      try { await idbDel("customCoverFront"); } catch {}
+      applyCustomCoverPng(null);
+      showToast("Restored default cover-front.png ♡");
+    });
 
     function syncIntroCoverAppearance() {
       const ov = document.getElementById("plannerIntroOverlay");
       if (ov) ov.classList.toggle("reduced-motion", !!state.book?.reducedMotion);
       const showTitle = !!state.intro.showCoverTitle;
-      const gem = document.getElementById("introGemWrap");
       const ttl = document.getElementById("introTitleWrap");
-      if (gem) gem.classList.toggle("hidden", showTitle);
       if (ttl) ttl.classList.toggle("hidden", !showTitle);
       const tEl = document.getElementById("introCoverTitleTxt");
       const sEl = document.getElementById("introCoverSubTxt");
       if (tEl) {
         const txt = (state.intro.coverTitle || "LILIEBE'S PLANNER").trim() || "LILIEBE'S PLANNER";
         tEl.textContent = txt;
-        tEl.style.fontSize = txt.length > 18 ? "16px" : txt.length > 13 ? "19px" : "22px";
+        tEl.style.fontSize = txt.length > 18 ? "15px" : txt.length > 13 ? "18px" : "21px";
       }
       if (sEl) {
         const sub = (state.intro.coverSubtitle || "secret cozy life").trim() || "secret cozy life";
@@ -6461,16 +6371,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (holdLink) holdLink.textContent = state.intro.unlockMethod === "hold" ? tr("holdPadlockPrimary") : tr("holdPadlockAlt");
     }
 
-    function populateIntroInnerSpread() {
-      const now = new Date();
-      const opts = { weekday: "short", month: "short", day: "numeric" };
-      const dateLbl = now.toLocaleDateString(getActiveLocale(), opts).toUpperCase();
-      const dateEl = document.getElementById("introInnerDate");
-      if (dateEl) dateEl.textContent = dateLbl;
-      const greetEl = document.getElementById("introPortalGreeting");
-      if (greetEl) {
-        const nm = (state.userName || "Liliebe").trim() || "Liliebe";
-        greetEl.textContent = (state.lang === "id" ? "Selamat datang, " : "Welcome home, ") + nm + " ♡";
+    function drawSparkleOrHeart(ctx, p) {
+      ctx.fillStyle = p.col;
+      if (p.shape === "heart") {
+        const s = p.r * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + s * 0.65);
+        ctx.bezierCurveTo(p.x - s * 1.15, p.y - s * 0.1, p.x - s * 0.6, p.y - s * 1.0, p.x, p.y - s * 0.35);
+        ctx.bezierCurveTo(p.x + s * 0.6, p.y - s * 1.0, p.x + s * 1.15, p.y - s * 0.1, p.x, p.y + s * 0.65);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - p.r);
+        ctx.lineTo(p.x + p.r * 0.36, p.y - p.r * 0.36);
+        ctx.lineTo(p.x + p.r, p.y);
+        ctx.lineTo(p.x + p.r * 0.36, p.y + p.r * 0.36);
+        ctx.lineTo(p.x, p.y + p.r);
+        ctx.lineTo(p.x - p.r * 0.36, p.y + p.r * 0.36);
+        ctx.lineTo(p.x - p.r, p.y);
+        ctx.lineTo(p.x - p.r * 0.36, p.y - p.r * 0.36);
+        ctx.closePath();
+        ctx.fill();
       }
     }
 
@@ -6485,14 +6407,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       };
       resize();
       const ctx = c.getContext("2d");
-      introState.particles = Array.from({ length: 34 }, () => ({
+      introState.particles = Array.from({ length: 34 }, (_, idx) => ({
         x: Math.random() * c.width,
         y: Math.random() * c.height,
         vx: (Math.random() - 0.5) * 0.45 * dpr,
         vy: -(0.22 + Math.random() * 0.45) * dpr,
         r: (2.2 + Math.random() * 3.2) * dpr,
         a: 0.35 + Math.random() * 0.55,
-        col: ["#FFE599", "#FFB6D5", "#FFFDFB", "#C8F28B"][Math.floor(Math.random() * 4)],
+        col: ["#FFE599", "#FFB6D5", "#FFFDFB", "#FFD2A8"][idx % 4],
+        shape: idx % 6 === 0 ? "heart" : "star",
         burst: false,
         life: 1
       }));
@@ -6503,7 +6426,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const windBoost = introState.blowActive ? (1 + introState.blowCharge * 6) : 1;
 
         if (introState.blowActive) {
-          // Soft wavy wind lines while listening
           ctx.save();
           ctx.strokeStyle = "rgba(255, 253, 251, 0.32)";
           ctx.lineWidth = 2 * dpr;
@@ -6523,7 +6445,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         for (let i = introState.particles.length - 1; i >= 0; i--) {
           const p = introState.particles[i];
           if (p.burst) {
-            p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= 0.02;
+            p.x += p.vx; p.y += p.vy;
+            if (p.swirl) { p.vx += Math.sin(p.life * 10) * 0.12 * dpr; p.vy -= 0.06 * dpr; }
+            p.vx *= 0.965; p.vy *= 0.965; p.life -= (p.decay || 0.018);
             if (p.life <= 0) { introState.particles.splice(i, 1); continue; }
             ctx.globalAlpha = Math.max(0, p.life);
           } else {
@@ -6534,19 +6458,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             if (p.x < -20) p.x = c.width + 16;
             ctx.globalAlpha = p.a;
           }
-          ctx.fillStyle = p.col;
-          ctx.beginPath();
-          // 4-point sparkle diamond
-          ctx.moveTo(p.x, p.y - p.r);
-          ctx.lineTo(p.x + p.r * 0.38, p.y - p.r * 0.38);
-          ctx.lineTo(p.x + p.r, p.y);
-          ctx.lineTo(p.x + p.r * 0.38, p.y + p.r * 0.38);
-          ctx.lineTo(p.x, p.y + p.r);
-          ctx.lineTo(p.x - p.r * 0.38, p.y + p.r * 0.38);
-          ctx.lineTo(p.x - p.r, p.y);
-          ctx.lineTo(p.x - p.r * 0.38, p.y - p.r * 0.38);
-          ctx.closePath();
-          ctx.fill();
+          drawSparkleOrHeart(ctx, p);
         }
         ctx.globalAlpha = 1;
         introState.dustRaf = requestAnimationFrame(tick);
@@ -6559,17 +6471,91 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const c = document.getElementById("introDustCanvas");
       if (!c) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cx = c.width * 0.5, cy = c.height * 0.5;
-      for (let i = 0; i < 42; i++) {
-        const a = (i / 42) * Math.PI * 2 + Math.random() * 0.15;
-        const spd = (3.5 + Math.random() * 7.5) * dpr;
+      const pad = document.getElementById("btnIntroPadlock");
+      const pr = pad ? pad.getBoundingClientRect() : null;
+      const cx = pr && pr.width > 0 ? (pr.left + pr.width * 0.5) * dpr : c.width * 0.65;
+      const cy = pr && pr.height > 0 ? (pr.top + pr.height * 0.5) * dpr : c.height * 0.52;
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2 + Math.random() * 0.16;
+        const spd = (3.2 + Math.random() * 7.8) * dpr;
         introState.particles.push({
           x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
-          r: (3.5 + Math.random() * 4.5) * dpr, a: 1,
-          col: ["#FFE599", "#FFB6D5", "#FFFFFF", "#C8F28B"][i % 4],
-          burst: true, life: 1
+          r: (3.6 + Math.random() * 4.8) * dpr, a: 1,
+          col: ["#FFE599", "#FFB6D5", "#FFFDFB", "#FFD1A9"][i % 4],
+          shape: i % 3 === 0 ? "heart" : "star",
+          burst: true, life: 1, decay: 0.017
         });
       }
+    }
+
+    function spawnSeamFairyStream() {
+      const c = document.getElementById("introDustCanvas");
+      if (!c) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const scene = document.getElementById("introBookScene");
+      const sr = scene ? scene.getBoundingClientRect() : null;
+      const ox = sr ? (sr.left + sr.width * 0.48) * dpr : c.width * 0.5;
+      const oyTop = sr ? (sr.top + sr.height * 0.16) * dpr : c.height * 0.25;
+      const oySpan = sr ? sr.height * 0.66 * dpr : c.height * 0.5;
+      for (let wave = 0; wave < 4; wave++) {
+        introCloseTimers.push(setTimeout(() => {
+          if (!introState.active) return;
+          for (let i = 0; i < 18; i++) {
+            const y = oyTop + Math.random() * oySpan;
+            const angle = (Math.random() - 0.5) * 1.5;
+            const spd = (2.6 + Math.random() * 6.4) * dpr;
+            introState.particles.push({
+              x: ox + (Math.random() - 0.5) * 32 * dpr,
+              y,
+              vx: Math.cos(angle) * spd * (Math.random() < 0.72 ? 1 : -0.7),
+              vy: Math.sin(angle) * spd - 1.2 * dpr,
+              r: (3.4 + Math.random() * 5.0) * dpr,
+              a: 1,
+              col: ["#FFE7A3", "#FFB6D5", "#FFFDFB", "#FFD5AD"][i % 4],
+              shape: i % 3 === 0 ? "heart" : "star",
+              burst: true, swirl: true, life: 1, decay: 0.014
+            });
+          }
+        }, wave * 150));
+      }
+    }
+
+    function spawnRoomEntrySparkles() {
+      const c = document.getElementById("roomEntrySparkles");
+      if (!c || state.book?.reducedMotion) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      c.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      c.classList.remove("hidden");
+      const ctx = c.getContext("2d");
+      const pts = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random() * c.width,
+        y: (0.04 + Math.random() * 0.34) * c.height,
+        vx: (Math.random() - 0.5) * 1.1 * dpr,
+        vy: -(0.35 + Math.random() * 0.9) * dpr,
+        r: (3 + Math.random() * 4.2) * dpr,
+        col: ["#FFE599", "#FFB6D5", "#FFFDFB", "#FFD1A9"][i % 4],
+        shape: i % 4 === 0 ? "heart" : "star",
+        life: 0.85 + Math.random() * 0.3
+      }));
+      const start = performance.now();
+      const step = () => {
+        const el = performance.now() - start;
+        ctx.clearRect(0, 0, c.width, c.height);
+        let alive = 0;
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy; p.life -= 0.022;
+          if (p.life > 0) {
+            alive++;
+            ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+            drawSparkleOrHeart(ctx, p);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (alive > 0 && el < 720) requestAnimationFrame(step);
+        else { ctx.clearRect(0, 0, c.width, c.height); c.classList.add("hidden"); }
+      };
+      requestAnimationFrame(step);
     }
 
     function setChargeRing(pct) {
@@ -6578,7 +6564,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!svg || !circle) return;
       const clamped = Math.max(0, Math.min(1, pct));
       svg.style.opacity = clamped > 0.02 ? "1" : "0";
-      circle.style.strokeDashoffset = String(163.36 * (1 - clamped));
+      circle.style.strokeDashoffset = String(157.08 * (1 - clamped));
     }
 
     // ---- UNLOCK 1: DRAW HEART SEAL (Apple Pencil Pressure + 1- or 2-Stroke Recognizer) ----
@@ -6982,47 +6968,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     });
 
-    // ---- SEAMLESS 3D DIRECT-TO-ROOM OPENING, REVERSE CLOSE & LIVE 3D PARALLAX TILT ----
-    function resetIntroBookTilt() {
-      const book = document.getElementById("introBook3D");
-      if (!book) return;
-      book.classList.remove("tilting");
-      book.style.setProperty("--tilt-x", "0deg");
-      book.style.setProperty("--tilt-y", "0deg");
-    }
-
-    function triggerIntroUnlock(source = "heart") {
-      if (introState.unlocked) return;
-      introState.unlocked = true;
-      clearIntroTimers();
-      stopBlowMic();
-      stopHoldPadlock();
-      clearHeartDrawing();
-      resetIntroBookTilt();
-      spawnIntroBurst();
-      playUnlockChimeSfx();
-      document.getElementById("introPadlockClasp")?.classList.add("unlocked");
-      document.getElementById("introBottomControls")?.classList.add("opacity-0", "pointer-events-none");
-      state.intro.lastShownDate = todayIso();
-      saveState();
-
-      const reduced = !!state.book?.reducedMotion;
-      introCloseTimers.push(setTimeout(() => {
-        playPageFlipSfx();
-        document.getElementById("introFrontCover")?.classList.add("flipped");
-        document.getElementById("introFlyleaf1")?.classList.add("flipped");
-        document.getElementById("introFlyleaf2")?.classList.add("flipped");
-        document.getElementById("introFlyleaf3")?.classList.add("flipped");
-        document.getElementById("introBook3D")?.classList.add("book-open");
-        document.getElementById("introBookScene")?.classList.add("spread-open");
-      }, reduced ? 20 : 150));
-
-      // Seamless automatic transition directly into the live 3D Cozy Room (no intermediate stop page!)
-      introCloseTimers.push(setTimeout(() => {
-        enterRoomFromIntro(true);
-      }, reduced ? 240 : 760));
-    }
-
+    // ---- SEAMLESS ~1.4s UNLOCK -> MID-OPEN SWING -> DIVE-ZOOM INTO LIVE 3D ROOM! ----
     let introHideTimer = null;
     let introCloseTimers = [];
     function clearIntroTimers() {
@@ -7036,26 +6982,136 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       tone(784, 0.05, 0.09, "triangle", 0.042, 659);
       tone(523.25, 0.12, 0.14, "sine", 0.04);
     }
+    function ensureRoomPreRendered() {
+      try {
+        if (typeof threeApp !== "undefined" && threeApp?.ok && threeApp.renderer && threeApp.scene && threeApp.camera) {
+          threeApp.renderer.render(threeApp.scene, threeApp.camera);
+        }
+      } catch {}
+    }
+    function resetIntroAnimClasses() {
+      document.getElementById("btnIntroPadlock")?.classList.remove("pop-wobble");
+      document.getElementById("introFrontCover")?.classList.remove("swing-open");
+      document.getElementById("introFlyleaf1")?.classList.remove("swing-open");
+      document.getElementById("introFlyleaf2")?.classList.remove("swing-open");
+      document.getElementById("introBook3D")?.classList.remove("book-lift", "swinging", "dive-zoom");
+      document.getElementById("introBookScene")?.classList.remove("diving");
+      document.getElementById("introLightWash")?.classList.remove("bloom");
+      document.getElementById("introBottomControls")?.classList.remove("opacity-0", "translate-y-2.5", "pointer-events-none");
+    }
+    function showInRoomWelcomeToast() {
+      const hungry = state.pets.filter(isPetDue);
+      const waitQ = state.habits.filter(h => !h.done).length;
+      if (hungry.length) {
+        showToast(tr("petsWaiting", { n: hungry.length, names: hungry.map(p => p.name).join(", ") }));
+      } else if (waitQ) {
+        showToast(tr("questsWaiting", { n: waitQ }));
+      }
+    }
+
+    function triggerIntroUnlock(source = "heart") {
+      if (introState.unlocked) return;
+      introState.unlocked = true;
+      clearIntroTimers();
+      stopBlowMic();
+      stopHoldPadlock();
+      clearHeartDrawing();
+      ensureRoomPreRendered();
+
+      // Step 1 (0ms - 200ms): Unlock Spark + Clasp Pop + Joyful Lift
+      spawnIntroBurst();
+      playUnlockChimeSfx();
+      const pad = document.getElementById("btnIntroPadlock");
+      pad?.classList.remove("pop-wobble");
+      void pad?.offsetWidth;
+      pad?.classList.add("pop-wobble");
+      document.getElementById("introBook3D")?.classList.add("book-lift");
+      document.getElementById("introBottomControls")?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
+      state.intro.lastShownDate = todayIso();
+      saveState();
+
+      const ov = document.getElementById("plannerIntroOverlay");
+      const reduced = !!state.book?.reducedMotion;
+      if (reduced) {
+        introCloseTimers.push(setTimeout(() => {
+          ov?.classList.add("dissolving");
+          document.body.classList.remove("intro-locked");
+        }, 180));
+        introHideTimer = setTimeout(() => {
+          introState.active = false;
+          cancelAnimationFrame(introState.dustRaf);
+          ov?.classList.add("hidden-intro");
+          ov?.classList.remove("dissolving");
+          resetIntroAnimClasses();
+          triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
+          showInRoomWelcomeToast();
+        }, 640);
+        return;
+      }
+
+      // Step 2 (160ms - 1050ms): 3D Cover Swing (-125deg) + 2 Curved Flyleaf Sheets + Luminous Seam Fairy-Dust Stream
+      introCloseTimers.push(setTimeout(() => {
+        playPageFlipSfx();
+        document.getElementById("introBook3D")?.classList.add("swinging");
+        document.getElementById("introFrontCover")?.classList.add("swing-open");
+        document.getElementById("introFlyleaf1")?.classList.add("swing-open");
+        document.getElementById("introFlyleaf2")?.classList.add("swing-open");
+        spawnSeamFairyStream();
+      }, 160));
+
+      // Step 3 (680ms - 1400ms): Dive / Zoom Straight Into the Live 3D Room!
+      introCloseTimers.push(setTimeout(() => {
+        ensureRoomPreRendered();
+        document.getElementById("introBookScene")?.classList.add("diving");
+        document.getElementById("introBook3D")?.classList.remove("book-lift");
+        document.getElementById("introBook3D")?.classList.add("dive-zoom");
+      }, 680));
+
+      // Light wash veil bloom over zoom peak (~900ms - 1100ms)
+      introCloseTimers.push(setTimeout(() => {
+        document.getElementById("introLightWash")?.classList.add("bloom");
+      }, 900));
+
+      // Dissolve entire intro overlay to unveil full live 3D Cozy Room + lingering sparkles + welcoming wave!
+      introCloseTimers.push(setTimeout(() => {
+        ov?.classList.add("dissolving");
+        document.body.classList.remove("intro-locked");
+        spawnRoomEntrySparkles();
+        triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
+        showInRoomWelcomeToast();
+      }, 1060));
+
+      // Clean hide after dissolve completes (~1.46s total)
+      introHideTimer = setTimeout(() => {
+        introState.active = false;
+        cancelAnimationFrame(introState.dustRaf);
+        ov?.classList.add("hidden-intro");
+        ov?.classList.remove("dissolving");
+        resetIntroAnimClasses();
+      }, 1480);
+    }
 
     function enterRoomFromIntro(silent = false) {
       clearIntroTimers();
       stopBlowMic();
       stopHoldPadlock();
+      ensureRoomPreRendered();
       const ov = document.getElementById("plannerIntroOverlay");
       if (!ov) return;
       if (!silent) sfx.click();
-      ov.classList.add("entering-room");
+      ov.classList.add("dissolving");
       document.body.classList.remove("intro-locked");
       introHideTimer = setTimeout(() => {
         introState.active = false;
         cancelAnimationFrame(introState.dustRaf);
         ov.classList.add("hidden-intro");
-        ov.classList.remove("entering-room");
+        ov.classList.remove("dissolving");
+        resetIntroAnimClasses();
         triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
-      }, 660);
+      }, 450);
     }
 
-    // 3-Step 3D Book-Closing Animation (Room -> Open 3D Book -> Swing Cover & Flyleaves Shut -> Snap Padlock!)
+    // Reverse 3D Book-Closing Animation (Room -> Mid-Open Book -> Swing Cover & Flyleaves Shut -> Padlock Snap!)
     function closeBookToIntro() {
       const ov = document.getElementById("plannerIntroOverlay");
       if (!ov) return;
@@ -7066,64 +7122,53 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       introState.active = true;
       introState.unlocked = true;
       clearHeartDrawing();
-      resetIntroBookTilt();
       setChargeRing(0);
-
+      resetIntroAnimClasses();
       syncIntroCoverAppearance();
-      populateIntroInnerSpread();
 
       const cover = document.getElementById("introFrontCover");
       const fl1 = document.getElementById("introFlyleaf1");
       const fl2 = document.getElementById("introFlyleaf2");
-      const fl3 = document.getElementById("introFlyleaf3");
       const book = document.getElementById("introBook3D");
-      const scene = document.getElementById("introBookScene");
-      const clasp = document.getElementById("introPadlockClasp");
+      const pad = document.getElementById("btnIntroPadlock");
       const ctrl = document.getElementById("introBottomControls");
       document.getElementById("introNfcPill")?.classList.add("hidden");
 
-      // Step 1: Prepare overlay in the OPEN 3D book state, then glide back smoothly from the room
-      cover?.classList.add("flipped");
-      fl1?.classList.add("flipped");
-      fl2?.classList.add("flipped");
-      fl3?.classList.add("flipped");
-      book?.classList.add("book-open");
-      scene?.classList.add("spread-open");
-      clasp?.classList.add("unlocked");
-      clasp?.classList.remove("lock-snap");
-      ctrl?.classList.add("opacity-0", "pointer-events-none");
+      // Prepare mid-open state & fade smoothly in from the room
+      book?.classList.add("swinging");
+      cover?.classList.add("swing-open");
+      fl1?.classList.add("swing-open");
+      fl2?.classList.add("swing-open");
+      ctrl?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
 
-      ov.classList.add("entering-room");
+      ov.classList.add("dissolving");
       ov.classList.remove("hidden-intro");
       document.body.classList.add("intro-locked");
       startIntroDustLoop();
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          ov.classList.remove("entering-room");
+          ov.classList.remove("dissolving");
         });
       });
 
-      // Step 2: Swing 3D hardcover & 3 silk flyleaves shut into angled 3D showcase pose with paper flip SFX!
+      // Swing cover & flyleaves smoothly shut with paper rustle SFX
       introCloseTimers.push(setTimeout(() => {
         playPageFlipSfx();
-        fl3?.classList.remove("flipped");
-        fl2?.classList.remove("flipped");
-        fl1?.classList.remove("flipped");
-        cover?.classList.remove("flipped");
-        book?.classList.remove("book-open");
-        scene?.classList.remove("spread-open");
-      }, 280));
+        fl2?.classList.remove("swing-open");
+        fl1?.classList.remove("swing-open");
+        cover?.classList.remove("swing-open");
+        book?.classList.remove("swinging");
+      }, 240));
 
-      // Step 3: Slide clasp & heart padlock shut with lock-snap bounce + chime + reveal unlock controls!
+      // Lock snap sparkle + chime + reveal unlock controls
       introCloseTimers.push(setTimeout(() => {
-        clasp?.classList.remove("unlocked");
-        clasp?.classList.add("lock-snap");
+        pad?.classList.add("pop-wobble");
         playLockClickSfx();
-        ctrl?.classList.remove("opacity-0", "pointer-events-none");
+        ctrl?.classList.remove("opacity-0", "translate-y-2.5", "pointer-events-none");
         introState.unlocked = false;
         resizeHeartCanvas();
-      }, 1120));
+      }, 1060));
     }
 
     function openPlannerIntro(isNfc = false) {
@@ -7133,21 +7178,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       introState.active = true;
       introState.unlocked = false;
       clearHeartDrawing();
-      resetIntroBookTilt();
       setChargeRing(0);
-      document.getElementById("introPadlockClasp")?.classList.remove("unlocked", "lock-snap");
-      document.getElementById("introFrontCover")?.classList.remove("flipped");
-      document.getElementById("introFlyleaf1")?.classList.remove("flipped");
-      document.getElementById("introFlyleaf2")?.classList.remove("flipped");
-      document.getElementById("introFlyleaf3")?.classList.remove("flipped");
-      document.getElementById("introBook3D")?.classList.remove("book-open");
-      document.getElementById("introBookScene")?.classList.remove("spread-open");
-      document.getElementById("introBottomControls")?.classList.remove("opacity-0", "pointer-events-none");
+      resetIntroAnimClasses();
       document.getElementById("introNfcPill")?.classList.toggle("hidden", !isNfc);
 
       syncIntroCoverAppearance();
-      populateIntroInnerSpread();
-      ov.classList.remove("hidden-intro", "entering-room");
+      ov.classList.remove("hidden-intro", "dissolving");
       document.body.classList.add("intro-locked");
       requestAnimationFrame(() => { resizeHeartCanvas(); startIntroDustLoop(); });
 
@@ -7157,21 +7193,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }, 420));
       }
     }
-
-    // Subtle live 3D parallax tilt while admiring the closed hardcover book
-    const introOvEl = document.getElementById("plannerIntroOverlay");
-    introOvEl?.addEventListener("pointermove", (e) => {
-      if (!introState.active || introState.unlocked || introState.curStroke || state.book?.reducedMotion) return;
-      if (e.pointerType === "touch") return;
-      const book = document.getElementById("introBook3D");
-      if (!book) return;
-      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      book.classList.add("tilting");
-      book.style.setProperty("--tilt-y", (nx * 4.5).toFixed(2) + "deg");
-      book.style.setProperty("--tilt-x", (-ny * 3.5).toFixed(2) + "deg");
-    });
-    introOvEl?.addEventListener("pointerleave", resetIntroBookTilt);
 
     document.getElementById("btnIntroSkip")?.addEventListener("click", () => {
       state.intro.lastShownDate = todayIso(); saveState();
@@ -9754,6 +9775,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const savedVision = await idbGet("visionItems");
       if (Array.isArray(savedVision) && savedVision.length) {
         state.visionItems = savedVision;
+      }
+
+      const savedCover = await idbGet("customCoverFront");
+      if (savedCover && typeof applyCustomCoverPng === "function") {
+        applyCustomCoverPng(savedCover);
       }
 
       const saved2d = await idbGet("sprite2d");
