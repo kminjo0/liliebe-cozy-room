@@ -2156,7 +2156,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         dish.position.set(-0.18, ty + 0.17, 0.62); rackGroup.add(dish);
 
         const pGroup = new THREE.Group();
-        pGroup.position.set(-0.22, ty + 0.37, 0.02);
+        pGroup.position.set(-0.28, ty + 0.36, 0.20);
         const petMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.14, side: THREE.DoubleSide });
         const petPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.56), petMat);
         petPlane.rotation.y = -Math.PI / 2;
@@ -2165,7 +2165,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         pGroup.userData.baseY = pGroup.position.y;
         pGroup.userData.plane = petPlane;
         threeApp.refs.miniPets.push(pGroup);
-        threeApp.refs.terrariumTiers.push({ slotIdx, tagMat, petMat, petPlane, subMat, dish, pGroup });
+        threeApp.refs.terrariumTiers.push({ slotIdx, ty, tagMat, petMat, petPlane, subMat, dish, pGroup });
         rackGroup.add(pGroup);
       });
 
@@ -2415,19 +2415,32 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (dateFromMs(pet.lastFedAt) === todayIso()) return "happy";
       return "idle";
     }
+    function getPetSpriteHeight(pet) {
+      if (pet.id === "lala" || pet.species === "tarantula") return 0.27;      // Lala visibly smaller than Lulu!
+      if (pet.id === "lulu" || pet.species === "curly_tarantula") return 0.38; // Lulu fluffy curly hair
+      if (pet.id === "liebe" || pet.species === "dumpy_frog") return 0.38;     // Liebe dumpy tree frog
+      if (pet.id === "lily" || pet.species === "leopard_gecko") return 0.40;   // Lily leopard gecko
+      return 0.36;
+    }
     function getPetSpriteDataUrl(pet, forceMood = null) {
       const sp = getSpecies(pet.species);
       if (!sp.realGroup) return null;
       const mood = forceMood || getPetRealMood(pet);
       return REAL_PET_SPRITES[sp.realGroup + "_" + mood] || REAL_PET_SPRITES[sp.realGroup + "_idle"] || null;
     }
-    function applyRealSpriteToTier(tier, dataUrl) {
-      if (realPetTexCache[dataUrl]) {
-        const cached = realPetTexCache[dataUrl];
-        tier.petMat.map = cached.tex; tier.petMat.needsUpdate = true;
-        const h = 0.56, w = Math.min(0.95, h * cached.aspect);
+    function applyRealSpriteToTier(tier, dataUrl, targetH) {
+      const setGeom = (tex, aspect) => {
+        tier.petMat.map = tex; tier.petMat.needsUpdate = true;
+        const h = targetH, w = Math.min(0.82, h * aspect);
         tier.petPlane.geometry.dispose();
         tier.petPlane.geometry = new THREE.PlaneGeometry(w, h);
+        // Anchor feet flush on top of substrate (ty + 0.165) so pets sit cleanly with full headroom!
+        const yPos = tier.ty + 0.165 + h * 0.5;
+        tier.pGroup.position.y = yPos;
+        tier.pGroup.userData.baseY = yPos;
+      };
+      if (realPetTexCache[dataUrl]) {
+        setGeom(realPetTexCache[dataUrl].tex, realPetTexCache[dataUrl].aspect);
         return;
       }
       const img = new Image();
@@ -2439,10 +2452,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         tex.needsUpdate = true;
         const aspect = (img.naturalWidth || 1) / (img.naturalHeight || 1);
         realPetTexCache[dataUrl] = { tex, aspect };
-        tier.petMat.map = tex; tier.petMat.needsUpdate = true;
-        const h = 0.56, w = Math.min(0.95, h * aspect);
-        tier.petPlane.geometry.dispose();
-        tier.petPlane.geometry = new THREE.PlaneGeometry(w, h);
+        setGeom(tex, aspect);
       };
       img.src = dataUrl;
     }
@@ -2457,15 +2467,19 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (tier.tagMat.map) tier.tagMat.map.dispose();
         tier.tagMat.map = createLabelTex(pet.name);
         tier.tagMat.needsUpdate = true;
+        const targetH = getPetSpriteHeight(pet);
         const realUrl = getPetSpriteDataUrl(pet);
         if (realUrl) {
-          applyRealSpriteToTier(tier, realUrl);
+          applyRealSpriteToTier(tier, realUrl, targetH);
         } else {
           const tex = create2DPetSpriteTex(sp.spriteKey || pet.species);
           tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
           tier.petMat.map = tex; tier.petMat.needsUpdate = true;
           tier.petPlane.geometry.dispose();
-          tier.petPlane.geometry = new THREE.PlaneGeometry(0.68, 0.68);
+          tier.petPlane.geometry = new THREE.PlaneGeometry(targetH * 1.15, targetH * 1.15);
+          const yPos = tier.ty + 0.145 + targetH * 0.52;
+          tier.pGroup.position.y = yPos;
+          tier.pGroup.userData.baseY = yPos;
         }
         tier.subMat.color.set(sp.sub || "#9A7A62");
         tier.dish.visible = pet.species === "dumpy_frog" || pet.species === "axolotl" || pet.species === "turtle";
