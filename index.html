@@ -1189,6 +1189,182 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       });
     }
 
+
+    // Crisp 2D Kawaii Pet Sprites for the 4-Tier 3D Glass Terrarium (Zero blurry 3D blobs!)
+    function create2DPetSpriteTex(petType) {
+      return makeCanvasTex(256, 256, (ctx, w, h) => {
+        ctx.clearRect(0, 0, w, h);
+        const outline = "#3D242E";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (petType === "gecko") {
+          // LILY: Cute Golden-Orange Leopard Gecko with spots & big glossy eye!
+          // Soft shadow
+          ctx.fillStyle = "rgba(74,44,58,0.18)";
+          ctx.beginPath(); ctx.ellipse(130, 206, 86, 16, 0, 0, Math.PI*2); ctx.fill();
+          // Curved spotted tail
+          ctx.strokeStyle = outline; ctx.lineWidth = 14;
+          ctx.beginPath(); ctx.moveTo(155, 166); ctx.quadraticCurveTo(222, 168, 224, 194); ctx.quadraticCurveTo(222, 212, 192, 210); ctx.stroke();
+          ctx.strokeStyle = "#F7A648"; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(155, 166); ctx.quadraticCurveTo(222, 168, 224, 194); ctx.quadraticCurveTo(222, 212, 192, 210); ctx.stroke();
+          // Little legs
+          [[92,182,78,200],[114,186,104,205],[152,182,144,203],[172,182,180,202]].forEach(([x1,y1,x2,y2]) => {
+            ctx.strokeStyle = outline; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+            ctx.strokeStyle = "#F59E3D"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+          });
+          // Body
+          ctx.fillStyle = "#F9AE4F"; ctx.strokeStyle = outline; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(134, 164, 54, 28, 0.14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Cream belly
+          ctx.fillStyle = "#FFF1D0";
+          ctx.beginPath(); ctx.ellipse(128, 178, 38, 11, 0.1, 0, Math.PI*2); ctx.fill();
+          // Cute Gecko Head
+          ctx.fillStyle = "#FBBA5E"; ctx.strokeStyle = outline; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(82, 128, 36, 26, -0.18, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Soft cream-yellow leopard spots along back
+          ctx.fillStyle = "#FFE69E";
+          [[118,148],[136,152],[154,158],[170,164],[144,168],[124,162]].forEach(([sx,sy]) => {
+            ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "#C96A22";
+          [[108,154],[146,146],[164,154],[128,158]].forEach(([sx,sy]) => {
+            ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI*2); ctx.fill();
+          });
+          // Big shiny dark eye + white sparkle + rosy cheek + cute smile
+          ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(74, 122, 10, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(71, 118, 3.8, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(255,120,145,0.45)"; ctx.beginPath(); ctx.ellipse(88, 134, 8, 5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(52, 134); ctx.quadraticCurveTo(64, 142, 78, 138); ctx.stroke();
+
+        } else if (petType === "frog") {
+          // LIEBE: Chubby Pastel Mint-Green Dumpy Tree Frog!
+          ctx.fillStyle = "rgba(74,44,58,0.18)";
+          ctx.beginPath(); ctx.ellipse(128, 206, 72, 16, 0, 0, Math.PI*2); ctx.fill();
+          // Back tucked haunches
+          ctx.fillStyle = "#76C77A"; ctx.strokeStyle = outline; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(168, 180, 32, 24, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Plump frog body
+          ctx.fillStyle = "#88D68B";
+          ctx.beginPath(); ctx.ellipse(124, 156, 56, 48, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Creamy chubby belly
+          ctx.fillStyle = "#EBF7DA";
+          ctx.beginPath(); ctx.ellipse(112, 170, 38, 28, 0, 0, Math.PI*2); ctx.fill();
+          // Cute front feet
+          ctx.fillStyle = "#76C77A";
+          ctx.beginPath(); ctx.ellipse(86, 198, 16, 9, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(142, 200, 16, 9, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Raised Dumpy Frog Eye Bumps
+          ctx.fillStyle = "#88D68B";
+          ctx.beginPath(); ctx.arc(92, 112, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(140, 114, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Glossy big kawaii eyes
+          [[90,112],[138,114]].forEach(([ex,ey]) => {
+            ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-3.5, ey-3.5, 4, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(ex+3.5, ey+3, 2, 0, Math.PI*2); ctx.fill();
+          });
+          // Wide happy frog smile + blush cheeks
+          ctx.fillStyle = "rgba(255,140,165,0.45)";
+          ctx.beginPath(); ctx.ellipse(76, 134, 9, 5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(152, 136, 9, 5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(80, 134); ctx.quadraticCurveTo(112, 146, 146, 136); ctx.stroke();
+
+        } else if (petType === "tarantula") {
+          // LULU (Tier 3): Darker Espresso-Brown Tarantula (FIXED color — darker than Lala!)
+          ctx.fillStyle = "rgba(74,44,58,0.22)";
+          ctx.beginPath(); ctx.ellipse(128, 202, 82, 16, 0, 0, Math.PI*2); ctx.fill();
+          // 8 curved dark espresso legs (4 left, 4 right)
+          const legsL = [
+            [[98,144],[62,124],[42,162]],
+            [[94,156],[52,146],[36,184]],
+            [[98,168],[58,168],[48,200]],
+            [[108,176],[78,186],[70,208]]
+          ];
+          const legsR = [
+            [[158,144],[194,124],[214,162]],
+            [[162,156],[204,146],[220,184]],
+            [[158,168],[198,168],[208,200]],
+            [[148,176],[178,186],[186,208]]
+          ];
+          [...legsL, ...legsR].forEach(pts => {
+            ctx.strokeStyle = outline; ctx.lineWidth = 15;
+            ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]); ctx.stroke();
+            ctx.strokeStyle = "#4B3534"; ctx.lineWidth = 8.5;
+            ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]); ctx.stroke();
+            // Subtle warm joint highlight
+            ctx.fillStyle = "#8C584C"; ctx.beginPath(); ctx.arc(pts[1][0], pts[1][1], 4, 0, Math.PI*2); ctx.fill();
+          });
+          // Back dark abdomen
+          ctx.fillStyle = "#3E2B2B"; ctx.strokeStyle = outline; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(142, 146, 38, 30, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Front cephalothorax
+          ctx.fillStyle = "#523B3A";
+          ctx.beginPath(); ctx.ellipse(112, 162, 32, 24, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Cute glossy little eyes + warm blush dots
+          [[98,160],[114,160]].forEach(([ex,ey]) => {
+            ctx.fillStyle = "#1E1117"; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-2, ey-2, 2.2, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "#E07A82";
+          ctx.beginPath(); ctx.arc(88, 168, 4.5, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(124, 168, 4.5, 0, Math.PI*2); ctx.fill();
+
+        } else {
+          // LALA (Tier 4): Lighter Warm Chestnut / Golden Fluffy Curly-Hair Tarantula (FIXED color!)
+          ctx.fillStyle = "rgba(74,44,58,0.20)";
+          ctx.beginPath(); ctx.ellipse(128, 202, 82, 16, 0, 0, Math.PI*2); ctx.fill();
+          const legsL = [
+            [[98,144],[62,122],[42,162]],
+            [[94,156],[52,146],[36,186]],
+            [[98,168],[58,168],[48,202]],
+            [[108,176],[78,186],[70,208]]
+          ];
+          const legsR = [
+            [[158,144],[194,122],[214,162]],
+            [[162,156],[204,146],[220,186]],
+            [[158,168],[198,168],[208,202]],
+            [[148,176],[178,186],[186,208]]
+          ];
+          [...legsL, ...legsR].forEach(pts => {
+            ctx.strokeStyle = outline; ctx.lineWidth = 17;
+            ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]); ctx.stroke();
+            ctx.strokeStyle = "#8C654B"; ctx.lineWidth = 10.5;
+            ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]); ctx.stroke();
+            // Fluffy curly golden-tan hair tufts on legs
+            ctx.strokeStyle = "#D4A778"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(pts[1][0]-4, pts[1][1]-6); ctx.lineTo(pts[1][0]+4, pts[1][1]+4); ctx.stroke();
+          });
+          // Fluffy curly-hair abdomen (warm golden-brown with curly halo puffs)
+          ctx.fillStyle = "#C79B6E";
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            ctx.beginPath(); ctx.arc(142 + Math.cos(a)*36, 144 + Math.sin(a)*28, 10, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.fillStyle = "#8C654B"; ctx.strokeStyle = outline; ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.ellipse(142, 144, 37, 29, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Curly golden-tan highlights on back
+          ctx.strokeStyle = "#DFB88C"; ctx.lineWidth = 3.5;
+          [[130,136],[148,132],[158,144],[138,152]].forEach(([hx,hy]) => {
+            ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI*1.3); ctx.stroke();
+          });
+          // Front cephalothorax
+          ctx.fillStyle = "#9C7357"; ctx.strokeStyle = outline; ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.ellipse(112, 162, 32, 24, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Cute glossy eyes + warm pink blush
+          [[98,160],[114,160]].forEach(([ex,ey]) => {
+            ctx.fillStyle = "#1E1117"; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-2, ey-2, 2.2, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "rgba(255,150,165,0.55)";
+          ctx.beginPath(); ctx.arc(88, 168, 4.5, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(124, 168, 4.5, 0, Math.PI*2); ctx.fill();
+        }
+      });
+    }
+
     // 8. Animated Kawaii Face CanvasTexture for 3D Chibi Head
     function createChibiFaceSystem() {
       const c = document.createElement("canvas");
@@ -1310,8 +1486,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       idle:     { pos: [0.25, 6.3, 11.2], target: [0.0, 1.45, -0.15] },
       eating:   { pos: [0.1,  5.2, 8.6],  target: [-0.1, 1.0, 0.7] },
       workout:  { pos: [0.2,  5.4, 9.0],  target: [-0.1, 1.1, 0.7] },
-      working:  { pos: [1.4,  4.6, 5.8],  target: [1.85, 1.35, -1.55] },
-      pet_care: { pos: [0.6,  4.3, 6.4],  target: [3.05, 1.4, 0.65] },
+      working:  { pos: [1.1,  4.6, 6.2],  target: [1.55, 1.05, -0.85] },
+      pet_care: { pos: [-0.8, 3.6, 5.4],  target: [2.85, 1.45, 0.72] },
       sleeping: { pos: [-0.1, 4.9, 6.8],  target: [-2.65, 1.05, -1.1] }
     };
 
@@ -1816,7 +1992,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       rackGroup.position.set(3.52, 0, 0.72);
       const woodRackMat = clayMat("#C89B73");
       const darkFrameMat = clayMat("#463842");
-      const glassMat = new THREE.MeshStandardMaterial({ color: "#E8F8FF", transparent: true, opacity: 0.24, roughness: 0.15, metalness: 0.05, depthWrite: false });
+      const glassMat = new THREE.MeshStandardMaterial({ color: "#E8F8FF", transparent: true, opacity: 0.13, roughness: 0.12, metalness: 0.04, depthWrite: false });
 
       // 4 tall wooden corner posts
       [[-0.52, -0.94], [0.52, -0.94], [-0.52, 0.94], [0.52, 0.94]].forEach(([px, pz]) => {
@@ -1868,40 +2044,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         tag.position.set(-0.5, tier.y + 0.62, -0.55);
         rackGroup.add(tag);
 
-        // Stylized 3D Mini Pet inside!
+        // Crisp 2D Illustrated Kawaii Pet Sprite inside 3D Glass Terrarium!
         const pGroup = new THREE.Group();
-        pGroup.position.set(-0.08, tier.y + 0.22, 0.02);
-        if (tier.pet === "gecko") {
-          const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.26, 6, 10), clayMat("#F5A64A"));
-          body.rotation.x = Math.PI / 2;
-          const head = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), clayMat("#F8B45E")); head.position.set(0, 0.03, -0.2);
-          const tail = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.24, 8), clayMat("#E89238")); tail.rotation.x = Math.PI / 2; tail.position.set(0, 0, 0.26);
-          pGroup.add(body, head, tail);
-        } else if (tier.pet === "frog") {
-          const fBody = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), clayMat("#72C478"));
-          fBody.scale.set(1.05, 0.82, 1.0);
-          const eL = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), clayMat("#72C478")); eL.position.set(-0.08, 0.1, -0.06);
-          const eR = eL.clone(); eR.position.z = 0.06;
-          // Tiny blue water dish beside Liebe
-          const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.05, 12), clayMat("#86C8F4"));
-          dish.position.set(-0.04, tier.y + 0.18, 0.45);
+        pGroup.position.set(-0.08, tier.y + 0.44, 0.06);
+        const petTex = create2DPetSpriteTex(tier.pet);
+        petTex.minFilter = THREE.LinearFilter;
+        petTex.magFilter = THREE.LinearFilter;
+        const petPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.76, 0.76),
+          new THREE.MeshBasicMaterial({ map: petTex, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide })
+        );
+        petPlane.rotation.y = -Math.PI / 2;
+        pGroup.add(petPlane);
+        if (tier.pet === "frog") {
+          const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.05, 14), clayMat("#86C8F4"));
+          dish.position.set(-0.02, tier.y + 0.18, 0.56);
           rackGroup.add(dish);
-          pGroup.add(fBody, eL, eR);
-        } else {
-          const spCol = tier.pet === "curly" ? "#4F382C" : "#6E4B38";
-          const abd = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), clayMat(spCol)); abd.position.z = 0.08;
-          const cep = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), clayMat(spCol)); cep.position.z = -0.06;
-          pGroup.add(abd, cep);
-          for (let side of [-1, 1]) {
-            for (let l = 0; l < 4; l++) {
-              const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.012, 0.22, 6), clayMat(spCol));
-              leg.position.set(side * 0.12, -0.02, -0.09 + l * 0.065);
-              leg.rotation.z = side * 1.1;
-              pGroup.add(leg);
-            }
-          }
         }
         pGroup.userData.baseY = pGroup.position.y;
+        pGroup.userData.plane = petPlane;
         threeApp.refs.miniPets.push(pGroup);
         rackGroup.add(pGroup);
       });
@@ -2163,10 +2324,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           if (cl.position.x > 1.15) cl.position.x = -1.15;
         });
 
-        // Subtle idle bob on 3D mini pets inside terrarium
+        // Gentle idle bob + subtle camera-facing angle on 2D pet sprites inside terrarium
         threeApp.refs.miniPets.forEach((mp, idx) => {
-          const boost = state.activePose === "pet_care" ? 2.2 : 1.0;
-          mp.position.y = mp.userData.baseY + Math.abs(Math.sin(t * (1.8 + idx * 0.35) * boost)) * 0.025 * boost;
+          const boost = state.activePose === "pet_care" ? 2.0 : 1.0;
+          mp.position.y = mp.userData.baseY + Math.abs(Math.sin(t * (1.6 + idx * 0.3) * boost)) * 0.02 * boost;
+          if (mp.userData.plane) {
+            const worldPos = mp.getWorldPosition(new THREE.Vector3());
+            const ang = Math.atan2(camera.position.x - worldPos.x, camera.position.z - worldPos.z);
+            mp.userData.plane.rotation.y = ang;
+          }
         });
 
         // Animate 3D Chibi per activity state
@@ -2206,7 +2372,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const alertEl = document.getElementById("pet3dAlert");
         alertEl.classList.toggle("hidden", !anyDue);
         if (anyDue) {
-          projVec.set(4.02, 3.68, -0.25).project(camera);
+          projVec.set(3.65, 3.92, -0.25).project(camera);
           const ax = Math.max(18, Math.min(wrap.clientWidth - 18, (projVec.x * 0.5 + 0.5) * wrap.clientWidth));
           const ay = Math.max(46, Math.min(wrap.clientHeight - 36, (-projVec.y * 0.5 + 0.5) * wrap.clientHeight));
           alertEl.style.left = `${ax}px`;
@@ -2512,14 +2678,20 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         c.legL.rotation.set(-1.35, 0.45, 0);
         c.legR.rotation.set(-1.35, -0.45, 0);
       } else if (pose === "working") {
-        // Seated directly INSIDE the real pink cat-ear chair facing the pink laptop!
-        threeApp.refs.chair.position.set(1.85, 0, -1.06);
+        // Move chair cleanly aside for 2D floor-cushion work sprite (zero backrest clipping!) or seat 3D chibi inside chair
+        const is2DMode = state.charMode === "2d" && threeApp.billboardFrames;
         threeApp.refs.deskHeadphones.visible = false;
-        c.headphones.visible = true;
-        c.root.position.set(1.85, 0.45, -1.08);
-        c.root.rotation.y = Math.PI; // facing -Z toward pink laptop!
-        c.legL.rotation.set(-1.42, 0, 0);
-        c.legR.rotation.set(-1.42, 0, 0);
+        if (is2DMode) {
+          threeApp.refs.chair.position.set(2.42, 0, -0.92);
+          threeApp.refs.chair.rotation.y = -0.58;
+        } else {
+          threeApp.refs.chair.position.set(1.85, 0, -1.06);
+          c.headphones.visible = true;
+          c.root.position.set(1.85, 0.45, -1.08);
+          c.root.rotation.y = Math.PI;
+          c.legL.rotation.set(-1.42, 0, 0);
+          c.legR.rotation.set(-1.42, 0, 0);
+        }
       } else if (pose === "workout") {
         c.root.position.set(-0.1, 0.04, 0.78);
         c.armL.userData.dumbbell.visible = true;
@@ -2549,10 +2721,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const bbPos = {
             idle:     { x: -0.1,  y: 0.03, z:  0.78, h: 1.52, shadow: true  },
             eating:   { x: -0.1,  y: 0.03, z:  0.78, h: 1.42, shadow: true  },
-            working:  { x:  1.78, y: 0.28, z: -1.02, h: 1.44, shadow: false },
+            working:  { x:  1.38, y: 0.03, z: -0.32, h: 1.44, shadow: true  },
             workout:  { x: -0.1,  y: 0.03, z:  0.78, h: 1.52, shadow: true  },
-            pet_care: { x:  2.35, y: 0.03, z:  0.72, h: 1.38, shadow: true  },
-            sleeping: { x: -2.72, y: 0.92, z: -1.15, h: 1.05, shadow: false }
+            pet_care: { x:  2.32, y: 0.03, z:  0.72, h: 1.38, shadow: true  },
+            sleeping: { x: -2.75, y: 0.98, z: -1.15, h: 1.08, shadow: false }
           }[pose] || { x: -0.1, y: 0.03, z: 0.78, h: 1.52, shadow: true };
           threeApp.billboardGroup.position.set(bbPos.x, bbPos.y, bbPos.z);
           threeApp.billboardShadow.visible = bbPos.shadow;
