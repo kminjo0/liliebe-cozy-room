@@ -1225,12 +1225,17 @@
         Draw a heart to unlock ♡
       </div>
 
-      <button id="btnBlowFairyDust" class="px-6 py-2 rounded-full bg-gradient-to-b from-[#FBC2D6] to-[#F396B5] border-2 border-[#6B3F52] shadow-[0_3px_0_#6B3F52] text-xs font-extrabold text-[#4E2A3A] cursor-pointer active:translate-y-0.5">
-        Tap & Blow Fairy Dust ✨
-      </button>
+      <div class="flex items-center justify-center gap-2">
+        <button id="btnBlowFairyDust" class="px-6 py-2 rounded-full bg-gradient-to-b from-[#FBC2D6] to-[#F396B5] border-2 border-[#6B3F52] shadow-[0_3px_0_#6B3F52] text-xs font-extrabold text-[#4E2A3A] cursor-pointer active:translate-y-0.5">
+          Tap & Blow Fairy Dust ✨
+        </button>
+        <button id="btnTogglePinPad" type="button" class="hidden px-3.5 py-2 rounded-full bg-[#FFF6DC] border-2 border-[#6B3F52] shadow-[0_3px_0_#6B3F52] text-xs font-extrabold text-[#4E2A3A] cursor-pointer active:translate-y-0.5">
+          PIN
+        </button>
+      </div>
       <div id="introBlowStatus" class="hidden text-[11px] font-extrabold text-[#4E2A3A] bg-[#FFFDFB]/95 px-3 py-1 rounded-full">Blow gently at your screen...</div>
 
-      <!-- Optional 4-digit Secret PIN Mini Pad -->
+      <!-- Optional 4-digit Secret PIN Mini Pad (Toggleable via PIN pill without hiding Heart or Blow!) -->
       <div id="introPinBox" class="hidden bg-[#FFFDFB]/95 border-2 border-[#6B3F52] rounded-2xl p-2.5 space-y-1.5 shadow-md">
         <div class="text-[11px] font-extrabold text-[#4E2A3A]">Enter 4-Digit Secret PIN</div>
         <div class="flex items-center justify-center gap-2">
@@ -6350,23 +6355,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
       const guideBox = document.getElementById("introHeartGuideBox");
       const guideSvg = document.getElementById("introHeartGuideSvg");
-      const isHeart = state.intro.unlockMethod !== "hold" && !state.intro.usePin;
+      const isHeart = state.intro.unlockMethod !== "hold";
       if (guideBox) guideBox.classList.toggle("hidden", !isHeart);
       if (guideSvg) guideSvg.style.opacity = state.intro.showHeartGuide ? "" : "0";
       const heartCanvas = document.getElementById("heartSealCanvas");
       if (heartCanvas) heartCanvas.style.pointerEvents = isHeart ? "auto" : "none";
       const hintEl = document.getElementById("introDrawHintPill");
       if (hintEl) {
-        hintEl.classList.toggle("hidden", state.intro.usePin || state.intro.unlockMethod === "hold");
+        hintEl.classList.toggle("hidden", state.intro.unlockMethod === "hold");
         hintEl.textContent = tr("drawHeartHint");
       }
       const blowBtn = document.getElementById("btnBlowFairyDust");
       if (blowBtn) {
-        blowBtn.classList.toggle("hidden", !!state.intro.usePin);
+        blowBtn.classList.remove("hidden");
         if (!introState.blowActive) blowBtn.textContent = tr("blowBtn");
       }
+      const pinToggleBtn = document.getElementById("btnTogglePinPad");
+      if (pinToggleBtn) pinToggleBtn.classList.toggle("hidden", !state.intro.usePin);
       const pinBox = document.getElementById("introPinBox");
-      if (pinBox) pinBox.classList.toggle("hidden", !state.intro.usePin);
+      if (pinBox && !state.intro.usePin) pinBox.classList.add("hidden");
       const holdLink = document.getElementById("btnHoldPadlockHint");
       if (holdLink) holdLink.textContent = state.intro.unlockMethod === "hold" ? tr("holdPadlockPrimary") : tr("holdPadlockAlt");
     }
@@ -6954,19 +6961,30 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       showToast(tr("holdPadlockToast"));
     });
 
-    document.getElementById("btnSubmitPin")?.addEventListener("click", () => {
+    document.getElementById("btnTogglePinPad")?.addEventListener("click", () => {
+      sfx.click();
+      const box = document.getElementById("introPinBox");
+      if (!box) return;
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) document.getElementById("introPinInput")?.focus();
+    });
+
+    const submitIntroPin = () => {
       const inp = document.getElementById("introPinInput");
       const val = (inp?.value || "").trim();
       const target = (state.intro.pinCode || "1234").trim() || "1234";
       if (val === target) {
         if (inp) inp.value = "";
+        document.getElementById("introPinBox")?.classList.add("hidden");
         triggerIntroUnlock("pin");
       } else {
         document.getElementById("introPinBox")?.classList.add("wiggle-err");
         setTimeout(() => document.getElementById("introPinBox")?.classList.remove("wiggle-err"), 380);
         showToast(tr("pinWrong"));
       }
-    });
+    };
+    document.getElementById("btnSubmitPin")?.addEventListener("click", submitIntroPin);
+    document.getElementById("introPinInput")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitIntroPin(); } });
 
     // ---- SEAMLESS ~1.4s UNLOCK -> MID-OPEN SWING -> DIVE-ZOOM INTO LIVE 3D ROOM! ----
     let introHideTimer = null;
