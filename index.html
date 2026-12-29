@@ -16657,168 +16657,146 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
 
     // =========================================================================
-    // 10E. REAL ILLUSTRATED PIXEL-ART PET SPRITE MAPPER (ALL 322+ SPECIES)
+    // 10E. STRICT 1-TO-1 UNIQUE PIXEL-ART SPRITE MAP (ZERO DUPLICATES!)
     // =========================================================================
-    function resolveRealPixelArtKey(sp) {
-      if (!sp) return "cat_munchkin";
-      const name = String(sp.name || "").toLowerCase();
-      const sub = String(sp.subGroup || "").toLowerCase();
-      const cat = String(sp.category || "custom").toLowerCase();
-      const has = (...ks) => ks.some(k => name.includes(k));
+    const EXACT_SP_112 = {
+      "mam_siam_siamese": "sp_cat_siamese",
+      "mam_scottish_fold": "sp_cat_scottish",
+      "mam_persia": "sp_cat_persian",
+      "mam_bengal": "sp_cat_bengal",
+      "mam_sphynx": "sp_cat_sphynx",
+      "mam_russian_blue": "sp_cat_russian",
+      "mam_munchkin": "sp_cat_munchkin",
+      "mam_maine_coon": "sp_cat_mainecoon",
+      "mam_siberian_husky": "sp_dog_husky",
+      "mam_shiba_inu": "sp_dog_shiba",
+      "mam_golden_retriever": "sp_dog_golden",
+      "mam_samoyed": "sp_dog_samoyed",
+      "mam_pug": "sp_dog_pug",
+      "mam_dachshund_tekel": "sp_dog_dachshund",
+      "mam_chihuahua": "sp_dog_chihuahua",
+      "mam_beagle": "sp_dog_beagle",
+      "mam_rabbit_holland_lop": "sp_rabbit_lop",
+      "mam_rabbit_netherland_dwarf": "sp_rabbit_upright",
+      "mam_syrian_hamster": "sp_hamster_syrian",
+      "mam_guinea_pig_american": "sp_guinea_pig",
+      "mam_chinchilla": "sp_chinchilla",
+      "mam_landak_mini_african_pygmy_hedgehog": "sp_hedgehog",
+      "mam_ferret": "sp_ferret",
+      "mam_babi_mini_mini_pig": "sp_minipig",
+      "bir_falk_cockatiel": "sp_bird_cockatiel",
+      "bir_lovebird": "sp_bird_lovebird",
+      "bir_parkit_budgerigar": "sp_bird_budgie",
+      "bir_sun_conure": "sp_bird_conure",
+      "bir_kakatua_cockatoo": "sp_bird_cockatoo",
+      "bir_kenari_canary": "sp_bird_canary",
+      "bir_murai_batu": "sp_bird_murai",
+      "bir_call_duck": "sp_bird_duck",
+      "rep_emerald_tree_skink": "sp_emerald_skink",
+      "rep_bearded_dragon_pogona": "sp_bearded_dragon",
+      "rep_blue_tongue_skink_kadal_lidah_biru": "sp_bluetongue_skink",
+      "rep_veiled_chameleon": "sp_chameleon",
+      "rep_iguana_hijau_merah": "sp_iguana",
+      "rep_corn_snake": "sp_corn_snake",
+      "rep_ball_python": "sp_ball_python",
+      "rep_green_tree_python": "sp_green_python",
+      "rep_sulcata_tortoise": "sp_sulcata_tortoise",
+      "rep_red_footed_tortoise": "sp_redfoot_tortoise",
+      "amp_red_eyed_tree_frog": "sp_redeye_frog",
+      "amp_tomato_frog": "sp_tomato_frog",
+      "amp_pacman_frog_horned_frog": "sp_pacman_frog",
+      "amp_poison_dart_frog": "sp_dart_frog",
+      "amp_fire_salamander": "sp_fire_salamander",
+      "amp_fire_bellied_newt": "sp_firebelly_newt",
+      "redknee_tarantula": "sp_redknee_tarantula",
+      "inv_greenbottle_blue_gbb": "sp_gbb_tarantula",
+      "inv_jumping_spider_phidippus": "sp_jumping_spider",
+      "inv_emperor_scorpion": "sp_scorpion",
+      "inv_bumblebee_millipede": "sp_millipede",
+      "inv_orchid_mantis": "sp_orchid_mantis",
+      "inv_leaf_insect": "sp_leaf_insect",
+      "inv_hercules_beetle": "sp_hercules_beetle",
+      "inv_stag_beetle": "sp_stag_beetle",
+      "inv_blue_death_feigning_beetle": "sp_blue_beetle",
+      "inv_isopod_dairy_cow": "sp_isopod_dairycow",
+      "inv_isopod_rubber_ducky": "sp_isopod_ducky",
+      "inv_giant_african_land_snail_gals": "sp_land_snail",
+      "inv_kelomang_land_hermit_crab": "sp_hermit_crab",
+      "inv_vampire_crab_geosesarma": "sp_vampire_crab",
+      "inv_fiddler_crab": "sp_fiddler_crab",
+      "aqu_cupang_betta": "sp_fish_betta",
+      "aqu_guppy": "sp_fish_guppy",
+      "aqu_clownfish_ocellaris_percula": "sp_fish_clown",
+      "aqu_blue_tang": "sp_fish_bluetang",
+      "aqu_mas_koki_oranda": "sp_fish_oranda",
+      "aqu_koi": "sp_fish_koi",
+      "aqu_neon_tetra": "sp_fish_tetra",
+      "aqu_angelfish_manfish": "sp_fish_angel",
+      "aqu_discus": "sp_fish_discus",
+      "aqu_pea_puffer": "sp_fish_puffer",
+      "aqu_arwana_arowana": "sp_fish_arowana",
+      "aqu_corydoras": "sp_fish_cory",
+      "aqu_udang_caridina_crystal_red_black": "sp_shrimp_crystal",
+      "aqu_mexican_dwarf_crayfish_cpo": "sp_crayfish_cpo",
+      "aqu_seahorse_kuda_laut": "sp_seahorse",
+      "aqu_moon_jellyfish": "sp_jellyfish",
+      "mam_winter_white_hamster": "sp_hamster_winter",
+      "mam_fancy_rat_tikus_hias": "sp_fancy_rat",
+      "mam_tupai_mini_chipmunk": "sp_chipmunk",
+      "bir_macaw": "sp_bird_macaw",
+      "bir_african_grey": "sp_bird_africangrey",
+      "bir_gouldian_finch": "sp_bird_gouldian",
+      "bir_ayam_kapas_silkie": "sp_bird_silkie",
+      "rep_tokek_morph_tokay_gecko": "sp_tokay_gecko",
+      "rep_day_gecko_giant_gold_dust": "sp_day_gecko",
+      "rep_fire_skink": "sp_fire_skink",
+      "rep_milk_snake": "sp_milk_snake",
+      "rep_western_hognose": "sp_hognose_snake",
+      "rep_indian_star_tortoise": "sp_star_tortoise",
+      "rep_softshell_turtle_labi_labi_mini": "sp_softshell_turtle",
+      "amp_tiger_salamander": "sp_tiger_salamander",
+      "amp_amazon_milk_frog": "sp_milk_frog",
+      "bir_zebra_finch": "sp_bird_zebrafinch",
+      "bir_gelatik_jawa_java_sparrow": "sp_bird_javasparrow",
+      "bir_pleci": "sp_bird_pleci",
+      "bir_perkutut": "sp_bird_dove",
+      "rep_savannah_monitor": "sp_savannah_monitor",
+      "rep_california_mexican_black_kingsnake": "sp_black_kingsnake",
+      "amp_fire_bellied_toad": "sp_firebelly_toad",
+      "amp_vietnamese_mossy_frog": "sp_mossy_frog",
+      "inv_isopod_zebra": "sp_isopod_zebra",
+      "inv_giant_centipede": "sp_centipede",
+      "inv_indian_stick_insect": "sp_stick_insect",
+      "inv_domino_roach": "sp_domino_roach",
+      "aqu_flowerhorn_louhan": "sp_fish_flowerhorn",
+      "aqu_pleco_sapu_sapu_hias": "sp_fish_pleco",
+      "aqu_dwarf_lionfish": "sp_fish_lionfish",
+      "aqu_mystery_snail": "sp_aquatic_snail"
+    };
 
-      if (cat === "mammals") {
-        if (sub.includes("cat") || has("kucing", "cat")) {
-          if (has("siam", "himalayan", "ragdoll")) return "cat_siamese";
-          if (has("scottish fold")) return "cat_scottish";
-          if (has("persia", "anggora")) return "cat_persian";
-          if (has("bengal", "ocicat")) return "cat_bengal";
-          if (has("sphynx", "devon rex")) return "cat_sphynx";
-          if (has("russian blue", "burmese", "british longhair")) return "cat_russian";
-          if (has("maine coon", "norwegian")) return "cat_mainecoon";
-          return "cat_munchkin";
-        }
-        if (sub.includes("dog") || has("anjing", "dog")) {
-          if (has("husky", "malamute", "border collie")) return "dog_husky";
-          if (has("shiba", "kintamani", "chow")) return "dog_shiba";
-          if (has("samoyed", "pomeranian", "bichon", "maltese", "shih tzu")) return "dog_samoyed";
-          if (has("pug", "french bulldog")) return "dog_pug";
-          if (has("dachshund", "tekel")) return "dog_dachshund";
-          if (has("chihuahua", "yorkshire")) return "dog_chihuahua";
-          if (has("beagle", "jack russell", "schnauzer", "german shepherd")) return "dog_beagle";
-          return "dog_golden";
-        }
-        if (has("rabbit", "kelinci", "bunny")) return has("lop") ? "rabbit_lop" : "rabbit_upright";
-        if (has("guinea pig", "marmut")) return "guinea_pig";
-        if (has("chinchilla")) return "chinchilla";
-        if (has("hamster")) return has("winter white", "chinese") ? "hamster_winter" : "hamster_syrian";
-        if (has("landak", "hedgehog")) return "hedgehog";
-        if (has("babi", "pig")) return "minipig";
-        if (has("ferret", "musang", "opossum")) return "ferret";
-        if (has("tupai", "bajing", "chipmunk", "squirrel", "prairie")) return "chipmunk";
-        if (has("rat", "mouse", "gerbil", "degu")) return "fancy_rat";
-        return "hamster_syrian";
-      }
-
-      if (cat === "birds") {
-        if (has("duck", "bebek")) return "bird_duck";
-        if (has("ayam", "quail", "puyuh", "silkie", "serama", "polish")) return "bird_silkie";
-        if (has("cockatiel", "falk")) return "bird_cockatiel";
-        if (has("macaw")) return "bird_macaw";
-        if (has("african grey")) return "bird_africangrey";
-        if (has("kakatua", "cockatoo")) return "bird_cockatoo";
-        if (has("sun conure", "lorikeet", "nuri", "rosella", "caique")) return "bird_conure";
-        if (has("parkit", "budgerigar", "bourke")) return "bird_budgie";
-        if (has("lovebird", "conure", "quaker", "parrotlet", "ringneck", "senegal", "eclectus", "amazon")) return "bird_lovebird";
-        if (has("kenari", "canary")) return "bird_canary";
-        if (has("gouldian", "strawberry finch")) return "bird_gouldian";
-        if (has("zebra finch", "society")) return "bird_zebrafinch";
-        if (has("gelatik", "java sparrow")) return "bird_javasparrow";
-        if (has("perkutut", "tekukur", "dove", "merpati")) return "bird_dove";
-        if (has("cucak", "pleci")) return "bird_pleci";
-        if (has("murai", "kacer", "jalak", "cendet", "anis", "branjangan")) return "bird_murai";
-        return "bird_lovebird";
-      }
-
-      if (cat === "reptiles") {
-        if (sub.includes("snake") || has("snake", "python", "boa", "ular", "hognose")) {
-          if (has("green tree", "garter")) return "green_python";
-          if (has("milk snake")) return "milk_snake";
-          if (has("kingsnake")) return "black_kingsnake";
-          if (has("hognose", "sand boa")) return "hognose_snake";
-          if (has("corn snake", "rainbow", "rosy")) return "corn_snake";
-          return "ball_python";
-        }
-        if (sub.includes("tortoise") || sub.includes("turtle") || has("tortoise", "turtle", "kura")) {
-          if (has("softshell", "labi", "matamata")) return "softshell_turtle";
-          if (has("indian star")) return "star_tortoise";
-          if (has("red-footed", "cherry")) return "redfoot_tortoise";
-          return "sulcata_tortoise";
-        }
-        if (has("chameleon", "bunglon")) return "chameleon";
-        if (has("emerald tree skink", "anole")) return "emerald_skink";
-        if (has("fire skink")) return "fire_skink";
-        if (has("blue-tongue", "pink-tongue", "plated")) return "bluetongue_skink";
-        if (has("bearded dragon", "pogona", "uromastyx")) return "bearded_dragon";
-        if (has("iguana", "water dragon")) return "iguana";
-        if (has("tokay", "tokek")) return "tokay_gecko";
-        if (has("day gecko")) return "day_gecko";
-        if (has("monitor", "biawak", "tegu")) return "savannah_monitor";
-        if (has("fat-tailed", "knob-tailed", "gargoyle", "mourning")) return "savannah_monitor";
-        return "emerald_skink";
-      }
-
-      if (cat === "amphibians") {
-        if (has("fire salamander")) return "fire_salamander";
-        if (has("tiger salamander")) return "tiger_salamander";
-        if (has("newt")) return "firebelly_newt";
-        if (has("red-eyed")) return "redeye_frog";
-        if (has("milk frog")) return "milk_frog";
-        if (has("mossy", "pixie")) return "mossy_frog";
-        if (has("poison dart")) return "dart_frog";
-        if (has("tomato", "chubby")) return "tomato_frog";
-        if (has("pacman")) return "pacman_frog";
-        if (has("fire-bellied toad")) return "firebelly_toad";
-        return "mossy_frog";
-      }
-
-      if (cat === "inverts") {
-        if (has("tarantula") || sub.includes("tarantula")) {
-          if (has("greenbottle", "gbb", "cobalt", "versicolor")) return "gbb_tarantula";
-          return "redknee_tarantula";
-        }
-        if (has("jumping spider", "velvet spider")) return "jumping_spider";
-        if (has("scorpion")) return "scorpion";
-        if (has("centipede")) return "centipede";
-        if (has("millipede")) return "millipede";
-        if (has("mantis")) return "orchid_mantis";
-        if (has("leaf insect")) return "leaf_insect";
-        if (has("stick insect")) return "stick_insect";
-        if (has("blue death")) return "blue_beetle";
-        if (has("stag beetle")) return "stag_beetle";
-        if (has("beetle", "kabutomushi")) return "hercules_beetle";
-        if (has("rubber ducky")) return "isopod_ducky";
-        if (has("zebra", "panda")) return "isopod_zebra";
-        if (has("isopod", "springtail")) return "isopod_dairycow";
-        if (has("roach", "ant", "semut")) return "domino_roach";
-        if (has("snail")) return "land_snail";
-        if (has("kelomang", "hermit")) return "hermit_crab";
-        if (has("vampire crab")) return "vampire_crab";
-        if (has("crab", "kepiting", "lalandi")) return "fiddler_crab";
-        return "isopod_dairycow";
-      }
-
-      if (cat === "aquatic") {
-        if (has("jellyfish", "ubur")) return "jellyfish";
-        if (has("snail", "keong", "siput", "clam", "kerang")) return "aquatic_snail";
-        if (has("crayfish", "lobster")) return "crayfish_cpo";
-        if (has("shrimp", "udang")) return "shrimp_crystal";
-        if (has("seahorse", "kuda laut")) return "seahorse";
-        if (has("clownfish", "ocellaris", "percula", "firefish", "gramma", "dragonet", "blenny")) return "fish_clown";
-        if (has("blue tang", "yellow tang", "damselfish", "african cichlid")) return "fish_bluetang";
-        if (has("mas koki", "oranda", "ranchu", "ryukin", "teleskop", "comet")) return "fish_oranda";
-        if (has("koi")) return "fish_koi";
-        if (has("tetra")) return "fish_tetra";
-        if (has("angelfish", "manfish", "banggai")) return "fish_angel";
-        if (has("discus", "oscar")) return "fish_discus";
-        if (has("flowerhorn", "louhan")) return "fish_flowerhorn";
-        if (has("puffer")) return "fish_puffer";
-        if (has("lionfish")) return "fish_lionfish";
-        if (has("arwana", "arowana", "channa", "peacock bass", "bichir", "rope fish", "ghost knife")) return "fish_arowana";
-        if (has("pleco", "otocinclus", "watchman")) return "fish_pleco";
-        if (has("corydoras", "loach", "sae", "algae eater")) return "fish_cory";
-        if (has("guppy", "endler", "molly", "platy", "swordtail", "danio", "rasbora")) return "fish_guppy";
-        return "fish_betta";
-      }
-      return "cat_munchkin";
+    function resolveCustomSpeciesFallback(sp) {
+      const cat = String(sp?.category || "custom").toLowerCase();
+      if (cat === "birds") return "sp_bird_lovebird";
+      if (cat === "reptiles") return "sp_emerald_skink";
+      if (cat === "amphibians") return "sp_redeye_frog";
+      if (cat === "inverts") return "sp_isopod_dairycow";
+      if (cat === "aquatic") return "sp_fish_betta";
+      return "sp_cat_munchkin";
     }
 
     function renderSpecies2DSpriteDataUrl(sp, mood = "idle") {
       if (!sp) return null;
-      const key = resolveRealPixelArtKey(sp);
-      return "./sprites/pets/sp_" + key + ".png?v=2";
+      const id = String(sp.id || "");
+      if (EXACT_SP_112[id]) {
+        return "./sprites/pets/" + EXACT_SP_112[id] + ".png?v=3";
+      }
+      if (id && !id.startsWith("custom_")) {
+        return "./sprites/pets/u_" + id + ".png?v=3";
+      }
+      return "./sprites/pets/" + resolveCustomSpeciesFallback(sp) + ".png?v=3";
     }
     window.renderSpecies2DSpriteDataUrl = renderSpecies2DSpriteDataUrl;
-    window.resolveRealPixelArtKey = resolveRealPixelArtKey;
+    window.EXACT_SP_112 = EXACT_SP_112;
 
 
     // =========================================================================
