@@ -284,7 +284,7 @@
 
     /* ================= ILLUSTRATED 3D PLANNER INTRO (COVER-FRONT.PNG + MID-OPEN SWING + DIVE-ZOOM TO LIVE 3D ROOM!) ================= */
     #plannerIntroOverlay {
-      --book-w: min(84vw, 350px, 58dvh);
+      --book-w: min(94vw, calc((100dvh - 178px) * 0.75), 420px);
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -300,8 +300,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: max(62px, calc(50px + env(safe-area-inset-top)));
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      padding-top: max(46px, calc(38px + env(safe-area-inset-top)));
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
       background-color: #FFF1F5;
       background-image:
         radial-gradient(circle at 50% 45%, rgba(255, 253, 251, 0.56) 0%, transparent 64%),
@@ -313,12 +313,12 @@
     }
     @media (min-width: 640px) {
       #plannerIntroOverlay {
-        --book-w: min(70vw, 480px, 60dvh);
+        --book-w: min(90vw, calc((100dvh - 182px) * 0.75), 720px);
       }
     }
     @media (min-width: 1024px) and (orientation: landscape) {
       #plannerIntroOverlay {
-        --book-w: min(38vw, 440px, 60dvh);
+        --book-w: min(48vw, calc((100dvh - 182px) * 0.75), 560px);
       }
     }
     #plannerIntroOverlay.dissolving {
@@ -749,7 +749,7 @@
     /* ================= TACTILE SPIRAL BOOK PLANNER (MATCHING PHOTO-1.JPG!) ================= */
     .spiral-book-shell {
       position: relative;
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
     }
     .spiral-book-outer {
@@ -788,7 +788,7 @@
       background: var(--paper-cream);
       border: 1.5px solid rgba(107, 63, 82, 0.26);
       border-radius: 14px;
-      height: clamp(510px, calc(100dvh - 236px), 740px);
+      height: clamp(540px, calc(100dvh - 224px), 780px);
       perspective: 1400px;
       -webkit-perspective: 1400px;
       overflow: hidden;
@@ -801,7 +801,7 @@
     }
     @media (min-width: 640px) {
       .book-paper-stage {
-        height: clamp(670px, calc(100dvh - 240px), 900px);
+        height: clamp(720px, calc(100dvh - 218px), 980px);
       }
     }
     .book-paper-stage.paper-ruled {
@@ -881,13 +881,14 @@
     .book-side-tab:hover { background: #FCEEF2; }
     .book-side-tab:active { transform: scale(0.95); }
     @media (min-width: 720px) {
-      .spiral-book-shell { padding: 0 54px; max-width: min(96vw, 920px); }
-      .book-side-tab-prev { position: absolute; left: 2px; bottom: 54px; z-index: 15; }
-      .book-side-tab-next { position: absolute; right: 2px; bottom: 54px; z-index: 15; }
+      .spiral-book-shell { padding: 0 46px; max-width: min(98vw, 980px); }
+      #journalBookShell { padding: 0 14px; max-width: min(96vw, 940px); }
+      .book-side-tab-prev { position: absolute; left: 0px; bottom: 54px; z-index: 15; }
+      .book-side-tab-next { position: absolute; right: 0px; bottom: 54px; z-index: 15; }
     }
     /* ONLY switch to 2-page side-by-side spread on landscape tablet/desktop >= 1024px when viewing Today! */
     @media (min-width: 1024px) and (orientation: landscape) {
-      .spiral-book-shell { max-width: 1060px; }
+      .spiral-book-shell { max-width: 1080px; }
       .spiral-book-shell.plan-mode-today .spiral-book-outer { padding: 10px 12px 14px 12px; }
       .spiral-book-shell.plan-mode-today .book-left-spiral { display: none; }
       .spiral-book-shell.plan-mode-today .book-center-spiral {
@@ -2463,78 +2464,97 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 4: JOURNAL (HABITS | SAVINGS | STOCK | VISION | STATS | RECEIPT) ===================== -->
-    <section id="tabPaneJournal" class="hidden">
-      <div class="cozy-card p-3.5 sm:p-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5" style="border-bottom: 1.5px dashed var(--dashed-line);">
-          <div class="flex items-center gap-2">
-            <span data-icon-slot="journal" data-icon-size="22"></span>
-            <h2 class="font-title text-base m-0 text-[#4E2A3A]">Cozy Journal</h2>
-          </div>
-          <div class="flex items-center gap-1 bg-[#FCEEF2] p-1 rounded-full overflow-x-auto no-scrollbar max-w-full">
-            <button data-journal-sub="habits" class="journal-sub-btn soft-btn active px-2.5 py-1 text-[11px] font-extrabold shrink-0"><span data-icon-slot="sprout" data-icon-size="14"></span><span data-i18n="dockHabits">Habits</span></button>
-            <button data-journal-sub="savings" class="journal-sub-btn soft-btn bg-transparent px-2.5 py-1 text-[11px] font-extrabold shrink-0"><span data-icon-slot="coin" data-icon-size="14"></span><span data-i18n="dockSavings">Savings</span></button>
-            <button data-journal-sub="stock" class="journal-sub-btn soft-btn bg-transparent px-2.5 py-1 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 4-8-4Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-i18n="dockStock">Stock</span></button>
-            <button data-journal-sub="vision" class="journal-sub-btn soft-btn bg-transparent px-2.5 py-1 text-[11px] font-extrabold shrink-0"><span data-icon-slot="star" data-icon-size="14"></span><span data-i18n="dockVision">Vision</span></button>
-            <button data-journal-sub="stats" class="journal-sub-btn soft-btn bg-transparent px-2.5 py-1 text-[11px] font-extrabold shrink-0"><span data-icon-slot="hourglass" data-icon-size="14"></span><span data-i18n="dockStats">Stats</span></button>
-            <button data-journal-sub="receipt" class="journal-sub-btn soft-btn bg-transparent px-2.5 py-1 text-[11px] font-extrabold shrink-0"><span data-icon-slot="receipt" data-icon-size="14"></span><span data-i18n="dockReceipt">Receipt</span></button>
-          </div>
+    <!-- ===================== TAB 4: JOURNAL (SPIRAL BOOK JOURNAL: HABITS | SAVINGS | STOCK | VISION | STATS | RECEIPT) ===================== -->
+    <section id="tabPaneJournal" class="hidden space-y-3">
+      <!-- Centered Pill Sub-Tabs (Matching Plan Spiral Book!) -->
+      <div class="flex items-center justify-center">
+        <div class="flex items-center gap-1 bg-[#FFFDFB] border-2 border-[#6B3F52] p-1 rounded-full shadow-sm overflow-x-auto no-scrollbar max-w-full">
+          <button data-journal-sub="habits" class="journal-sub-btn soft-btn active px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="sprout" data-icon-size="14"></span><span data-i18n="dockHabits">Habits</span></button>
+          <button data-journal-sub="savings" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="coin" data-icon-size="14"></span><span data-i18n="dockSavings">Savings</span></button>
+          <button data-journal-sub="stock" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 4-8-4Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-i18n="dockStock">Stock</span></button>
+          <button data-journal-sub="vision" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="star" data-icon-size="14"></span><span data-i18n="dockVision">Vision</span></button>
+          <button data-journal-sub="stats" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="hourglass" data-icon-size="14"></span><span data-i18n="dockStats">Stats</span></button>
+          <button data-journal-sub="receipt" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="receipt" data-icon-size="14"></span><span data-i18n="dockReceipt">Receipt</span></button>
         </div>
+      </div>
 
-        <div id="journalSubHabits" class="space-y-3">
-          <div class="flex items-center justify-between bg-[#FFF6DC] rounded-2xl p-3">
-            <span class="text-xs font-extrabold text-[#4E2A3A] flex items-center gap-2"><span data-icon-slot="fortune" data-icon-size="22"></span> Need a cozy boost today?</span>
-            <button id="btnHabitFortune" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[11px] font-extrabold">Fortune Cookie</button>
-          </div>
-          <form id="habitAddForm" class="flex flex-wrap items-center gap-1.5">
-            <input id="habitInput" type="text" required placeholder="Add new daily habit..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/70 rounded-full border-0 outline-none" />
-            <select id="habitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
-              <option value="0" selected>No timer</option>
-              <option value="5">5 min</option>
-              <option value="10">10 min</option>
-              <option value="15">15 min</option>
-              <option value="20">20 min</option>
-              <option value="25">25 min</option>
-              <option value="30">30 min</option>
-              <option value="45">45 min</option>
-              <option value="60">60 min</option>
-              <option value="custom">Custom...</option>
-            </select>
-            <input id="habitCustomMin" type="number" min="1" max="360" placeholder="min" class="hidden w-16 text-center text-xs font-extrabold px-2 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#4E2A3A] shrink-0" />
-            <button type="submit" class="soft-btn butter px-4 py-1.5 text-xs font-extrabold">+ Add</button>
-          </form>
-          <div id="habitList"></div>
-        </div>
+      <!-- UNIFIED TACTILE SPIRAL BOOK JOURNAL SHELL! -->
+      <div id="journalBookShell" class="spiral-book-shell">
+        <div class="spiral-book-outer">
+          <div class="book-ribbon"></div>
+          <div id="journalPaperStage" class="book-paper-stage paper-dot">
+            <div class="book-left-spiral" id="journalLeftSpiral"></div>
+            <div id="journalFlipLeaf" class="book-flip-leaf"></div>
 
-        <!-- JOURNAL SUB-TAB 2: SAVINGS & WISHLIST JARS -->
-        <div id="journalSubSavings" class="hidden space-y-3.5">
-          <!-- Summary Strip + Currency Selector -->
-          <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="grid grid-cols-3 gap-2 flex-1 min-w-[210px]">
-              <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
-                <div class="text-[9px] font-extrabold text-[#946A7D]">Total Saved</div>
-                <div id="savSumTotal" class="pixel-font text-[10px] font-bold text-[#2D5A3E] mt-0.5 truncate">Rp 0</div>
+            <!-- JOURNAL SUB-TAB 1: HABITS -->
+            <div id="journalSubHabits" class="book-single-pane space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2">
+                  <span data-icon-slot="sprout" data-icon-size="22"></span>
+                  <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockHabits">Habits</span>
+                </div>
+                <span class="font-hand text-base text-[#946A7D]">cozy journal ♡</span>
               </div>
-              <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
-                <div class="text-[9px] font-extrabold text-[#946A7D]">Active Goals</div>
-                <div id="savSumActive" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">0</div>
+              <div class="flex items-center justify-between bg-[#FFF6DC] rounded-2xl p-3">
+                <span class="text-xs font-extrabold text-[#4E2A3A] flex items-center gap-2"><span data-icon-slot="fortune" data-icon-size="22"></span> Need a cozy boost today?</span>
+                <button id="btnHabitFortune" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[11px] font-extrabold">Fortune Cookie</button>
               </div>
-              <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
-                <div class="text-[9px] font-extrabold text-[#946A7D]">Reached ♡</div>
-                <div id="savSumDone" class="pixel-font text-[11px] font-bold text-[#D95B86] mt-0.5">0</div>
-              </div>
+              <form id="habitAddForm" class="flex flex-wrap items-center gap-1.5">
+                <input id="habitInput" type="text" required placeholder="Add new daily habit..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/70 rounded-full border-0 outline-none" />
+                <select id="habitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
+                  <option value="0" selected>No timer</option>
+                  <option value="5">5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15">15 min</option>
+                  <option value="20">20 min</option>
+                  <option value="25">25 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                  <option value="custom">Custom...</option>
+                </select>
+                <input id="habitCustomMin" type="number" min="1" max="360" placeholder="min" class="hidden w-16 text-center text-xs font-extrabold px-2 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#4E2A3A] shrink-0" />
+                <button type="submit" class="soft-btn butter px-4 py-1.5 text-xs font-extrabold">+ Add</button>
+              </form>
+              <div id="habitList"></div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <select id="savCurrencySelect" class="text-xs font-extrabold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
-                <option value="IDR">IDR (Rp)</option>
-                <option value="USD">USD ($)</option>
-                <option value="JPY">JPY (¥)</option>
-                <option value="KRW">KRW (₩)</option>
-                <option value="EUR">EUR (€)</option>
-              </select>
-              <button type="button" id="btnToggleSavForm" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="addGoal">+ New Jar</button>
-            </div>
-          </div>
+
+            <!-- JOURNAL SUB-TAB 2: SAVINGS & WISHLIST JARS -->
+            <div id="journalSubSavings" class="hidden book-single-pane space-y-3.5">
+              <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2">
+                  <span data-icon-slot="coin" data-icon-size="22"></span>
+                  <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockSavings">Savings</span>
+                </div>
+                <span class="font-hand text-base text-[#946A7D]">wishlist jars ♡</span>
+              </div>
+              <!-- Summary Strip + Currency Selector -->
+              <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="grid grid-cols-3 gap-2 flex-1 min-w-[210px]">
+                  <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
+                    <div class="text-[9px] font-extrabold text-[#946A7D]">Total Saved</div>
+                    <div id="savSumTotal" class="pixel-font text-[10px] font-bold text-[#2D5A3E] mt-0.5 truncate">Rp 0</div>
+                  </div>
+                  <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
+                    <div class="text-[9px] font-extrabold text-[#946A7D]">Active Goals</div>
+                    <div id="savSumActive" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">0</div>
+                  </div>
+                  <div class="bg-[#FFFDFB] rounded-xl p-2 text-center">
+                    <div class="text-[9px] font-extrabold text-[#946A7D]">Reached ♡</div>
+                    <div id="savSumDone" class="pixel-font text-[11px] font-bold text-[#D95B86] mt-0.5">0</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <select id="savCurrencySelect" class="text-xs font-extrabold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
+                    <option value="IDR">IDR (Rp)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="KRW">KRW (₩)</option>
+                    <option value="EUR">EUR (€)</option>
+                  </select>
+                  <button type="button" id="btnToggleSavForm" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="addGoal">+ New Jar</button>
+                </div>
+              </div>
 
           <!-- New / Edit Savings Goal Form -->
           <form id="savGoalForm" class="hidden bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5">
@@ -2604,7 +2624,14 @@
         </div>
 
         <!-- JOURNAL SUB-TAB 3: HOME STOCK & REORDER ALERTS -->
-        <div id="journalSubStock" class="hidden space-y-3.5">
+        <div id="journalSubStock" class="hidden book-single-pane space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+            <div class="flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 4-8-4Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockStock">Stock</span>
+            </div>
+            <span class="font-hand text-base text-[#946A7D]">home inventory ♡</span>
+          </div>
           <!-- Summary Header Pills -->
           <div class="grid grid-cols-4 gap-1.5 text-center">
             <div class="bg-[#FCEEF2]/70 rounded-2xl p-2">
@@ -2706,7 +2733,15 @@
           <div id="stockItemsList" class="space-y-2"></div>
         </div>
 
-        <div id="journalSubVision" class="hidden space-y-3">
+        <!-- JOURNAL SUB-TAB 4: VISION BOARD -->
+        <div id="journalSubVision" class="hidden book-single-pane space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+            <div class="flex items-center gap-2">
+              <span data-icon-slot="star" data-icon-size="22"></span>
+              <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockVision">Vision</span>
+            </div>
+            <span class="font-hand text-base text-[#946A7D]">dream board ♡</span>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="soft-btn pink px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
               + Add Photo
@@ -2718,7 +2753,15 @@
           <div id="visionGrid" class="columns-2 sm:columns-3 gap-3 space-y-3 pt-1"></div>
         </div>
 
-        <div id="journalSubStats" class="hidden space-y-3">
+        <!-- JOURNAL SUB-TAB 5: STATS -->
+        <div id="journalSubStats" class="hidden book-single-pane space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+            <div class="flex items-center gap-2">
+              <span data-icon-slot="hourglass" data-icon-size="22"></span>
+              <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockStats">Stats</span>
+            </div>
+            <span class="font-hand text-base text-[#946A7D]">cozy progress ♡</span>
+          </div>
           <div id="statsSummaryCards" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5">
@@ -2732,19 +2775,33 @@
           </div>
         </div>
 
-        <div id="journalSubReceipt" class="hidden space-y-4 max-w-md mx-auto">
-          <div class="bg-[#FCEEF2]/65 rounded-2xl p-3 grid grid-cols-2 gap-2 text-[11px]">
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Wake up</label><input id="recWake" type="time" value="07:30" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Sleep duration</label><input id="recSleep" type="text" value="8h 15m" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Today's mood</label><div id="moodPicker" class="flex flex-wrap gap-1.5"></div></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Today's notes</label><textarea id="recNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea></div>
+        <!-- JOURNAL SUB-TAB 6: DAILY RECEIPT -->
+        <div id="journalSubReceipt" class="hidden book-single-pane space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+            <div class="flex items-center gap-2">
+              <span data-icon-slot="receipt" data-icon-size="22"></span>
+              <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockReceipt">Receipt</span>
+            </div>
+            <span class="font-hand text-base text-[#946A7D]">daily keepsake ♡</span>
           </div>
-          <div class="py-2">
-            <div id="receiptPreview" class="receipt-thermal text-[11px] space-y-2"></div>
+          <div class="max-w-md mx-auto space-y-4">
+            <div class="bg-[#FCEEF2]/65 rounded-2xl p-3 grid grid-cols-2 gap-2 text-[11px]">
+              <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Wake up</label><input id="recWake" type="time" value="07:30" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
+              <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Sleep duration</label><input id="recSleep" type="text" value="8h 15m" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
+              <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Today's mood</label><div id="moodPicker" class="flex flex-wrap gap-1.5"></div></div>
+              <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Today's notes</label><textarea id="recNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea></div>
+            </div>
+            <div class="py-2">
+              <div id="receiptPreview" class="receipt-thermal text-[11px] space-y-2"></div>
+            </div>
+            <button id="btnSaveReceiptImg" class="w-full soft-btn butter py-2.5 text-xs font-extrabold">
+              <span data-icon-slot="receipt" data-icon-size="16"></span> Save Receipt as PNG
+            </button>
           </div>
-          <button id="btnSaveReceiptImg" class="w-full soft-btn butter py-2.5 text-xs font-extrabold">
-            <span data-icon-slot="receipt" data-icon-size="16"></span> Save Receipt as PNG
-          </button>
+        </div>
+
+            <button id="btnJournalDogEarNext" type="button" class="book-dog-ear border-0 p-0" title="Flip to next journal page"></button>
+          </div>
         </div>
       </div>
     </section>
@@ -6927,14 +6984,23 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (sub === "meds" && typeof renderMedsPage === "function") renderMedsPage();
       if (sub === "events" && typeof renderEventsPage === "function") renderEventsPage();
     }
-    function switchJournalSub(sub) {
+    const JOURNAL_SUB_ORDER = ["habits", "savings", "stock", "vision", "stats", "receipt"];
+    function switchJournalSub(sub, animateFlip = true) {
+      const prevSub = activeJournalSub;
       activeJournalSub = sub;
-      document.getElementById("journalSubHabits")?.classList.toggle("hidden", sub !== "habits");
-      document.getElementById("journalSubSavings")?.classList.toggle("hidden", sub !== "savings");
-      document.getElementById("journalSubStock")?.classList.toggle("hidden", sub !== "stock");
-      document.getElementById("journalSubVision")?.classList.toggle("hidden", sub !== "vision");
-      document.getElementById("journalSubStats")?.classList.toggle("hidden", sub !== "stats");
-      document.getElementById("journalSubReceipt")?.classList.toggle("hidden", sub !== "receipt");
+      const paneMap = {
+        habits: document.getElementById("journalSubHabits"),
+        savings: document.getElementById("journalSubSavings"),
+        stock: document.getElementById("journalSubStock"),
+        vision: document.getElementById("journalSubVision"),
+        stats: document.getElementById("journalSubStats"),
+        receipt: document.getElementById("journalSubReceipt")
+      };
+      Object.entries(paneMap).forEach(([k, el]) => { if (el) el.classList.toggle("hidden", k !== sub); });
+      if (animateFlip && prevSub && prevSub !== sub && typeof triggerBookFlipAnim === "function") {
+        const dir = JOURNAL_SUB_ORDER.indexOf(sub) >= JOURNAL_SUB_ORDER.indexOf(prevSub) ? "next" : "prev";
+        triggerBookFlipAnim(dir, paneMap[sub], "journalFlipLeaf");
+      }
       document.querySelectorAll("[data-journal-sub]").forEach(b => {
         const on = b.dataset.journalSub === sub;
         b.classList.toggle("active", on); b.classList.toggle("bg-transparent", !on);
@@ -6949,7 +7015,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     document.querySelectorAll("[data-main-tab]").forEach(b => b.addEventListener("click", () => { sfx.click(); closeAllWins(); switchMainTab(b.dataset.mainTab); }));
     document.querySelectorAll("[data-plan-sub]").forEach(b => b.addEventListener("click", () => { switchPlanSub(b.dataset.planSub, true); }));
-    document.querySelectorAll("[data-journal-sub]").forEach(b => b.addEventListener("click", () => { sfx.click(); switchJournalSub(b.dataset.journalSub); }));
+    document.querySelectorAll("[data-journal-sub]").forEach(b => b.addEventListener("click", () => { switchJournalSub(b.dataset.journalSub, true); }));
+    document.getElementById("btnJournalDogEarNext")?.addEventListener("click", () => {
+      const idx = JOURNAL_SUB_ORDER.indexOf(activeJournalSub);
+      const nextSub = JOURNAL_SUB_ORDER[(idx + 1) % JOURNAL_SUB_ORDER.length];
+      switchJournalSub(nextSub, true);
+    });
 
     function syncSettingsUI() {
       document.getElementById("setUserName").value = state.userName || "Liliebe";
@@ -7429,6 +7500,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     buildSpiralRings("bookLeftSpiral", 12);
     buildSpiralRings("bookCenterSpiral", 12);
+    buildSpiralRings("journalLeftSpiral", 12);
 
     // Real Illustrated Cover PNG loader + IndexedDB Custom Cover Uploader + Graceful CSS Fallback
     const introCoverImg = document.getElementById("introCoverImg");
@@ -8971,8 +9043,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       showToast("Saved ♡");
     });
 
-    function triggerBookFlipAnim(flipDir = "next", targetPaneEl = null) {
-      const leaf = document.getElementById("bookFlipLeaf");
+    function triggerBookFlipAnim(flipDir = "next", targetPaneEl = null, leafId = "bookFlipLeaf") {
+      const leaf = document.getElementById(leafId || "bookFlipLeaf");
       if (leaf) {
         leaf.classList.remove("anim-next", "anim-prev", "anim-fade");
         void leaf.offsetWidth;
