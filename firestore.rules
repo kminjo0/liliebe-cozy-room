@@ -1,0 +1,129 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection /users/{userId} (ID: Firebase Auth UID):
+//   fields: uid: string (required, immutable, == userId, size <= 128),
+//           displayName: string (required, size 1..100),
+//           email: string (optional, valid email, size <= 320),
+//           photoURL: string (optional, empty or http(s) URL, size <= 2048),
+//           lastDevice: string (optional, size <= 80),
+//           lastSyncAt: timestamp (required),
+//           createdAt: timestamp (required, immutable),
+//           updatedAt: timestamp (required)
+// - Subcollection /users/{userId}/sync_buckets/{bucketId} (ID in ['core', 'wellness', 'lifestyle', 'adhd_spotify', 'creator_studio']):
+//   fields: ownerId: string (required, immutable, == userId, size <= 128),
+//           bucketId: string (required, immutable, == bucketId path param),
+//           payloadJson: string (required, size <= 700000),
+//           version: number (required, >= 1 && <= 1000000),
+//           clientUpdatedAt: number (required, >= 0),
+//           deviceLabel: string (optional, size <= 80),
+//           updatedAt: timestamp (required)
+//
+// Access Matrix:
+// - /users/{userId}:
+//   get: owner only (request.auth.uid == userId);
+//   list: denied (prevents user enumeration);
+//   create: owner only (uid == userId, schema validated);
+//   update: owner only (schema validated, uid & createdAt immutable);
+//   delete: owner only.
+// - /users/{userId}/sync_buckets/{bucketId}:
+//   get, list: owner only (request.auth.uid == userId);
+//   create: owner only (valid bucketId, ownerId == userId, bucketId == path, schema validated);
+//   update: owner only (valid bucketId, schema validated, ownerId & bucketId immutable);
+//   delete: owner only.
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string
+        && url.size() <= 2048
+        && (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidBucketId(bucketId) {
+      return bucketId in ['core', 'wellness', 'lifestyle', 'adhd_spotify', 'creator_studio'];
+    }
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'lastSyncAt', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'lastDevice', 'lastSyncAt', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid.size() > 0
+        && data.uid.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 100
+        && (!('email' in data) || data.email == '' || isValidEmail(data.email))
+        && (!('photoURL' in data) || data.photoURL == '' || isValidUrl(data.photoURL))
+        && (!('lastDevice' in data) || (data.lastDevice is string && data.lastDevice.size() <= 80))
+        && data.lastSyncAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSyncBucket(data, userId, bucketId) {
+      return data.keys().hasAll(['ownerId', 'bucketId', 'payloadJson', 'version', 'clientUpdatedAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'bucketId', 'payloadJson', 'version', 'clientUpdatedAt', 'deviceLabel', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && data.bucketId is string
+        && data.bucketId == bucketId
+        && isValidBucketId(data.bucketId)
+        && data.payloadJson is string
+        && data.payloadJson.size() <= 700000
+        && data.version is number
+        && data.version >= 1
+        && data.version <= 1000000
+        && data.clientUpdatedAt is number
+        && data.clientUpdatedAt >= 0
+        && (!('deviceLabel' in data) || (data.deviceLabel is string && data.deviceLabel.size() <= 80))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUser(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt']);
+
+      match /sync_buckets/{bucketId} {
+        allow get, list, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidBucketId(bucketId)
+          && isValidSyncBucket(request.resource.data, userId, bucketId);
+        allow update: if isOwner(userId)
+          && isValidBucketId(bucketId)
+          && isValidSyncBucket(request.resource.data, userId, bucketId)
+          && areImmutableFieldsUnchanged(['ownerId', 'bucketId']);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

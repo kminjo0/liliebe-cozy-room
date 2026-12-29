@@ -4943,24 +4943,104 @@
     </div>
   </div>
 
-  <!-- ================= COZY ACCOUNT MODAL (NAME + PIN — LILIEBE HANGOUT STYLE!) ================= -->
+  <!-- ================= COZY ACCOUNT & CLOUD SYNC MODAL ================= -->
   <div id="winAccount" class="cozy-modal" style="z-index: 10020;">
-    <div class="cozy-window" style="max-width: 440px;">
+    <div class="cozy-window" style="max-width: 460px;">
       <div class="cozy-win-head">
-        <span class="flex items-center gap-1.5">
+        <span class="flex items-center gap-1.5 min-w-0">
           <span data-icon-slot="heart" data-icon-size="18"></span>
-          <span data-i18n="accountTitle">Cozy Account (Name + PIN)</span>
+          <span class="truncate" data-i18n="accountTitle">Cozy Account &amp; Cloud Sync</span>
         </span>
-        <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
+        <button class="close-win soft-btn w-7 h-7 text-xs font-black shrink-0">✕</button>
       </div>
       <div class="cozy-win-body space-y-3">
-        <!-- Current Signed-In Account Card -->
+        <!-- CLOUD SYNC HERO CARD (GOOGLE SIGN-IN + FIRESTORE REALTIME SYNC) -->
+        <div id="cloudSyncCard" class="bg-gradient-to-br from-[#F4FBF6] via-[#FFFDFB] to-[#FFF4F8] rounded-2xl p-3.5 space-y-2.5" style="box-shadow: 0 3px 12px rgba(107, 63, 82, 0.08); border: 1.5px solid rgba(107, 63, 82, 0.14);">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-[#E6F8EE] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 3.8 3.8 0 0 0 7 18Z" fill="#B9E8CE" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M12 15.2s-2.4-1.4-2.4-2.9a1.4 1.4 0 0 1 2.4-.9 1.4 1.4 0 0 1 2.4.9c0 1.5-2.4 2.9-2.4 2.9Z" fill="#F48DA9"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-title text-[13px] text-[#4E2A3A] leading-tight truncate" data-i18n="cloudSyncTitle">Cloud Sync (iPad · Phone)</div>
+                <div id="cloudSyncSubtitle" class="text-[10px] font-bold text-[#946A7D] truncate" data-i18n="cloudSyncSub">Auto-sync rooms, routines, pets &amp; studio ♡</div>
+              </div>
+            </div>
+            <span id="cloudSyncBadge" class="px-2 py-0.5 rounded-full bg-[#FFF6F9] text-[#946A7D] text-[8.5px] font-extrabold tracking-wide shrink-0">OFFLINE</span>
+          </div>
+
+          <!-- Signed-Out State -->
+          <div id="cloudSignedOutBox" class="space-y-2">
+            <div class="text-[10.5px] font-semibold text-[#6B3F52] leading-snug" data-i18n="cloudSyncDesc">
+              Sign in with the same Google account on your iPad &amp; phone so all your RoseLock data stays synced automatically (free &amp; private).
+            </div>
+            <button type="button" id="btnCloudGoogleSignIn" class="w-full py-2.5 px-3 rounded-full bg-[#FFFDFB] hover:bg-[#FFF6F9] text-[#4E2A3A] text-xs font-extrabold cursor-pointer flex items-center justify-center gap-2 transition-colors" style="border: 1.5px solid rgba(107, 63, 82, 0.25); box-shadow: 0 2px 0 rgba(107, 63, 82, 0.14);">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.5Z"/>
+                <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.9v2.7A10 10 0 0 0 12 22Z"/>
+                <path fill="#FBBC05" d="M6.3 13.8a6 6 0 0 1 0-3.6V7.5H2.9a10 10 0 0 0 0 9l3.4-2.7Z"/>
+                <path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 2.9 7.5l3.4 2.7C7.1 7.8 9.4 6 12 6Z"/>
+              </svg>
+              <span data-i18n="cloudGoogleBtn">Sign in with Google</span>
+            </button>
+          </div>
+
+          <!-- Embedded Browser / Popup-Blocked Fallback -->
+          <div id="cloudFallbackBox" class="hidden bg-[#FFF9E8] rounded-xl p-2.5 space-y-1.5">
+            <div id="cloudFallbackMsg" class="text-[10px] font-bold text-[#7A5724] leading-snug">Pop-up blocked or embedded preview detected — open in Safari/Chrome to sign in cleanly ♡</div>
+            <a id="cloudOpenBrowserLink" href="https://roselock.liliebeworld.my.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFE69B] text-[#4E2A3A] text-[10px] font-extrabold no-underline">Open in Browser to Sign In ↗</a>
+          </div>
+
+          <!-- Signed-In State -->
+          <div id="cloudSignedInBox" class="hidden space-y-2">
+            <div class="bg-[#FFFDFB]/95 rounded-2xl p-2.5 flex items-center justify-between gap-2" style="box-shadow: 0 1px 4px rgba(107,63,82,0.07);">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="cloudAvatarWrap" class="w-9 h-9 rounded-full bg-[#FADCE6] text-[#4E2A3A] font-title text-sm flex items-center justify-center overflow-hidden shrink-0">V</div>
+                <div class="min-w-0">
+                  <div id="cloudUserName" class="text-xs font-extrabold text-[#4E2A3A] truncate">Google Account</div>
+                  <div id="cloudUserEmail" class="text-[9.5px] font-bold text-[#946A7D] truncate"></div>
+                  <div id="cloudLastSyncText" class="text-[9.5px] font-extrabold text-[#2A6848] truncate">Synced ♡</div>
+                </div>
+              </div>
+              <button type="button" id="btnCloudSignOut" class="border-0 bg-transparent text-[10px] font-bold text-[#946A7D] hover:text-[#C63869] px-1.5 py-1 cursor-pointer shrink-0" data-i18n="spDisconnectBtn">Sign Out</button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btnCloudSyncNow" class="flex-1 py-2 px-3 rounded-full border-0 bg-[#E6F8EE] hover:bg-[#D5F2E2] text-[#1F6644] text-[11px] font-extrabold cursor-pointer flex items-center justify-center gap-1.5 transition-colors">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="cloudSyncNowBtn">Sync Now</span>
+              </button>
+            </div>
+
+            <details class="bg-[#FFF9E8]/75 rounded-xl px-2.5 py-1.5">
+              <summary class="cursor-pointer text-[10px] font-extrabold text-[#7A5724] list-none flex items-center justify-between">
+                <span data-i18n="cloudAdvTitle">Manual Sync Override (iPad ↔ Phone)</span><span>▾</span>
+              </summary>
+              <div class="grid grid-cols-2 gap-1.5 pt-2 pb-0.5">
+                <button type="button" id="btnCloudForcePush" class="py-1.5 px-2 rounded-xl border-0 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#4E2A3A] text-[9.5px] font-extrabold cursor-pointer" data-i18n="cloudPushBtn">Push Device → Cloud ↑</button>
+                <button type="button" id="btnCloudForcePull" class="py-1.5 px-2 rounded-xl border-0 bg-[#FFFDFB] hover:bg-[#E6F8EE] text-[#2A6848] text-[9.5px] font-extrabold cursor-pointer" data-i18n="cloudPullBtn">Pull Cloud → Device ↓</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Subtle Divider to Local Offline Profiles -->
+        <div class="flex items-center gap-2 pt-0.5">
+          <div class="flex-1 h-px" style="border-top: 1.5px dashed #E5C6D2;"></div>
+          <span class="text-[9.5px] font-extrabold text-[#946A7D] uppercase tracking-wider" data-i18n="localProfileDivider">Local Device PIN Profile</span>
+          <div class="flex-1 h-px" style="border-top: 1.5px dashed #E5C6D2;"></div>
+        </div>
+
+        <!-- Current Local Signed-In Profile Card -->
         <div class="bg-gradient-to-r from-[#FCEEF2] to-[#FFF6DC] rounded-2xl p-3 flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="accAvatarBadge" class="w-10 h-10 rounded-full bg-[#F48DA9] text-white font-title text-base flex items-center justify-center shrink-0 shadow-sm">L</div>
             <div class="min-w-0">
               <div id="accStatusName" class="font-title text-sm text-[#4E2A3A] truncate">Guest Profile</div>
-              <div id="accStatusSub" class="text-[10px] font-bold text-[#946A7D] truncate">Create a Name + PIN to save & switch profiles ♡</div>
+              <div id="accStatusSub" class="text-[10px] font-bold text-[#946A7D] truncate">Create a Name + PIN to save &amp; switch profiles ♡</div>
             </div>
           </div>
           <button type="button" id="btnAccSignOut" class="hidden soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Sign Out</button>
@@ -5003,13 +5083,13 @@
           </div>
           <label class="flex items-center gap-2 text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
             <input id="accKeepCurrentData" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
-            <span>Keep my current room, pets & planner data</span>
+            <span>Keep my current room, pets &amp; planner data</span>
           </label>
           <label class="flex items-center gap-2 text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
             <input id="accSyncIntroPin" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
             <span>Also use this PIN for Planner Intro lock</span>
           </label>
-          <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Create & Sign In ♡</button>
+          <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Create &amp; Sign In ♡</button>
         </form>
 
         <!-- Change PIN (only when signed in) -->
@@ -5040,22 +5120,22 @@
         <div class="flex items-center gap-1 bg-[#FCEEF2] p-1 rounded-full overflow-x-auto no-scrollbar">
           <button data-set-tab="general" class="set-tab soft-btn active flex-1 py-1.5 px-2 text-[10.5px] font-extrabold shrink-0" data-i18n="setGeneral">General</button>
           <button data-set-tab="intro" class="set-tab soft-btn bg-transparent flex-1 py-1.5 px-2 text-[10.5px] font-extrabold shrink-0" data-i18n="setIntro">Planner Intro</button>
-          <button data-set-tab="book" class="set-tab soft-btn bg-transparent flex-1 py-1.5 px-2 text-[10.5px] font-extrabold shrink-0" data-i18n="setBook">Book & Writing</button>
+          <button data-set-tab="book" class="set-tab soft-btn bg-transparent flex-1 py-1.5 px-2 text-[10.5px] font-extrabold shrink-0" data-i18n="setBook">Book &amp; Writing</button>
           <button data-set-tab="assets" class="set-tab soft-btn bg-transparent flex-1 py-1.5 px-2 text-[10.5px] font-extrabold shrink-0" data-i18n="setAssets">Upload Assets</button>
         </div>
 
         <!-- Settings Tab 1: Account, General, 8 Languages, 3D, Reminders, Backup & Reset -->
         <div id="setPaneGeneral" class="space-y-3">
-          <!-- Cozy Name + PIN Account Card -->
-          <div class="bg-gradient-to-r from-[#FCEEF2] to-[#FFF6DC] rounded-2xl p-3 flex items-center justify-between gap-2">
+          <!-- Cozy Account & Cloud Sync Card -->
+          <div class="bg-gradient-to-r from-[#FCEEF2] to-[#F4FBF6] rounded-2xl p-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div id="setAccDot" class="w-8 h-8 rounded-full bg-[#F48DA9] text-white font-title text-xs flex items-center justify-center shrink-0">L</div>
+              <div id="setAccDot" class="w-8 h-8 rounded-full bg-[#F48DA9] text-white font-title text-xs flex items-center justify-center shrink-0 overflow-hidden">L</div>
               <div class="min-w-0">
                 <div id="setAccName" class="font-title text-xs text-[#4E2A3A] truncate">Guest Profile</div>
-                <div class="text-[10px] font-bold text-[#946A7D] truncate">Name + PIN Account (Liliebe Hangout style)</div>
+                <div id="setAccCloudSub" class="text-[10px] font-bold text-[#946A7D] truncate">Cloud Sync (iPad · Phone) &amp; Name + PIN</div>
               </div>
             </div>
-            <button type="button" id="btnOpenAccountFromSet" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Account</button>
+            <button type="button" id="btnOpenAccountFromSet" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Cloud Sync</button>
           </div>
 
           <div class="bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5">
@@ -13950,8 +14030,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         [LS_KEYS.mealPlans]: JSON.parse(JSON.stringify(mealPlans)),
         [LS_KEYS.grocery]: JSON.parse(JSON.stringify(groceryList))
       };
+      Object.values(LS_KEYS).forEach(k => {
+        if (snap[k] !== undefined) return;
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw !== null) { try { snap[k] = JSON.parse(raw); } catch { snap[k] = raw; } }
+        } catch {}
+      });
       if (typeof LS_KEYS_LIFE !== "undefined") {
         Object.values(LS_KEYS_LIFE).forEach(k => {
+          if (snap[k] !== undefined) return;
           try {
             const raw = localStorage.getItem(k);
             if (raw !== null) { try { snap[k] = JSON.parse(raw); } catch { snap[k] = raw; } }
@@ -13989,6 +14077,29 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     window.getActiveDisplayName = getActiveDisplayName;
 
+    function reloadAllRoselockFromStorage() {
+      state = loadState();
+      waterData = lsRead(LS_KEYS.water, { goalMl: 2000, garnish: "lemon", rewardedDates: {}, days: {} });
+      foodLogs = lsRead(LS_KEYS.foods, {});
+      customFoods = lsRead(LS_KEYS.customFoods, []);
+      ytWorkouts = lsRead(LS_KEYS.yt, []);
+      workoutLogs = lsRead(LS_KEYS.workouts, []);
+      dietProfile = lsRead(LS_KEYS.dietProfile, { currentWeight: 54.5, startWeight: 56.0, targetWeight: 50.0, heightCm: 160, age: 24, sex: "f", activity: 1.375, customKcal: 1550 });
+      weightLogs = lsRead(LS_KEYS.weights, [{ date: todayIso(), kg: 54.5 }]);
+      measurements = lsRead(LS_KEYS.measurements, []);
+      mealPlans = lsRead(LS_KEYS.mealPlans, {});
+      groceryList = lsRead(LS_KEYS.grocery, []);
+      if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
+      if (typeof window.reloadAdhdFromStorage === "function") window.reloadAdhdFromStorage();
+      if (typeof window.reloadChibi2dFromStorage === "function") window.reloadChibi2dFromStorage();
+      apply3DRoomTheme(state.roomTheme, true); sync3DDecorProps(); sync3DTerrariumPets(); apply3DPose(state.activePose || "idle", false);
+      applyTranslations(); renderHeaderStats(); renderDockStreak(); renderPets(); renderHabits(); renderQuestPill();
+      renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
+      if (typeof renderReceipt === "function") renderReceipt();
+      if (typeof renderCalendar === "function") renderCalendar();
+    }
+    window.reloadAllRoselockFromStorage = reloadAllRoselockFromStorage;
+
     function applyWorkspaceSnapshot(snap, fallbackName) {
       if (snap && snap[STORAGE_KEY]) localStorage.setItem(STORAGE_KEY, JSON.stringify(snap[STORAGE_KEY]));
       else {
@@ -14005,22 +14116,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         state.userName = fallbackName;
         saveState();
       }
-      waterData = lsRead(LS_KEYS.water, { goalMl: 2000, garnish: "lemon", rewardedDates: {}, days: {} });
-      foodLogs = lsRead(LS_KEYS.foods, {});
-      customFoods = lsRead(LS_KEYS.customFoods, []);
-      ytWorkouts = lsRead(LS_KEYS.yt, []);
-      workoutLogs = lsRead(LS_KEYS.workouts, []);
-      dietProfile = lsRead(LS_KEYS.dietProfile, { currentWeight: 54.5, startWeight: 56.0, targetWeight: 50.0, heightCm: 160, age: 24, sex: "f", activity: 1.375, customKcal: 1550 });
-      weightLogs = lsRead(LS_KEYS.weights, [{ date: todayIso(), kg: 54.5 }]);
-      measurements = lsRead(LS_KEYS.measurements, []);
-      mealPlans = lsRead(LS_KEYS.mealPlans, {});
-      groceryList = lsRead(LS_KEYS.grocery, []);
-      if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
-      if (typeof window.reloadAdhdFromStorage === "function") window.reloadAdhdFromStorage();
-      apply3DRoomTheme(state.roomTheme, true); sync3DDecorProps(); sync3DTerrariumPets(); apply3DPose(state.activePose || "idle", false);
-      applyTranslations(); renderHeaderStats(); renderDockStreak(); renderPets(); renderHabits(); renderQuestPill();
-      renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
-      if (typeof renderReceipt === "function") renderReceipt();
+      reloadAllRoselockFromStorage();
     }
 
     function renderAccountUI() {
@@ -23265,6 +23361,779 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       syncCsCampaignDeals();
       updateCsInvTaxPreview();
       updateCsCampPreview();
+    })();
+
+    const ROSELOCK_FIREBASE_CONFIG = {
+  "apiKey": "AIzaSyAdF-kv_d3tfpxyfZnsVbTAc_LoWamnnbo",
+  "appId": "1:318304357316:web:8b58f02d4f0acc720a7291",
+  "authDomain": "curious-team-13zd3.firebaseapp.com",
+  "messagingSenderId": "318304357316",
+  "projectId": "curious-team-13zd3",
+  "projectNumber": "318304357316",
+  "storageBucket": "curious-team-13zd3.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "roselock-db"
+};
+
+    // =========================================================================
+    // 33. ROSELOCK CLOUD SYNC (FIREBASE AUTH GOOGLE SIGN-IN + FIRESTORE ENTERPRISE)
+    // =========================================================================
+    (function initRoselockCloudSync() {
+      const CLOUD_I18N = {
+        id: {
+          accountTitle: "Akun Cozy & Cloud Sync",
+          cloudSyncTitle: "Cloud Sync (iPad · HP · Desktop)",
+          cloudSyncSub: "Sinkron otomatis kamar, rutinitas, pet & studio ♡",
+          cloudSyncDesc: "Login pakai akun Google yang sama di iPad & HP biar semua data RoseLock otomatis sama & selalu aman (gratis & privat).",
+          cloudGoogleBtn: "Masuk dengan Google",
+          cloudSyncNowBtn: "Sinkronkan Sekarang",
+          cloudAdvTitle: "Opsi Sync Manual (iPad ↔ HP)",
+          cloudPushBtn: "Kirim Perangkat → Cloud ↑",
+          cloudPullBtn: "Ambil Cloud → Perangkat ↓",
+          localProfileDivider: "Profil PIN Lokal (Perangkat Ini)"
+        },
+        en: {
+          accountTitle: "Cozy Account & Cloud Sync",
+          cloudSyncTitle: "Cloud Sync (iPad · Phone · Desktop)",
+          cloudSyncSub: "Auto-sync rooms, routines, pets & studio ♡",
+          cloudSyncDesc: "Sign in with the same Google account on your iPad & phone so all your RoseLock data stays synced automatically (free & private).",
+          cloudGoogleBtn: "Sign in with Google",
+          cloudSyncNowBtn: "Sync Now",
+          cloudAdvTitle: "Manual Sync Override (iPad ↔ Phone)",
+          cloudPushBtn: "Push Device → Cloud ↑",
+          cloudPullBtn: "Pull Cloud → Device ↓",
+          localProfileDivider: "Local Device PIN Profile"
+        }
+      };
+      if (typeof I18N === "object" && I18N) {
+        if (I18N.id) Object.assign(I18N.id, CLOUD_I18N.id);
+        if (I18N.en) Object.assign(I18N.en, CLOUD_I18N.en);
+        Object.keys(I18N).forEach(code => {
+          if (code !== "id" && code !== "en" && I18N[code]) {
+            Object.keys(CLOUD_I18N.en).forEach(k => {
+              if (!I18N[code][k]) I18N[code][k] = CLOUD_I18N.en[k];
+            });
+          }
+        });
+      }
+
+      const locC = (idTxt, enTxt) => (typeof state === "object" && state && state.lang === "id") ? idTxt : enTxt;
+      const META_KEY = "roselock_cloud_sync_meta_v1";
+      const MAX_PAYLOAD_CHARS = 690000;
+      const OperationType = {
+        CREATE: "create",
+        UPDATE: "update",
+        DELETE: "delete",
+        LIST: "list",
+        GET: "get",
+        WRITE: "write"
+      };
+
+      const BUCKET_KEYS = {
+        core: [
+          "liliebe_cozy_os_v2",
+          "liliebe_lang",
+          "liliebe_chibi2d",
+          "liliebe_room_corner_mode",
+          "liliebe_push_prefs",
+          "liliebe_currency",
+          "liliebe_creator_enabled"
+        ],
+        wellness: [
+          "liliebe_water_logs",
+          "liliebe_food_logs",
+          "liliebe_custom_foods",
+          "liliebe_youtube_workouts",
+          "liliebe_workout_logs",
+          "liliebe_diet_profile",
+          "liliebe_weight_logs",
+          "liliebe_measurements",
+          "liliebe_meal_plans",
+          "liliebe_grocery",
+          "liliebe_diet_grocery",
+          "liliebe_wellness_mode",
+          "liliebe_meds_list",
+          "liliebe_med_logs",
+          "liliebe_sick_episodes",
+          "liliebe_active_sick_session"
+        ],
+        lifestyle: [
+          "liliebe_events",
+          "liliebe_savings_goals",
+          "liliebe_savings_logs",
+          "liliebe_wardrobe",
+          "liliebe_ootd_logs",
+          "liliebe_packing_lists",
+          "liliebe_home_stock",
+          "liliebe_pet_habits",
+          "liliebe_pet_notes"
+        ],
+        adhd_spotify: [
+          "liliebe_adhd_braindump",
+          "liliebe_adhd_dopamine",
+          "liliebe_adhd_microsteps",
+          "liliebe_adhd_prefs",
+          "liliebe_home_chores",
+          "liliebe_spotify_playlists"
+        ],
+        creator_studio: [
+          "liliebe_content_posts",
+          "liliebe_creator_studio_v1"
+        ]
+      };
+      const BUCKET_IDS = Object.keys(BUCKET_KEYS);
+      const KEY_TO_BUCKET = {};
+      BUCKET_IDS.forEach(bid => {
+        BUCKET_KEYS[bid].forEach(k => { KEY_TO_BUCKET[k] = bid; });
+      });
+
+      function readSyncMeta() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(META_KEY) || "null");
+          if (parsed && typeof parsed === "object") {
+            return Object.assign({ uid: "", deviceId: "", syncedAt: 0, bucketTs: {}, bucketVer: {}, bucketHash: {} }, parsed);
+          }
+        } catch {}
+        return { uid: "", deviceId: "", syncedAt: 0, bucketTs: {}, bucketVer: {}, bucketHash: {} };
+      }
+      let syncMeta = readSyncMeta();
+      if (!syncMeta.deviceId) {
+        syncMeta.deviceId = Math.random().toString(36).slice(2, 6);
+        try { localStorage.setItem(META_KEY, JSON.stringify(syncMeta)); } catch {}
+      }
+      function saveSyncMeta() {
+        try { localStorage.setItem(META_KEY, JSON.stringify(syncMeta)); } catch {}
+      }
+
+      function detectDeviceLabel() {
+        try {
+          const ua = navigator.userAgent || "";
+          const touchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+          let base = "Browser";
+          if (/iPad/i.test(ua) || touchMac) base = "iPad";
+          else if (/iPhone/i.test(ua)) base = "iPhone";
+          else if (/Android/i.test(ua)) base = "Android";
+          else if (/Macintosh/i.test(ua)) base = "Mac";
+          else if (/Windows/i.test(ua)) base = "Windows";
+          return (base + " · " + syncMeta.deviceId).slice(0, 78);
+        } catch {
+          return ("Device · " + syncMeta.deviceId).slice(0, 78);
+        }
+      }
+      const MY_DEVICE_LABEL = detectDeviceLabel();
+
+      function quickHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36) + "_" + str.length;
+      }
+
+      function stripHeavyDataUrls(obj) {
+        if (typeof obj === "string") {
+          if (obj.startsWith("data:image/") && obj.length > 60000) return "";
+          return obj;
+        }
+        if (Array.isArray(obj)) return obj.map(stripHeavyDataUrls);
+        if (obj && typeof obj === "object") {
+          const out = {};
+          Object.keys(obj).forEach(k => { out[k] = stripHeavyDataUrls(obj[k]); });
+          return out;
+        }
+        return obj;
+      }
+
+      function buildBucketPayloadJson(bucketId) {
+        const keys = BUCKET_KEYS[bucketId] || [];
+        const bag = {};
+        keys.forEach(k => {
+          try {
+            const raw = localStorage.getItem(k);
+            if (raw !== null) bag[k] = raw;
+          } catch {}
+        });
+        // Safely share public Spotify Client ID (NEVER access/refresh tokens!)
+        if (bucketId === "adhd_spotify") {
+          try {
+            const spRaw = JSON.parse(localStorage.getItem("liliebe_spotify_oauth") || "null");
+            if (spRaw && typeof spRaw.clientId === "string" && spRaw.clientId.trim()) {
+              bag.__spClientId = spRaw.clientId.trim();
+            }
+          } catch {}
+        }
+        let json = JSON.stringify(bag);
+        if (json.length > MAX_PAYLOAD_CHARS) {
+          const trimmed = {};
+          Object.keys(bag).forEach(k => {
+            try {
+              const parsed = JSON.parse(bag[k]);
+              trimmed[k] = JSON.stringify(stripHeavyDataUrls(parsed));
+            } catch {
+              trimmed[k] = String(bag[k]).slice(0, 60000);
+            }
+          });
+          json = JSON.stringify(trimmed);
+        }
+        if (json.length > MAX_PAYLOAD_CHARS) {
+          json = JSON.stringify({});
+        }
+        return json;
+      }
+
+      function applyBucketPayloadJson(bucketId, payloadJson) {
+        const allowedKeys = new Set(BUCKET_KEYS[bucketId] || []);
+        let bag = null;
+        try { bag = JSON.parse(payloadJson || "{}"); } catch { return false; }
+        if (!bag || typeof bag !== "object") return false;
+        let changed = false;
+        Object.keys(bag).forEach(k => {
+          if (k === "__spClientId" && bucketId === "adhd_spotify" && typeof bag[k] === "string" && bag[k].trim()) {
+            try {
+              const cur = JSON.parse(localStorage.getItem("liliebe_spotify_oauth") || "{}") || {};
+              if (!cur.clientId) {
+                cur.clientId = bag[k].trim();
+                localStorage.setItem("liliebe_spotify_oauth", JSON.stringify(cur));
+                changed = true;
+              }
+            } catch {}
+            return;
+          }
+          if (!allowedKeys.has(k)) return;
+          const val = typeof bag[k] === "string" ? bag[k] : JSON.stringify(bag[k]);
+          try {
+            if (localStorage.getItem(k) !== val) {
+              localStorage.setItem(k, val);
+              changed = true;
+            }
+          } catch {}
+        });
+        return changed;
+      }
+
+      function fmtClockTime(ts) {
+        try {
+          const d = new Date(ts || Date.now());
+          return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        } catch {
+          return "";
+        }
+      }
+
+      let fbMod = null;
+      let fbApp = null;
+      let fbAuth = null;
+      let fbDb = null;
+      let currentCloudUser = null;
+      let unsubBuckets = null;
+      let isApplyingRemote = false;
+      let dirtyBuckets = new Set();
+      let pushDebounceTimer = null;
+      let isSyncBusy = false;
+
+      function handleFirestoreError(error, operationType, path) {
+        const u = fbAuth ? fbAuth.currentUser : null;
+        const errInfo = {
+          error: (error && error.message) ? error.message : String(error),
+          operationType,
+          path: path || null,
+          authInfo: {
+            userId: u ? u.uid : null,
+            email: u ? u.email : null,
+            emailVerified: u ? u.emailVerified : null,
+            isAnonymous: u ? u.isAnonymous : null,
+            tenantId: u ? u.tenantId : null,
+            providerInfo: (u && Array.isArray(u.providerData))
+              ? u.providerData.map(p => ({ providerId: p.providerId, email: p.email }))
+              : []
+          }
+        };
+        console.error("Firestore Error: ", JSON.stringify(errInfo));
+        return new Error(JSON.stringify(errInfo));
+      }
+
+      function showCloudFallback(msg) {
+        const box = document.getElementById("cloudFallbackBox");
+        const txt = document.getElementById("cloudFallbackMsg");
+        const lnk = document.getElementById("cloudOpenBrowserLink");
+        if (txt && msg) txt.textContent = msg;
+        if (lnk) {
+          try {
+            const u = new URL(window.location.href);
+            if (u.hostname === "127.0.0.1") u.hostname = "localhost";
+            lnk.href = u.toString();
+          } catch {}
+        }
+        box?.classList.remove("hidden");
+      }
+
+      function renderCloudSyncUI(statusMode, statusNote) {
+        const badge = document.getElementById("cloudSyncBadge");
+        const outBox = document.getElementById("cloudSignedOutBox");
+        const inBox = document.getElementById("cloudSignedInBox");
+        const avWrap = document.getElementById("cloudAvatarWrap");
+        const nmEl = document.getElementById("cloudUserName");
+        const emEl = document.getElementById("cloudUserEmail");
+        const stEl = document.getElementById("cloudLastSyncText");
+        const setSub = document.getElementById("setAccCloudSub");
+        const setDot = document.getElementById("setAccDot");
+        const setName = document.getElementById("setAccName");
+
+        if (!currentCloudUser) {
+          outBox?.classList.remove("hidden");
+          inBox?.classList.add("hidden");
+          if (badge) {
+            badge.textContent = statusMode === "loading" ? "LOADING" : "OFFLINE";
+            badge.className = "px-2 py-0.5 rounded-full bg-[#FFF6F9] text-[#946A7D] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          }
+          if (setSub) setSub.textContent = locC("Cloud Sync mati · Tap untuk sinkron iPad & HP", "Cloud Sync off · Tap to sync iPad & phone");
+          return;
+        }
+
+        outBox?.classList.add("hidden");
+        inBox?.classList.remove("hidden");
+        document.getElementById("cloudFallbackBox")?.classList.add("hidden");
+
+        const dName = currentCloudUser.displayName || "RoseLock User";
+        const dEmail = currentCloudUser.email || "";
+        const dPhoto = currentCloudUser.photoURL || "";
+        if (nmEl) nmEl.textContent = dName;
+        if (emEl) emEl.textContent = dEmail;
+        if (avWrap) {
+          if (dPhoto) avWrap.innerHTML = '<img src="' + esc(dPhoto) + '" alt="" class="w-full h-full object-cover" />';
+          else avWrap.textContent = (dName.trim().charAt(0) || "V").toUpperCase();
+        }
+        if (setName) setName.textContent = dName + " (Cloud ✓)";
+        if (setDot && dPhoto) {
+          setDot.innerHTML = '<img src="' + esc(dPhoto) + '" alt="" class="w-full h-full object-cover" />';
+        }
+
+        if (badge) {
+          if (statusMode === "syncing") {
+            badge.textContent = "SYNCING...";
+            badge.className = "px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8A5A2B] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          } else if (statusMode === "error") {
+            badge.textContent = "RETRY";
+            badge.className = "px-2 py-0.5 rounded-full bg-[#FFE4EC] text-[#B8345F] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          } else {
+            badge.textContent = "SYNCED ✓";
+            badge.className = "px-2 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          }
+        }
+        const timeStr = syncMeta.syncedAt ? fmtClockTime(syncMeta.syncedAt) : fmtClockTime(Date.now());
+        const note = statusNote || (locC("Tersinkron · ", "Synced · ") + timeStr + " · " + MY_DEVICE_LABEL.split(" · ")[0] + " ♡");
+        if (stEl) stEl.textContent = note;
+        if (setSub) setSub.textContent = locC("Cloud Sync Aktif ✓ · " + timeStr, "Cloud Sync Active ✓ · " + timeStr);
+      }
+
+      async function upsertUserProfile(user) {
+        if (!fbMod || !fbDb || !user) return;
+        const userPath = "users/" + user.uid;
+        const userRef = fbMod.doc(fbDb, "users", user.uid);
+        const safeName = String(user.displayName || "RoseLock User").trim().slice(0, 100) || "RoseLock User";
+        const safeEmail = (typeof user.email === "string" && user.email.length <= 320 && user.email.includes("@")) ? user.email : "";
+        const safePhoto = (typeof user.photoURL === "string" && user.photoURL.length <= 2048 && (user.photoURL.startsWith("https://") || user.photoURL.startsWith("http://"))) ? user.photoURL : "";
+        try {
+          let exists = false;
+          try {
+            const snap = await fbMod.getDocFromServer(userRef);
+            exists = snap.exists();
+          } catch (connErr) {
+            if (connErr && /client is offline/i.test(String(connErr.message || ""))) {
+              console.error("Please check your Firebase configuration (the client is offline).");
+            }
+            const snapFallback = await fbMod.getDoc(userRef);
+            exists = snapFallback.exists();
+          }
+          if (exists) {
+            await fbMod.updateDoc(userRef, {
+              displayName: safeName,
+              email: safeEmail,
+              photoURL: safePhoto,
+              lastDevice: MY_DEVICE_LABEL,
+              lastSyncAt: fbMod.serverTimestamp(),
+              updatedAt: fbMod.serverTimestamp()
+            });
+          } else {
+            await fbMod.setDoc(userRef, {
+              uid: user.uid,
+              displayName: safeName,
+              email: safeEmail,
+              photoURL: safePhoto,
+              lastDevice: MY_DEVICE_LABEL,
+              lastSyncAt: fbMod.serverTimestamp(),
+              createdAt: fbMod.serverTimestamp(),
+              updatedAt: fbMod.serverTimestamp()
+            });
+          }
+        } catch (err) {
+          throw handleFirestoreError(err, OperationType.WRITE, userPath);
+        }
+      }
+
+      async function pushSingleBucket(user, bucketId, forceWrite = false) {
+        if (!fbMod || !fbDb || !user || !BUCKET_KEYS[bucketId]) return false;
+        const payloadJson = buildBucketPayloadJson(bucketId);
+        const h = quickHash(payloadJson);
+        if (!forceWrite && syncMeta.uid === user.uid && syncMeta.bucketHash[bucketId] === h) {
+          return false;
+        }
+        const now = Date.now();
+        const nextVer = Math.min(1000000, Math.max(1, (Number(syncMeta.bucketVer[bucketId]) || 0) + 1));
+        const bPath = "users/" + user.uid + "/sync_buckets/" + bucketId;
+        const bRef = fbMod.doc(fbDb, "users", user.uid, "sync_buckets", bucketId);
+        try {
+          await fbMod.setDoc(bRef, {
+            ownerId: user.uid,
+            bucketId: bucketId,
+            payloadJson: payloadJson,
+            version: nextVer,
+            clientUpdatedAt: now,
+            deviceLabel: MY_DEVICE_LABEL,
+            updatedAt: fbMod.serverTimestamp()
+          });
+          syncMeta.uid = user.uid;
+          syncMeta.syncedAt = now;
+          syncMeta.bucketTs[bucketId] = now;
+          syncMeta.bucketVer[bucketId] = nextVer;
+          syncMeta.bucketHash[bucketId] = h;
+          saveSyncMeta();
+          return true;
+        } catch (err) {
+          throw handleFirestoreError(err, OperationType.WRITE, bPath);
+        }
+      }
+
+      async function pushAllBuckets(user, forceWrite = false) {
+        if (!user) return 0;
+        let pushed = 0;
+        for (const bid of BUCKET_IDS) {
+          const did = await pushSingleBucket(user, bid, forceWrite);
+          if (did) pushed++;
+        }
+        await upsertUserProfile(user);
+        return pushed;
+      }
+
+      async function pullAllBucketsFromCloud(user, forcePull = false) {
+        if (!fbMod || !fbDb || !user) return { remoteCount: 0, appliedCount: 0 };
+        const colPath = "users/" + user.uid + "/sync_buckets";
+        const colRef = fbMod.collection(fbDb, "users", user.uid, "sync_buckets");
+        let snap = null;
+        try {
+          snap = await fbMod.getDocs(colRef);
+        } catch (err) {
+          throw handleFirestoreError(err, OperationType.LIST, colPath);
+        }
+        const remoteMap = {};
+        snap.forEach(docSnap => {
+          if (BUCKET_KEYS[docSnap.id]) remoteMap[docSnap.id] = docSnap.data();
+        });
+        const remoteIds = Object.keys(remoteMap);
+        if (!remoteIds.length) return { remoteCount: 0, appliedCount: 0 };
+
+        const firstTimeOnThisDevice = (syncMeta.uid !== user.uid || !syncMeta.syncedAt);
+        let appliedCount = 0;
+        isApplyingRemote = true;
+        try {
+          remoteIds.forEach(bid => {
+            const rd = remoteMap[bid];
+            if (!rd || typeof rd.payloadJson !== "string") return;
+            const remoteTs = Number(rd.clientUpdatedAt) || 0;
+            const localTs = Number(syncMeta.bucketTs[bid]) || 0;
+            if (forcePull || firstTimeOnThisDevice || remoteTs > localTs) {
+              const changed = applyBucketPayloadJson(bid, rd.payloadJson);
+              if (changed) appliedCount++;
+              syncMeta.bucketTs[bid] = Math.max(remoteTs, Date.now());
+              syncMeta.bucketVer[bid] = Math.max(1, Number(rd.version) || 1);
+              syncMeta.bucketHash[bid] = quickHash(buildBucketPayloadJson(bid));
+            }
+          });
+          syncMeta.uid = user.uid;
+          syncMeta.syncedAt = Date.now();
+          saveSyncMeta();
+        } finally {
+          isApplyingRemote = false;
+        }
+        if (appliedCount > 0 && typeof window.reloadAllRoselockFromStorage === "function") {
+          window.reloadAllRoselockFromStorage();
+        }
+        return { remoteCount: remoteIds.length, appliedCount };
+      }
+
+      async function runInitialOrManualSync(user, mode = "smart") {
+        if (!user || isSyncBusy) return;
+        isSyncBusy = true;
+        renderCloudSyncUI("syncing", locC("Menyinkronkan data...", "Syncing your data..."));
+        try {
+          if (mode === "force_push") {
+            await pushAllBuckets(user, true);
+            renderCloudSyncUI("synced");
+            if (typeof showToast === "function") showToast(locC("Data perangkat ini berhasil dikirim ke Cloud ♡", "This device's data pushed to Cloud ♡"));
+          } else if (mode === "force_pull") {
+            const res = await pullAllBucketsFromCloud(user, true);
+            await upsertUserProfile(user);
+            renderCloudSyncUI("synced");
+            if (typeof showToast === "function") {
+              showToast(res.remoteCount > 0
+                ? locC("Data terbaru dari Cloud berhasil dimuat ke perangkat ini ♡", "Latest Cloud data loaded onto this device ♡")
+                : locC("Belum ada data di Cloud — coba Push dari perangkat utamamu dulu ♡", "No Cloud data yet — try Push from your main device first ♡"));
+            }
+          } else {
+            const res = await pullAllBucketsFromCloud(user, false);
+            if (res.remoteCount === 0) {
+              await pushAllBuckets(user, true);
+              renderCloudSyncUI("synced");
+              if (typeof showToast === "function") showToast(locC("Cloud Sync aktif! Data kamu tersimpan di awan ♡", "Cloud Sync active! Your data is backed up to the cloud ♡"));
+            } else {
+              // Push any missing or locally edited buckets without overwriting newer cloud data
+              const pushed = await pushAllBuckets(user, false);
+              renderCloudSyncUI("synced");
+              if (typeof showToast === "function" && (res.appliedCount > 0 || pushed > 0)) {
+                showToast(locC("Data iPad & HP sudah sinkron ♡", "Your devices are synced ♡"));
+              }
+            }
+          }
+        } catch (err) {
+          renderCloudSyncUI("error", locC("Gagal sinkron — cek internet & tap Sync Now", "Sync paused — check connection & tap Sync Now"));
+          if (typeof showToast === "function") showToast(locC("Gagal sinkron Cloud — coba tap Sinkronkan lagi ya ♡", "Cloud sync hiccup — tap Sync Now to retry ♡"));
+        } finally {
+          isSyncBusy = false;
+        }
+      }
+
+      function attachRealtimeSyncListener(user) {
+        if (unsubBuckets) { try { unsubBuckets(); } catch {} unsubBuckets = null; }
+        if (!fbMod || !fbDb || !user) return;
+        const colPath = "users/" + user.uid + "/sync_buckets";
+        const colRef = fbMod.collection(fbDb, "users", user.uid, "sync_buckets");
+        unsubBuckets = fbMod.onSnapshot(
+          colRef,
+          snap => {
+            if (isSyncBusy) return;
+            let anyChanged = false;
+            let fromDevice = "";
+            isApplyingRemote = true;
+            try {
+              snap.docChanges().forEach(chg => {
+                if (chg.type !== "added" && chg.type !== "modified") return;
+                const bid = chg.doc.id;
+                if (!BUCKET_KEYS[bid]) return;
+                const rd = chg.doc.data();
+                if (!rd || typeof rd.payloadJson !== "string") return;
+                const remoteTs = Number(rd.clientUpdatedAt) || 0;
+                const localTs = Number(syncMeta.bucketTs[bid]) || 0;
+                if (rd.deviceLabel === MY_DEVICE_LABEL && remoteTs <= localTs) return;
+                if (remoteTs <= localTs) return;
+                const did = applyBucketPayloadJson(bid, rd.payloadJson);
+                syncMeta.bucketTs[bid] = remoteTs;
+                syncMeta.bucketVer[bid] = Math.max(1, Number(rd.version) || 1);
+                syncMeta.bucketHash[bid] = quickHash(buildBucketPayloadJson(bid));
+                if (did) {
+                  anyChanged = true;
+                  fromDevice = (rd.deviceLabel || "").split(" · ")[0];
+                }
+              });
+              if (anyChanged) {
+                syncMeta.syncedAt = Date.now();
+                saveSyncMeta();
+              }
+            } finally {
+              isApplyingRemote = false;
+            }
+            if (anyChanged) {
+              if (typeof window.reloadAllRoselockFromStorage === "function") {
+                window.reloadAllRoselockFromStorage();
+              }
+              renderCloudSyncUI("synced");
+              if (typeof showToast === "function" && fromDevice) {
+                showToast(locC("Update masuk dari " + fromDevice + " ♡", "Synced live from " + fromDevice + " ♡"));
+              }
+            }
+          },
+          err => {
+            handleFirestoreError(err, OperationType.LIST, colPath);
+            renderCloudSyncUI("error", locC("Koneksi realtime terputus", "Realtime sync paused"));
+          }
+        );
+      }
+
+      async function flushDirtyBuckets() {
+        if (!currentCloudUser || !dirtyBuckets.size || isSyncBusy) return;
+        const todo = Array.from(dirtyBuckets);
+        dirtyBuckets.clear();
+        isSyncBusy = true;
+        renderCloudSyncUI("syncing", locC("Menyimpan ke Cloud...", "Saving to Cloud..."));
+        try {
+          let anyPushed = false;
+          for (const bid of todo) {
+            const did = await pushSingleBucket(currentCloudUser, bid, false);
+            if (did) anyPushed = true;
+          }
+          if (anyPushed) await upsertUserProfile(currentCloudUser);
+          renderCloudSyncUI("synced");
+        } catch {
+          todo.forEach(b => dirtyBuckets.add(b));
+          renderCloudSyncUI("error", locC("Menunggu koneksi...", "Waiting for connection..."));
+        } finally {
+          isSyncBusy = false;
+        }
+      }
+
+      function markKeyDirty(key) {
+        if (isApplyingRemote || !currentCloudUser) return;
+        let bid = KEY_TO_BUCKET[key];
+        if (!bid && key === "liliebe_spotify_oauth") bid = "adhd_spotify";
+        if (!bid) return;
+        dirtyBuckets.add(bid);
+        if (pushDebounceTimer) clearTimeout(pushDebounceTimer);
+        pushDebounceTimer = setTimeout(() => { flushDirtyBuckets(); }, 1800);
+      }
+
+      // Non-destructive Storage hook to auto-sync edits across devices
+      try {
+        if (!window.__roselockStorageHooked) {
+          window.__roselockStorageHooked = true;
+          const origSet = Storage.prototype.setItem;
+          const origRem = Storage.prototype.removeItem;
+          Storage.prototype.setItem = function(k, v) {
+            origSet.call(this, k, v);
+            if (this === window.localStorage) markKeyDirty(String(k));
+          };
+          Storage.prototype.removeItem = function(k) {
+            origRem.call(this, k);
+            if (this === window.localStorage) markKeyDirty(String(k));
+          };
+        }
+      } catch {}
+
+      window.addEventListener("pagehide", () => { flushDirtyBuckets(); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) flushDirtyBuckets(); });
+
+      async function ensureFirebaseReady() {
+        if (fbMod && fbAuth && fbDb) return true;
+        if (typeof ROSELOCK_FIREBASE_CONFIG !== "object" || !ROSELOCK_FIREBASE_CONFIG || !ROSELOCK_FIREBASE_CONFIG.apiKey) {
+          return false;
+        }
+        try {
+          const base = "https://www.gstatic.com/firebasejs/11.6.1/";
+          const [appM, authM, fsM] = await Promise.all([
+            import(base + "firebase-app.js"),
+            import(base + "firebase-auth.js"),
+            import(base + "firebase-firestore.js")
+          ]);
+          fbMod = {
+            initializeApp: appM.initializeApp,
+            getAuth: authM.getAuth,
+            GoogleAuthProvider: authM.GoogleAuthProvider,
+            signInWithPopup: authM.signInWithPopup,
+            signOut: authM.signOut,
+            onAuthStateChanged: authM.onAuthStateChanged,
+            getFirestore: fsM.getFirestore,
+            doc: fsM.doc,
+            collection: fsM.collection,
+            getDoc: fsM.getDoc,
+            getDocFromServer: fsM.getDocFromServer,
+            getDocs: fsM.getDocs,
+            setDoc: fsM.setDoc,
+            updateDoc: fsM.updateDoc,
+            onSnapshot: fsM.onSnapshot,
+            serverTimestamp: fsM.serverTimestamp
+          };
+          fbApp = fbMod.initializeApp(ROSELOCK_FIREBASE_CONFIG);
+          fbDb = fbMod.getFirestore(fbApp, ROSELOCK_FIREBASE_CONFIG.firestoreDatabaseId);
+          fbAuth = fbMod.getAuth(fbApp);
+
+          fbMod.onAuthStateChanged(fbAuth, async user => {
+            if (unsubBuckets) { try { unsubBuckets(); } catch {} unsubBuckets = null; }
+            currentCloudUser = user || null;
+            if (!user) {
+              dirtyBuckets.clear();
+              renderCloudSyncUI("offline");
+              return;
+            }
+            renderCloudSyncUI("syncing");
+            await runInitialOrManualSync(user, "smart");
+            attachRealtimeSyncListener(user);
+          });
+          return true;
+        } catch (err) {
+          console.warn("Firebase Cloud Sync offline or unavailable:", err);
+          renderCloudSyncUI("offline");
+          return false;
+        }
+      }
+
+      // Wire Cloud Sync Buttons
+      document.getElementById("btnCloudGoogleSignIn")?.addEventListener("click", async () => {
+        if (typeof sfx === "object" && sfx.click) sfx.click();
+        // Normalize 127.0.0.1 -> localhost for Firebase Auth authorized domains
+        try {
+          const curUrl = new URL(window.location.href);
+          if (curUrl.hostname === "127.0.0.1") {
+            curUrl.hostname = "localhost";
+            window.location.replace(curUrl.toString());
+            return;
+          }
+        } catch {}
+        if (window.self !== window.top) {
+          showCloudFallback(locC("Kamu sedang di preview embedded — buka langsung di browser untuk login Google ♡", "Embedded preview detected — open directly in your browser to sign in with Google ♡"));
+        }
+        const ok = await ensureFirebaseReady();
+        if (!ok || !fbMod || !fbAuth) {
+          if (typeof showToast === "function") showToast(locC("Cloud Sync butuh koneksi internet ya ♡", "Cloud Sync needs an internet connection ♡"));
+          return;
+        }
+        try {
+          const provider = new fbMod.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
+          await fbMod.signInWithPopup(fbAuth, provider);
+          if (typeof sfx === "object" && sfx.done) sfx.done();
+        } catch (err) {
+          const code = String((err && err.code) || "");
+          if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "auth/unauthorized-domain") {
+            showCloudFallback(locC("Popup login diblokir browser atau domain belum siap — buka langsung di Safari/Chrome lalu coba lagi ♡", "Sign-in popup was blocked or closed — open in Safari/Chrome and tap Sign in with Google again ♡"));
+          } else {
+            if (typeof showToast === "function") showToast(locC("Login Google gagal: " + (code || "cek koneksi"), "Google sign-in failed: " + (code || "check connection")));
+          }
+        }
+      });
+
+      document.getElementById("btnCloudSignOut")?.addEventListener("click", async () => {
+        if (typeof sfx === "object" && sfx.click) sfx.click();
+        await flushDirtyBuckets();
+        if (unsubBuckets) { try { unsubBuckets(); } catch {} unsubBuckets = null; }
+        if (fbMod && fbAuth) {
+          try { await fbMod.signOut(fbAuth); } catch {}
+        }
+        currentCloudUser = null;
+        renderCloudSyncUI("offline");
+        if (typeof showToast === "function") showToast(locC("Cloud Sync diputus (data lokal tetap aman ♡)", "Signed out of Cloud Sync (local data stays safe ♡)"));
+      });
+
+      document.getElementById("btnCloudSyncNow")?.addEventListener("click", async () => {
+        if (typeof sfx === "object" && sfx.click) sfx.click();
+        if (!currentCloudUser) return;
+        await runInitialOrManualSync(currentCloudUser, "smart");
+      });
+
+      document.getElementById("btnCloudForcePush")?.addEventListener("click", async () => {
+        if (typeof sfx === "object" && sfx.click) sfx.click();
+        if (!currentCloudUser) return;
+        await runInitialOrManualSync(currentCloudUser, "force_push");
+      });
+
+      document.getElementById("btnCloudForcePull")?.addEventListener("click", async () => {
+        if (typeof sfx === "object" && sfx.click) sfx.click();
+        if (!currentCloudUser) return;
+        await runInitialOrManualSync(currentCloudUser, "force_pull");
+      });
+
+      // Boot Cloud Sync silently in the background
+      if (typeof applyTranslations === "function") applyTranslations();
+      renderCloudSyncUI("offline");
+      ensureFirebaseReady();
     })();
 
 

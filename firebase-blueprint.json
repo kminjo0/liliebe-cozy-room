@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "RoseLock User Profile",
+      "description": "Private per-user profile and Cloud Sync metadata for RoseLock",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the Cloud Sync header",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "User email from Google Sign-In (owner-only)",
+          "maxLength": 320
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL from Google Sign-In",
+          "maxLength": 2048
+        },
+        "lastDevice": {
+          "type": "string",
+          "description": "Short label of the device that synced most recently",
+          "maxLength": 80
+        },
+        "lastSyncAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last sync"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when profile was first created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "displayName", "lastSyncAt", "createdAt", "updatedAt"]
+    },
+    "SyncBucket": {
+      "title": "RoseLock Sync Bucket",
+      "description": "Owner-only JSON storage bucket for cross-device RoseLock sync",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bucket owner",
+          "maxLength": 128
+        },
+        "bucketId": {
+          "type": "string",
+          "description": "Fixed bucket identifier (core, wellness, lifestyle, adhd_spotify, creator_studio)",
+          "pattern": "^(core|wellness|lifestyle|adhd_spotify|creator_studio)$"
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized JSON object containing the bucket's key-value records",
+          "maxLength": 700000
+        },
+        "version": {
+          "type": "number",
+          "description": "Monotonically increasing sync schema/revision number"
+        },
+        "clientUpdatedAt": {
+          "type": "number",
+          "description": "Client epoch milliseconds timestamp when bucket data last changed"
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Optional short device label (e.g. iPad Safari, iPhone)",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when bucket was written"
+        }
+      },
+      "required": ["ownerId", "bucketId", "payloadJson", "version", "clientUpdatedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Owner-only RoseLock user profile and Cloud Sync status"
+    },
+    "/users/{userId}/sync_buckets/{bucketId}": {
+      "schema": "SyncBucket",
+      "description": "Owner-only partitioned RoseLock state buckets synced across iPad, phone, and desktop"
+    }
+  }
+}
