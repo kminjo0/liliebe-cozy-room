@@ -1689,58 +1689,177 @@
           </button>
         </div>
 
-        <!-- RULED-PAPER TODAY'S COZY QUESTS PREVIEW -->
+        <!-- 1-STEP DAILY COMPASS ("SEKARANG NGAPAIN?") — ANTI-OVERWHELM GUIDE! -->
+        <div id="dailyCompassCard" class="cozy-card p-3 flex items-center justify-between gap-2.5" style="background:linear-gradient(135deg,#FFFDFB 0%,#FCEEF2 58%,#FFF6DC 100%);">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-2xl bg-[#FFFDFB] flex items-center justify-center shrink-0 shadow-sm">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FFF6DC" stroke="#6B3F52" stroke-width="1.7"/><path d="m14.8 9.2-1.8 4.6-4.6 1.8 1.8-4.6 4.6-1.8Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.1" fill="#FFFDFB"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span id="compassPeriodPill" class="pixel-font text-[8px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#D85583]">SEKARANG</span>
+                <span class="text-[10px] font-extrabold text-[#946A7D]" data-i18n="compassLabel">Langkah paling gampang sekarang:</span>
+              </div>
+              <div id="compassTaskTitle" class="font-title text-[13.5px] text-[#4E2A3A] truncate mt-0.5">Minum segelas air dulu yuk ♡</div>
+              <div id="compassTaskSub" class="text-[10px] font-bold text-[#946A7D] truncate">Centang biasa aja, tanpa timer</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btnCompassAction" type="button" class="soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">✓ Selesai</button>
+            <button id="btnCompassSkip" type="button" class="soft-btn bg-[#FFFDFB] w-8 h-8 text-xs font-extrabold shrink-0" title="Ganti saran lain">↻</button>
+          </div>
+        </div>
+
+        <!-- STRUCTURED DAILY ROUTINE (PAGI · SIANG/SORE · MALAM) + BERSIH KAMAR & RUMAH (HOME RESET) -->
         <div class="cozy-card p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 pb-1.5" style="border-bottom: 1.5px dashed var(--dashed-line);">
-            <div class="flex items-center gap-2 min-w-0">
-              <span data-icon-slot="sprout" data-icon-size="20"></span>
-              <h2 class="font-title text-[15px] text-[#4E2A3A] m-0 truncate" data-i18n="quests">Today's Cozy Quests</h2>
+          <!-- Top Switcher: Rutinitas Harian | Bersih Rumah -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+            <div class="flex items-center gap-1 bg-[#FCEEF2]/80 p-1 rounded-full">
+              <button type="button" data-home-list-mode="routine" class="home-list-mode-btn soft-btn active px-3 py-1 text-[10.5px] font-extrabold">
+                <span data-icon-slot="sprout" data-icon-size="14"></span>
+                <span data-i18n="routineTab">Rutinitas</span>
+              </button>
+              <button type="button" data-home-list-mode="cleaning" class="home-list-mode-btn soft-btn bg-transparent px-3 py-1 text-[10.5px] font-extrabold relative">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8.5Z" fill="#EDF8F1" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 21v-5.5h5V21" stroke="#6B3F52" stroke-width="1.6"/></svg>
+                <span data-i18n="cleaningTab">Bersih Rumah</span>
+                <span id="homeChoreDueBadge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-[#F48DA9] text-[#FFFDFB] pixel-font text-[8px]">0</span>
+              </button>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button id="btnPickOneSpin" type="button" class="soft-btn pink px-2 py-0.5 text-[9.5px] font-extrabold" title="Pilih 1 tugas acak biar nggak bingung mulai ♡" data-i18n="adhdPick1">Pick 1</button>
               <span id="hubHabitCount" class="pixel-font text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E] shrink-0">2 / 5</span>
             </div>
           </div>
-          <!-- Low-Battery / Survival Day Gentle Banner -->
-          <div id="adhdLowBatBanner" class="hidden rounded-2xl bg-[#F3EEFA] px-3 py-2 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-[#5D4285]" data-i18n="adhdLowBatTitle">Low-Battery Day · Streak Protected ♡</div>
-              <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="adhdLowBatSub">Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)</div>
+
+          <!-- PANE A: DAILY ROUTINE (PAGI · SIANG/SORE · MALAM) -->
+          <div id="homeRoutinePane" class="space-y-2.5">
+            <!-- 3 Time-Block Filter Pills (Highlights Current Time of Day!) -->
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <div id="routinePeriodBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button type="button" data-routine-period="morning" class="routine-period-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Pagi</button>
+                <button type="button" data-routine-period="afternoon" class="routine-period-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Siang/Sore</button>
+                <button type="button" data-routine-period="evening" class="routine-period-btn soft-btn bg-[#F3EEFA]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Malam</button>
+                <button type="button" data-routine-period="all" class="routine-period-btn soft-btn bg-[#FCEEF2]/65 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Semua</button>
+              </div>
+              <button type="button" id="btnToggleRoutinePresets" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">+ Template</button>
             </div>
-            <button id="btnExitLowBat" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Off</button>
-          </div>
-          <!-- Just 1 Thing Focus Mode Banner -->
-          <div id="adhdFocusOneBar" class="hidden rounded-2xl bg-[#FCEEF2] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-[10.5px] font-extrabold text-[#6B3F52]" data-i18n="adhdFocusOneNote">Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡</div>
-            <div class="flex items-center gap-1.5">
-              <button id="btnFocusOneStart5" type="button" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold">▶ 5m Start</button>
-              <button id="btnFocusOneNext" type="button" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">Acak Lain</button>
-              <button id="btnFocusOneExit" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">Lihat Semua</button>
+
+            <!-- 1-Tap Life Routine Templates (Mandi, Rapikan Kasur, Workout, Skincare — Zero Clutter!) -->
+            <div id="routinePresetDrawer" class="hidden rounded-2xl bg-[#FFF6DC]/75 p-2.5 space-y-1.5">
+              <div class="text-[10px] font-extrabold text-[#7A5724]">Tap untuk tambah rutinitas teratur (hal ringan otomatis tanpa timer ♡):</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-routine-preset="Minum segelas air|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Minum Air (Pagi)</button>
+                <button type="button" data-routine-preset="Rapikan kasur|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Rapikan Kasur</button>
+                <button type="button" data-routine-preset="Mandi & skincare pagi|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Pagi</button>
+                <button type="button" data-routine-preset="Workout / Pilates|afternoon|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Workout (20m)</button>
+                <button type="button" data-routine-preset="Fokus kerja / belajar|afternoon|25" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Fokus Kerja (25m)</button>
+                <button type="button" data-routine-preset="Mandi & skincare malam|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Malam</button>
+                <button type="button" data-routine-preset="Siapkan baju & barang besok|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Siapkan Besok</button>
+              </div>
             </div>
+
+            <!-- Low-Battery / Survival Day Gentle Banner -->
+            <div id="adhdLowBatBanner" class="hidden rounded-2xl bg-[#F3EEFA] px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-extrabold text-[#5D4285]" data-i18n="adhdLowBatTitle">Low-Battery Day · Streak Protected ♡</div>
+                <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="adhdLowBatSub">Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)</div>
+              </div>
+              <button id="btnExitLowBat" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Off</button>
+            </div>
+            <!-- Just 1 Thing Focus Mode Banner -->
+            <div id="adhdFocusOneBar" class="hidden rounded-2xl bg-[#FCEEF2] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[10.5px] font-extrabold text-[#6B3F52]" data-i18n="adhdFocusOneNote">Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡</div>
+              <div class="flex items-center gap-1.5">
+                <button id="btnFocusOneStart5" type="button" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold">▶ 5m Start</button>
+                <button id="btnFocusOneNext" type="button" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">Acak Lain</button>
+                <button id="btnFocusOneExit" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">Lihat Semua</button>
+              </div>
+            </div>
+            <div id="hubHabitList"></div>
+            <!-- Zero-Guilt Tomorrow Rollover Bar -->
+            <div id="adhdRolloverBar" class="hidden flex items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--dashed-line);">
+              <span id="adhdRolloverText" class="text-[10px] font-bold text-[#946A7D]">Belum sempat hari ini? Nggak apa-apa ♡</span>
+              <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Geser ke Besok →</button>
+            </div>
+            <form id="hubHabitAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
+              <input id="hubHabitInput" type="text" required placeholder="Tambah rutinitas (mandi, workout, baca)..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
+              <select id="hubHabitPeriod" title="Blok waktu" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#F3EEFA] rounded-full border-0 outline-none text-[#5D4285] shrink-0">
+                <option value="morning">Pagi</option>
+                <option value="afternoon" selected>Siang/Sore</option>
+                <option value="evening">Malam</option>
+              </select>
+              <select id="hubHabitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
+                <option value="0" selected>Tanpa Timer</option>
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="25">25 min</option>
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+                <option value="custom">Custom...</option>
+              </select>
+              <input id="hubHabitCustomMin" type="number" min="1" max="360" placeholder="min" class="hidden w-16 text-center text-xs font-extrabold px-2 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#4E2A3A] shrink-0" />
+              <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="add">+ Add</button>
+            </form>
           </div>
-          <div id="hubHabitList"></div>
-          <!-- Zero-Guilt Tomorrow Rollover Bar -->
-          <div id="adhdRolloverBar" class="hidden flex items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--dashed-line);">
-            <span id="adhdRolloverText" class="text-[10px] font-bold text-[#946A7D]">Belum sempat hari ini? Nggak apa-apa ♡</span>
-            <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Geser ke Besok →</button>
+
+          <!-- PANE B: HOME RESET & CLEANING RADAR (BERSIH KAMAR & RUMAH TANPA KEWALAHAN!) -->
+          <div id="homeCleaningPane" class="hidden space-y-3">
+            <!-- 5-Minute Express Reset (Anti-Blank Guided 4 Steps!) -->
+            <div class="rounded-2xl bg-[#FCEEF2]/70 p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-title text-[13px] text-[#4E2A3A]">Kamar Berantakan? 5-Min Express Reset ♡</div>
+                  <div class="text-[10px] font-bold text-[#946A7D]">Bingung mulai dari mana? Ikuti 4 langkah urut ini aja!</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="btnStartExpress5mTimer" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold" title="Opsional: nyalakan timer 5 menit">▶ 5m</button>
+                  <button type="button" id="btnToggleExpressReset" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold">Buka 4 Langkah</button>
+                </div>
+              </div>
+              <div id="expressResetStepsBox" class="hidden space-y-1.5 pt-1.5" style="border-top:1px dashed #EED2DD;">
+                <div id="expressResetList" class="space-y-1"></div>
+                <div class="flex items-center justify-between pt-1">
+                  <span id="expressResetProgress" class="text-[10px] font-extrabold text-[#946A7D]">0 / 4 selesai</span>
+                  <button type="button" id="btnResetExpressChecklist" class="soft-btn bg-[#FFFDFB] px-2.5 py-0.5 text-[9.5px] font-extrabold">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone Filter Chips -->
+            <div id="choreZoneFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-chore-zone="all" class="chore-zone-btn soft-btn active px-3 py-1 text-[10px] font-extrabold shrink-0">Semua</button>
+              <button type="button" data-chore-zone="Kamar" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Kamar</button>
+              <button type="button" data-chore-zone="Rumah" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Rumah</button>
+              <button type="button" data-chore-zone="Kamar Mandi" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Kamar Mandi</button>
+              <button type="button" data-chore-zone="Dapur" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Dapur</button>
+            </div>
+
+            <!-- Interval Chores List (Same Calm UX as Pet Feeding Cards!) -->
+            <div id="homeChoreList" class="divide-y divide-dashed divide-[#EED2DD]"></div>
+
+            <!-- Add Custom Cleaning Chore Form -->
+            <form id="homeChoreAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
+              <input id="homeChoreNameInput" type="text" required placeholder="Tambah jadwal bersih (ganti handuk, lap meja)..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#EDF8F1]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
+              <select id="homeChoreZoneSelect" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FCEEF2] rounded-full border-0 outline-none text-[#6B3F52] shrink-0">
+                <option value="Kamar">Kamar</option>
+                <option value="Rumah">Rumah</option>
+                <option value="Kamar Mandi">Kamar Mandi</option>
+                <option value="Dapur">Dapur</option>
+              </select>
+              <select id="homeChoreIntervalSelect" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
+                <option value="1">Tiap hari</option>
+                <option value="2" selected>Tiap 2 hr</option>
+                <option value="3">Tiap 3 hr</option>
+                <option value="7">Tiap 7 hr</option>
+                <option value="14">Tiap 14 hr</option>
+                <option value="30">Tiap 30 hr</option>
+              </select>
+              <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0">+ Add</button>
+            </form>
           </div>
-          <form id="hubHabitAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
-            <input id="hubHabitInput" type="text" required placeholder="Add a gentle daily quest..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
-            <select id="hubHabitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
-              <option value="0" selected>No timer</option>
-              <option value="5">5 min</option>
-              <option value="10">10 min</option>
-              <option value="15">15 min</option>
-              <option value="20">20 min</option>
-              <option value="25">25 min</option>
-              <option value="30">30 min</option>
-              <option value="45">45 min</option>
-              <option value="60">60 min</option>
-              <option value="custom">Custom...</option>
-            </select>
-            <input id="hubHabitCustomMin" type="number" min="1" max="360" placeholder="min" class="hidden w-16 text-center text-xs font-extrabold px-2 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#4E2A3A] shrink-0" />
-            <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="add">+ Add</button>
-          </form>
         </div>
 
       </div>
@@ -4971,11 +5090,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           { id: "tb4", hour: 17, title: "Cardio Workout", minutes: 20, color: "#FCEEF2", done: false }
         ],
         habits: [
-          { id: "h1", name: "Drink 2L of water", color: "#90CDF4", xp: 15, streak: 5, done: true, minutes: 0 },
-          { id: "h2", name: "5 min calm breathing", color: "#FFE8A3", xp: 20, streak: 4, done: true, minutes: 5 },
-          { id: "h3", name: "Check terrarium humidity", color: "#A8DFB8", xp: 20, streak: 6, done: false, minutes: 0 },
-          { id: "h4", name: "Read or study 20 min", color: "#F8BBD0", xp: 20, streak: 3, done: false, minutes: 20 },
-          { id: "h5", name: "Cozy skincare & sleep before 23:00", color: "#D6BCFA", xp: 15, streak: 2, done: false, minutes: 0 }
+          { id: "h1", name: "Drink 2L of water", color: "#90CDF4", xp: 15, streak: 5, done: true, minutes: 0, period: "morning" },
+          { id: "h2", name: "Rapikan kasur & mandi pagi", color: "#FFE8A3", xp: 15, streak: 4, done: false, minutes: 0, period: "morning" },
+          { id: "h3", name: "Check terrarium humidity", color: "#A8DFB8", xp: 20, streak: 6, done: false, minutes: 0, period: "afternoon" },
+          { id: "h4", name: "Workout / Pilates 20 min", color: "#F8BBD0", xp: 20, streak: 3, done: false, minutes: 20, period: "afternoon" },
+          { id: "h5", name: "Cozy skincare & sleep before 23:00", color: "#D6BCFA", xp: 15, streak: 2, done: false, minutes: 0, period: "evening" }
         ],
         pets: [
           { id: "lily", name: "Lily", species: "leopard_gecko", intervalDays: 2, food: "Crickets / Dubia + Calcium", notes: "Check warm hide & water dish", premolt: false, lastFedAt: Date.now() - 2.1 * DAY_MS },
@@ -4996,6 +5115,20 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         luluLalaFixedV3: true
       };
     }
+
+    function inferHabitPeriod(name) {
+      const t = String(name || "").toLowerCase();
+      if (/(malam|night|sleep|tidur|23:00|22:00|besok|tomorrow|evening|bedtime)/.test(t)) return "evening";
+      if (/(pagi|morning|water|minum|air|kasur|bed|sarapan|breakfast|vitamin|breathing|napas|bangun)/.test(t)) return "morning";
+      return "afternoon";
+    }
+    function isLightRoutineNoTimer(name) {
+      const t = String(name || "").toLowerCase();
+      return /(minum|water|drink|mandi|shower|skincare|kasur|bed|vitamin|obat|med|mist|kelembapan|humidity|sikat gigi|brush teeth|siapkan|prepare|tidur|sleep)/.test(t) &&
+        !/(workout|pilates|cardio|gym|yoga|baca|read|belajar|study|kerja|work|coding|code|clean|bersih|reset|breathing|napas)/.test(t);
+    }
+    window.inferHabitPeriod = inferHabitPeriod;
+    window.isLightRoutineNoTimer = isLightRoutineNoTimer;
 
     let state = loadState();
     function loadState() {
@@ -5047,7 +5180,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           streakDays: Array.isArray(p.streakDays) && p.streakDays.length === 7 ? p.streakDays : fb.streakDays,
           pets,
           schedule: Array.isArray(p.schedule) ? p.schedule : fb.schedule,
-          habits: Array.isArray(p.habits) ? p.habits.map(h => ({ xp: 15, streak: 3, ...h })) : fb.habits,
+          habits: Array.isArray(p.habits)
+            ? p.habits.map(h => {
+                const nm = h.name || "";
+                const fixedMins = isLightRoutineNoTimer(nm) ? 0 : (parseInt(h.minutes, 10) || 0);
+                return { xp: 15, streak: 3, ...h, minutes: fixedMins, period: h.period || inferHabitPeriod(nm) };
+              })
+            : fb.habits,
           visionItems: Array.isArray(p.visionItems) ? p.visionItems : fb.visionItems
         };
       } catch {
@@ -7875,12 +8014,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       saveState(); renderHabits(); renderBookQuests(); renderStats(); renderQuestPill();
     }
 
-    function addNewHabit(name, minutes = 0) {
+    function addNewHabit(name, minutes = 0, period = null) {
       const clean = (name || "").trim(); if (!clean) return;
-      const mins = Math.max(0, Math.min(360, parseInt(minutes, 10) || 0));
-      state.habits.push({ id: "h_" + Date.now(), name: clean, color: CAL_SWATCHES[state.habits.length % CAL_SWATCHES.length], xp: 15, streak: 1, done: false, minutes: mins });
+      const rawMins = Math.max(0, Math.min(360, parseInt(minutes, 10) || 0));
+      const mins = (rawMins > 0) ? rawMins : 0;
+      const resolvedPeriod = (period === "morning" || period === "afternoon" || period === "evening") ? period : inferHabitPeriod(clean);
+      state.habits.push({ id: "h_" + Date.now(), name: clean, color: CAL_SWATCHES[state.habits.length % CAL_SWATCHES.length], xp: 15, streak: 1, done: false, minutes: mins, period: resolvedPeriod });
       sfx.click(); saveState(); renderHabits(); renderBookQuests(); renderStats(); renderQuestPill();
-      showToast(mins > 0 ? ("Quest added (" + mins + "m timer)!") : "Quest added (no timer)!");
+      showToast(mins > 0 ? ("Rutinitas ditambah (" + mins + "m timer) ♡") : "Rutinitas ditambah (tanpa timer) ♡");
     }
 
     function svgCheckCircle(done) {
@@ -7898,32 +8039,52 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const visHabits = typeof window.adhdGetVisibleHomeHabits === "function"
         ? window.adhdGetVisibleHomeHabits(state.habits)
         : state.habits;
+      const activeP = typeof window.getActiveRoutinePeriodFilter === "function" ? window.getActiveRoutinePeriodFilter() : "all";
+      const pTagMap = {
+        morning: { lbl: "Pagi", cls: "bg-[#FFF6DC] text-[#7A5724]" },
+        afternoon: { lbl: "Siang/Sore", cls: "bg-[#EDF8F1] text-[#2D5A3E]" },
+        evening: { lbl: "Malam", cls: "bg-[#F3EEFA] text-[#5D4285]" }
+      };
 
-      document.getElementById("hubHabitList").innerHTML = visHabits.map(h => {
-        const mins = parseInt(h.minutes, 10) || 0;
-        const stepBtn = typeof window.adhdHabitStepsBtnHtml === "function" ? window.adhdHabitStepsBtnHtml(h) : "";
-        const stepDrawer = typeof window.adhdHabitDrawerHtml === "function" ? window.adhdHabitDrawerHtml(h) : "";
-        return '<div class="notebook-row py-2.5">' +
-          '<div class="flex items-center justify-between gap-2">' +
-            '<button type="button" data-hub-ht="' + h.id + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
-              svgCheckCircle(h.done) +
-              '<span class="text-[13px] font-bold truncate ' + (h.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</span>' +
-            '</button>' +
-            '<div class="flex items-center gap-1 shrink-0">' +
-              stepBtn +
-              (mins > 0 && !h.done
-                ? '<button type="button" data-start-habit-timer="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Mulai timer ' + mins + ' menit">▶ ' + mins + 'm</button>'
-                : '') +
-              '<span class="pixel-font text-[9px] font-bold px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ' +
-                (h.done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' +
-                (h.done ? "DONE" : uiIconHtml("coin", 12) + "+" + (h.xp || 15)) +
-              '</span>' +
-            '</div>' +
-          '</div>' +
-          stepDrawer +
+      const hubListEl = document.getElementById("hubHabitList");
+      if (!visHabits.length) {
+        hubListEl.innerHTML = '<div class="py-5 text-center space-y-1.5">' +
+          '<div class="text-xs font-extrabold text-[#946A7D]">Belum ada rutinitas di blok waktu ini ♡</div>' +
+          '<div class="text-[10.5px] font-bold text-[#B0899B]">Tap <b>+ Template</b> di atas atau tambah rutinitas sendiri di bawah!</div>' +
         '</div>';
-      }).join("");
+      } else {
+        hubListEl.innerHTML = visHabits.map(h => {
+          const mins = parseInt(h.minutes, 10) || 0;
+          const stepBtn = typeof window.adhdHabitStepsBtnHtml === "function" ? window.adhdHabitStepsBtnHtml(h) : "";
+          const stepDrawer = typeof window.adhdHabitDrawerHtml === "function" ? window.adhdHabitDrawerHtml(h) : "";
+          const hp = h.period || inferHabitPeriod(h.name);
+          const pInfo = pTagMap[hp] || pTagMap.afternoon;
+          return '<div class="notebook-row py-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<button type="button" data-hub-ht="' + h.id + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
+                svgCheckCircle(h.done) +
+                '<div class="min-w-0 flex-1">' +
+                  '<span class="block text-[13px] font-bold truncate ' + (h.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</span>' +
+                  (activeP === "all" ? '<span class="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold ' + pInfo.cls + '">' + pInfo.lbl + '</span>' : '') +
+                '</div>' +
+              '</button>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                stepBtn +
+                (mins > 0 && !h.done
+                  ? '<button type="button" data-start-habit-timer="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Mulai timer ' + mins + ' menit">▶ ' + mins + 'm</button>'
+                  : '') +
+                '<span class="pixel-font text-[9px] font-bold px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ' +
+                  (h.done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' +
+                  (h.done ? "DONE" : uiIconHtml("coin", 12) + "+" + (h.xp || 15)) +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+            stepDrawer +
+          '</div>';
+        }).join("");
+      }
       if (typeof window.syncAdhdHomeBars === "function") window.syncAdhdHomeBars();
+      if (typeof window.renderDailyCompass === "function") window.renderDailyCompass();
 
       document.getElementById("shelfPopoverList").innerHTML = state.habits.map(h =>
         '<button type="button" data-shelf-ht="' + h.id + '" class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border-0 text-left text-[11px] font-bold cursor-pointer ' + (h.done ? "bg-[#EDF8F1] line-through text-[#946A7D]" : "bg-[#FCEEF2]/60 hover:bg-[#FCEEF2] text-[#4E2A3A]") + '">' +
@@ -7987,7 +8148,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("hubHabitAddForm").addEventListener("submit", e => {
       e.preventDefault();
       const mins = readHabitFormMinutes("hubHabitTimerMode", "hubHabitCustomMin");
-      addNewHabit(document.getElementById("hubHabitInput").value, mins);
+      const period = document.getElementById("hubHabitPeriod")?.value || null;
+      addNewHabit(document.getElementById("hubHabitInput").value, mins, period);
       document.getElementById("hubHabitInput").value = "";
       const sel = document.getElementById("hubHabitTimerMode"); if (sel) sel.value = "0";
       const cus = document.getElementById("hubHabitCustomMin"); if (cus) { cus.value = ""; cus.classList.add("hidden"); }
@@ -17691,15 +17853,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     window.adhdGetVisibleHomeHabits = function(habits) {
-      if (!adhdPrefs.focusOneMode) return habits;
-      const pick = habits.find(h => h.id === adhdPrefs.focusOneId && !h.done) || habits.find(h => !h.done);
-      if (!pick) {
-        adhdPrefs.focusOneMode = false; saveAdhdPrefs();
-        setTimeout(syncAdhdHomeBars, 0);
-        return habits;
+      if (adhdPrefs.focusOneMode) {
+        const pick = habits.find(h => h.id === adhdPrefs.focusOneId && !h.done) || habits.find(h => !h.done);
+        if (!pick) {
+          adhdPrefs.focusOneMode = false; saveAdhdPrefs();
+          setTimeout(syncAdhdHomeBars, 0);
+          return habits;
+        }
+        adhdPrefs.focusOneId = pick.id;
+        const fBtn = document.getElementById("btnFocusOneStart5");
+        if (fBtn) {
+          const isLight = typeof window.isLightRoutineNoTimer === "function" && window.isLightRoutineNoTimer(pick.name) && !(parseInt(pick.minutes, 10) > 0);
+          fBtn.textContent = isLight ? "✓ Selesai" : "▶ 5m Start";
+          fBtn.classList.toggle("mint", isLight);
+          fBtn.classList.toggle("butter", !isLight);
+        }
+        return [pick];
       }
-      adhdPrefs.focusOneId = pick.id;
-      return [pick];
+      const pFilter = typeof window.getActiveRoutinePeriodFilter === "function" ? window.getActiveRoutinePeriodFilter() : "all";
+      if (pFilter && pFilter !== "all") {
+        return habits.filter(h => (h.period || (typeof window.inferHabitPeriod === "function" ? window.inferHabitPeriod(h.name) : "afternoon")) === pFilter);
+      }
+      return habits;
     };
 
     window.adhdHabitStepsBtnHtml = function(h) {
@@ -17713,12 +17888,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     window.adhdHabitDrawerHtml = function(h) {
       if (adhdPrefs.expandedHabitId !== h.id) return "";
       const steps = adhdMicroSteps[h.id] || [];
+      const isLight = typeof window.isLightRoutineNoTimer === "function" && window.isLightRoutineNoTimer(h.name) && !(parseInt(h.minutes, 10) > 0);
       return '<div class="mt-2 mb-1 rounded-2xl bg-[#FCEEF2]/55 p-2.5 space-y-2">' +
         '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
           '<span class="text-[10px] font-extrabold text-[#6B3F52]">Langkah Mini (+5 XP tiap centang)</span>' +
           '<div class="flex items-center gap-1">' +
             '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">✦ Auto-Pecah</button>' +
-            '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>' +
+            (isLight ? '' : '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>') +
             '<button type="button" data-adhd-postpone="' + h.id + '" class="soft-btn lav px-2 py-0.5 text-[9px] font-extrabold" title="Geser ke besok tanpa rasa bersalah">→ Besok</button>' +
           '</div>' +
         '</div>' +
@@ -17831,7 +18007,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     document.getElementById("btnFocusOneStart5")?.addEventListener("click", () => {
       const h = (state.habits || []).find(x => x.id === adhdPrefs.focusOneId && !x.done) || (state.habits || []).find(x => !x.done);
-      if (h) startQuest(h.name + " (5m Start)", 5);
+      if (!h) return;
+      const isLight = typeof window.isLightRoutineNoTimer === "function" && window.isLightRoutineNoTimer(h.name) && !(parseInt(h.minutes, 10) > 0);
+      if (isLight) toggleHabitDone(h.id, true);
+      else startQuest(h.name + " (5m Start)", 5);
     });
     document.getElementById("btnRolloverTomorrow")?.addEventListener("click", () => {
       const unfinished = (state.habits || []).filter(h => !h.done);
@@ -18251,10 +18430,398 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }, 280);
     });
 
-    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book
+    // =========================================================================
+    // 9. DAILY COMPASS ("SEKARANG NGAPAIN?"), 3-BLOCK ROUTINE & HOME RESET RADAR
+    // =========================================================================
+    const I18N_ROUTINE = {
+      id: { compassLabel:"Langkah paling gampang sekarang:", routineTab:"Rutinitas", cleaningTab:"Bersih Rumah" },
+      en: { compassLabel:"Easiest next step right now:", routineTab:"Routine", cleaningTab:"Home Reset" },
+      ja: { compassLabel:"今いちばん簡単な一歩:", routineTab:"ルーティン", cleaningTab:"お部屋リセット" },
+      ko: { compassLabel:"지금 가장 쉬운 한 걸음:", routineTab:"루틴", cleaningTab:"방 정리" },
+      zh: { compassLabel:"现在最轻松的一步:", routineTab:"日常习惯", cleaningTab:"整理房间" },
+      es: { compassLabel:"Paso más fácil ahora:", routineTab:"Rutina", cleaningTab:"Limpieza" },
+      fr: { compassLabel:"Le pas le plus simple maintenant :", routineTab:"Routine", cleaningTab:"Rangement" },
+      th: { compassLabel:"ก้าวที่ง่ายที่สุดตอนนี้:", routineTab:"กิจวัตร", cleaningTab:"จัดห้อง" }
+    };
+    Object.keys(I18N_ROUTINE).forEach(c => { if (I18N[c]) Object.assign(I18N[c], I18N_ROUTINE[c]); });
+
+    const CHORE_KEYS = { homeChores: "liliebe_home_chores" };
+    if (typeof LS_KEYS === "object") Object.assign(LS_KEYS, CHORE_KEYS);
+
+    const DEFAULT_HOME_CHORES = [
+      { id: "ch_bed",     name: "Rapikan kasur & permukaan meja", zone: "Kamar",       intervalDays: 1, lastDoneAt: Date.now() - 1.1 * 86400000 },
+      { id: "ch_trash",   name: "Buang sampah kamar",             zone: "Kamar",       intervalDays: 2, lastDoneAt: Date.now() - 2.1 * 86400000 },
+      { id: "ch_sweep",   name: "Sapu / vacuum lantai kamar",     zone: "Kamar",       intervalDays: 2, lastDoneAt: Date.now() - 1.2 * 86400000 },
+      { id: "ch_laundry", name: "Cuci baju / laundry",            zone: "Rumah",       intervalDays: 3, lastDoneAt: Date.now() - 2.4 * 86400000 },
+      { id: "ch_sheets",  name: "Ganti sprei & sarung bantal",    zone: "Kamar",       intervalDays: 7, lastDoneAt: Date.now() - 5.0 * 86400000 },
+      { id: "ch_mop",     name: "Pel lantai & lap debu",          zone: "Rumah",       intervalDays: 7, lastDoneAt: Date.now() - 4.0 * 86400000 },
+      { id: "ch_bath",    name: "Bersihkan kamar mandi",          zone: "Kamar Mandi", intervalDays: 7, lastDoneAt: Date.now() - 6.2 * 86400000 }
+    ];
+
+    const EXPRESS_RESET_STEPS = [
+      "1. Buang semua sampah, tisu & bungkus ke tempat sampah",
+      "2. Taruh semua baju kotor ke keranjang laundry",
+      "3. Bawa gelas, botol & piring kotor ke dapur",
+      "4. Rapikan kasur & bereskan 1 permukaan meja ♡"
+    ];
+
+    let homeChores = adhdRead(CHORE_KEYS.homeChores, null);
+    if (!Array.isArray(homeChores)) { homeChores = DEFAULT_HOME_CHORES; adhdWrite(CHORE_KEYS.homeChores, homeChores); }
+    let activeChoreZone = "all";
+    let expressResetChecks = [false, false, false, false];
+    let expressResetRewarded = false;
+    let activeHomeListMode = "routine";
+    let compassSkipIdx = 0;
+
+    function getCurrentTimePeriod() {
+      const hr = new Date().getHours();
+      if (hr >= 5 && hr < 12) return "morning";
+      if (hr >= 12 && hr < 18) return "afternoon";
+      return "evening";
+    }
+    let activeRoutinePeriod = getCurrentTimePeriod();
+    window.getActiveRoutinePeriodFilter = () => activeRoutinePeriod;
+
+    const origReloadWithChores = window.reloadAdhdFromStorage;
+    window.reloadAdhdFromStorage = function() {
+      if (typeof origReloadWithChores === "function") origReloadWithChores();
+      const loadedCh = adhdRead(CHORE_KEYS.homeChores, null);
+      homeChores = Array.isArray(loadedCh) ? loadedCh : DEFAULT_HOME_CHORES;
+      renderHomeChores();
+      renderDailyCompass();
+    };
+
+    function choreDaysLeft(ch) {
+      const iv = Math.max(1, parseInt(ch.intervalDays, 10) || 2);
+      const last = Number(ch.lastDoneAt) || 0;
+      const dueAt = last + iv * 86400000;
+      return Math.ceil((dueAt - Date.now()) / 86400000);
+    }
+
+    function syncRoutinePeriodButtons() {
+      const nowP = getCurrentTimePeriod();
+      const lblMap = { morning: "Pagi", afternoon: "Siang/Sore", evening: "Malam", all: "Semua" };
+      document.querySelectorAll(".routine-period-btn").forEach(b => {
+        const p = b.dataset.routinePeriod;
+        const on = p === activeRoutinePeriod;
+        b.classList.toggle("active", on);
+        b.innerHTML = lblMap[p] + (p === nowP ? ' <span class="text-[8.5px] opacity-80">• Skrg</span>' : '');
+      });
+      const sel = document.getElementById("hubHabitPeriod");
+      if (sel && activeRoutinePeriod !== "all") sel.value = activeRoutinePeriod;
+    }
+
+    function renderExpressReset() {
+      const list = document.getElementById("expressResetList");
+      if (!list) return;
+      list.innerHTML = EXPRESS_RESET_STEPS.map((txt, i) => {
+        const done = !!expressResetChecks[i];
+        return '<button type="button" data-express-idx="' + i + '" class="w-full flex items-center gap-2 text-left px-2.5 py-2 rounded-xl border-0 cursor-pointer ' + (done ? "bg-[#EDF8F1]" : "bg-[#FFFDFB]") + '">' +
+          svgCheckCircle(done) +
+          '<span class="text-[11.5px] font-bold ' + (done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(txt) + '</span>' +
+        '</button>';
+      }).join("");
+      const doneCnt = expressResetChecks.filter(Boolean).length;
+      const prog = document.getElementById("expressResetProgress");
+      if (prog) prog.textContent = doneCnt === 4 ? "4 / 4 selesai — Kamar lega banget! ♡" : (doneCnt + " / 4 selesai");
+    }
+
+    function renderHomeChores() {
+      const dueCount = homeChores.filter(c => choreDaysLeft(c) <= 0).length;
+      const badge = document.getElementById("homeChoreDueBadge");
+      if (badge) {
+        badge.classList.toggle("hidden", dueCount === 0);
+        badge.textContent = String(dueCount);
+      }
+
+      document.querySelectorAll(".chore-zone-btn").forEach(b => {
+        const on = b.dataset.choreZone === activeChoreZone;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-[#FFFDFB]", !on);
+      });
+
+      const listEl = document.getElementById("homeChoreList");
+      if (!listEl) return;
+      const filtered = (activeChoreZone === "all" ? homeChores : homeChores.filter(c => c.zone === activeChoreZone))
+        .slice()
+        .sort((a, b) => choreDaysLeft(a) - choreDaysLeft(b));
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center py-4 text-xs font-bold text-[#946A7D]">Belum ada jadwal di area ini — tambah di bawah ♡</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const dLeft = choreDaysLeft(c);
+        const isDue = dLeft <= 0;
+        const isTomorrow = dLeft === 1;
+        const isDoneToday = c.lastDoneAt && (Date.now() - c.lastDoneAt) < 12 * 3600000 && !isDue;
+        const statusPill = isDue
+          ? '<span class="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#D84C7B] text-[9px] font-extrabold">Due Today</span>'
+          : (isTomorrow
+            ? '<span class="px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8B6418] text-[9px] font-extrabold">Tomorrow</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E] text-[9px] font-extrabold">' + (isDoneToday ? "Done ✓" : ("In " + dLeft + "d")) + '</span>');
+        const ivLbl = state.lang === "id"
+          ? (c.intervalDays === 1 ? "Tiap hari" : ("Tiap " + c.intervalDays + " hr"))
+          : (c.intervalDays === 1 ? "Every day" : ("Every " + c.intervalDays + "d"));
+
+        return '<div class="py-2.5 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="text-[12.5px] font-bold text-[#4E2A3A] truncate">' + esc(c.name) + '</span>' +
+              statusPill +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 mt-0.5 text-[9.5px] font-bold text-[#946A7D]">' +
+              '<span class="px-1.5 py-0.2 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + esc(c.zone || "Kamar") + '</span>' +
+              '<span>' + esc(ivLbl) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 shrink-0">' +
+            '<button type="button" data-chore-done="' + esc(c.id) + '" class="soft-btn ' + (isDue ? "pink" : "mint") + ' px-2.5 py-1 text-[10px] font-extrabold">' + (isDoneToday ? "Done ✓" : "Done · +15") + '</button>' +
+            '<button type="button" data-chore-del="' + esc(c.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+    window.renderHomeChores = renderHomeChores;
+
+    let currentCompassCandidate = null;
+    function renderDailyCompass() {
+      const nowP = getCurrentTimePeriod();
+      const periodLabels = {
+        morning: state.lang === "id" ? "PAGI ♡" : "MORNING ♡",
+        afternoon: state.lang === "id" ? "SIANG / SORE ♡" : "AFTERNOON ♡",
+        evening: state.lang === "id" ? "MALAM ♡" : "EVENING ♡"
+      };
+      const pillEl = document.getElementById("compassPeriodPill");
+      if (pillEl) pillEl.textContent = periodLabels[nowP] || "SEKARANG ♡";
+
+      const candidates = [];
+      // 1. Undone routines in CURRENT time block first!
+      const curHabits = (state.habits || []).filter(h => !h.done && (h.period || inferHabitPeriod(h.name)) === nowP);
+      curHabits.forEach(h => {
+        const mins = parseInt(h.minutes, 10) || 0;
+        candidates.push({
+          kind: "habit",
+          id: h.id,
+          title: h.name,
+          sub: mins > 0 ? ("Durasi santai " + mins + " menit · tap untuk mulai") : "Centang biasa aja, tanpa timer ♡",
+          btnLabel: mins > 0 ? ("▶ " + mins + "m") : "✓ Selesai",
+          minutes: mins
+        });
+      });
+      // 2. Due Home Reset chores
+      homeChores.filter(c => choreDaysLeft(c) <= 0).forEach(c => {
+        candidates.push({
+          kind: "chore",
+          id: c.id,
+          title: "Bersih " + (c.zone || "Kamar") + ": " + c.name,
+          sub: "Jadwal beres-beres hari ini · +15 XP",
+          btnLabel: "✓ Beres"
+        });
+      });
+      // 3. Hungry pets (if not in wardrobe-only mode)
+      const isClosetOnly = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
+      if (!isClosetOnly && typeof isPetDue === "function") {
+        (state.pets || []).filter(isPetDue).forEach(p => {
+          candidates.push({
+            kind: "pet",
+            id: p.id,
+            title: "Kasih makan " + p.name + " ♡",
+            sub: p.food || "Waktunya makan hari ini",
+            btnLabel: "Buka Pets →"
+          });
+        });
+      }
+      // 4. Other undone routines from other periods
+      (state.habits || []).filter(h => !h.done && (h.period || inferHabitPeriod(h.name)) !== nowP).forEach(h => {
+        const mins = parseInt(h.minutes, 10) || 0;
+        candidates.push({
+          kind: "habit",
+          id: h.id,
+          title: h.name,
+          sub: mins > 0 ? ("Opsional · " + mins + " menit") : "Rutinitas ringan · tanpa timer ♡",
+          btnLabel: mins > 0 ? ("▶ " + mins + "m") : "✓ Selesai",
+          minutes: mins
+        });
+      });
+
+      const titleEl = document.getElementById("compassTaskTitle");
+      const subEl = document.getElementById("compassTaskSub");
+      const actBtn = document.getElementById("btnCompassAction");
+      if (!candidates.length) {
+        currentCompassCandidate = null;
+        if (titleEl) titleEl.textContent = "Semua beres buat jam ini — istirahat tenang yuk ♡";
+        if (subEl) subEl.textContent = "Kamu hebat udah menjalani hari dengan teratur!";
+        if (actBtn) { actBtn.textContent = "Dopamine ♡"; actBtn.className = "soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold shrink-0"; }
+        return;
+      }
+      const picked = candidates[compassSkipIdx % candidates.length];
+      currentCompassCandidate = picked;
+      if (titleEl) titleEl.textContent = picked.title;
+      if (subEl) subEl.textContent = picked.sub;
+      if (actBtn) {
+        actBtn.textContent = picked.btnLabel;
+        actBtn.className = "soft-btn " + (picked.minutes > 0 ? "butter" : "mint") + " px-3 py-1.5 text-[10.5px] font-extrabold shrink-0";
+      }
+    }
+    window.renderDailyCompass = renderDailyCompass;
+
+    // Switch Routine vs Bersih Rumah tabs
+    document.querySelectorAll("[data-home-list-mode]").forEach(b => b.addEventListener("click", () => {
+      sfx.click();
+      activeHomeListMode = b.dataset.homeListMode;
+      document.getElementById("homeRoutinePane")?.classList.toggle("hidden", activeHomeListMode !== "routine");
+      document.getElementById("homeCleaningPane")?.classList.toggle("hidden", activeHomeListMode !== "cleaning");
+      document.getElementById("btnPickOneSpin")?.classList.toggle("hidden", activeHomeListMode !== "routine");
+      document.querySelectorAll("[data-home-list-mode]").forEach(x => {
+        const on = x.dataset.homeListMode === activeHomeListMode;
+        x.classList.toggle("active", on);
+        x.classList.toggle("bg-transparent", !on);
+      });
+      if (activeHomeListMode === "cleaning") { renderHomeChores(); renderExpressReset(); }
+      else renderHabits();
+    }));
+
+    // 3-Block Routine Period Switcher
+    document.getElementById("routinePeriodBar")?.addEventListener("click", e => {
+      const p = e.target.closest("[data-routine-period]")?.dataset.routinePeriod;
+      if (!p) return;
+      sfx.click();
+      activeRoutinePeriod = p;
+      adhdPrefs.focusOneMode = false;
+      saveAdhdPrefs();
+      syncRoutinePeriodButtons();
+      renderHabits();
+    });
+
+    // 1-Tap Routine Templates Drawer
+    document.getElementById("btnToggleRoutinePresets")?.addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("routinePresetDrawer")?.classList.toggle("hidden");
+    });
+    document.getElementById("routinePresetDrawer")?.addEventListener("click", e => {
+      const raw = e.target.closest("[data-routine-preset]")?.dataset.routinePreset;
+      if (!raw) return;
+      const [name, period, minStr] = raw.split("|");
+      const exists = (state.habits || []).some(h => h.name.toLowerCase() === name.toLowerCase());
+      if (exists) { showToast("'" + name + "' sudah ada di rutinitasmu ♡"); return; }
+      addNewHabit(name, parseInt(minStr, 10) || 0, period);
+      activeRoutinePeriod = period;
+      syncRoutinePeriodButtons();
+      renderHabits();
+      renderDailyCompass();
+    });
+
+    // Daily Compass Actions
+    document.getElementById("btnCompassSkip")?.addEventListener("click", () => {
+      sfx.click(); compassSkipIdx++; renderDailyCompass();
+    });
+    document.getElementById("btnCompassAction")?.addEventListener("click", () => {
+      if (!currentCompassCandidate) {
+        sfx.click(); renderDopamineMenu(); openWin("winDopamine"); return;
+      }
+      const c = currentCompassCandidate;
+      if (c.kind === "habit") {
+        if (c.minutes > 0) startQuest(c.title, c.minutes);
+        else toggleHabitDone(c.id, true);
+      } else if (c.kind === "chore") {
+        const ch = homeChores.find(x => x.id === c.id);
+        if (ch) {
+          ch.lastDoneAt = Date.now();
+          adhdWrite(CHORE_KEYS.homeChores, homeChores);
+          sfx.done(); awardXp(15, 8);
+          if (typeof triggerChibiTap === "function") triggerChibiTap("Kamar makin rapi! +15 XP ♡");
+          showToast("Beres: " + ch.name + " (+15 XP) ♡");
+          renderHomeChores();
+        }
+      } else if (c.kind === "pet") {
+        sfx.click(); switchMainTab("pets");
+      }
+      renderDailyCompass();
+    });
+
+    // 5-Min Express Reset Events
+    document.getElementById("btnToggleExpressReset")?.addEventListener("click", () => {
+      sfx.click();
+      const box = document.getElementById("expressResetStepsBox");
+      if (!box) return;
+      const open = box.classList.toggle("hidden");
+      document.getElementById("btnToggleExpressReset").textContent = open ? "Buka 4 Langkah" : "Tutup";
+      if (!open) renderExpressReset();
+    });
+    document.getElementById("btnStartExpress5mTimer")?.addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("expressResetStepsBox")?.classList.remove("hidden");
+      renderExpressReset();
+      startQuest("5-Min Room Reset", 5, "working");
+    });
+    document.getElementById("expressResetList")?.addEventListener("click", e => {
+      const idxStr = e.target.closest("[data-express-idx]")?.dataset.expressIdx;
+      if (idxStr === undefined) return;
+      const idx = parseInt(idxStr, 10);
+      expressResetChecks[idx] = !expressResetChecks[idx];
+      if (expressResetChecks[idx]) sfx.done(); else sfx.click();
+      renderExpressReset();
+      if (expressResetChecks.every(Boolean) && !expressResetRewarded) {
+        expressResetRewarded = true;
+        awardXp(25, 12);
+        if (typeof triggerChibiTap === "function") triggerChibiTap("Kamar kamu jauh lebih lega! +25 XP ♡");
+        showToast("5-Min Room Reset selesai! +25 XP ♡");
+      }
+    });
+    document.getElementById("btnResetExpressChecklist")?.addEventListener("click", () => {
+      sfx.click(); expressResetChecks = [false, false, false, false]; expressResetRewarded = false; renderExpressReset();
+    });
+
+    // Cleaning Radar Events
+    document.getElementById("choreZoneFilterBar")?.addEventListener("click", e => {
+      const z = e.target.closest("[data-chore-zone]")?.dataset.choreZone;
+      if (!z) return;
+      sfx.click(); activeChoreZone = z; renderHomeChores();
+    });
+    document.getElementById("homeChoreList")?.addEventListener("click", e => {
+      const doneId = e.target.closest("[data-chore-done]")?.dataset.choreDone;
+      if (doneId) {
+        const ch = homeChores.find(x => x.id === doneId);
+        if (!ch) return;
+        ch.lastDoneAt = Date.now();
+        adhdWrite(CHORE_KEYS.homeChores, homeChores);
+        sfx.done(); awardXp(15, 8);
+        if (typeof triggerChibiTap === "function") triggerChibiTap("Bersih-bersih selesai! +15 XP ♡");
+        showToast("Beres: " + ch.name + " (+15 XP) ♡");
+        renderHomeChores(); renderDailyCompass();
+        return;
+      }
+      const delId = e.target.closest("[data-chore-del]")?.dataset.choreDel;
+      if (delId) {
+        homeChores = homeChores.filter(x => x.id !== delId);
+        adhdWrite(CHORE_KEYS.homeChores, homeChores);
+        sfx.click(); renderHomeChores(); renderDailyCompass();
+      }
+    });
+    document.getElementById("homeChoreAddForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("homeChoreNameInput");
+      const name = (inp?.value || "").trim();
+      if (!name) return;
+      const zone = document.getElementById("homeChoreZoneSelect")?.value || "Kamar";
+      const iv = Math.max(1, parseInt(document.getElementById("homeChoreIntervalSelect")?.value, 10) || 2);
+      homeChores.push({ id: "ch_" + Date.now(), name, zone, intervalDays: iv, lastDoneAt: 0 });
+      adhdWrite(CHORE_KEYS.homeChores, homeChores);
+      inp.value = ""; sfx.click(); renderHomeChores(); renderDailyCompass();
+      showToast("Jadwal bersih ditambahkan ♡");
+    });
+
+    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset
+    syncRoutinePeriodButtons();
     syncAdhdHomeBars();
     syncFocusNoiseUI();
     renderPetHabitsPage();
+    renderHomeChores();
+    renderExpressReset();
+    renderDailyCompass();
+    renderHabits();
 
 
     // =========================================================================
