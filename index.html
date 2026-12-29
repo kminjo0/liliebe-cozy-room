@@ -7428,17 +7428,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!box) return;
       const sp = typeof spOrId === "object" && spOrId ? spOrId : getSpecies(spOrId || document.getElementById("editPetSpecies")?.value);
       const fakePet = { id: "preview", species: sp.id, speciesLabel: sp.name, speciesCategory: sp.category };
+      const hasNative4Pose = !!(sp.realGroup || sp.fileGroup);
       box.className = "bg-[#FFFDFB] rounded-2xl p-2 grid grid-cols-4 gap-1.5 text-center";
       const moods = [
-        { k: "idle", lbl: "Idle" },
-        { k: "happy", lbl: "Happy" },
-        { k: "eat", lbl: "Eat" },
-        { k: "sleep", lbl: "Sleep" }
+        { k: "idle", lbl: "Idle", cls: "", badge: "" },
+        { k: "happy", lbl: "Happy", cls: "-translate-y-0.5 scale-105", badge: '<span class="absolute top-0.5 right-1 text-[10px] font-black text-[#E86A92]">♡</span>' },
+        { k: "eat", lbl: "Eat", cls: "scale-105", badge: '<span class="absolute bottom-0.5 right-1 w-3.5 h-3.5 rounded-full bg-[#FFF0B8] flex items-center justify-center">' + uiIconHtml("cricket_dish", 11) + '</span>' },
+        { k: "sleep", lbl: "Sleep", cls: "opacity-90 translate-y-0.5", badge: '<span class="absolute top-0.5 right-1 text-[8.5px] font-black text-[#8B6278]">Zz</span>' }
       ];
       box.innerHTML = moods.map(m => {
         const u = getPetSpriteDataUrl(fakePet, m.k);
-        return '<div class="rounded-xl p-1.5 flex flex-col items-center gap-0.5" style="background:' + (sp.badgeBg || "#FCEEF2") + ';">' +
-          (u ? '<img src="' + u + '" alt="" class="w-11 h-11 object-contain ui-px-icon" />' : uiIconHtml("terrarium", 34)) +
+        const fx = hasNative4Pose ? "" : m.cls;
+        const bd = hasNative4Pose ? "" : m.badge;
+        return '<div class="relative rounded-xl p-1.5 flex flex-col items-center gap-0.5" style="background:' + (sp.badgeBg || "#FCEEF2") + ';">' +
+          bd +
+          (u ? '<img src="' + u + '" alt="" class="w-11 h-11 object-contain ui-px-icon transition-transform ' + fx + '" />' : uiIconHtml("terrarium", 34)) +
           '<span class="text-[9px] font-extrabold text-[#6B3F52]">' + m.lbl + '</span>' +
         '</div>';
       }).join("");
@@ -16653,991 +16657,168 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
 
     // =========================================================================
-    // 10E. SPECIES-ACCURATE 4-POSE 2D KAWAII SPRITE ENGINE (LAZY-CACHED)
+    // 10E. REAL ILLUSTRATED PIXEL-ART PET SPRITE MAPPER (ALL 322+ SPECIES)
     // =========================================================================
-    const PROC_PET_SPRITE_CACHE = Object.create(null);
-
-    function resolveSpeciesVisual(sp) {
-      const name = String(sp?.name || "").toLowerCase();
-      const sub = String(sp?.subGroup || "").toLowerCase();
-      const cat = String(sp?.category || "custom").toLowerCase();
+    function resolveRealPixelArtKey(sp) {
+      if (!sp) return "cat_munchkin";
+      const name = String(sp.name || "").toLowerCase();
+      const sub = String(sp.subGroup || "").toLowerCase();
+      const cat = String(sp.category || "custom").toLowerCase();
       const has = (...ks) => ks.some(k => name.includes(k));
 
-      // ---- MAMMALS ----
       if (cat === "mammals") {
         if (sub.includes("cat") || has("kucing", "cat")) {
-          if (has("sphynx")) return { shape:"cat", main:"#F7D5CE", sec:"#E9B7AE", belly:"#FDEAE6", ear:"big", tail:"thin", eye:"#74C49B" };
-          if (has("scottish fold")) return { shape:"cat", main:"#D4DCE6", sec:"#AEBBCB", belly:"#F2F5FA", ear:"folded", fluffy:true, eye:"#E8A848" };
-          if (has("siam", "himalayan", "ragdoll")) return { shape:"cat", main:"#FAF2E8", sec:"#705246", belly:"#FFFDFB", point:true, fluffy:has("himalayan","ragdoll"), eye:"#6EBCEB" };
-          if (has("russian blue")) return { shape:"cat", main:"#9AA9BC", sec:"#7C8CA2", belly:"#C6D2E0", eye:"#62C488" };
-          if (has("bengal", "ocicat")) return { shape:"cat", main:"#F2BE72", sec:"#9C5D34", belly:"#FFF2D6", pattern:"spots", eye:"#74C476" };
-          if (has("persia", "anggora", "maine coon", "norwegian", "longhair")) {
-            const c = has("anggora") ? ["#FFFDFB","#F2E4EB"] : has("persia") ? ["#FCEAD8","#E9C9B0"] : has("longhair") ? ["#C5CFDC","#9AA8BA"] : ["#D9B28C","#8C5E3E"];
-            return { shape:"cat", main:c[0], sec:c[1], belly:"#FFFDFB", fluffy:true, pattern:has("maine","norwegian") ? "tabby" : "" };
-          }
-          if (has("abyssinian", "burmese")) return { shape:"cat", main:has("burmese") ? "#8E6B5A" : "#D98A54", sec:"#6B4B3C", belly:"#F5D9BC" };
-          if (has("devon rex")) return { shape:"cat", main:"#EFE3D8", sec:"#D4B9A6", belly:"#FFF8F2", ear:"big" };
-          if (has("munchkin")) return { shape:"cat", main:"#F9D7A8", sec:"#E5A664", belly:"#FFFDFB", shortLegs:true };
-          return { shape:"cat", main:"#F7D5B0", sec:"#D9955A", belly:"#FFFDFB", pattern:"tabby" };
+          if (has("siam", "himalayan", "ragdoll")) return "cat_siamese";
+          if (has("scottish fold")) return "cat_scottish";
+          if (has("persia", "anggora")) return "cat_persian";
+          if (has("bengal", "ocicat")) return "cat_bengal";
+          if (has("sphynx", "devon rex")) return "cat_sphynx";
+          if (has("russian blue", "burmese", "british longhair")) return "cat_russian";
+          if (has("maine coon", "norwegian")) return "cat_mainecoon";
+          return "cat_munchkin";
         }
         if (sub.includes("dog") || has("anjing", "dog")) {
-          if (has("husky", "malamute", "border collie")) return { shape:"dog", style:"husky", main:has("collie") ? "#4A434A" : "#9BA8B8", sec:"#FFFDFB", belly:"#FFFDFB", eye:has("husky") ? "#6EC6F5" : "#2C1722" };
-          if (has("samoyed", "bichon", "maltese", "pomeranian")) {
-            const c = has("pomeranian") ? "#F9C784" : "#FFFDFB";
-            return { shape:"dog", style:"puff", main:c, sec:has("pomeranian") ? "#E59E52" : "#F3E6EC", belly:"#FFFDFB" };
-          }
-          if (has("shiba", "kintamani", "chow")) {
-            const c = has("kintamani") ? "#FFF9F0" : has("chow") ? "#D99455" : "#EDA55C";
-            return { shape:"dog", style:"shiba", main:c, sec:"#FFF6EA", belly:"#FFFBF4", fluffy:has("chow") };
-          }
-          if (has("dachshund", "tekel")) return { shape:"dog", style:"dachshund", main:"#8E5238", sec:"#E2A46B", belly:"#E2A46B" };
-          if (has("pug", "french bulldog")) return { shape:"dog", style:"pug", main:has("french") ? "#E6D7C8" : "#EED4B4", sec:"#5A4440", belly:"#FFF5E8", ear:has("french") ? "bat" : "folded" };
-          if (has("chihuahua")) return { shape:"dog", style:"chihuahua", main:"#F5D6B2", sec:"#FFF5EA", belly:"#FFF9F2" };
-          if (has("german shepherd")) return { shape:"dog", style:"shepherd", main:"#D99E5B", sec:"#4B3A36", belly:"#F5D3A0" };
-          if (has("shih tzu", "yorkshire", "schnauzer")) return { shape:"dog", style:"bearded", main:has("schnauzer") ? "#A6B0BD" : has("yorkshire") ? "#C99666" : "#FFF4E8", sec:has("schnauzer") ? "#6F7B8A" : "#8F6248", belly:"#FFFDFB" };
-          if (has("beagle", "jack russell")) return { shape:"dog", style:"floppy", main:"#FFFDFB", sec:"#C97B48", patch:"#4E3A36", belly:"#FFFDFB" };
-          if (has("golden", "labrador")) return { shape:"dog", style:"floppy", main:has("golden") ? "#F5C97E" : "#EFE0C4", sec:has("golden") ? "#DFAA58" : "#D9C39E", belly:"#FFF6E2" };
-          return { shape:"dog", style:"floppy", main:"#E8B98A", sec:"#B87D52", belly:"#FFF5E8" };
+          if (has("husky", "malamute", "border collie")) return "dog_husky";
+          if (has("shiba", "kintamani", "chow")) return "dog_shiba";
+          if (has("samoyed", "pomeranian", "bichon", "maltese", "shih tzu")) return "dog_samoyed";
+          if (has("pug", "french bulldog")) return "dog_pug";
+          if (has("dachshund", "tekel")) return "dog_dachshund";
+          if (has("chihuahua", "yorkshire")) return "dog_chihuahua";
+          if (has("beagle", "jack russell", "schnauzer", "german shepherd")) return "dog_beagle";
+          return "dog_golden";
         }
-        if (has("rabbit", "kelinci", "bunny")) {
-          const lop = has("lop");
-          const c = has("angora") ? "#FFFDFB" : has("flemish") ? "#D9C5B4" : has("lionhead") ? "#F7E1CA" : has("rex") ? "#C8A992" : "#FFF6F0";
-          return { shape:"rabbit", main:c, sec:"#FFB6D2", belly:"#FFFDFB", lop, fluffy:has("angora","lionhead","fuzzy") };
-        }
-        if (has("guinea pig", "marmut")) {
-          if (has("skinny")) return { shape:"guinea_pig", main:"#F5C6CE", sec:"#DF9EAA", belly:"#FDE6EA", hairless:true };
-          return { shape:"guinea_pig", main:"#F7D6A8", sec:"#A86B46", patch:"#FFFDFB", fluffy:has("peruvian","abyssinian") };
-        }
-        if (has("chinchilla")) return { shape:"chinchilla", main:"#B9C2CF", sec:"#8D98A8", belly:"#F4F7FA" };
-        if (has("hamster")) {
-          if (has("winter white")) return { shape:"hamster", main:"#F8FAFC", sec:"#9AA6B5", belly:"#FFFFFF", stripe:true };
-          if (has("roborovski")) return { shape:"hamster", main:"#EBC194", sec:"#FFFDFB", belly:"#FFFFFF", brows:true };
-          if (has("campbell", "chinese")) return { shape:"hamster", main:"#D4B18D", sec:"#8C6A4D", belly:"#FFF7EC", stripe:true };
-          return { shape:"hamster", main:"#F5C184", sec:"#DF9B55", belly:"#FFF8EE" };
-        }
-        if (has("landak", "hedgehog")) return { shape:"hedgehog", main:"#9B7B68", sec:"#FFF1E0", belly:"#FFF7EE" };
-        if (has("babi", "pig")) return { shape:"minipig", main:"#FFC8D8", sec:"#F59BB5", belly:"#FFE6EE" };
-        if (has("ferret", "musang", "opossum", "prairie")) {
-          const c = has("musang bulan") ? ["#7A737C","#FFFDFB"] : has("musang pandan") ? ["#9E8C7A","#56473E"] : has("prairie") ? ["#DFB786","#B88B58"] : has("opossum") ? ["#B5B0B8","#7E7682"] : ["#F4E8D8","#6E5042"];
-          return { shape:"ferret", main:c[0], sec:c[1], belly:"#FFF8F0", mask:has("ferret","musang") };
-        }
-        if (has("tupai", "bajing", "chipmunk", "squirrel")) {
-          return { shape:"rodent", main:has("bajing") ? "#C88E5B" : "#D99E68", sec:"#7D4E32", belly:"#FFF4E4", bushyTail:true, stripes:has("chipmunk","tupai mini") };
-        }
-        if (has("rat", "mouse", "gerbil", "degu")) {
-          const c = has("mouse") ? "#FFF8F5" : has("gerbil") ? "#E8BC88" : has("degu") ? "#B39374" : "#DFE3EA";
-          return { shape:"rodent", main:c, sec:"#FFB5CE", belly:"#FFFDFB", bigEars:has("mouse","rat") };
-        }
-        return { shape:"hamster", main:"#F5C6A5", sec:"#DF9C72", belly:"#FFF8F0" };
+        if (has("rabbit", "kelinci", "bunny")) return has("lop") ? "rabbit_lop" : "rabbit_upright";
+        if (has("guinea pig", "marmut")) return "guinea_pig";
+        if (has("chinchilla")) return "chinchilla";
+        if (has("hamster")) return has("winter white", "chinese") ? "hamster_winter" : "hamster_syrian";
+        if (has("landak", "hedgehog")) return "hedgehog";
+        if (has("babi", "pig")) return "minipig";
+        if (has("ferret", "musang", "opossum")) return "ferret";
+        if (has("tupai", "bajing", "chipmunk", "squirrel", "prairie")) return "chipmunk";
+        if (has("rat", "mouse", "gerbil", "degu")) return "fancy_rat";
+        return "hamster_syrian";
       }
 
-      // ---- BIRDS ----
       if (cat === "birds") {
-        if (has("duck", "bebek")) return { shape:"duck", main:"#FFFDFB", sec:"#FFE18D", beak:"#FF9D4D" };
-        if (has("ayam", "quail", "puyuh", "silkie", "serama", "polish")) {
-          const c = has("kapas", "silkie") ? "#FFFDFB" : has("puyuh", "quail") ? "#C99F78" : "#F5C684";
-          return { shape:"poultry", main:c, sec:"#DF9B62", comb:"#EE6B7E", fluffy:has("kapas","silkie","polish") };
-        }
-        if (has("cockatiel", "falk")) return { shape:"bird", main:"#D4D8DF", head:"#FFF08C", wing:"#B2B9C4", cheek:"#FF8450", crest:"#FFE156", beak:"#E8D4C2" };
-        if (has("lovebird")) return { shape:"bird", main:"#8EE07B", head:"#FFA694", wing:"#68C458", beak:"#FFE5B8" };
-        if (has("parkit", "budgerigar")) return { shape:"bird", main:"#90DCFA", head:"#FFF2A6", wing:"#5EBBE6", beak:"#E8C080", bars:true };
-        if (has("sun conure")) return { shape:"bird", main:"#FFBE4F", head:"#FF8E47", wing:"#6EC46A", beak:"#5C4A4D" };
-        if (has("green-cheeked", "monk", "quaker", "parrotlet", "ringneck", "amazon", "eclectus")) return { shape:"bird", main:"#80D676", head:has("quaker") ? "#DCE2E8" : "#80D676", wing:"#57B652", cheek:has("eclectus") ? "#EE5A6F" : "", beak:has("ringneck","eclectus") ? "#FF7E66" : "#DFC4A6" };
-        if (has("kakatua", "cockatoo")) return { shape:"bird", main:"#FFFDFB", head:"#FFFDFB", wing:"#F0EAEF", crest:"#FFE066", beak:"#6B5A62" };
-        if (has("macaw")) return { shape:"bird", main:"#FFD54F", head:"#4DA6F2", wing:"#3B8CE0", tailLong:true, beak:"#54444A" };
-        if (has("african grey")) return { shape:"bird", main:"#B2BAC6", head:"#C5CCD6", wing:"#939CA8", tailColor:"#E85A66", beak:"#4A3D42" };
-        if (has("lorikeet", "nuri")) return { shape:"bird", main:"#FF6F6F", head:"#5998F0", wing:"#6AD26E", beak:"#FF9A4A" };
-        if (has("kenari", "canary")) return { shape:"bird", main:"#FFE86B", head:"#FFF08C", wing:"#F5CE42", beak:"#F5B378" };
-        if (has("zebra finch")) return { shape:"bird", main:"#CFD4DC", head:"#B8BFC9", wing:"#9AA1AE", cheek:"#FF934F", beak:"#FF6E54", bars:true };
-        if (has("gouldian")) return { shape:"bird", main:"#FFE066", head:"#F26666", wing:"#66CC78", chest:"#9F75E6", beak:"#FFE4C4" };
-        if (has("strawberry finch")) return { shape:"bird", main:"#EC6575", head:"#EC6575", wing:"#C94758", spots:true, beak:"#FF8D78" };
-        if (has("gelatik", "java sparrow")) return { shape:"bird", main:"#BAC3CE", head:"#4B3B45", wing:"#9AA4B2", cheek:"#FFFFFF", beak:"#FF9BB3" };
-        if (has("murai batu")) return { shape:"bird", main:"#EE8E46", head:"#463842", wing:"#3A2E38", tailLong:true, beak:"#5C4A52" };
-        if (has("kacer")) return { shape:"bird", main:"#463842", head:"#463842", wing:"#FFFDFB", belly:"#FFFDFB", beak:"#5C4A52" };
-        if (has("cucak ijo", "pleci")) return { shape:"bird", main:"#8AD968", head:"#8AD968", wing:"#5EB848", eyeRing:has("pleci"), beak:"#6B5550" };
-        if (has("perkutut", "tekukur", "dove", "merpati")) return { shape:"bird", main:"#D8CFCB", head:"#E6DFDC", wing:"#B8ABA6", spots:true, beak:"#9B7F78" };
-        if (has("bourke")) return { shape:"bird", main:"#F8BBD0", head:"#FAD2E2", wing:"#C9A2B4", beak:"#E6C4B0" };
-        return { shape:"bird", main:"#FFE48F", head:"#FFF0AE", wing:"#F8BBD0", beak:"#FF9F5A" };
+        if (has("duck", "bebek")) return "bird_duck";
+        if (has("ayam", "quail", "puyuh", "silkie", "serama", "polish")) return "bird_silkie";
+        if (has("cockatiel", "falk")) return "bird_cockatiel";
+        if (has("macaw")) return "bird_macaw";
+        if (has("african grey")) return "bird_africangrey";
+        if (has("kakatua", "cockatoo")) return "bird_cockatoo";
+        if (has("sun conure", "lorikeet", "nuri", "rosella", "caique")) return "bird_conure";
+        if (has("parkit", "budgerigar", "bourke")) return "bird_budgie";
+        if (has("lovebird", "conure", "quaker", "parrotlet", "ringneck", "senegal", "eclectus", "amazon")) return "bird_lovebird";
+        if (has("kenari", "canary")) return "bird_canary";
+        if (has("gouldian", "strawberry finch")) return "bird_gouldian";
+        if (has("zebra finch", "society")) return "bird_zebrafinch";
+        if (has("gelatik", "java sparrow")) return "bird_javasparrow";
+        if (has("perkutut", "tekukur", "dove", "merpati")) return "bird_dove";
+        if (has("cucak", "pleci")) return "bird_pleci";
+        if (has("murai", "kacer", "jalak", "cendet", "anis", "branjangan")) return "bird_murai";
+        return "bird_lovebird";
       }
 
-      // ---- REPTILES ----
       if (cat === "reptiles") {
         if (sub.includes("snake") || has("snake", "python", "boa", "ular", "hognose")) {
-          if (has("green tree")) return { shape:"snake", main:"#74D672", sec:"#FFF094", belly:"#FFF6BE", pattern:"spots" };
-          if (has("corn snake")) return { shape:"snake", main:"#F79A5A", sec:"#C44D36", belly:"#FFE6B8", pattern:"saddles" };
-          if (has("milk snake")) return { shape:"snake", main:"#E85A5A", sec:"#3E2C34", belly:"#FFF6DC", pattern:"rings" };
-          if (has("kingsnake")) return { shape:"snake", main:"#3E323A", sec:"#FFF8E8", belly:"#FFF8E8", pattern:"rings" };
-          if (has("ball python", "carpet", "reticulated", "boa constrictor")) return { shape:"snake", main:"#E5B976", sec:"#7D5036", belly:"#FFF2D4", pattern:"saddles" };
-          if (has("hognose")) return { shape:"snake", main:"#DFC39B", sec:"#8A6848", belly:"#FFF4DF", upturned:true, pattern:"spots" };
-          if (has("garter")) return { shape:"snake", main:"#566D5E", sec:"#F5DF78", belly:"#DCE8D8", pattern:"stripe" };
-          if (has("rainbow")) return { shape:"snake", main:"#E3835E", sec:"#92599A", belly:"#FFD9B8", pattern:"spots" };
-          return { shape:"snake", main:"#EFC98E", sec:"#B57B4C", belly:"#FFF6DE", pattern:"saddles" };
+          if (has("green tree", "garter")) return "green_python";
+          if (has("milk snake")) return "milk_snake";
+          if (has("kingsnake")) return "black_kingsnake";
+          if (has("hognose", "sand boa")) return "hognose_snake";
+          if (has("corn snake", "rainbow", "rosy")) return "corn_snake";
+          return "ball_python";
         }
         if (sub.includes("tortoise") || sub.includes("turtle") || has("tortoise", "turtle", "kura")) {
-          if (has("softshell", "labi")) return { shape:"tortoise", main:"#A6BA88", sec:"#7D9464", skin:"#C4D6A8", flat:true, snorkel:true };
-          if (has("indian star")) return { shape:"tortoise", main:"#54463E", sec:"#F5D47A", skin:"#DFC092", pattern:"star" };
-          if (has("red-footed", "cherry")) return { shape:"tortoise", main:"#5A473E", sec:"#E8A866", skin:"#6E5B54", redSpots:true };
-          if (has("leopard tortoise")) return { shape:"tortoise", main:"#F5DFB0", sec:"#6B4E3B", skin:"#E5C898", pattern:"spots" };
-          if (has("sulcata", "russian", "hermann", "greek")) return { shape:"tortoise", main:"#D9AC72", sec:"#9E7042", skin:"#EBC999", domed:true };
-          return { shape:"tortoise", main:"#749E72", sec:"#4B704D", skin:"#9BC796", domed:sub.includes("tortoise") };
+          if (has("softshell", "labi", "matamata")) return "softshell_turtle";
+          if (has("indian star")) return "star_tortoise";
+          if (has("red-footed", "cherry")) return "redfoot_tortoise";
+          return "sulcata_tortoise";
         }
-        if (has("chameleon", "bunglon")) {
-          const c = has("panther") ? ["#64D4C8","#FF9178"] : ["#7EDB7C","#54B558"];
-          return { shape:"chameleon", main:c[0], sec:c[1], belly:"#E6FBE8", horns:has("jackson") };
-        }
-        if (has("emerald tree skink")) return { shape:"lizard", main:"#4CD278", sec:"#2EA65A", belly:"#D9FAD8", glossy:true };
-        if (has("fire skink")) return { shape:"lizard", main:"#C87E52", sec:"#F25C49", belly:"#FFF0DC", stripes:true };
-        if (has("blue-tongue")) return { shape:"lizard", main:"#D6B892", sec:"#7D6048", belly:"#F8ECDC", tongue:"#4C8BF5", stripes:true };
-        if (has("pink-tongue")) return { shape:"lizard", main:"#CFC2B2", sec:"#8A7664", belly:"#FAF2EA", tongue:"#FF8CB4", stripes:true };
-        if (has("bearded dragon", "pogona")) return { shape:"lizard", main:"#EBBF82", sec:"#C98E4B", belly:"#FFF4DF", beard:true };
-        if (has("iguana", "water dragon")) return { shape:"lizard", main:"#74D47A", sec:"#4AA654", belly:"#E0FAD8", crest:true };
-        if (has("day gecko")) return { shape:"lizard", main:"#7BE86B", sec:"#EF5868", belly:"#E8FCE0", spots:true };
-        if (has("tokay", "tokek")) return { shape:"lizard", main:"#8FC2E6", sec:"#FF8E54", belly:"#E4F2FC", spots:true };
-        if (has("tegu")) return { shape:"lizard", main:"#EFECE8", sec:"#463B42", belly:"#FFFFFF", stripes:true };
-        if (has("monitor", "biawak", "uromastyx")) return { shape:"lizard", main:has("uromastyx") ? "#E8C364" : "#B59372", sec:"#7A5D44", belly:"#F4E4CE", spots:true };
-        if (has("anole")) return { shape:"lizard", main:"#82DC76", sec:"#FF8FA8", belly:"#E8FBE4" };
-        if (has("fat-tailed", "gargoyle", "knob-tailed", "mourning")) return { shape:"lizard", main:"#CFA280", sec:"#7D523E", belly:"#F8E6D6", stripes:true };
-        return { shape:"lizard", main:"#8AD986", sec:"#5EB560", belly:"#E6FAD8" };
+        if (has("chameleon", "bunglon")) return "chameleon";
+        if (has("emerald tree skink", "anole")) return "emerald_skink";
+        if (has("fire skink")) return "fire_skink";
+        if (has("blue-tongue", "pink-tongue", "plated")) return "bluetongue_skink";
+        if (has("bearded dragon", "pogona", "uromastyx")) return "bearded_dragon";
+        if (has("iguana", "water dragon")) return "iguana";
+        if (has("tokay", "tokek")) return "tokay_gecko";
+        if (has("day gecko")) return "day_gecko";
+        if (has("monitor", "biawak", "tegu")) return "savannah_monitor";
+        if (has("fat-tailed", "knob-tailed", "gargoyle", "mourning")) return "savannah_monitor";
+        return "emerald_skink";
       }
 
-      // ---- AMPHIBIANS ----
       if (cat === "amphibians") {
-        if (has("salamander", "newt")) {
-          if (has("fire salamander")) return { shape:"salamander", main:"#3D323A", sec:"#FFE04A", belly:"#4E414A", pattern:"spots" };
-          if (has("tiger salamander")) return { shape:"salamander", main:"#564B3E", sec:"#F5C84C", belly:"#DFC98E", pattern:"stripes" };
-          if (has("fire-bellied newt")) return { shape:"salamander", main:"#423B45", sec:"#FF6A48", belly:"#FF6A48", pattern:"belly" };
-          return { shape:"salamander", main:"#8A7B5E", sec:"#DF9858", belly:"#E5D7B8", pattern:"spots" };
-        }
-        if (has("red-eyed")) return { shape:"frog", main:"#8AE368", sec:"#FF9A4D", belly:"#E8FCE0", eyeColor:"#EF4455" };
-        if (has("poison dart")) return { shape:"frog", main:"#589BF5", sec:"#2E263A", belly:"#94C6FF", spots:true };
-        if (has("milk frog")) return { shape:"frog", main:"#B4DDF0", sec:"#7A5A4A", belly:"#EFF8FC", stripes:true };
-        if (has("tomato frog")) return { shape:"frog", main:"#F56E58", sec:"#D44B39", belly:"#FFE6D6", chubby:true };
-        if (has("pacman")) return { shape:"frog", main:"#D4E86B", sec:"#8AB544", belly:"#FFF8D6", chubby:true };
-        if (has("fire-bellied toad")) return { shape:"frog", main:"#6EAE68", sec:"#3E323A", belly:"#FF6B4A", spots:true };
-        if (has("mossy")) return { shape:"frog", main:"#6B8F5E", sec:"#4A5E42", belly:"#C8DBC0", spots:true };
-        if (has("chubby", "pixie")) return { shape:"frog", main:has("chubby") ? "#A67558" : "#8AAE6E", sec:"#E5B982", belly:"#F5E6D4", chubby:true };
-        if (has("african dwarf", "clawed")) return { shape:"frog", main:"#B5A694", sec:"#8A7C6C", belly:"#EAE2D8", aquatic:true };
-        return { shape:"frog", main:"#9AE3AE", sec:"#68BD82", belly:"#E6FCEB" };
+        if (has("fire salamander")) return "fire_salamander";
+        if (has("tiger salamander")) return "tiger_salamander";
+        if (has("newt")) return "firebelly_newt";
+        if (has("red-eyed")) return "redeye_frog";
+        if (has("milk frog")) return "milk_frog";
+        if (has("mossy", "pixie")) return "mossy_frog";
+        if (has("poison dart")) return "dart_frog";
+        if (has("tomato", "chubby")) return "tomato_frog";
+        if (has("pacman")) return "pacman_frog";
+        if (has("fire-bellied toad")) return "firebelly_toad";
+        return "mossy_frog";
       }
 
-      // ---- INVERTS & CRABS ----
       if (cat === "inverts") {
         if (has("tarantula") || sub.includes("tarantula")) {
-          if (has("redknee", "redleg", "fireleg")) return { shape:"spider", main:"#3B2E34", leg:"#3B2E34", knee:"#FF7B42" };
-          if (has("greenbottle", "gbb")) return { shape:"spider", main:"#FF8A4C", leg:"#48A8B8", knee:"#64C8D6" };
-          if (has("cobalt")) return { shape:"spider", main:"#4B5E8C", leg:"#4274C8", knee:"#6E9CE8" };
-          if (has("pink toe", "versicolor")) return { shape:"spider", main:has("versicolor") ? "#4CA8B8" : "#4A3D45", leg:has("versicolor") ? "#58B8C6" : "#4A3D45", knee:"#FF9CC0" };
-          if (has("brazilian black")) return { shape:"spider", main:"#342930", leg:"#342930", knee:"#54444E" };
-          if (has("golden knee")) return { shape:"spider", main:"#6E5548", leg:"#5E483E", knee:"#F5CA68" };
-          if (has("rose hair", "salmon pink")) return { shape:"spider", main:"#A67C76", leg:"#8C645E", knee:"#F2B8B8" };
-          return { shape:"spider", main:"#6B4E42", leg:"#593F35", knee:"#C99B78" };
+          if (has("greenbottle", "gbb", "cobalt", "versicolor")) return "gbb_tarantula";
+          return "redknee_tarantula";
         }
-        if (has("jumping spider", "velvet spider")) return { shape:"jumping_spider", main:has("velvet") ? "#483A44" : "#564552", sec:"#FFF4EC", cheli:"#5ED6A8" };
-        if (has("scorpion")) return { shape:"scorpion", main:has("desert") ? "#E8B96B" : "#4A3D4E", sec:has("desert") ? "#C48F42" : "#2F2533" };
-        if (has("millipede", "centipede")) {
-          if (has("bumblebee")) return { shape:"millipede", main:"#FFE05C", sec:"#3E2E36" };
-          if (has("scarlet")) return { shape:"millipede", main:"#EF6658", sec:"#3E2E36" };
-          if (has("ivory")) return { shape:"millipede", main:"#FFF4E0", sec:"#4A3B42" };
-          if (has("centipede")) return { shape:"millipede", main:"#D45B46", sec:"#F5B958", centi:true };
-          return { shape:"millipede", main:"#563D38", sec:"#8A6258" };
-        }
-        if (has("mantis")) {
-          if (has("orchid")) return { shape:"mantis", main:"#FFD6E8", sec:"#FFFDFB", accent:"#F48FB4" };
-          if (has("ghost")) return { shape:"mantis", main:"#9B7358", sec:"#C49B7E", accent:"#6E4E3B" };
-          return { shape:"mantis", main:"#8EE078", sec:"#C8F59C", accent:"#5CB854" };
-        }
-        if (has("leaf insect")) return { shape:"leaf_insect", main:"#7EDB6E", sec:"#4EA844" };
-        if (has("stick insect")) return { shape:"stick_insect", main:"#B58E64", sec:"#8A6844" };
-        if (has("beetle", "kabutomushi")) {
-          if (has("blue death")) return { shape:"beetle", main:"#9CC4EB", sec:"#78A5D4", horn:"none" };
-          if (has("stag")) return { shape:"beetle", main:"#6B4036", sec:"#4A2A22", horn:"stag" };
-          if (has("hercules")) return { shape:"beetle", main:"#D4B864", sec:"#463834", horn:"rhino" };
-          if (has("flower", "sun")) return { shape:"beetle", main:"#64C878", sec:"#F5D45C", horn:"none" };
-          return { shape:"beetle", main:"#7A483A", sec:"#543026", horn:"rhino" };
-        }
-        if (has("isopod", "springtail")) {
-          if (has("dairy cow")) return { shape:"isopod", main:"#FFFDFB", sec:"#3D3138", pattern:"cow" };
-          if (has("zebra")) return { shape:"isopod", main:"#3E323A", sec:"#FFFDFB", pattern:"zebra" };
-          if (has("panda")) return { shape:"isopod", main:"#FFFDFB", sec:"#463842", pattern:"panda" };
-          if (has("rubber ducky")) return { shape:"isopod", main:"#8D929E", sec:"#FFE054", pattern:"ducky" };
-          if (has("magic potion")) return { shape:"isopod", main:"#F8F2DE", sec:"#F0C848", pattern:"cow" };
-          if (has("clown")) return { shape:"isopod", main:"#4B3E46", sec:"#FF8458", pattern:"cow" };
-          return { shape:"isopod", main:has("springtail") ? "#FFFDFB" : "#B8A9B4", sec:"#8F7D8A", pattern:"" };
-        }
-        if (has("snail")) return { shape:"snail", main:"#E8C8A8", shell:"#B8845C", stripe:"#6E4832" };
-        if (has("kelomang", "hermit")) return { shape:"crab", main:"#F59E7C", shell:"#F8D7B2", hermit:true };
-        if (has("vampire crab")) return { shape:"crab", main:"#8C64B8", sec:"#5D3D84", eyeColor:"#FFE44D" };
-        if (has("crab", "kepiting", "lalandi")) {
-          const c = has("halloween") ? ["#6B4A8A","#FF8C42"] : has("fiddler") ? ["#E89F6B","#F5C67E"] : ["#F5846B","#FFD0B8"];
-          return { shape:"crab", main:c[0], sec:c[1], bigClaw:has("fiddler") };
-        }
-        if (has("domino roach")) return { shape:"isopod", main:"#463840", sec:"#FFFDFB", pattern:"cow" };
-        if (has("roach", "ant", "semut")) return { shape:"roach", main:has("semut","ant") ? "#B55D48" : "#9E6E4E", sec:"#6B4632", isAnt:has("semut","ant") };
-        return { shape:"isopod", main:"#D4B8C6", sec:"#9A7B8C" };
+        if (has("jumping spider", "velvet spider")) return "jumping_spider";
+        if (has("scorpion")) return "scorpion";
+        if (has("centipede")) return "centipede";
+        if (has("millipede")) return "millipede";
+        if (has("mantis")) return "orchid_mantis";
+        if (has("leaf insect")) return "leaf_insect";
+        if (has("stick insect")) return "stick_insect";
+        if (has("blue death")) return "blue_beetle";
+        if (has("stag beetle")) return "stag_beetle";
+        if (has("beetle", "kabutomushi")) return "hercules_beetle";
+        if (has("rubber ducky")) return "isopod_ducky";
+        if (has("zebra", "panda")) return "isopod_zebra";
+        if (has("isopod", "springtail")) return "isopod_dairycow";
+        if (has("roach", "ant", "semut")) return "domino_roach";
+        if (has("snail")) return "land_snail";
+        if (has("kelomang", "hermit")) return "hermit_crab";
+        if (has("vampire crab")) return "vampire_crab";
+        if (has("crab", "kepiting", "lalandi")) return "fiddler_crab";
+        return "isopod_dairycow";
       }
 
-      // ---- AQUATIC ----
       if (cat === "aquatic") {
-        if (has("jellyfish", "ubur")) return { shape:"jellyfish", main:"#DFCCFA", sec:"#F8BBD0" };
-        if (has("clam", "kerang")) return { shape:"clam", main:"#F8D6E4", sec:"#FFFDFB" };
-        if (has("snail", "keong", "siput")) return { shape:"snail", main:"#F5DFC2", shell:has("nerite") ? "#D49B4E" : has("mystery") ? "#FFE28A" : "#C9966E", stripe:"#5E4232", aquatic:true };
-        if (has("crayfish", "lobster")) return { shape:"shrimp", main:has("blue") ? "#58A6F5" : "#FF884D", sec:has("blue") ? "#94C8FF" : "#FFB88C", claws:true };
-        if (has("shrimp", "udang")) {
-          const c = has("blue") ? ["#5C9EF5","#96C4FF"] : has("yellow") ? ["#FFE05C","#FFF2A6"] : has("crystal") ? ["#F25A5A","#FFFDFB"] : has("amano") ? ["#DCE8EE","#B8CED8"] : ["#F56B6B","#FFA8A8"];
-          return { shape:"shrimp", main:c[0], sec:c[1], striped:has("crystal") };
-        }
-        if (has("seahorse", "kuda laut")) return { shape:"seahorse", main:"#FFD57E", sec:"#F5A668" };
-        if (has("cupang", "betta")) return { shape:"fish", style:"betta", main:"#F48DA9", fin:"#B98CF8", accent:"#FFD6E5" };
-        if (has("clownfish", "ocellaris", "percula")) return { shape:"fish", style:"clown", main:"#FF8642", fin:"#FF6828", stripe:"#FFFDFB" };
-        if (has("blue tang")) return { shape:"fish", style:"tang", main:"#4B8DF5", fin:"#FFE14D", accent:"#2D2538" };
-        if (has("yellow tang")) return { shape:"fish", style:"tang", main:"#FFE454", fin:"#FFF294", accent:"#FFF294" };
-        if (has("mas koki", "oranda", "ranchu", "ryukin", "teleskop", "comet", "koi")) return { shape:"fish", style:"goldfish", main:"#FF9852", fin:"#FFFDFB", accent:"#F25A4E", wen:has("oranda","ranchu") };
-        if (has("neon tetra", "cardinal tetra")) return { shape:"fish", style:"tetra", main:"#C8EBF8", fin:"#5CE0FF", accent:"#F55666" };
-        if (has("angelfish", "manfish", "discus")) return { shape:"fish", style:"angel", main:has("discus") ? "#74D4EA" : "#FFF6E6", fin:has("discus") ? "#FF9278" : "#DFD4C8", accent:"#5C4A52" };
-        if (has("puffer")) return { shape:"fish", style:"puffer", main:"#E8DB7A", fin:"#FFF4B8", accent:"#7A8A48" };
-        if (has("lionfish")) return { shape:"fish", style:"lion", main:"#FFF4E8", fin:"#E06A5C", accent:"#8A3E36" };
-        if (has("arwana", "arowana", "channa", "bichir", "rope fish", "ghost knife")) return { shape:"fish", style:"long", main:has("ghost") ? "#4A3E4C" : has("channa") ? "#6EA4C8" : "#E8C684", fin:"#F5A888", accent:"#FFF4D6" };
-        if (has("corydoras", "pleco", "otocinclus", "loach")) return { shape:"fish", style:"catfish", main:"#D9C2A6", fin:"#B89878", accent:"#6E5442" };
-        if (has("flowerhorn", "louhan")) return { shape:"fish", style:"flowerhorn", main:"#F58CA4", fin:"#74C8D8", accent:"#FFE066" };
-        if (has("guppy", "swordtail", "platy", "molly")) return { shape:"fish", style:"betta", main:has("molly") ? "#FFE48A" : "#96D8F8", fin:"#FF8FB4", accent:"#FFF2B2" };
-        return { shape:"fish", style:"tropical", main:"#8ED8F8", fin:"#F8BBD0", accent:"#FFE48A" };
+        if (has("jellyfish", "ubur")) return "jellyfish";
+        if (has("snail", "keong", "siput", "clam", "kerang")) return "aquatic_snail";
+        if (has("crayfish", "lobster")) return "crayfish_cpo";
+        if (has("shrimp", "udang")) return "shrimp_crystal";
+        if (has("seahorse", "kuda laut")) return "seahorse";
+        if (has("clownfish", "ocellaris", "percula", "firefish", "gramma", "dragonet", "blenny")) return "fish_clown";
+        if (has("blue tang", "yellow tang", "damselfish", "african cichlid")) return "fish_bluetang";
+        if (has("mas koki", "oranda", "ranchu", "ryukin", "teleskop", "comet")) return "fish_oranda";
+        if (has("koi")) return "fish_koi";
+        if (has("tetra")) return "fish_tetra";
+        if (has("angelfish", "manfish", "banggai")) return "fish_angel";
+        if (has("discus", "oscar")) return "fish_discus";
+        if (has("flowerhorn", "louhan")) return "fish_flowerhorn";
+        if (has("puffer")) return "fish_puffer";
+        if (has("lionfish")) return "fish_lionfish";
+        if (has("arwana", "arowana", "channa", "peacock bass", "bichir", "rope fish", "ghost knife")) return "fish_arowana";
+        if (has("pleco", "otocinclus", "watchman")) return "fish_pleco";
+        if (has("corydoras", "loach", "sae", "algae eater")) return "fish_cory";
+        if (has("guppy", "endler", "molly", "platy", "swordtail", "danio", "rasbora")) return "fish_guppy";
+        return "fish_betta";
       }
-      return { shape:"hamster", main:"#FFD6E5", sec:"#F48DA9", belly:"#FFFDFB" };
-    }
-
-    function drawMoodFaceAndProps(ctx, cfg, mood, ex1, ex2, ey, mx, my, eyeCol) {
-      const outline = "#462634";
-      const eyes = (ex2 === null || ex2 === undefined) ? [ex1] : [ex1, ex2];
-      // Eyes
-      if (mood === "sleep") {
-        ctx.strokeStyle = outline; ctx.lineWidth = 3.6; ctx.lineCap = "round";
-        eyes.forEach(ex => {
-          ctx.beginPath(); ctx.arc(ex, ey + 1, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-        });
-      } else if (mood === "happy" || mood === "eat") {
-        ctx.strokeStyle = outline; ctx.lineWidth = 3.6; ctx.lineCap = "round";
-        eyes.forEach(ex => {
-          ctx.beginPath(); ctx.arc(ex, ey + 2, 6, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
-        });
-      } else {
-        eyes.forEach(ex => {
-          ctx.fillStyle = eyeCol || "#2C1722";
-          ctx.beginPath(); ctx.arc(ex, ey, 6.4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#FFFFFF";
-          ctx.beginPath(); ctx.arc(ex - 2.1, ey - 2.1, 2.4, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(ex + 1.8, ey + 1.8, 1.1, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-      // Rosy cheeks
-      ctx.fillStyle = "rgba(255,134,168,0.56)";
-      if (eyes.length === 1) {
-        ctx.beginPath(); ctx.ellipse(ex1 + 6, ey + 9, 6.2, 3.8, 0, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.ellipse(ex1 - 9, ey + 8, 6.2, 3.8, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(ex2 + 9, ey + 8, 6.2, 3.8, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      // Smile / Eat mouth
-      ctx.strokeStyle = outline; ctx.lineWidth = 3.2; ctx.lineCap = "round";
-      if (mood === "eat") {
-        ctx.fillStyle = "#F57D9A";
-        ctx.beginPath(); ctx.ellipse(mx, my + 2, 5.2, 4.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      } else if (mood !== "sleep") {
-        if (eyes.length === 1) {
-          ctx.beginPath(); ctx.arc(mx, my - 1, 5.5, 0.25, 2.1); ctx.stroke();
-        } else {
-          ctx.beginPath(); ctx.moveTo(mx - 6, my); ctx.quadraticCurveTo(mx, my + 6, mx + 6, my); ctx.stroke();
-        }
-      }
-    }
-
-    function drawMoodOverlay(ctx, mood, shape) {
-      const outline = "#462634";
-      if (mood === "happy") {
-        // Floating pink heart + golden star sparkle
-        ctx.fillStyle = "#FF86AC"; ctx.strokeStyle = outline; ctx.lineWidth = 2.8;
-        ctx.beginPath();
-        ctx.moveTo(126, 36);
-        ctx.bezierCurveTo(126, 28, 114, 28, 114, 36);
-        ctx.bezierCurveTo(114, 43, 126, 49, 126, 52);
-        ctx.bezierCurveTo(126, 49, 138, 43, 138, 36);
-        ctx.bezierCurveTo(138, 28, 126, 28, 126, 36);
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FFE178";
-        ctx.beginPath(); ctx.arc(30, 38, 4.5, 0, Math.PI * 2); ctx.fill();
-      } else if (mood === "eat") {
-        // Cozy pastel snack bowl / leaf / berry in foreground
-        ctx.fillStyle = "#FFF0B8"; ctx.strokeStyle = outline; ctx.lineWidth = 3.6;
-        ctx.beginPath(); ctx.roundRect(56, 126, 48, 20, [5, 5, 11, 11]); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = (shape === "rabbit" || shape === "tortoise" || shape === "guinea_pig") ? "#8AD978" : (shape === "fish" || shape === "shrimp") ? "#F5A668" : "#F48DA9";
-        [[69, 125], [80, 121], [91, 125]].forEach(([fx, fy]) => {
-          ctx.beginPath(); ctx.arc(fx, fy, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        });
-      } else if (mood === "sleep") {
-        // Crisp Z z safely inside bounds (never clipped!)
-        ctx.fillStyle = "#7D5268";
-        ctx.font = "900 19px Fredoka, Nunito, sans-serif";
-        ctx.fillText("Z", 112, 46);
-        ctx.font = "900 14px Fredoka, Nunito, sans-serif";
-        ctx.fillText("z", 128, 34);
-      }
+      return "cat_munchkin";
     }
 
     function renderSpecies2DSpriteDataUrl(sp, mood = "idle") {
       if (!sp) return null;
-      const cacheKey = (sp.id || sp.name || "pet") + "__" + mood;
-      if (PROC_PET_SPRITE_CACHE[cacheKey]) return PROC_PET_SPRITE_CACHE[cacheKey];
-
-      const c = document.createElement("canvas");
-      c.width = 160; c.height = 160;
-      const ctx = c.getContext("2d");
-      const v = resolveSpeciesVisual(sp);
-      const outline = "#462634";
-      ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-      // Zoom sprite ~1.18x centered so it fills the frame at the same huggable scale as Lily/Liebe/Lulu/Lala!
-      ctx.save();
-      ctx.translate(80, 88);
-      ctx.scale(1.18, 1.18);
-      ctx.translate(-80, -90);
-
-      // Soft ground shadow (skip on swimming fish/jellyfish)
-      if (!["fish","seahorse","jellyfish","shrimp"].includes(v.shape)) {
-        ctx.fillStyle = mood === "sleep" ? "rgba(248,187,208,0.48)" : "rgba(74,44,58,0.14)";
-        ctx.beginPath(); ctx.ellipse(80, 134, mood === "sleep" ? 48 : 42, mood === "sleep" ? 13 : 9, 0, 0, Math.PI * 2); ctx.fill();
-        if (mood === "sleep") { ctx.strokeStyle = outline; ctx.lineWidth = 3; ctx.stroke(); }
-      }
-
-      const bounceY = mood === "happy" ? -5 : (mood === "sleep" ? 5 : 0);
-      ctx.save();
-      ctx.translate(0, bounceY);
-      ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-
-      if (v.shape === "cat") {
-        // Curving tail
-        ctx.strokeStyle = outline; ctx.lineWidth = 13;
-        ctx.beginPath(); ctx.moveTo(112, 114); ctx.quadraticCurveTo(138, 108, 134, 78); ctx.stroke();
-        ctx.strokeStyle = v.point ? v.sec : v.main; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(112, 114); ctx.quadraticCurveTo(138, 108, 134, 78); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 108, 32, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.fluffy) {
-          ctx.fillStyle = v.belly || "#FFFDFB";
-          ctx.beginPath(); ctx.ellipse(80, 100, 22, 15, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Ears
-        if (v.ear === "folded") {
-          ctx.fillStyle = v.main;
-          ctx.beginPath(); ctx.ellipse(52, 54, 12, 8, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(108, 54, 12, 8, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else {
-          const eH = v.ear === "big" ? 28 : 40;
-          ctx.fillStyle = v.point ? v.sec : v.main;
-          ctx.beginPath(); ctx.moveTo(48, 66); ctx.lineTo(44, eH); ctx.lineTo(68, 52); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(112, 66); ctx.lineTo(116, eH); ctx.lineTo(92, 52); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#FFB6CE";
-          ctx.beginPath(); ctx.moveTo(51, 62); ctx.lineTo(49, eH + 8); ctx.lineTo(63, 55); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(109, 62); ctx.lineTo(111, eH + 8); ctx.lineTo(97, 55); ctx.closePath(); ctx.fill();
-        }
-        // Head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 74, 34, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.point) {
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(80, 81, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (v.pattern === "spots" || v.pattern === "tabby") {
-          ctx.fillStyle = v.sec;
-          [[72, 54], [80, 52], [88, 54], [58, 102], [102, 102]].forEach(([sx, sy]) => {
-            ctx.beginPath(); ctx.ellipse(sx, sy, 3.5, 6, 0, 0, Math.PI * 2); ctx.fill();
-          });
-        }
-        // Paws
-        ctx.fillStyle = v.point ? v.sec : (v.belly || "#FFFDFB");
-        ctx.beginPath(); ctx.ellipse(66, 126, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(94, 126, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Whiskers + Face
-        ctx.strokeStyle = outline; ctx.lineWidth = 2.4;
-        [[46, 76, 32, 74], [46, 82, 33, 84], [114, 76, 128, 74], [114, 82, 127, 84]].forEach(([x1,y1,x2,y2]) => { ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
-        drawMoodFaceAndProps(ctx, v, mood, 66, 94, 73, 80, 82, v.eye);
-
-      } else if (v.shape === "dog") {
-        // Tail
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(v.style === "dachshund" ? 132 : 118, 104, 12, 8, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Body (long for Dachshund, cloud for puff!)
-        ctx.fillStyle = v.main;
-        const bw = v.style === "dachshund" ? 44 : v.style === "puff" ? 36 : 31;
-        ctx.beginPath(); ctx.ellipse(v.style === "dachshund" ? 86 : 80, 110, bw, 23, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.style === "shepherd") {
-          ctx.fillStyle = v.sec; ctx.beginPath(); ctx.ellipse(86, 104, 22, 14, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Ears by dog style
-        const hx = v.style === "dachshund" ? 64 : 80;
-        if (["husky","shiba","shepherd","chihuahua"].includes(v.style) || v.ear === "bat") {
-          const eTop = v.style === "chihuahua" ? 26 : 36;
-          ctx.fillStyle = v.style === "shepherd" ? v.sec : v.main;
-          ctx.beginPath(); ctx.moveTo(hx - 28, 66); ctx.lineTo(hx - 34, eTop); ctx.lineTo(hx - 10, 52); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(hx + 28, 66); ctx.lineTo(hx + 34, eTop); ctx.lineTo(hx + 10, 52); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#FFB6CE";
-          ctx.beginPath(); ctx.moveTo(hx - 25, 62); ctx.lineTo(hx - 29, eTop + 9); ctx.lineTo(hx - 14, 55); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(hx + 25, 62); ctx.lineTo(hx + 29, eTop + 9); ctx.lineTo(hx + 14, 55); ctx.closePath(); ctx.fill();
-        } else {
-          ctx.fillStyle = v.sec || v.main;
-          ctx.beginPath(); ctx.ellipse(hx - 34, 76, 12, 20, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(hx + 34, 76, 12, 20, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        // Head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(hx, 74, v.style === "puff" ? 36 : 32, 27, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Breed face markings
-        if (v.style === "husky" || v.style === "shiba") {
-          ctx.fillStyle = "#FFFDFB";
-          ctx.beginPath(); ctx.ellipse(hx, 82, 23, 16, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (v.style === "pug") {
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(hx, 82, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (v.style === "bearded") {
-          ctx.fillStyle = "#FFFDFB";
-          ctx.beginPath(); ctx.ellipse(hx, 86, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Cute dog nose
-        ctx.fillStyle = "#3D242E";
-        ctx.beginPath(); ctx.ellipse(hx, 79, 5.5, 4, 0, 0, Math.PI * 2); ctx.fill();
-        // Paws
-        ctx.fillStyle = v.belly || "#FFFDFB";
-        ctx.beginPath(); ctx.ellipse(hx - 14, 126, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(v.style === "dachshund" ? 112 : hx + 14, 126, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, hx - 14, hx + 14, 70, hx, 84, v.eye);
-
-      } else if (v.shape === "rabbit") {
-        // Cotton tail
-        ctx.fillStyle = "#FFFDFB";
-        ctx.beginPath(); ctx.arc(114, 114, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 110, 32, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Bunny ears (upright vs lop!)
-        if (v.lop) {
-          ctx.fillStyle = v.main;
-          ctx.beginPath(); ctx.ellipse(44, 86, 11, 26, 0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(116, 86, 11, 26, -0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else {
-          ctx.fillStyle = v.main;
-          ctx.beginPath(); ctx.ellipse(62, 42, 11, 28, -0.14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(98, 42, 11, 28, 0.14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(62, 44, 5.5, 18, -0.14, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(98, 44, 5.5, 18, 0.14, 0, Math.PI * 2); ctx.fill();
-        }
-        // Head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 80, 33, 27, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FF9EBA";
-        ctx.beginPath(); ctx.ellipse(80, 84, 4.5, 3.2, 0, 0, Math.PI * 2); ctx.fill();
-        drawMoodFaceAndProps(ctx, v, mood, 66, 94, 77, 80, 88);
-
-      } else if (v.shape === "hamster" || v.shape === "guinea_pig" || v.shape === "chinchilla") {
-        if (v.shape === "chinchilla") {
-          // Bushy grey tail
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(122, 102, 18, 12, -0.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        // Ears
-        const er = v.shape === "chinchilla" ? 18 : v.shape === "guinea_pig" ? 10 : 12;
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(52, 60, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(108, 60, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FFB6CE";
-        ctx.beginPath(); ctx.arc(52, 60, er * 0.55, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(108, 60, er * 0.55, 0, Math.PI * 2); ctx.fill();
-        // Chubby round body
-        ctx.fillStyle = v.main;
-        const rw = v.shape === "guinea_pig" ? 46 : 42;
-        ctx.beginPath(); ctx.ellipse(80, 96, rw, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.patch) {
-          ctx.fillStyle = v.sec; ctx.beginPath(); ctx.ellipse(104, 88, 16, 20, 0.2, 0, Math.PI * 2); ctx.fill();
-        }
-        // Belly
-        ctx.fillStyle = v.belly || "#FFFDFB";
-        ctx.beginPath(); ctx.ellipse(80, 108, 25, 18, 0, 0, Math.PI * 2); ctx.fill();
-        if (v.stripe) {
-          ctx.fillStyle = v.sec; ctx.beginPath(); ctx.ellipse(80, 66, 4.5, 12, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Paws
-        ctx.fillStyle = "#FFD6E2";
-        ctx.beginPath(); ctx.arc(64, 124, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(96, 124, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 64, 96, 86, 80, 96);
-
-      } else if (v.shape === "hedgehog") {
-        // Spiky quill crown
-        ctx.fillStyle = v.main;
-        ctx.beginPath();
-        for (let i = 0; i <= 10; i++) {
-          const a = Math.PI + (i / 10) * Math.PI;
-          const r = i % 2 === 0 ? 48 : 38;
-          const px = 80 + Math.cos(a) * r, py = 96 + Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Cream soft face/body
-        ctx.fillStyle = v.sec;
-        ctx.beginPath(); ctx.ellipse(80, 104, 34, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#3D242E"; ctx.beginPath(); ctx.arc(80, 106, 5, 0, Math.PI * 2); ctx.fill();
-        drawMoodFaceAndProps(ctx, v, mood, 65, 95, 96, 80, 111);
-
-      } else if (v.shape === "minipig") {
-        // Curly tail
-        ctx.strokeStyle = v.sec; ctx.lineWidth = 4.5;
-        ctx.beginPath(); ctx.arc(124, 106, 7, 0, Math.PI * 1.6); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Floppy piggy ears
-        ctx.fillStyle = v.sec;
-        ctx.beginPath(); ctx.ellipse(50, 62, 13, 10, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(110, 62, 13, 10, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Round piggy body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 96, 42, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Piggy snout
-        ctx.fillStyle = v.sec;
-        ctx.beginPath(); ctx.ellipse(80, 98, 14, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = outline;
-        ctx.beginPath(); ctx.ellipse(75, 98, 2.3, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(85, 98, 2.3, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-        drawMoodFaceAndProps(ctx, v, mood, 62, 98, 84, 80, 110);
-
-      } else if (v.shape === "ferret" || v.shape === "rodent") {
-        // Tail
-        ctx.strokeStyle = outline; ctx.lineWidth = v.bushyTail || v.shape === "ferret" ? 16 : 8;
-        ctx.beginPath(); ctx.moveTo(114, 112); ctx.quadraticCurveTo(140, 98, 132, 66); ctx.stroke();
-        ctx.strokeStyle = v.sec; ctx.lineWidth = v.bushyTail || v.shape === "ferret" ? 9 : 4;
-        ctx.beginPath(); ctx.moveTo(114, 112); ctx.quadraticCurveTo(140, 98, 132, 66); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(84, 110, 36, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.stripes) {
-          ctx.strokeStyle = v.sec; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(64, 96); ctx.quadraticCurveTo(86, 92, 112, 102); ctx.stroke();
-          ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        }
-        // Ears
-        const er = v.bigEars ? 15 : 10;
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(54, 58, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(98, 58, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(76, 76, 29, 23, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.mask) {
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(76, 74, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 64, 88, 74, 76, 84);
-
-      } else if (v.shape === "bird" || v.shape === "duck" || v.shape === "poultry") {
-        // Little feet
-        ctx.strokeStyle = "#E89A58"; ctx.lineWidth = 4.5;
-        ctx.beginPath(); ctx.moveTo(70, 122); ctx.lineTo(66, 134); ctx.moveTo(90, 122); ctx.lineTo(94, 134); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Tail
-        ctx.fillStyle = v.tailColor || v.wing || v.sec;
-        const tLen = v.tailLong ? 30 : 18;
-        ctx.beginPath(); ctx.ellipse(116, 112, tLen, 9, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Crest or comb
-        if (v.crest) {
-          ctx.fillStyle = v.crest;
-          ctx.beginPath(); ctx.moveTo(70, 48); ctx.quadraticCurveTo(64, 22, 80, 40); ctx.quadraticCurveTo(88, 18, 94, 46); ctx.closePath(); ctx.fill(); ctx.stroke();
-        } else if (v.comb) {
-          ctx.fillStyle = v.comb;
-          ctx.beginPath(); ctx.arc(72, 46, 7, 0, Math.PI * 2); ctx.arc(82, 44, 8, 0, Math.PI * 2); ctx.arc(90, 48, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        // Plump bird body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(78, 92, 37, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.head && v.head !== v.main) {
-          ctx.fillStyle = v.head;
-          ctx.beginPath(); ctx.arc(78, 72, 26, Math.PI, Math.PI * 2); ctx.fill();
-        }
-        if (v.chest) {
-          ctx.fillStyle = v.chest; ctx.beginPath(); ctx.ellipse(78, 98, 22, 14, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Wing
-        ctx.fillStyle = v.wing || v.sec;
-        ctx.beginPath(); ctx.ellipse(98, 96, 20, 14, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.spots) {
-          ctx.fillStyle = "#FFFDFB";
-          [[92, 92], [100, 96], [106, 92]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill(); });
-        }
-        // Duck bill vs cute bird beak
-        ctx.fillStyle = v.beak || "#FFAC66";
-        if (v.shape === "duck") {
-          ctx.beginPath(); ctx.ellipse(76, 86, 12, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else {
-          ctx.beginPath(); ctx.moveTo(71, 80); ctx.lineTo(85, 80); ctx.lineTo(78, 92); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        // Cheek overrides (Cockatiel orange cheeks / Java Sparrow white cheeks!)
-        if (v.cheek) {
-          ctx.fillStyle = v.cheek;
-          ctx.beginPath(); ctx.arc(54, 83, 6.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(102, 83, 6.5, 0, Math.PI * 2); ctx.fill();
-        }
-        if (v.eyeRing) {
-          ctx.fillStyle = "#FFFFFF";
-          ctx.beginPath(); ctx.arc(64, 73, 9, 0, Math.PI * 2); ctx.arc(92, 73, 9, 0, Math.PI * 2); ctx.fill();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 64, 92, 73, 78, 96);
-
-      } else if (v.shape === "lizard" || v.shape === "chameleon" || v.shape === "salamander") {
-        // Long curving tail (spiral for chameleon!)
-        ctx.strokeStyle = outline; ctx.lineWidth = 14;
-        ctx.beginPath();
-        if (v.shape === "chameleon") { ctx.arc(124, 108, 14, 0, Math.PI * 1.65); }
-        else { ctx.moveTo(104, 110); ctx.quadraticCurveTo(138, 106, 134, 78); }
-        ctx.stroke();
-        ctx.strokeStyle = v.main; ctx.lineWidth = 7.5;
-        ctx.beginPath();
-        if (v.shape === "chameleon") { ctx.arc(124, 108, 14, 0, Math.PI * 1.65); }
-        else { ctx.moveTo(104, 110); ctx.quadraticCurveTo(138, 106, 134, 78); }
-        ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Little lizard/salamander legs
-        ctx.fillStyle = v.main;
-        [[56, 122], [96, 122]].forEach(([lx, ly]) => { ctx.beginPath(); ctx.ellipse(lx, ly, 10, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-        // Dorsal crest (iguana) or casque helmet (chameleon)
-        if (v.crest) {
-          ctx.fillStyle = v.sec;
-          for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(72 + i * 10, 82); ctx.lineTo(76 + i * 10, 68); ctx.lineTo(82 + i * 10, 82); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-        } else if (v.shape === "chameleon") {
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.moveTo(54, 62); ctx.lineTo(66, 36); ctx.lineTo(84, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        // Body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(82, 104, 34, 21, -0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Belly highlight (especially bright orange on Fire-Bellied Newt!)
-        ctx.fillStyle = v.belly;
-        ctx.beginPath(); ctx.ellipse(82, 112, 24, 10, 0, 0, Math.PI * 2); ctx.fill();
-        // Markings (spots/stripes on Fire Salamander, Tiger Salamander, Day Gecko, Tokay, Skinks)
-        if (v.spots || v.pattern === "spots") {
-          ctx.fillStyle = v.sec;
-          [[72, 98], [88, 96], [102, 102], [60, 66], [76, 62]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); });
-        } else if (v.stripes || v.pattern === "stripes") {
-          ctx.strokeStyle = v.sec; ctx.lineWidth = 5;
-          [72, 86, 100].forEach(sx => { ctx.beginPath(); ctx.moveTo(sx, 88); ctx.lineTo(sx - 2, 108); ctx.stroke(); });
-          ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        }
-        // Cute head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(64, 74, 28, 22, -0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.beard) {
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.moveTo(46, 86); ctx.lineTo(56, 98); ctx.lineTo(64, 88); ctx.lineTo(72, 98); ctx.lineTo(82, 86); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        if (v.tongue) {
-          ctx.fillStyle = v.tongue;
-          ctx.beginPath(); ctx.ellipse(64, 92, 5.5, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 52, 76, 70, 64, 81);
-
-      } else if (v.shape === "snake") {
-        // Coiled kawaii snake
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 114, 46, 19, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(84, 94, 36, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Markings on coils
-        if (v.pattern === "rings" || v.pattern === "saddles") {
-          ctx.fillStyle = v.sec;
-          [[52, 112], [78, 116], [104, 112], [68, 92], [96, 92]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.ellipse(sx, sy, 8, 6, 0, 0, Math.PI * 2); ctx.fill(); });
-        } else if (v.pattern === "spots") {
-          ctx.fillStyle = v.sec;
-          [[58, 112], [84, 116], [108, 112]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); });
-        }
-        // Head on top of coils
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(72, 68, 26, 20, -0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Forked pink tongue
-        if (mood !== "sleep") {
-          ctx.strokeStyle = "#EF6C92"; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(72, 84); ctx.lineTo(72, 94); ctx.moveTo(72, 94); ctx.lineTo(67, 99); ctx.moveTo(72, 94); ctx.lineTo(77, 99); ctx.stroke();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 60, 84, 65, 72, 76);
-
-      } else if (v.shape === "tortoise") {
-        // Legs
-        ctx.fillStyle = v.skin;
-        [[60, 122], [106, 122]].forEach(([lx, ly]) => { ctx.beginPath(); ctx.ellipse(lx, ly, 11, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-        // High domed shell
-        ctx.fillStyle = v.main;
-        const shH = v.flat ? 22 : 34;
-        ctx.beginPath(); ctx.ellipse(86, 98, 40, shH, 0, Math.PI, Math.PI * 2); ctx.lineTo(126, 114); ctx.lineTo(46, 114); ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Scute pattern
-        ctx.strokeStyle = v.sec; ctx.lineWidth = 3.2;
-        ctx.beginPath(); ctx.ellipse(86, 94, 22, shH * 0.45, 0, Math.PI, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(64, 94); ctx.lineTo(54, 112); ctx.moveTo(108, 94); ctx.lineTo(118, 112); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Head poking left
-        ctx.fillStyle = v.skin;
-        ctx.beginPath(); ctx.ellipse(44, 98, 18, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.redSpots) {
-          ctx.fillStyle = "#EF5B5B"; ctx.beginPath(); ctx.arc(42, 89, 5, 0, Math.PI * 2); ctx.fill();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 36, 52, 95, 44, 104);
-
-      } else if (v.shape === "frog") {
-        // Plump frog feet
-        ctx.fillStyle = v.sec;
-        ctx.beginPath(); ctx.ellipse(46, 124, 14, 7, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(114, 124, 14, 7, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Chubby frog body
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 98, v.chubby ? 46 : 40, v.chubby ? 34 : 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Belly
-        ctx.fillStyle = v.belly;
-        ctx.beginPath(); ctx.ellipse(80, 110, 28, 16, 0, 0, Math.PI * 2); ctx.fill();
-        if (v.spots) {
-          ctx.fillStyle = v.sec;
-          [[54, 94], [106, 94], [80, 82]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill(); });
-        }
-        // Big top frog eye mounds!
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(58, 68, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(102, 68, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 58, 102, 68, 80, 96, v.eyeColor);
-
-      } else if (v.shape === "spider" || v.shape === "jumping_spider") {
-        // 8 cute legs
-        const legs = [
-          [[60,92],[34,76],[24,104]], [[58,100],[28,96],[20,120]], [[62,108],[36,114],[30,130]], [[68,114],[48,124],[46,134]],
-          [[100,92],[126,76],[136,104]], [[102,100],[132,96],[140,120]], [[98,108],[124,114],[130,130]], [[92,114],[112,124],[114,134]]
-        ];
-        legs.forEach(pts => {
-          ctx.strokeStyle = outline; ctx.lineWidth = 11;
-          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); ctx.stroke();
-          ctx.strokeStyle = v.leg || v.main; ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); ctx.stroke();
-          if (v.knee) {
-            ctx.fillStyle = v.knee; ctx.beginPath(); ctx.arc(pts[1][0], pts[1][1], 4.5, 0, Math.PI * 2); ctx.fill();
-          }
-        });
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Abdomen & Head
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(90, 92, 26, 22, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(70, 102, 24, 19, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.shape === "jumping_spider") {
-          ctx.fillStyle = v.cheli; ctx.beginPath(); ctx.arc(64, 114, 4.5, 0, Math.PI * 2); ctx.arc(76, 114, 4.5, 0, Math.PI * 2); ctx.fill();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 60, 80, 98, 70, 108);
-
-      } else if (v.shape === "scorpion") {
-        // Curved stinger tail
-        ctx.strokeStyle = outline; ctx.lineWidth = 15;
-        ctx.beginPath(); ctx.moveTo(102, 104); ctx.bezierCurveTo(140, 96, 136, 44, 96, 44); ctx.stroke();
-        ctx.strokeStyle = v.main; ctx.lineWidth = 9;
-        ctx.beginPath(); ctx.moveTo(102, 104); ctx.bezierCurveTo(140, 96, 136, 44, 96, 44); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Pincers
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(38, 90, 12, 0.3, Math.PI * 1.85); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(54, 72, 11, 0.3, Math.PI * 1.85); ctx.fill(); ctx.stroke();
-        // Body
-        ctx.beginPath(); ctx.ellipse(80, 104, 34, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 64, 84, 100, 74, 110);
-
-      } else if (v.shape === "millipede") {
-        for (let i = 4; i >= 0; i--) {
-          const sx = 46 + i * 18, sy = 104 - Math.sin(i * 0.7) * 8;
-          ctx.fillStyle = i % 2 === 0 ? v.main : v.sec;
-          ctx.beginPath(); ctx.arc(sx, sy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        drawMoodFaceAndProps(ctx, v, mood, 38, 54, 100, 46, 110);
-
-      } else if (v.shape === "mantis" || v.shape === "leaf_insect" || v.shape === "stick_insect") {
-        ctx.fillStyle = v.main;
-        if (v.shape === "leaf_insect") {
-          ctx.beginPath(); ctx.ellipse(80, 96, 34, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = v.sec; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(80, 58); ctx.lineTo(80, 134); ctx.stroke();
-          ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-          drawMoodFaceAndProps(ctx, v, mood, 68, 92, 84, 80, 96);
-        } else if (v.shape === "stick_insect") {
-          ctx.beginPath(); ctx.roundRect(38, 92, 84, 18, 9); ctx.fill(); ctx.stroke();
-          drawMoodFaceAndProps(ctx, v, mood, 48, 64, 98, 56, 106);
-        } else {
-          // Orchid / Mantis body + triangular cute head + folded arms
-          ctx.beginPath(); ctx.ellipse(86, 110, 28, 18, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(72, 88, 12, 20, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          // Folded praying arms
-          ctx.fillStyle = v.sec;
-          ctx.beginPath(); ctx.ellipse(52, 92, 14, 8, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          // Cute triangular head + antennae
-          ctx.fillStyle = v.main;
-          ctx.beginPath(); ctx.moveTo(46, 56); ctx.lineTo(94, 56); ctx.lineTo(70, 84); ctx.closePath(); ctx.fill(); ctx.stroke();
-          drawMoodFaceAndProps(ctx, v, mood, 58, 82, 64, 70, 75);
-        }
-
-      } else if (v.shape === "beetle" || v.shape === "roach") {
-        // Horn for rhino/stag beetles
-        if (v.horn === "rhino") {
-          ctx.strokeStyle = outline; ctx.lineWidth = 10;
-          ctx.beginPath(); ctx.moveTo(64, 62); ctx.quadraticCurveTo(54, 34, 78, 30); ctx.stroke();
-          ctx.strokeStyle = v.sec; ctx.lineWidth = 5;
-          ctx.beginPath(); ctx.moveTo(64, 62); ctx.quadraticCurveTo(54, 34, 78, 30); ctx.stroke();
-        } else if (v.horn === "stag") {
-          ctx.strokeStyle = outline; ctx.lineWidth = 8;
-          ctx.beginPath(); ctx.moveTo(64, 64); ctx.quadraticCurveTo(48, 38, 66, 32); ctx.moveTo(96, 64); ctx.quadraticCurveTo(112, 38, 94, 32); ctx.stroke();
-        }
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 96, 36, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(80, 82); ctx.lineTo(80, 128); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 66, 94, 76, 80, 86);
-
-      } else if (v.shape === "isopod") {
-        // Cute segmented roly-poly pillbug!
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(82, 100, 44, 28, 0, Math.PI, Math.PI * 2); ctx.lineTo(126, 122); ctx.lineTo(38, 122); ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Segment arcs
-        ctx.strokeStyle = outline; ctx.lineWidth = 3;
-        [64, 82, 100].forEach(sx => { ctx.beginPath(); ctx.moveTo(sx, 74); ctx.lineTo(sx, 122); ctx.stroke(); });
-        // Morph markings (Dairy Cow, Zebra, Panda King, Rubber Ducky!)
-        if (v.pattern === "cow") {
-          ctx.fillStyle = v.sec;
-          [[68, 92, 8], [94, 88, 9], [110, 106, 7]].forEach(([sx, sy, sr]) => { ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill(); });
-        } else if (v.pattern === "zebra") {
-          ctx.strokeStyle = v.sec; ctx.lineWidth = 5;
-          [70, 88, 106].forEach(sx => { ctx.beginPath(); ctx.moveTo(sx, 76); ctx.lineTo(sx, 118); ctx.stroke(); });
-        } else if (v.pattern === "panda") {
-          ctx.fillStyle = v.sec; ctx.fillRect(39, 92, 24, 28); ctx.fillRect(102, 92, 23, 28);
-        } else if (v.pattern === "ducky") {
-          ctx.fillStyle = v.sec; ctx.beginPath(); ctx.ellipse(52, 104, 15, 16, 0, 0, Math.PI * 2); ctx.fill();
-        }
-        // Antennae + face
-        ctx.strokeStyle = outline; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(42, 96); ctx.lineTo(26, 86); ctx.moveTo(40, 104); ctx.lineTo(26, 102); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 46, 62, 102, 54, 112);
-
-      } else if (v.shape === "snail") {
-        // Spiral shell
-        ctx.fillStyle = v.shell;
-        ctx.beginPath(); ctx.arc(92, 92, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = v.stripe || outline; ctx.lineWidth = 3.4;
-        ctx.beginPath(); ctx.arc(92, 92, 18, 0, Math.PI * 1.6); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        // Soft body + eyestalks
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.roundRect(32, 104, 88, 22, 11); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(44, 104); ctx.lineTo(38, 78); ctx.moveTo(56, 104); ctx.lineTo(54, 78); ctx.stroke();
-        ctx.fillStyle = "#2C1722"; ctx.beginPath(); ctx.arc(38, 76, 4.5, 0, Math.PI * 2); ctx.arc(54, 76, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "rgba(255,134,168,0.52)"; ctx.beginPath(); ctx.arc(46, 114, 5, 0, Math.PI * 2); ctx.fill();
-
-      } else if (v.shape === "crab") {
-        if (v.hermit) {
-          ctx.fillStyle = v.shell;
-          ctx.beginPath(); ctx.ellipse(98, 90, 32, 26, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        }
-        // Cute raised pincers
-        ctx.fillStyle = v.sec || v.main;
-        ctx.beginPath(); ctx.arc(38, 86, v.bigClaw ? 18 : 12, 0.3, Math.PI * 1.85); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(122, 86, 12, 1.3, Math.PI * 2.85); ctx.fill(); ctx.stroke();
-        // Crab carapace
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(v.hermit ? 66 : 80, 104, 34, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, v.hermit ? 54 : 66, v.hermit ? 78 : 94, 98, v.hermit ? 66 : 80, 108, v.eyeColor);
-
-      } else if (v.shape === "seahorse") {
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(76, 56, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(82, 92, 18, 26, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(54, 58, 12, 5.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = outline; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(76, 122, 10, 0, Math.PI * 1.4); ctx.stroke();
-        ctx.strokeStyle = v.main; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(76, 122, 10, 0, Math.PI * 1.4); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 74, null, 52, 62, 61);
-
-      } else if (v.shape === "jellyfish") {
-        ctx.strokeStyle = v.sec; ctx.lineWidth = 5;
-        [56, 72, 88, 104].forEach(tx => { ctx.beginPath(); ctx.moveTo(tx, 96); ctx.quadraticCurveTo(tx - 6, 114, tx + 4, 134); ctx.stroke(); });
-        ctx.strokeStyle = outline; ctx.lineWidth = 4.6;
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.arc(80, 88, 38, Math.PI, Math.PI * 2); ctx.quadraticCurveTo(118, 102, 80, 98); ctx.quadraticCurveTo(42, 102, 42, 88); ctx.closePath(); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 66, 94, 78, 80, 88);
-
-      } else if (v.shape === "clam") {
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(80, 98, 42, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#FFFDFB"; ctx.beginPath(); ctx.arc(80, 86, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 64, 96, 100, 80, 110);
-
-      } else if (v.shape === "shrimp") {
-        // Cute curved translucent shrimp or crayfish
-        ctx.fillStyle = v.main;
-        ctx.beginPath(); ctx.ellipse(82, 92, 38, 22, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(122, 104, 14, 9, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (v.striped) {
-          ctx.fillStyle = v.sec; ctx.fillRect(66, 74, 10, 34); ctx.fillRect(92, 74, 10, 34);
-        }
-        if (v.claws) {
-          ctx.fillStyle = v.main; ctx.beginPath(); ctx.arc(38, 92, 11, 0.2, Math.PI * 1.8); ctx.fill(); ctx.stroke();
-        }
-        ctx.strokeStyle = outline; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.moveTo(48, 86); ctx.quadraticCurveTo(28, 72, 22, 82); ctx.stroke();
-        drawMoodFaceAndProps(ctx, v, mood, 58, null, 88, 52, 98);
-
-      } else {
-        // FISH (Betta, Clownfish, Blue/Yellow Tang, Goldfish, Tetra, Angel, Puffer, Long, Catfish, Flowerhorn!)
-        const st = v.style || "tropical";
-        // Flowing tail fin
-        ctx.fillStyle = v.fin;
-        if (st === "betta") {
-          ctx.beginPath(); ctx.moveTo(100, 84); ctx.quadraticCurveTo(142, 46, 144, 76); ctx.quadraticCurveTo(136, 90, 146, 108); ctx.quadraticCurveTo(132, 134, 100, 98); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(82, 54, 24, 14, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else if (st === "angel") {
-          ctx.beginPath(); ctx.moveTo(74, 62); ctx.lineTo(94, 26); ctx.lineTo(106, 68); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(74, 114); ctx.lineTo(94, 144); ctx.lineTo(106, 108); ctx.closePath(); ctx.fill(); ctx.stroke();
-        } else {
-          ctx.beginPath(); ctx.moveTo(104, 88); ctx.lineTo(136, 66); ctx.lineTo(136, 112); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        // Fish body
-        ctx.fillStyle = v.main;
-        const rx = st === "long" ? 46 : st === "puffer" ? 34 : 38;
-        const ry = st === "long" ? 18 : st === "puffer" ? 32 : st === "goldfish" ? 31 : 27;
-        ctx.beginPath(); ctx.ellipse(74, 90, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (st === "clown") {
-          ctx.fillStyle = "#FFFDFB";
-          ctx.fillRect(58, 65, 9, 50); ctx.fillRect(84, 66, 9, 48);
-          ctx.strokeStyle = outline; ctx.lineWidth = 3;
-          ctx.strokeRect(58, 65, 9, 50); ctx.strokeRect(84, 66, 9, 48);
-        } else if (st === "tetra") {
-          ctx.fillStyle = v.fin; ctx.fillRect(42, 82, 62, 7);
-          ctx.fillStyle = v.accent; ctx.fillRect(72, 90, 34, 11);
-        } else if (st === "tang" && v.accent === "#2D2538") {
-          ctx.fillStyle = "#2D2538"; ctx.beginPath(); ctx.ellipse(78, 82, 20, 9, 0, 0, Math.PI * 2); ctx.fill();
-        } else if (st === "flowerhorn" || v.wen) {
-          ctx.fillStyle = v.accent; ctx.beginPath(); ctx.arc(54, 66, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else if (st === "puffer") {
-          ctx.fillStyle = v.accent; [[72, 76], [88, 80], [82, 98]].forEach(([sx, sy]) => { ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI * 2); ctx.fill(); });
-        }
-        // Cute side fin
-        ctx.fillStyle = v.fin;
-        ctx.beginPath(); ctx.ellipse(82, 98, 12, 8, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // Bubbles
-        ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.strokeStyle = "#79C5E8"; ctx.lineWidth = 2.4;
-        [[28, 70, 5.5], [22, 54, 3.8]].forEach(([bx, by, br]) => { ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-        drawMoodFaceAndProps(ctx, v, mood, 56, null, 85, 46, 95);
-      }
-
-      ctx.restore();
-      ctx.restore();
-      drawMoodOverlay(ctx, mood, v.shape);
-
-      const url = c.toDataURL("image/png");
-      PROC_PET_SPRITE_CACHE[cacheKey] = url;
-      return url;
+      const key = resolveRealPixelArtKey(sp);
+      return "./sprites/pets/sp_" + key + ".png?v=2";
     }
     window.renderSpecies2DSpriteDataUrl = renderSpecies2DSpriteDataUrl;
+    window.resolveRealPixelArtKey = resolveRealPixelArtKey;
 
 
     // =========================================================================
