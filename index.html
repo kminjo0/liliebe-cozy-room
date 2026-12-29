@@ -4739,6 +4739,14 @@
                 <button type="button" id="btnSpDisconnectAcct" class="hidden soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="spDisconnectBtn">Sign Out</button>
               </div>
             </div>
+            <!-- 1-Tap Re-Approve Banner for existing connected users to unlock Full Play Remote Control -->
+            <div id="spUpgradeRemoteBanner" class="hidden bg-[#FFF6DC] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="font-title text-[11px] text-[#4E2A3A]" data-i18n="spUpgradeTitle">Unlock Full Play (Spotify Premium) ♡</div>
+                <div class="text-[9.5px] font-bold text-[#946A7D] leading-snug" data-i18n="spUpgradeSub">Tap once to approve playback control — no need to paste Client ID again!</div>
+              </div>
+              <button type="button" id="btnSpEnableRemote" class="soft-btn pink px-3 py-1.5 text-[10px] font-extrabold shrink-0" data-i18n="spUpgradeBtn">✦ Enable Full Play ♡</button>
+            </div>
             <!-- 1-Time Client ID Setup Drawer (Zero Backend Secret Needed — Pure PKCE!) -->
             <div id="spClientSetupBox" class="hidden bg-[#FFFDFB] rounded-xl p-2.5 space-y-1.5">
               <div class="text-[10px] font-extrabold text-[#4E2A3A]" data-i18n="spClientSetupTitle">1-Time Spotify App Setup (Free &amp; Private in Your Browser)</div>
@@ -4754,7 +4762,59 @@
             </div>
           </div>
 
-          <!-- Inline Spotify Embed Player + Activity/Bath Timer Bar (Hidden until Play tapped) -->
+          <!-- Spotify Premium Live Remote Control (Full-Track Playback via Spotify Connect API) -->
+          <div id="spRemoteCard" class="hidden bg-[#FFFDFB] rounded-2xl p-3 space-y-2.5" style="box-shadow:0 3px 0 rgba(182,126,151,0.16);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div id="spRemoteArtWrap" class="w-11 h-11 rounded-xl bg-[#E6F8EE] flex items-center justify-center overflow-hidden shrink-0">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span id="spRemoteStatusBadge" class="px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0">FULL PLAY</span>
+                    <span id="spRemoteDeviceLabel" class="text-[9px] font-bold text-[#946A7D] truncate">Spotify Connect</span>
+                  </div>
+                  <div id="spRemoteTrack" class="font-title text-xs text-[#4E2A3A] truncate mt-0.5" data-i18n="spRemoteIdle">Tap any playlist to play full tracks ♡</div>
+                  <div id="spRemoteArtist" class="text-[10px] font-bold text-[#946A7D] truncate">Spotify Premium Remote</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Progress Bar -->
+            <div class="space-y-1">
+              <div class="w-full h-1.5 rounded-full bg-[#FCEEF2] overflow-hidden">
+                <div id="spRemoteBarFill" class="h-full rounded-full bg-[#8BCFA6] transition-[width] duration-300" style="width:0%;"></div>
+              </div>
+              <div class="flex items-center justify-between pixel-font text-[8px] text-[#946A7D]">
+                <span id="spRemoteTimeCur">0:00</span>
+                <span id="spRemoteTimeTot">0:00</span>
+              </div>
+            </div>
+
+            <!-- Transport Controls + Device Picker -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnSpRemoteShuffle" class="soft-btn bg-[#FCEEF2] w-8 h-8 text-[11px] font-extrabold" title="Shuffle">⇄</button>
+                <button type="button" id="btnSpRemotePrev" class="soft-btn bg-[#FFFDFB] w-8 h-8 text-xs font-extrabold" title="Previous">⏮</button>
+                <button type="button" id="btnSpRemotePlayPause" class="soft-btn mint px-3.5 h-8 text-xs font-extrabold">▶</button>
+                <button type="button" id="btnSpRemoteNext" class="soft-btn bg-[#FFFDFB] w-8 h-8 text-xs font-extrabold" title="Next">⏭</button>
+              </div>
+              <div class="flex items-center gap-1 min-w-0 flex-1 justify-end">
+                <select id="spDeviceSelect" class="max-w-[155px] text-[10px] font-bold px-2 py-1.5 bg-[#EDF8F1] rounded-xl border-0 outline-none text-[#1F6644] truncate">
+                  <option value="">Finding device...</option>
+                </select>
+                <button type="button" id="btnSpRefreshDevices" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-[11px] font-extrabold shrink-0" title="Refresh Devices">↻</button>
+              </div>
+            </div>
+
+            <!-- Friendly Wake-Device Hint when iOS/iPad Spotify app is asleep -->
+            <div id="spNoDeviceHint" class="hidden bg-[#FFF6DC]/90 rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[9.5px] font-bold text-[#6B3F52] leading-snug flex-1 min-w-[160px]" data-i18n="spWakeHint">Spotify app is asleep — tap Wake Spotify, press play 1 sec, then come back &amp; tap ↻ ♡</div>
+              <a id="spWakeAppLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold no-underline text-[#4E2A3A] shrink-0" data-i18n="spWakeBtn">Wake Spotify ↗</a>
+            </div>
+          </div>
+
+          <!-- Active Playlist + Activity/Bath Timer + Tracklist + Fallback Embed (Hidden until Play tapped) -->
           <div id="spPlayerCard" class="hidden bg-[#EDF8F1]/85 rounded-2xl p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0 flex-1">
@@ -4762,6 +4822,7 @@
                 <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52]">Bath Soak · 20 min</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="btnSpToggleEmbed" class="hidden soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Embed</button>
                 <button type="button" id="btnSpToggleSize" class="soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Full List</button>
                 <button type="button" id="btnCloseSpPlayer" class="soft-btn w-6 h-6 text-[10px] font-black">✕</button>
               </div>
@@ -4781,13 +4842,25 @@
               <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Start Timer</button>
             </div>
 
-            <!-- Official Spotify Embed Iframe -->
-            <div class="w-full rounded-xl overflow-hidden bg-[#2A1926]">
+            <!-- Interactive Full-Track Playlist Song List (Spotify Premium) -->
+            <div id="spTrackListWrap" class="hidden bg-[#FFFDFB] rounded-xl p-2 space-y-1">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[9.5px] font-extrabold text-[#1F6644]" data-i18n="spTrackListHint">Tap any song to play FULL track ♡</span>
+                <span id="spTrackListCount" class="text-[9px] font-bold text-[#946A7D]"></span>
+              </div>
+              <div id="spTrackListItems" class="space-y-1 max-h-44 overflow-y-auto"></div>
+            </div>
+
+            <!-- Official Spotify Embed Iframe (Fallback / Collapsible when Premium Remote is active) -->
+            <div id="spEmbedWrap" class="w-full rounded-xl overflow-hidden bg-[#2A1926]">
               <iframe id="spPlayerIframe" class="w-full border-0 transition-[height] duration-200" style="height:152px;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]" data-i18n="spOpenApp">Open in Spotify ↗</a>
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btnSpPlayFullNow" class="hidden soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="spPlayFullBtn">▶ Play Full Track</button>
+                <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]" data-i18n="spOpenApp">Open in Spotify ↗</a>
+              </div>
               <button type="button" id="btnSpMarkDone" class="soft-btn lime px-3.5 py-1.5 text-[10.5px] font-extrabold" data-i18n="spMarkDone">✓ Done (+15 XP)</button>
             </div>
           </div>
@@ -8928,6 +9001,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sfx.click();
       if (typeof window.syncFocusNoiseUI === "function") window.syncFocusNoiseUI();
       openWin("winAudioStudio");
+      if (typeof window.switchAudioStudioTab === "function") window.switchAudioStudioTab("spotify");
     });
     document.getElementById("btnOpenSettings").addEventListener("click", () => { sfx.click(); openWin("winSettings"); });
     document.getElementById("pet3dAlert").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
@@ -17619,7 +17693,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         spTitlePh:"Judul (mis. Berendam Santai ♡)",
         spCatBath:"Berendam", spCatFocus:"Fokus", spCatClean:"Bersih Kamar", spCatChill:"Santai", spCatSleep:"Tidur",
         spSaveBtn:"+ Simpan ke Library Spotify",
-        spSafariTip:"Tips: Login ke open.spotify.com di Safari untuk putar lagu penuh di sini, atau tap Buka di Spotify ↗ sambil timer tetap jalan ♡",
+        spUpgradeTitle:"Aktifkan Full Play (Spotify Premium) ♡",
+        spUpgradeSub:"Tap 1x untuk izin kontrol putar lagu — nggak perlu paste Client ID lagi!",
+        spUpgradeBtn:"✦ Aktifin Full Play ♡",
+        spRemoteIdle:"Tap playlist mana aja untuk putar lagu FULL ♡",
+        spWakeHint:"App Spotify lagi tidur — tap Buka Spotify, play 1 detik, lalu balik & tap ↻ ♡",
+        spWakeBtn:"Buka Spotify ↗",
+        spTrackListHint:"Tap lagu mana aja untuk putar FULL di Spotify ♡",
+        spPlayFullBtn:"▶ Putar Full di Spotify",
+        spSafariTip:"Tips Premium: Pastikan app Spotify sempat kebuka di iPad/HP, lalu tap Play Full dari RoseLock sambil timer tetap jalan ♡",
         sfxTitle:"Efek Suara UI (Klik, Chime, Chest)", sfxSub:"Suara tombol & notifikasi halus",
         noiseSub:"Brown noise bikin otak yang ramai lebih tenang ♡",
         noiseBrownSub:"Hangat & dalam", noisePinkSub:"Air terjun lembut", noiseRainSub:"Hujan rintik cozy", noiseHumSub:"Kamar tenang",
@@ -17677,7 +17759,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         spTitlePh:"Title (e.g. Cozy Bath Soak ♡)",
         spCatBath:"Bath Soak", spCatFocus:"Focus", spCatClean:"Room Reset", spCatChill:"Chill", spCatSleep:"Sleep",
         spSaveBtn:"+ Save to Spotify Library", accountTitle:"Cozy Account (Name + PIN)",
-        spSafariTip:"Tip: Sign in to open.spotify.com in Safari for full tracks here, or tap Open in Spotify ↗ while your timer keeps running ♡",
+        spUpgradeTitle:"Unlock Full Play (Spotify Premium) ♡",
+        spUpgradeSub:"Tap once to approve playback control — no need to paste Client ID again!",
+        spUpgradeBtn:"✦ Enable Full Play ♡",
+        spRemoteIdle:"Tap any playlist to play full tracks ♡",
+        spWakeHint:"Spotify app is asleep — tap Wake Spotify, press play 1 sec, then come back & tap ↻ ♡",
+        spWakeBtn:"Wake Spotify ↗",
+        spTrackListHint:"Tap any song to play FULL track ♡",
+        spPlayFullBtn:"▶ Play Full Track",
+        spSafariTip:"Premium Tip: Keep Spotify open once on your iPad/phone, then tap Play Full right here while your timer runs ♡",
         sfxTitle:"UI Sound Effects (Clicks, Chimes, Chest)", sfxSub:"Soft button & chime feedback",
         noiseSub:"Brown noise calms a busy mind ♡",
         noiseBrownSub:"Warm & deep", noisePinkSub:"Soft waterfall", noiseRainSub:"Cozy drizzle", noiseHumSub:"Quiet room",
@@ -19230,12 +19320,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     let spotifyPlaylists = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
     if (!Array.isArray(spotifyPlaylists)) spotifyPlaylists = [];
+    const SPOTIFY_SCOPES = "user-read-private playlist-read-private playlist-read-collaborative user-read-playback-state user-modify-playback-state user-read-currently-playing";
     let spOAuth = Object.assign({
       clientId: "",
       accessToken: "",
       refreshToken: "",
       expiresAt: 0,
       verifier: "",
+      scopes: "",
+      selectedDeviceId: "",
       user: null,
       myPlaylists: [],
       lastSync: 0
@@ -19246,11 +19339,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     let currentSpItem = null;
     let spTimerMin = 20;
     let spPlayerExpanded = false;
+    let spEmbedVisible = false;
+    let spDevices = [];
+    let spPlaybackState = null;
+    let spLocalProgressMs = 0;
+    let spTrackCache = {};
+    let spCurrentTracks = [];
+    let spPollIntervalId = null;
+    let spProgressTickId = null;
 
     function saveSpOAuth() { adhdWrite(SPOTIFY_OAUTH_LS, spOAuth); }
     function spRedirectUri() {
       try { return window.location.origin + window.location.pathname; }
       catch { return "https://roselock.liliebeworld.my.id/"; }
+    }
+    function hasSpPlaybackScope() {
+      return !!(spOAuth.accessToken && String(spOAuth.scopes || "").includes("user-modify-playback-state"));
+    }
+    function fmtMs(ms) {
+      const totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return m + ":" + String(s).padStart(2, "0");
     }
     function getAllSpotifyItems() {
       const acct = Array.isArray(spOAuth.myPlaylists) ? spOAuth.myPlaylists : [];
@@ -19286,7 +19396,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           client_id: cid,
           response_type: "code",
           redirect_uri: spRedirectUri(),
-          scope: "user-read-private playlist-read-private playlist-read-collaborative",
+          scope: SPOTIFY_SCOPES,
           code_challenge_method: "S256",
           code_challenge: pair.challenge,
           state: "roselock_sp"
@@ -19316,11 +19426,38 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!data.access_token) return false;
         spOAuth.accessToken = data.access_token;
         if (data.refresh_token) spOAuth.refreshToken = data.refresh_token;
+        if (data.scope) spOAuth.scopes = data.scope;
         spOAuth.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
         saveSpOAuth();
         return true;
       } catch {
         return false;
+      }
+    }
+
+    async function spApiFetch(path, opts = {}) {
+      const ok = await refreshSpotifyTokenIfNeeded();
+      if (!ok) return { ok: false, status: 401, data: null, error: "unauthorized" };
+      const url = path.startsWith("http") ? path : ("https://api.spotify.com/v1" + path);
+      const headers = Object.assign({ Authorization: "Bearer " + spOAuth.accessToken }, opts.headers || {});
+      if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      try {
+        const res = await fetch(url, {
+          method: opts.method || "GET",
+          headers,
+          body: opts.body ? (typeof opts.body === "string" ? opts.body : JSON.stringify(opts.body)) : undefined
+        });
+        if (res.status === 204 || res.status === 202) return { ok: true, status: res.status, data: null };
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (res.status === 403 && data && data.error && /scope/i.test(String(data.error.message || ""))) {
+          spOAuth.scopes = "";
+          saveSpOAuth();
+          renderSpotifyAccountUI();
+        }
+        return { ok: res.ok, status: res.status, data, error: (data && data.error && (data.error.reason || data.error.message)) || "" };
+      } catch (e) {
+        return { ok: false, status: 0, data: null, error: "network" };
       }
     }
 
@@ -19331,6 +19468,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (cidInp && !cidInp.value && spOAuth.clientId) cidInp.value = spOAuth.clientId;
 
       const isConn = !!(spOAuth.accessToken && spOAuth.user);
+      const canRemote = isConn && hasSpPlaybackScope();
       const titleEl = document.getElementById("spAccountTitle");
       const subEl = document.getElementById("spAccountSub");
       const avWrap = document.getElementById("spUserAvatarWrap");
@@ -19339,10 +19477,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const btnDisc = document.getElementById("btnSpDisconnectAcct");
       const filtAcct = document.getElementById("spFiltMyAccount");
       const setupBox = document.getElementById("spClientSetupBox");
+      const upgBanner = document.getElementById("spUpgradeRemoteBanner");
+      const remoteCard = document.getElementById("spRemoteCard");
+      const btnPlayFull = document.getElementById("btnSpPlayFullNow");
 
       if (isConn) {
         const cnt = (spOAuth.myPlaylists || []).length;
-        if (titleEl) titleEl.textContent = (spOAuth.user.name || "Spotify") + " · Connected ✓";
+        const isPrem = spOAuth.user.product === "premium";
+        if (titleEl) titleEl.textContent = (spOAuth.user.name || "Spotify") + (isPrem ? " · Premium ✓" : " · Connected ✓");
         if (subEl) subEl.textContent = cnt + loc(" playlist dari akun Spotify kamu dimuat ♡", " playlists loaded from your Spotify account ♡");
         if (avWrap) {
           if (spOAuth.user.avatar) {
@@ -19355,6 +19497,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         btnRef?.classList.remove("hidden");
         btnDisc?.classList.remove("hidden");
         setupBox?.classList.add("hidden");
+        upgBanner?.classList.toggle("hidden", canRemote);
+        remoteCard?.classList.toggle("hidden", !canRemote);
+        btnPlayFull?.classList.toggle("hidden", !isConn);
         if (filtAcct) {
           filtAcct.classList.toggle("hidden", cnt === 0);
           filtAcct.textContent = loc("Akun Spotify", "My Spotify") + " (" + cnt + ")";
@@ -19368,7 +19513,373 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         btnConn?.classList.remove("hidden");
         btnRef?.classList.add("hidden");
         btnDisc?.classList.add("hidden");
+        upgBanner?.classList.add("hidden");
+        remoteCard?.classList.add("hidden");
+        btnPlayFull?.classList.add("hidden");
         filtAcct?.classList.add("hidden");
+      }
+    }
+
+    function renderSpDevicesUI() {
+      const sel = document.getElementById("spDeviceSelect");
+      const hint = document.getElementById("spNoDeviceHint");
+      const wakeLink = document.getElementById("spWakeAppLink");
+      if (wakeLink && currentSpItem && currentSpItem.url) wakeLink.href = currentSpItem.url;
+      if (!sel) return;
+      if (!spDevices.length) {
+        sel.innerHTML = '<option value="">' + loc("Belum ada device aktif", "No active device") + '</option>';
+        hint?.classList.remove("hidden");
+        return;
+      }
+      hint?.classList.add("hidden");
+      const activeDev = spDevices.find(d => d.is_active);
+      const chosenId = (spOAuth.selectedDeviceId && spDevices.some(d => d.id === spOAuth.selectedDeviceId))
+        ? spOAuth.selectedDeviceId
+        : (activeDev ? activeDev.id : spDevices[0].id);
+      spOAuth.selectedDeviceId = chosenId;
+      sel.innerHTML = spDevices.map(d =>
+        '<option value="' + esc(d.id) + '">' + esc(d.name) + (d.is_active ? " ●" : "") + '</option>'
+      ).join("");
+      sel.value = chosenId;
+    }
+
+    async function fetchSpDevices(quiet = true) {
+      if (!hasSpPlaybackScope()) return [];
+      const r = await spApiFetch("/me/player/devices");
+      if (r.ok && r.data && Array.isArray(r.data.devices)) {
+        spDevices = r.data.devices.filter(d => d && d.id && !d.is_restricted);
+        renderSpDevicesUI();
+        if (!quiet) {
+          if (spDevices.length) showToast(loc(spDevices.length + " device Spotify siap: " + spDevices[0].name + " ♡", spDevices.length + " Spotify device ready: " + spDevices[0].name + " ♡"));
+          else showToast(loc("Belum ada device Spotify yang kebuka — tap Buka Spotify dulu ya ♡", "No awake Spotify device yet — tap Wake Spotify first ♡"));
+        }
+      }
+      return spDevices;
+    }
+
+    function updateSpRemoteProgressUI() {
+      const fill = document.getElementById("spRemoteBarFill");
+      const curEl = document.getElementById("spRemoteTimeCur");
+      const totEl = document.getElementById("spRemoteTimeTot");
+      const dur = (spPlaybackState && spPlaybackState.item && spPlaybackState.item.duration_ms) ? spPlaybackState.item.duration_ms : 0;
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (spLocalProgressMs / dur) * 100)) : 0;
+      if (fill) fill.style.width = pct.toFixed(1) + "%";
+      if (curEl) curEl.textContent = fmtMs(spLocalProgressMs);
+      if (totEl) totEl.textContent = fmtMs(dur);
+    }
+
+    function renderSpRemoteUI() {
+      const badge = document.getElementById("spRemoteStatusBadge");
+      const devLbl = document.getElementById("spRemoteDeviceLabel");
+      const trkEl = document.getElementById("spRemoteTrack");
+      const artEl = document.getElementById("spRemoteArtist");
+      const imgWrap = document.getElementById("spRemoteArtWrap");
+      const ppBtn = document.getElementById("btnSpRemotePlayPause");
+      const shufBtn = document.getElementById("btnSpRemoteShuffle");
+
+      if (!spPlaybackState || !spPlaybackState.item) {
+        if (badge) { badge.textContent = "FULL PLAY"; badge.className = "px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0"; }
+        if (devLbl) devLbl.textContent = spDevices.length ? spDevices[0].name : "Spotify Connect";
+        if (trkEl) trkEl.textContent = loc("Tap playlist mana aja untuk putar lagu FULL ♡", "Tap any playlist to play full tracks ♡");
+        if (artEl) artEl.textContent = "Spotify Premium Remote";
+        if (ppBtn) { ppBtn.textContent = "▶"; ppBtn.classList.add("mint"); ppBtn.classList.remove("butter"); }
+        updateSpRemoteProgressUI();
+        return;
+      }
+
+      const item = spPlaybackState.item;
+      const playing = !!spPlaybackState.is_playing;
+      const artists = Array.isArray(item.artists) ? item.artists.map(a => a.name).join(", ") : ((item.show && item.show.name) || "");
+      const imgUrl = (item.album && item.album.images && item.album.images[0] && item.album.images[0].url)
+        || (item.images && item.images[0] && item.images[0].url) || "";
+      if (badge) {
+        badge.textContent = playing ? loc("FULL · PUTAR", "FULL · PLAYING") : loc("DIJEDA", "PAUSED");
+        badge.className = playing
+          ? "px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0"
+          : "px-1.5 py-0.5 rounded-full bg-[#FFF6DC] text-[#8A5A2B] text-[8.5px] font-extrabold shrink-0";
+      }
+      if (devLbl) devLbl.textContent = (spPlaybackState.device && spPlaybackState.device.name) ? spPlaybackState.device.name : "Spotify Connect";
+      if (trkEl) trkEl.textContent = item.name || "Spotify";
+      if (artEl) artEl.textContent = artists || "Spotify Premium";
+      if (imgWrap) {
+        if (imgUrl) imgWrap.innerHTML = '<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />';
+        else imgWrap.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      }
+      if (ppBtn) {
+        ppBtn.textContent = playing ? "⏸" : "▶";
+        ppBtn.classList.toggle("butter", playing);
+        ppBtn.classList.toggle("mint", !playing);
+      }
+      if (shufBtn) {
+        const shOn = !!spPlaybackState.shuffle_state;
+        shufBtn.classList.toggle("mint", shOn);
+        shufBtn.classList.toggle("bg-[#FCEEF2]", !shOn);
+      }
+      updateSpRemoteProgressUI();
+      if (spCurrentTracks.length) renderSpTrackList();
+    }
+
+    async function fetchSpPlaybackState() {
+      if (!hasSpPlaybackScope()) return;
+      const r = await spApiFetch("/me/player");
+      if (r.status === 204) {
+        spPlaybackState = null;
+        spLocalProgressMs = 0;
+        renderSpRemoteUI();
+        return;
+      }
+      if (r.ok && r.data) {
+        spPlaybackState = r.data;
+        spLocalProgressMs = Number(r.data.progress_ms) || 0;
+        if (r.data.device && r.data.device.id) {
+          spOAuth.selectedDeviceId = r.data.device.id;
+          if (!spDevices.some(d => d.id === r.data.device.id)) {
+            spDevices.unshift(r.data.device);
+            renderSpDevicesUI();
+          } else {
+            document.getElementById("spNoDeviceHint")?.classList.add("hidden");
+          }
+        }
+        renderSpRemoteUI();
+      }
+    }
+
+    function stopSpRemotePolling() {
+      if (spPollIntervalId) { clearInterval(spPollIntervalId); spPollIntervalId = null; }
+      if (spProgressTickId) { clearInterval(spProgressTickId); spProgressTickId = null; }
+    }
+
+    function startSpRemotePolling() {
+      stopSpRemotePolling();
+      if (!hasSpPlaybackScope()) return;
+      fetchSpDevices(true);
+      fetchSpPlaybackState();
+      spPollIntervalId = setInterval(() => {
+        const winOpen = document.getElementById("winAudioStudio")?.classList.contains("open");
+        const tabOn = !document.getElementById("audioPaneSpotify")?.classList.contains("hidden");
+        if (!winOpen || !tabOn) { stopSpRemotePolling(); return; }
+        if (!document.hidden) fetchSpPlaybackState();
+      }, 4500);
+      spProgressTickId = setInterval(() => {
+        if (spPlaybackState && spPlaybackState.is_playing && spPlaybackState.item) {
+          const dur = Number(spPlaybackState.item.duration_ms) || 0;
+          spLocalProgressMs = Math.min(dur, spLocalProgressMs + 1000);
+          updateSpRemoteProgressUI();
+        }
+      }, 1000);
+    }
+
+    function getPreferredSpDeviceId() {
+      const sel = document.getElementById("spDeviceSelect");
+      const val = sel && sel.value ? sel.value : spOAuth.selectedDeviceId;
+      if (val && spDevices.some(d => d.id === val)) return val;
+      const act = spDevices.find(d => d.is_active);
+      return act ? act.id : (spDevices[0] ? spDevices[0].id : "");
+    }
+
+    async function playSpotifyOnDevice(item, opts = {}) {
+      if (!item) return false;
+      if (!hasSpPlaybackScope()) {
+        if (spOAuth.clientId) {
+          showToast(loc("Tap 'Aktifin Full Play ♡' di atas 1x dulu ya biar bisa putar lagu penuh ♡", "Tap 'Enable Full Play ♡' above once to unlock full playback ♡"));
+          document.getElementById("spUpgradeRemoteBanner")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          showToast(loc("Sambungkan akun Spotify Premium dulu ya ♡", "Connect your Spotify Premium account first ♡"));
+        }
+        return false;
+      }
+      const parsed = parseSpotifyUrl(item.url);
+      if (!parsed) return false;
+
+      if (!spDevices.length) await fetchSpDevices(true);
+      let devId = getPreferredSpDeviceId();
+
+      const wakeLink = document.getElementById("spWakeAppLink");
+      if (wakeLink) wakeLink.href = parsed.extUrl;
+
+      if (!devId) {
+        document.getElementById("spNoDeviceHint")?.classList.remove("hidden");
+        showToast(loc("Buka app Spotify sekali & play 1 detik biar device nyala, lalu balik ke sini ♡", "Open Spotify app once & play 1 sec to wake your device, then come back ♡"));
+        return false;
+      }
+
+      let body = null;
+      if (parsed.kind === "playlist" || parsed.kind === "album" || parsed.kind === "show") {
+        body = { context_uri: "spotify:" + parsed.kind + ":" + parsed.id };
+        if (opts.trackUri) body.offset = { uri: opts.trackUri };
+        else if (typeof opts.trackIndex === "number" && opts.trackIndex >= 0) body.offset = { position: opts.trackIndex };
+      } else if (parsed.kind === "track") {
+        // Resolve album context when possible so Spotify Connect reliably starts playback across iOS/Desktop
+        let albumUri = "";
+        const tr = await spApiFetch("/tracks/" + parsed.id);
+        if (tr.ok && tr.data && tr.data.album && tr.data.album.uri) albumUri = tr.data.album.uri;
+        body = albumUri
+          ? { context_uri: albumUri, offset: { uri: "spotify:track:" + parsed.id } }
+          : { uris: ["spotify:track:" + parsed.id] };
+      } else {
+        body = { uris: ["spotify:" + parsed.kind + ":" + parsed.id] };
+      }
+
+      const qs = devId ? ("?device_id=" + encodeURIComponent(devId)) : "";
+      const res = await spApiFetch("/me/player/play" + qs, { method: "PUT", body });
+      if (res.ok) {
+        document.getElementById("spNoDeviceHint")?.classList.add("hidden");
+        sfx.done();
+        showToast(loc("Memutar FULL track di Spotify ♡", "Playing FULL track on Spotify ♡"));
+        setTimeout(() => fetchSpPlaybackState(), 750);
+        return true;
+      }
+      if (res.status === 404 || /NO_ACTIVE_DEVICE|not found/i.test(res.error || "")) {
+        spDevices = [];
+        renderSpDevicesUI();
+        document.getElementById("spNoDeviceHint")?.classList.remove("hidden");
+        showToast(loc("App Spotify lagi tidur — tap 'Buka Spotify ↗' sekali lalu balik ke RoseLock ♡", "Spotify app is asleep — tap 'Wake Spotify ↗' once then return to RoseLock ♡"));
+        return false;
+      }
+      if (res.status === 403 && /PREMIUM_REQUIRED/i.test(res.error || "")) {
+        showToast(loc("Remote play butuh Spotify Premium — pakai tombol Buka di Spotify ↗ ya ♡", "Remote play requires Spotify Premium — use Open in Spotify ↗ ♡"));
+        return false;
+      }
+      if (res.status === 403) {
+        showToast(loc("Tap 'Aktifin Full Play ♡' di atas 1x untuk izin kontrol Spotify ya ♡", "Tap 'Enable Full Play ♡' above once to grant playback permission ♡"));
+        return false;
+      }
+      showToast(loc("Gagal putar di Spotify — cek koneksi atau tap ↻ device ya ♡", "Could not start playback — check connection or tap ↻ device ♡"));
+      return false;
+    }
+
+    async function sendSpTransportCmd(action) {
+      if (!hasSpPlaybackScope()) return;
+      if (!spDevices.length) await fetchSpDevices(true);
+      const devId = getPreferredSpDeviceId();
+      const qs = devId ? ("?device_id=" + encodeURIComponent(devId)) : "";
+      let res = null;
+      if (action === "toggle") {
+        if (spPlaybackState && spPlaybackState.is_playing) {
+          res = await spApiFetch("/me/player/pause" + qs, { method: "PUT" });
+        } else if (spPlaybackState && spPlaybackState.item) {
+          res = await spApiFetch("/me/player/play" + qs, { method: "PUT" });
+        } else if (currentSpItem) {
+          return playSpotifyOnDevice(currentSpItem);
+        } else {
+          res = await spApiFetch("/me/player/play" + qs, { method: "PUT" });
+        }
+      } else if (action === "next") {
+        res = await spApiFetch("/me/player/next" + qs, { method: "POST" });
+      } else if (action === "prev") {
+        res = await spApiFetch("/me/player/previous" + qs, { method: "POST" });
+      } else if (action === "shuffle") {
+        const nextState = !(spPlaybackState && spPlaybackState.shuffle_state);
+        const sep = qs ? (qs + "&state=" + nextState) : ("?state=" + nextState);
+        res = await spApiFetch("/me/player/shuffle" + sep, { method: "PUT" });
+      }
+      if (res && res.ok) {
+        sfx.click();
+        setTimeout(() => fetchSpPlaybackState(), 550);
+      } else if (res && (res.status === 404 || /NO_ACTIVE_DEVICE/i.test(res.error || ""))) {
+        document.getElementById("spNoDeviceHint")?.classList.remove("hidden");
+        showToast(loc("Buka app Spotify sekali dulu biar device kebaca ♡", "Open Spotify app once so your device wakes up ♡"));
+      }
+    }
+
+    function renderSpTrackList() {
+      const wrap = document.getElementById("spTrackListWrap");
+      const listEl = document.getElementById("spTrackListItems");
+      const cntEl = document.getElementById("spTrackListCount");
+      if (!wrap || !listEl) return;
+      if (!spCurrentTracks.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      if (cntEl) cntEl.textContent = spCurrentTracks.length + loc(" lagu", " tracks");
+      const playingId = (spPlaybackState && spPlaybackState.item && spPlaybackState.item.id) || "";
+      listEl.innerHTML = spCurrentTracks.map((t, idx) => {
+        const isNow = playingId && t.id === playingId;
+        return '<button type="button" data-sp-track-uri="' + esc(t.uri) + '" data-sp-track-idx="' + idx + '" class="w-full text-left rounded-xl px-2 py-1.5 flex items-center justify-between gap-2 transition-colors ' + (isNow ? "bg-[#E6F8EE]" : "hover:bg-[#FCEEF2]/60") + '">' +
+          '<div class="flex items-center gap-2 min-w-0 flex-1">' +
+            '<span class="w-5 text-center text-[10px] font-extrabold shrink-0 ' + (isNow ? "text-[#1F6644]" : "text-[#946A7D]") + '">' + (isNow ? "♪" : (idx + 1)) + '</span>' +
+            (t.art ? '<img src="' + esc(t.art) + '" alt="" class="w-7 h-7 rounded-lg object-cover shrink-0 bg-[#FCEEF2]" loading="lazy" />' : '') +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="text-[11px] font-extrabold truncate ' + (isNow ? "text-[#1F6644]" : "text-[#4E2A3A]") + '">' + esc(t.name) + '</div>' +
+              '<div class="text-[9.5px] font-bold text-[#946A7D] truncate">' + esc(t.artist) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="pixel-font text-[8px] text-[#946A7D] shrink-0">' + fmtMs(t.durMs) + '</span>' +
+        '</button>';
+      }).join("");
+    }
+
+    async function loadSpotifyPlaylistTracks(parsed) {
+      spCurrentTracks = [];
+      const wrap = document.getElementById("spTrackListWrap");
+      const embWrap = document.getElementById("spEmbedWrap");
+      const btnTogEmb = document.getElementById("btnSpToggleEmbed");
+      const btnTogSize = document.getElementById("btnSpToggleSize");
+
+      if (!parsed || !spOAuth.accessToken || (parsed.kind !== "playlist" && parsed.kind !== "album")) {
+        wrap?.classList.add("hidden");
+        embWrap?.classList.remove("hidden");
+        btnTogEmb?.classList.add("hidden");
+        btnTogSize?.classList.remove("hidden");
+        return;
+      }
+      const cacheKey = parsed.kind + ":" + parsed.id;
+      if (Array.isArray(spTrackCache[cacheKey]) && spTrackCache[cacheKey].length) {
+        spCurrentTracks = spTrackCache[cacheKey];
+        renderSpTrackList();
+        if (hasSpPlaybackScope() && !spEmbedVisible) {
+          embWrap?.classList.add("hidden");
+          btnTogEmb?.classList.remove("hidden");
+          btnTogSize?.classList.add("hidden");
+          if (btnTogEmb) btnTogEmb.textContent = "Embed";
+        }
+        return;
+      }
+
+      let rawItems = [];
+      if (parsed.kind === "playlist") {
+        // Spotify Feb 2026 Personal tier uses /items (fallback to legacy /tracks if needed)
+        let r = await spApiFetch("/playlists/" + parsed.id + "/items?limit=40");
+        if (!r.ok || !r.data || !Array.isArray(r.data.items)) {
+          r = await spApiFetch("/playlists/" + parsed.id + "/tracks?limit=40");
+        }
+        if (r.ok && r.data && Array.isArray(r.data.items)) rawItems = r.data.items;
+      } else if (parsed.kind === "album") {
+        const r = await spApiFetch("/albums/" + parsed.id + "/tracks?limit=40");
+        if (r.ok && r.data && Array.isArray(r.data.items)) rawItems = r.data.items;
+      }
+
+      const normalized = [];
+      rawItems.forEach(row => {
+        const t = (row && (row.item || row.track)) || row;
+        if (!t || !t.id || !t.uri || t.is_local) return;
+        const artists = Array.isArray(t.artists) ? t.artists.map(a => a.name).join(", ") : "";
+        const art = (t.album && t.album.images && t.album.images.length)
+          ? (t.album.images[t.album.images.length - 1].url || t.album.images[0].url)
+          : "";
+        normalized.push({
+          id: t.id,
+          uri: t.uri,
+          name: t.name || "Track",
+          artist: artists || "Spotify",
+          durMs: Number(t.duration_ms) || 0,
+          art
+        });
+      });
+
+      spTrackCache[cacheKey] = normalized;
+      spCurrentTracks = normalized;
+      renderSpTrackList();
+      if (normalized.length && hasSpPlaybackScope() && !spEmbedVisible) {
+        embWrap?.classList.add("hidden");
+        btnTogEmb?.classList.remove("hidden");
+        btnTogSize?.classList.add("hidden");
+        if (btnTogEmb) btnTogEmb.textContent = "Embed";
+      } else {
+        embWrap?.classList.remove("hidden");
+        btnTogEmb?.classList.toggle("hidden", !normalized.length);
+        btnTogSize?.classList.remove("hidden");
       }
     }
 
@@ -19389,6 +19900,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         spOAuth.user = {
           id: me.id || "",
           name: me.display_name || me.id || "Spotify",
+          product: me.product || "",
           avatar: (me.images && me.images[0] && me.images[0].url) ? me.images[0].url : ""
         };
 
@@ -19408,6 +19920,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           items.forEach(pl => {
             if (!pl || !pl.id) return;
             const itemId = "spacct_" + pl.id;
+            const trackCount = (pl.items && typeof pl.items.total === "number")
+              ? pl.items.total
+              : ((pl.tracks && typeof pl.tracks.total === "number") ? pl.tracks.total : 0);
             collected.push({
               id: itemId,
               spId: pl.id,
@@ -19417,7 +19932,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               cat: "My Spotify",
               dur: 20,
               cover: (pl.images && pl.images[0] && pl.images[0].url) ? pl.images[0].url : "",
-              tracks: (pl.tracks && typeof pl.tracks.total === "number") ? pl.tracks.total : 0,
+              tracks: trackCount,
               owner: (pl.owner && pl.owner.display_name) ? pl.owner.display_name : "",
               fromAccount: true,
               fav: !!prevFav[itemId]
@@ -19430,9 +19945,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         saveSpOAuth();
         renderSpotifyAccountUI();
         renderSpotifyLibrary();
+        if (hasSpPlaybackScope()) startSpRemotePolling();
         if (showFeedback) {
           sfx.done();
-          showToast(loc("Tersambung! " + collected.length + " playlist akun kamu dimuat ♡", "Connected! Loaded " + collected.length + " of your Spotify playlists ♡"));
+          showToast(hasSpPlaybackScope()
+            ? loc("Full Play aktif! " + collected.length + " playlist akun kamu siap diputar penuh ♡", "Full Play ready! " + collected.length + " playlists loaded from your account ♡")
+            : loc("Tersambung! " + collected.length + " playlist akun kamu dimuat ♡", "Connected! Loaded " + collected.length + " of your Spotify playlists ♡"));
         }
         return true;
       } catch (err) {
@@ -19478,6 +19996,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         spOAuth.accessToken = data.access_token;
         if (data.refresh_token) spOAuth.refreshToken = data.refresh_token;
+        spOAuth.scopes = data.scope || SPOTIFY_SCOPES;
         spOAuth.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
         spOAuth.verifier = "";
         saveSpOAuth();
@@ -19528,8 +20047,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         b.classList.toggle("active", on);
         b.classList.toggle("bg-transparent", !on);
       });
-      if (t === "spotify") { renderSpotifyAccountUI(); renderSpotifyLibrary(); }
-      else syncFocusNoiseUI();
+      if (t === "spotify") {
+        renderSpotifyAccountUI();
+        renderSpotifyLibrary();
+        if (hasSpPlaybackScope()) startSpRemotePolling();
+      } else {
+        stopSpRemotePolling();
+        syncFocusNoiseUI();
+      }
     }
     window.switchAudioStudioTab = switchAudioStudioTab;
 
@@ -19571,12 +20096,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     }
 
-    function openSpotifyPlayerItem(item, autoStartTimer = false) {
+    function openSpotifyPlayerItem(item, autoStartTimer = false, triggerFullPlay = false) {
       if (!item) return;
       const parsed = parseSpotifyUrl(item.url);
       if (!parsed) { showToast(loc("Link Spotify tidak valid", "Invalid Spotify link")); return; }
       currentSpItem = item;
       spTimerMin = Math.max(5, parseInt(item.dur, 10) || 20);
+      spEmbedVisible = false;
       document.querySelectorAll(".sp-min-preset").forEach(b => {
         const on = parseInt(b.dataset.spMin, 10) === spTimerMin;
         b.classList.toggle("butter", on);
@@ -19587,19 +20113,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const metaEl = document.getElementById("spPlayerMeta");
       const iframe = document.getElementById("spPlayerIframe");
       const ext = document.getElementById("spOpenExtLink");
+      const wakeLink = document.getElementById("spWakeAppLink");
       if (titleEl) titleEl.textContent = item.title;
       if (metaEl) metaEl.textContent = displaySpCat(item.cat) + " · " + spTimerMin + loc(" menit", " min") + (item.tracks ? (" · " + item.tracks + " tracks") : (" (" + parsed.kind + ")"));
       if (iframe && iframe.src !== parsed.embedUrl) iframe.src = parsed.embedUrl;
       if (ext) ext.href = parsed.extUrl;
+      if (wakeLink) wakeLink.href = parsed.extUrl;
       card?.classList.remove("hidden");
       syncSpTimerDigits();
+      loadSpotifyPlaylistTracks(parsed);
       if (autoStartTimer) {
         const pose = (item.cat === "Workout") ? "workout" : (item.cat === "Berendam" || item.cat === "Santai" || item.cat === "Tidur") ? "sleeping" : "working";
         startQuest(item.title, spTimerMin, pose);
         openWin("winAudioStudio");
         switchAudioStudioTab("spotify");
         syncSpTimerDigits();
-        showToast(loc("Timer " + spTimerMin + "m jalan! Tap Play di Spotify bawah ♡", spTimerMin + "m timer running! Tap Play in Spotify below ♡"));
+        if (hasSpPlaybackScope()) {
+          playSpotifyOnDevice(item);
+        } else {
+          showToast(loc("Timer " + spTimerMin + "m jalan! Tap Play di Spotify bawah ♡", spTimerMin + "m timer running! Tap Play in Spotify below ♡"));
+        }
+      } else if (triggerFullPlay && hasSpPlaybackScope()) {
+        playSpotifyOnDevice(item);
       }
     }
     window.openSpotifyPlayerById = function(id, autoStart = false) {
@@ -19607,7 +20142,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (it) {
         openWin("winAudioStudio");
         switchAudioStudioTab("spotify");
-        openSpotifyPlayerItem(it, autoStart);
+        openSpotifyPlayerItem(it, autoStart, !autoStart);
       }
     };
 
@@ -19628,7 +20163,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const pool = activeSpotifyFilter === "all" ? allItems
         : activeSpotifyFilter === "account" ? (spOAuth.myPlaylists || [])
         : allItems.filter(p => p.cat === activeSpotifyFilter);
-      if (pool.length && !currentSpItem) openSpotifyPlayerItem(pool[0], false);
+      if (pool.length && !currentSpItem) openSpotifyPlayerItem(pool[0], false, false);
     };
 
     function renderSpotifyLibrary() {
@@ -19654,6 +20189,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         '</div>';
         return;
       }
+      const playLbl = hasSpPlaybackScope() ? "▶ Full" : "▶ Play";
       listEl.innerHTML = filtered.map(p => {
         const isPlaying = currentSpItem && currentSpItem.id === p.id;
         const thumbHtml = p.cover
@@ -19674,7 +20210,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
             '<button type="button" data-sp-fav="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-xs ' + (p.fav ? "butter" : "bg-[#FFFDFB]") + '" title="Favorite">' + (p.fav ? "★" : "☆") + '</button>' +
-            '<button type="button" data-sp-play="' + esc(p.id) + '" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold">▶ Play</button>' +
+            '<button type="button" data-sp-play="' + esc(p.id) + '" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold">' + playLbl + '</button>' +
             '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold" title="' + loc("Putar + nyalakan timer " + (p.dur || 20) + " menit", "Play + start " + (p.dur || 20) + "m timer") + '">+ Timer</button>' +
             (p.fromAccount ? '' : '<button type="button" data-sp-del="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>') +
           '</div>' +
@@ -19683,14 +20219,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     window.renderSpotifyLibrary = renderSpotifyLibrary;
 
-    // Spotify OAuth Account Controls
+    // Spotify OAuth Account + Premium Remote Controls
+    document.getElementById("btnSpEnableRemote")?.addEventListener("click", () => {
+      sfx.click();
+      if (spOAuth.clientId) startSpotifyPkceLogin(spOAuth.clientId);
+      else document.getElementById("btnSpConnectAcct")?.click();
+    });
     document.getElementById("btnSpConnectAcct")?.addEventListener("click", () => {
       sfx.click();
       const box = document.getElementById("spClientSetupBox");
       if (!box) return;
       renderSpotifyAccountUI();
       if (spOAuth.clientId && box.classList.contains("hidden")) {
-        // Show pre-filled setup box so user can tap Login ♡ right away or tweak Client ID
         box.classList.remove("hidden");
       } else {
         box.classList.toggle("hidden");
@@ -19723,16 +20263,69 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     document.getElementById("btnSpDisconnectAcct")?.addEventListener("click", () => {
       sfx.click();
+      stopSpRemotePolling();
       spOAuth.accessToken = "";
       spOAuth.refreshToken = "";
       spOAuth.expiresAt = 0;
+      spOAuth.scopes = "";
       spOAuth.user = null;
       spOAuth.myPlaylists = [];
+      spDevices = [];
+      spPlaybackState = null;
+      spCurrentTracks = [];
+      spTrackCache = {};
       saveSpOAuth();
       if (activeSpotifyFilter === "account") activeSpotifyFilter = "all";
       renderSpotifyAccountUI();
       renderSpotifyLibrary();
       showToast(loc("Akun Spotify diputus ♡", "Spotify account disconnected ♡"));
+    });
+
+    document.getElementById("btnSpRemotePlayPause")?.addEventListener("click", () => sendSpTransportCmd("toggle"));
+    document.getElementById("btnSpRemotePrev")?.addEventListener("click", () => sendSpTransportCmd("prev"));
+    document.getElementById("btnSpRemoteNext")?.addEventListener("click", () => sendSpTransportCmd("next"));
+    document.getElementById("btnSpRemoteShuffle")?.addEventListener("click", () => sendSpTransportCmd("shuffle"));
+    document.getElementById("btnSpRefreshDevices")?.addEventListener("click", () => {
+      sfx.click();
+      fetchSpDevices(false);
+      fetchSpPlaybackState();
+    });
+    document.getElementById("spDeviceSelect")?.addEventListener("change", async e => {
+      const id = e.target.value;
+      if (!id) return;
+      spOAuth.selectedDeviceId = id;
+      saveSpOAuth();
+      sfx.click();
+      if (spPlaybackState && spPlaybackState.is_playing) {
+        await spApiFetch("/me/player", { method: "PUT", body: { device_ids: [id], play: true } });
+        setTimeout(() => fetchSpPlaybackState(), 650);
+      }
+      showToast(loc("Device Spotify diganti ♡", "Spotify device switched ♡"));
+    });
+    document.getElementById("btnSpPlayFullNow")?.addEventListener("click", () => {
+      sfx.click();
+      if (!hasSpPlaybackScope() && spOAuth.clientId) {
+        startSpotifyPkceLogin(spOAuth.clientId);
+        return;
+      }
+      if (currentSpItem) playSpotifyOnDevice(currentSpItem);
+    });
+    document.getElementById("spTrackListItems")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-sp-track-uri]");
+      if (!btn || !currentSpItem) return;
+      sfx.click();
+      playSpotifyOnDevice(currentSpItem, {
+        trackUri: btn.dataset.spTrackUri,
+        trackIndex: parseInt(btn.dataset.spTrackIdx, 10)
+      });
+    });
+    document.getElementById("btnSpToggleEmbed")?.addEventListener("click", () => {
+      sfx.click();
+      spEmbedVisible = !spEmbedVisible;
+      document.getElementById("spEmbedWrap")?.classList.toggle("hidden", !spEmbedVisible);
+      document.getElementById("btnSpToggleSize")?.classList.toggle("hidden", !spEmbedVisible);
+      const b = document.getElementById("btnSpToggleEmbed");
+      if (b) b.textContent = spEmbedVisible ? loc("Tutup Embed", "Hide Embed") : "Embed";
     });
 
     // Hook into 1-second timer updates so #spTimerLiveDigits ticks live!
@@ -19781,7 +20374,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       activeSpotifyFilter = "all";
       sfx.done();
       renderSpotifyLibrary();
-      openSpotifyPlayerItem(item, false);
+      openSpotifyPlayerItem(item, false, false);
       showToast(loc("Playlist Spotify tersimpan! ♡", "Spotify playlist saved! ♡"));
     });
 
@@ -19794,13 +20387,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const playId = e.target.closest("[data-sp-play]")?.dataset.spPlay;
       if (playId) {
         const it = allItems.find(x => x.id === playId);
-        if (it) { sfx.click(); openSpotifyPlayerItem(it, false); renderSpotifyLibrary(); }
+        if (it) { sfx.click(); openSpotifyPlayerItem(it, false, true); renderSpotifyLibrary(); }
         return;
       }
       const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
       if (playTimerId) {
         const it = allItems.find(x => x.id === playTimerId);
-        if (it) { sfx.done(); openSpotifyPlayerItem(it, true); renderSpotifyLibrary(); }
+        if (it) { sfx.done(); openSpotifyPlayerItem(it, true, true); renderSpotifyLibrary(); }
         return;
       }
       const favId = e.target.closest("[data-sp-fav]")?.dataset.spFav;
@@ -19871,6 +20464,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const ifr = document.getElementById("spPlayerIframe");
       if (ifr) ifr.src = "about:blank";
       currentSpItem = null;
+      spCurrentTracks = [];
       renderSpotifyLibrary();
     });
     document.getElementById("btnSpMarkDone")?.addEventListener("click", () => {
