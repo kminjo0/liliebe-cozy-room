@@ -6299,6 +6299,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       else if (pose === "pet_care") { c.root.position.set(2.38, -0.05, 0.72); c.root.rotation.y = Math.PI / 2; c.petDish.visible = true; c.legL.rotation.set(1.35, 0, 0); c.legR.rotation.set(1.35, 0, 0); }
       else if (pose === "sleeping") { threeApp.refs.bedPlushies.visible = false; c.root.position.set(-3.35, 0.96, -1.15); c.root.rotation.set(0, Math.PI / 2, 0); c.bodyPivot.rotation.x = 1.48; c.bodyPivot.position.set(0, 0.04, -0.78); }
 
+      if (threeApp.mats?.chibiTop && threeApp.mats?.chibiSkirt && threeApp.mats?.chibiAccent) {
+        const autoOn = typeof chibi2dCfg === "object" ? !!chibi2dCfg.autoPoseOutfit : true;
+        if (autoOn && pose === "workout") {
+          threeApp.mats.chibiTop.color.set("#FAD2E1");
+          threeApp.mats.chibiSkirt.color.set("#D98BA6");
+          threeApp.mats.chibiAccent.color.set("#FFF5EC");
+        } else if (autoOn && pose === "sleeping") {
+          threeApp.mats.chibiTop.color.set("#CFC4F7");
+          threeApp.mats.chibiSkirt.color.set("#DFD6FF");
+          threeApp.mats.chibiAccent.color.set("#FFE89A");
+        } else {
+          threeApp.mats.chibiTop.color.set(state.dress.top);
+          threeApp.mats.chibiSkirt.color.set(state.dress.skirt);
+          threeApp.mats.chibiAccent.color.set(state.dress.accent);
+        }
+      }
       const use2D = state.charMode === "2d" && threeApp.billboardFrames;
       c.root.visible = !use2D;
       if (threeApp.billboardGroup) {
@@ -14921,15 +14937,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       outfit: "classic",
       aura: false,
       autoPoseOutfit: true,
-      autoPoseV1Migrated: true,
       useCustomPng: false
     };
 
-    let chibi2dCfg = { ...DEFAULT_CHIBI2D, ...(lsRead(LS_KEYS.chibi2d, {}) || {}) };
+    const savedChibiRaw = lsRead(LS_KEYS.chibi2d, null);
+    let chibi2dCfg = { ...DEFAULT_CHIBI2D, ...(savedChibiRaw && typeof savedChibiRaw === "object" ? savedChibiRaw : {}) };
     if (!CHIBI2D_OUTFITS.some(o => o.id === chibi2dCfg.outfit)) chibi2dCfg.outfit = "classic";
-    if (!chibi2dCfg.autoPoseV1Migrated) {
+    if (!savedChibiRaw || savedChibiRaw.autoPoseV2Migrated !== true) {
       chibi2dCfg.autoPoseOutfit = true;
-      chibi2dCfg.autoPoseV1Migrated = true;
+      chibi2dCfg.autoPoseV2Migrated = true;
       lsWrite(LS_KEYS.chibi2d, chibi2dCfg);
     }
 
@@ -14948,7 +14964,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         img.crossOrigin = "anonymous";
         img.onload = () => { chibi2dSheetCache.set(outfitId, img); res(img); };
         img.onerror = () => res(null);
-        img.src = "./sprites/outfit-" + outfitId + ".png?v=3";
+        img.src = "./sprites/outfit-" + outfitId + ".png?v=4";
       });
     }
 
@@ -15185,10 +15201,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     window.reloadChibi2dFromStorage = async function() {
-      chibi2dCfg = { ...DEFAULT_CHIBI2D, ...(lsRead(LS_KEYS.chibi2d, {}) || {}) };
+      const raw = lsRead(LS_KEYS.chibi2d, null);
+      chibi2dCfg = { ...DEFAULT_CHIBI2D, ...(raw && typeof raw === "object" ? raw : {}) };
       if (!CHIBI2D_OUTFITS.some(o => o.id === chibi2dCfg.outfit)) chibi2dCfg.outfit = "classic";
+      if (!raw || raw.autoPoseV2Migrated !== true) {
+        chibi2dCfg.autoPoseOutfit = true;
+        chibi2dCfg.autoPoseV2Migrated = true;
+        lsWrite(LS_KEYS.chibi2d, chibi2dCfg);
+      }
       renderChibi2dStudio();
       await rebuild2DChibiBillboardFrames();
+      if (threeApp.ok && threeApp.chibi) apply3DPose(state.activePose, false);
     };
 
 
