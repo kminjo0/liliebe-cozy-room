@@ -1399,6 +1399,9 @@
           Account (Name + PIN)
         </button>
       </div>
+      <div class="text-[9.5px] font-extrabold tracking-[0.14em] text-[#B07E93]/85 pt-0.5 select-none">
+        ✦ ROSELOCK BY LILIEBE STUDIO ✦
+      </div>
     </div>
   </div>
   <!-- Lingering Post-Entry Fairy-Dust Sparkles drifting gently across the top of the room (~0.65s) -->
@@ -1453,9 +1456,10 @@
         <button id="btnOpenDressUp" class="hdr-util-btn bg-[#FCEEF2]" title="Dress Up & 3D Themes">
           <span data-icon-slot="bow" data-icon-size="22"></span>
         </button>
-        <button id="btnSoundToggle" class="hdr-util-btn bg-[#FFF6DC]" title="Audio Mute / Unmute">
+        <button id="btnSoundToggle" class="hdr-util-btn bg-[#FFF6DC]" title="Audio SFX & Focus Noise (Brown Noise / Rain)">
           <span data-icon-slot="speaker" data-icon-size="20"></span>
           <span id="soundMuteDot" class="hidden absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full bg-[#E86D98]"></span>
+          <span id="soundNoiseDot" class="hidden absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-[#63B884] animate-pulse"></span>
         </button>
         <button id="btnOpenSettings" class="hdr-util-btn bg-[#FFD6E5]" title="Settings, Language & Upload Assets">
           <span data-icon-slot="settings" data-icon-size="20"></span>
@@ -1500,15 +1504,16 @@
           <div id="stageWrap">
             <canvas id="threeCanvas"></canvas>
 
-            <!-- Frosted Top-Center Quest Timer / HP Bar Pill -->
+            <!-- Frosted Top-Center Quest Timer / Visual Countdown Pie Pill -->
             <div id="questPill">
               <span id="pillPoseIcon" class="flex items-center shrink-0"></span>
               <div class="flex flex-col min-w-0">
-                <span id="pillQuestLabel" class="text-[10.5px] font-extrabold truncate max-w-[115px] sm:max-w-[180px] leading-tight">Feed Lily</span>
+                <span id="pillQuestLabel" class="text-[10.5px] font-extrabold truncate max-w-[110px] sm:max-w-[175px] leading-tight">Feed Lily</span>
                 <div class="w-full h-1 bg-[#F5DCE6] rounded-full overflow-hidden mt-0.5">
                   <div id="pillHpBar" class="h-full bg-[#9BD9B4] transition-all duration-300" style="width:100%"></div>
                 </div>
               </div>
+              <span id="pillVisualPie" class="hidden w-5 h-5 rounded-full shrink-0 border border-[#6B3F52]/40 transition-all duration-500" title="Visual Time Pie" style="background:conic-gradient(#F48DA9 360deg, #FCEEF2 0deg);"></span>
               <span id="pillTimer" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#4E2A3A] shrink-0">25:00</span>
             </div>
 
@@ -1663,6 +1668,27 @@
           </button>
         </div>
 
+        <!-- COMPACT ADHD COZY TOOLKIT STRIP (Brain Dump · Focus 1 · Low Battery · Dopamine Menu) -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button id="btnOpenBrainDump" type="button" class="soft-btn butter py-2 px-1.5 text-[10px] font-extrabold flex-col gap-0.5 relative">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10.2a1.5 1.5 0 0 1-.44 1.06l-3.3 3.3a1.5 1.5 0 0 1-1.06.44H5A1.5 1.5 0 0 1 3.5 19V5.5A1.5 1.5 0 0 1 5 4Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.7"/><path d="M7.5 9h9M7.5 13h6" stroke="#D88A38" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="truncate max-w-full" data-i18n="adhdDumpBtn">Brain Dump</span>
+            <span id="adhdDumpBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F48DA9] text-[#FFFDFB] pixel-font text-[8px] flex items-center justify-center">0</span>
+          </button>
+          <button id="btnToggleFocusOne" type="button" class="soft-btn py-2 px-1.5 text-[10px] font-extrabold flex-col gap-0.5 bg-[#FCEEF2]">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.5"/><circle cx="12" cy="12" r="1.4" fill="#6B3F52"/></svg>
+            <span class="truncate max-w-full" data-i18n="adhdFocusOneBtn">Focus 1</span>
+          </button>
+          <button id="btnToggleLowBattery" type="button" class="soft-btn lav py-2 px-1.5 text-[10px] font-extrabold flex-col gap-0.5">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2.5" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.7"/><path d="M20.5 10v4" stroke="#6B3F52" stroke-width="2" stroke-linecap="round"/><rect x="5.5" y="9.5" width="4.5" height="5" rx="1" fill="#F48DA9"/></svg>
+            <span class="truncate max-w-full" data-i18n="adhdLowBatBtn">Low Bat</span>
+          </button>
+          <button id="btnOpenDopamine" type="button" class="soft-btn mint py-2 px-1.5 text-[10px] font-extrabold flex-col gap-0.5">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2 14.3 9l6.2.6-4.7 4 1.4 6-5.2-3.2-5.2 3.2 1.4-6-4.7-4 6.2-.6Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span class="truncate max-w-full" data-i18n="adhdDopaBtn">Dopamine</span>
+          </button>
+        </div>
+
         <!-- RULED-PAPER TODAY'S COZY QUESTS PREVIEW -->
         <div class="cozy-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2 pb-1.5" style="border-bottom: 1.5px dashed var(--dashed-line);">
@@ -1670,9 +1696,34 @@
               <span data-icon-slot="sprout" data-icon-size="20"></span>
               <h2 class="font-title text-[15px] text-[#4E2A3A] m-0 truncate" data-i18n="quests">Today's Cozy Quests</h2>
             </div>
-            <span id="hubHabitCount" class="pixel-font text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E] shrink-0">2 / 5</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnPickOneSpin" type="button" class="soft-btn pink px-2 py-0.5 text-[9.5px] font-extrabold" title="Pilih 1 tugas acak biar nggak bingung mulai ♡" data-i18n="adhdPick1">Pick 1</button>
+              <span id="hubHabitCount" class="pixel-font text-[9px] font-bold px-2.5 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E] shrink-0">2 / 5</span>
+            </div>
+          </div>
+          <!-- Low-Battery / Survival Day Gentle Banner -->
+          <div id="adhdLowBatBanner" class="hidden rounded-2xl bg-[#F3EEFA] px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-[#5D4285]" data-i18n="adhdLowBatTitle">Low-Battery Day · Streak Protected ♡</div>
+              <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="adhdLowBatSub">Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)</div>
+            </div>
+            <button id="btnExitLowBat" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Off</button>
+          </div>
+          <!-- Just 1 Thing Focus Mode Banner -->
+          <div id="adhdFocusOneBar" class="hidden rounded-2xl bg-[#FCEEF2] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-[10.5px] font-extrabold text-[#6B3F52]" data-i18n="adhdFocusOneNote">Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡</div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnFocusOneStart5" type="button" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold">▶ 5m Start</button>
+              <button id="btnFocusOneNext" type="button" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">Acak Lain</button>
+              <button id="btnFocusOneExit" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">Lihat Semua</button>
+            </div>
           </div>
           <div id="hubHabitList"></div>
+          <!-- Zero-Guilt Tomorrow Rollover Bar -->
+          <div id="adhdRolloverBar" class="hidden flex items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--dashed-line);">
+            <span id="adhdRolloverText" class="text-[10px] font-bold text-[#946A7D]">Belum sempat hari ini? Nggak apa-apa ♡</span>
+            <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Geser ke Besok →</button>
+          </div>
           <form id="hubHabitAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
             <input id="hubHabitInput" type="text" required placeholder="Add a gentle daily quest..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
             <select id="hubHabitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
@@ -2568,201 +2619,291 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 3: PETS / ANABUL / OOTD CLOSET (CUSTOMIZABLE CORNER!) ===================== -->
+    <!-- ===================== TAB 3: PETS SPIRAL BOOK (CARE & FEEDING | PET HABITS & NOTES) ===================== -->
     <section id="tabPanePets" class="hidden space-y-3">
-      <!-- PETS / ANABUL VIEW (Active when Room Corner = terrarium or anabul) -->
-      <div id="petsModeCard" class="cozy-card p-3.5 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-          <div class="flex items-center gap-2">
-            <span id="petsHeaderIconSlot" data-icon-slot="terrarium" data-icon-size="24"></span>
-            <div>
-              <h2 id="petsHeaderTitle" class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="petTitle">Pet Care & Terrarium</h2>
-              <div id="petsHeaderSub" class="text-[10px] font-bold text-[#946A7D]">Lily · Liebe · Lulu · Lala</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span id="petsHungryPill" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">2 due</span>
-          </div>
+      <!-- Centered Pill Sub-Tabs (Matching Plan & Journal Spiral Books!) -->
+      <div class="flex items-center justify-center">
+        <div class="flex items-center gap-1 bg-[#FFFDFB] border-2 border-[#6B3F52] p-1 rounded-full shadow-sm overflow-x-auto no-scrollbar max-w-full">
+          <button type="button" data-pets-sub="care" class="pets-sub-btn soft-btn active px-3.5 py-1.5 text-[11px] font-extrabold shrink-0">
+            <span data-icon-slot="terrarium" data-icon-size="14"></span>
+            <span data-i18n="petsSubCare">Care &amp; Feeding</span>
+          </button>
+          <button type="button" data-pets-sub="habits" class="pets-sub-btn soft-btn bg-transparent px-3.5 py-1.5 text-[11px] font-extrabold shrink-0">
+            <span data-icon-slot="mist_leaf" data-icon-size="14"></span>
+            <span data-i18n="petsSubHabits">Pet Habits &amp; Log</span>
+          </button>
         </div>
+      </div>
 
-        <!-- Quick Room Corner Mode Switcher (Terrarium | Anabul | OOTD Closet) -->
-        <div class="bg-[#FCEEF2]/65 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[10px] font-extrabold text-[#946A7D] px-1">Room Corner:</span>
-          <div class="flex items-center gap-1 flex-wrap">
-            <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
-            <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
-            <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Aquarium</button>
-            <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Bird Cage</button>
-            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">OOTD Closet</button>
-          </div>
-        </div>
+      <!-- UNIFIED TACTILE SPIRAL BOOK PETS SHELL! -->
+      <div id="petsBookShell" class="spiral-book-shell">
+        <div class="spiral-book-outer">
+          <div class="book-ribbon"></div>
+          <div id="petsPaperStage" class="book-paper-stage paper-dot">
+            <div class="book-left-spiral" id="petsLeftSpiral"></div>
+            <div id="petsFlipLeaf" class="book-flip-leaf"></div>
 
-        <!-- Anabul Quick-Add Banner (Shown only in Anabul mode so cat/dog/glider owners can add in 1 tap!) -->
-        <div id="anabulQuickBar" class="hidden bg-[#FFF6DC]/85 rounded-2xl p-2.5 space-y-1.5">
-          <div class="text-[10.5px] font-extrabold text-[#7A5724]">Anabul Corner Active ♡ — Tambah anabul 2D pixel kamu cepat:</div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-anabul-quick="Mochi|cat|1|Wet food & kibble|Brush fur & refresh water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Calico</button>
-            <button type="button" data-anabul-quick="Milo|cat_bsh|1|Wet food & kibble|Clean litter & brush" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Abu BSH</button>
-            <button type="button" data-anabul-quick="Boba|puppy|1|Dog kibble & treats|Walk & brush coat" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Corgi</button>
-            <button type="button" data-anabul-quick="Puff|puppy_poodle|1|Small breed kibble|Brush curls & ribbon" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Poodle</button>
-            <button type="button" data-anabul-quick="Nori|sugar_glider|1|Fruits, HPW & insects|Check cozy pouch" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Sugar Glider</button>
-          </div>
-        </div>
-
-        <div class="bg-[#EDF8F1]/80 rounded-2xl p-2.5 space-y-1.5">
-          <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#2D5A3E]">
-            <span data-icon-slot="mist_leaf" data-icon-size="16"></span>
-            <span data-i18n="pet7d">7-Day Feeding Tracker</span>
-          </div>
-          <div id="petScheduleStrip" class="grid grid-cols-7 gap-1.5 text-center"></div>
-        </div>
-
-        <!-- Category Filter Chips (auto-shown when user owns > 4 pets!) -->
-        <div id="petOwnedCatFilterBar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-
-        <div id="petListContainer"></div>
-
-        <button id="btnAddPet" class="w-full soft-btn mint py-2 text-xs font-extrabold">
-          <span data-icon-slot="heart" data-icon-size="16"></span>
-          <span data-i18n="addPet">+ Add Pet (Synced to 3D Room)</span>
-        </button>
-
-        <form id="petEditorForm" class="hidden bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span id="petEditorTitle" class="font-title text-xs text-[#4E2A3A]">Edit Pet</span>
-            <button type="button" id="btnCancelPetEdit" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
-          </div>
-          <!-- Live 4-Pose 2D Pixel Art Preview Strip -->
-          <div id="petEditorSpritePreview" class="bg-[#FFFDFB] rounded-2xl p-2 grid grid-cols-4 gap-1.5 text-center"></div>
-          <input type="hidden" id="editPetId" />
-          <input type="hidden" id="editPetSpecies" />
-          <input type="hidden" id="editPetSpeciesLabel" />
-          <input type="hidden" id="editPetSpeciesCat" />
-
-          <div class="grid grid-cols-2 gap-2">
-            <div class="col-span-2">
-              <label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="speciesLabel">Species</label>
-              <button type="button" id="btnToggleSpeciesPicker" class="w-full bg-[#FFFDFB] rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border-0 cursor-pointer text-left shadow-sm">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                  <span id="speciesTriggerThumb" class="shrink-0 flex items-center"></span>
-                  <div class="min-w-0 flex-1">
-                    <div id="speciesTriggerName" class="text-xs font-extrabold text-[#4E2A3A] truncate">Dumpy Tree Frog</div>
-                    <div id="speciesTriggerSub" class="text-[9.5px] font-bold text-[#946A7D] truncate">Amphibians · Tree Frogs</div>
+            <!-- PETS SUB-TAB 1: CARE & FEEDING -->
+            <div id="petsSubCare" class="book-single-pane space-y-3">
+              <div id="petsModeCard" class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                  <div class="flex items-center gap-2">
+                    <span id="petsHeaderIconSlot" data-icon-slot="terrarium" data-icon-size="24"></span>
+                    <div>
+                      <h2 id="petsHeaderTitle" class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="petTitle">Pet Care &amp; Terrarium</h2>
+                      <div id="petsHeaderSub" class="text-[10px] font-bold text-[#946A7D]">Lily · Liebe · Lulu · Lala</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span id="petsHungryPill" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">2 due</span>
+                    <span class="font-hand text-sm text-[#946A7D]">pet book ♡</span>
                   </div>
                 </div>
-                <span class="soft-btn pink px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesChange">Change ▾</span>
-              </button>
 
-              <!-- Expandable Searchable Species Picker Panel -->
-              <div id="speciesPickerPanel" class="hidden mt-2 bg-[#FFFDFB] rounded-2xl p-2.5 space-y-2 shadow-sm" style="border:1.5px solid #EED2DD;">
-                <input id="speciesSearchInput" type="search" autocomplete="off" placeholder="Search species (cat, gecko, betta, snake, isopod...)" data-i18n-ph="speciesSearchPh" class="w-full text-xs font-bold px-3 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none text-[#4E2A3A]" />
-                <div id="speciesCatBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
-                  <button type="button" data-sp-cat="all" class="sp-cat-chip soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAll">All</button>
-                  <button type="button" data-sp-cat="mammals" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatMammals">Mammals</button>
-                  <button type="button" data-sp-cat="birds" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatBirds">Birds</button>
-                  <button type="button" data-sp-cat="reptiles" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatReptiles">Reptiles</button>
-                  <button type="button" data-sp-cat="amphibians" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAmphibians">Amphibians</button>
-                  <button type="button" data-sp-cat="inverts" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatInverts">Inverts &amp; Crabs</button>
-                  <button type="button" data-sp-cat="aquatic" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAquatic">Fish &amp; Aquatic</button>
-                  <button type="button" data-sp-cat="custom" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatCustom">Custom</button>
-                </div>
-                <div id="speciesPickerList" class="max-h-60 overflow-y-auto pr-0.5 space-y-0.5"></div>
-                <!-- Inline Custom Species Creator -->
-                <div id="speciesCustomCreator" class="hidden bg-[#F3EEFA]/75 rounded-xl p-2.5 space-y-2">
-                  <div class="font-title text-[11px] text-[#5D4285]" data-i18n="speciesAddCustom">+ Custom Species</div>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <input id="customSpeciesName" type="text" placeholder="Species name..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                    <select id="customSpeciesCat" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
-                      <option value="mammals">Mammals</option>
-                      <option value="birds">Birds</option>
-                      <option value="reptiles">Reptiles</option>
-                      <option value="amphibians">Amphibians</option>
-                      <option value="inverts">Inverts &amp; Crabs</option>
-                      <option value="aquatic">Fish &amp; Aquatic</option>
-                      <option value="custom">Other / Custom</option>
-                    </select>
-                    <input id="customSpeciesInterval" type="number" min="1" max="30" value="1" placeholder="Every N days" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                    <input id="customSpeciesFood" type="text" placeholder="Default food..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                <!-- Pet Enclosure Switcher (ONLY Pet Enclosures — OOTD Closet is now its own Closet tab!) -->
+                <div class="bg-[#FCEEF2]/65 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold text-[#946A7D] px-1">Pet Spot (3D):</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
+                    <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
+                    <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Aquarium</button>
+                    <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Bird Cage</button>
                   </div>
-                  <button type="button" id="btnApplyCustomSpecies" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">Use Custom Species ♡</button>
                 </div>
+
+                <!-- Anabul Quick-Add Banner -->
+                <div id="anabulQuickBar" class="hidden bg-[#FFF6DC]/85 rounded-2xl p-2.5 space-y-1.5">
+                  <div class="text-[10.5px] font-extrabold text-[#7A5724]">Anabul Corner Active ♡ — Tambah anabul 2D pixel kamu cepat:</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-anabul-quick="Mochi|cat|1|Wet food & kibble|Brush fur & refresh water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Calico</button>
+                    <button type="button" data-anabul-quick="Milo|cat_bsh|1|Wet food & kibble|Clean litter & brush" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Abu BSH</button>
+                    <button type="button" data-anabul-quick="Boba|puppy|1|Dog kibble & treats|Walk & brush coat" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Corgi</button>
+                    <button type="button" data-anabul-quick="Puff|puppy_poodle|1|Small breed kibble|Brush curls & ribbon" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Poodle</button>
+                    <button type="button" data-anabul-quick="Nori|sugar_glider|1|Fruits, HPW & insects|Check cozy pouch" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Sugar Glider</button>
+                  </div>
+                </div>
+
+                <div class="bg-[#EDF8F1]/80 rounded-2xl p-2.5 space-y-1.5">
+                  <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#2D5A3E]">
+                    <span data-icon-slot="mist_leaf" data-icon-size="16"></span>
+                    <span data-i18n="pet7d">7-Day Feeding Tracker</span>
+                  </div>
+                  <div id="petScheduleStrip" class="grid grid-cols-7 gap-1.5 text-center"></div>
+                </div>
+
+                <!-- Category Filter Chips (auto-shown when user owns > 4 pets!) -->
+                <div id="petOwnedCatFilterBar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+                <div id="petListContainer"></div>
+
+                <button id="btnAddPet" class="w-full soft-btn mint py-2 text-xs font-extrabold">
+                  <span data-icon-slot="heart" data-icon-size="16"></span>
+                  <span data-i18n="addPet">+ Add Pet (Synced to 3D Room)</span>
+                </button>
+
+                <form id="petEditorForm" class="hidden bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span id="petEditorTitle" class="font-title text-xs text-[#4E2A3A]">Edit Pet</span>
+                    <button type="button" id="btnCancelPetEdit" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
+                  </div>
+                  <!-- Live 4-Pose 2D Pixel Art Preview Strip -->
+                  <div id="petEditorSpritePreview" class="bg-[#FFFDFB] rounded-2xl p-2 grid grid-cols-4 gap-1.5 text-center"></div>
+                  <input type="hidden" id="editPetId" />
+                  <input type="hidden" id="editPetSpecies" />
+                  <input type="hidden" id="editPetSpeciesLabel" />
+                  <input type="hidden" id="editPetSpeciesCat" />
+
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="col-span-2">
+                      <label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="speciesLabel">Species</label>
+                      <button type="button" id="btnToggleSpeciesPicker" class="w-full bg-[#FFFDFB] rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border-0 cursor-pointer text-left shadow-sm">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                          <span id="speciesTriggerThumb" class="shrink-0 flex items-center"></span>
+                          <div class="min-w-0 flex-1">
+                            <div id="speciesTriggerName" class="text-xs font-extrabold text-[#4E2A3A] truncate">Dumpy Tree Frog</div>
+                            <div id="speciesTriggerSub" class="text-[9.5px] font-bold text-[#946A7D] truncate">Amphibians · Tree Frogs</div>
+                          </div>
+                        </div>
+                        <span class="soft-btn pink px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesChange">Change ▾</span>
+                      </button>
+
+                      <!-- Expandable Searchable Species Picker Panel -->
+                      <div id="speciesPickerPanel" class="hidden mt-2 bg-[#FFFDFB] rounded-2xl p-2.5 space-y-2 shadow-sm" style="border:1.5px solid #EED2DD;">
+                        <input id="speciesSearchInput" type="search" autocomplete="off" placeholder="Search species (cat, gecko, betta, snake, isopod...)" data-i18n-ph="speciesSearchPh" class="w-full text-xs font-bold px-3 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                        <div id="speciesCatBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+                          <button type="button" data-sp-cat="all" class="sp-cat-chip soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAll">All</button>
+                          <button type="button" data-sp-cat="mammals" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatMammals">Mammals</button>
+                          <button type="button" data-sp-cat="birds" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatBirds">Birds</button>
+                          <button type="button" data-sp-cat="reptiles" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatReptiles">Reptiles</button>
+                          <button type="button" data-sp-cat="amphibians" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAmphibians">Amphibians</button>
+                          <button type="button" data-sp-cat="inverts" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatInverts">Inverts &amp; Crabs</button>
+                          <button type="button" data-sp-cat="aquatic" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAquatic">Fish &amp; Aquatic</button>
+                          <button type="button" data-sp-cat="custom" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatCustom">Custom</button>
+                        </div>
+                        <div id="speciesPickerList" class="max-h-60 overflow-y-auto pr-0.5 space-y-0.5"></div>
+                        <!-- Inline Custom Species Creator -->
+                        <div id="speciesCustomCreator" class="hidden bg-[#F3EEFA]/75 rounded-xl p-2.5 space-y-2">
+                          <div class="font-title text-[11px] text-[#5D4285]" data-i18n="speciesAddCustom">+ Custom Species</div>
+                          <div class="grid grid-cols-2 gap-1.5">
+                            <input id="customSpeciesName" type="text" placeholder="Species name..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                            <select id="customSpeciesCat" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                              <option value="mammals">Mammals</option>
+                              <option value="birds">Birds</option>
+                              <option value="reptiles">Reptiles</option>
+                              <option value="amphibians">Amphibians</option>
+                              <option value="inverts">Inverts &amp; Crabs</option>
+                              <option value="aquatic">Fish &amp; Aquatic</option>
+                              <option value="custom">Other / Custom</option>
+                            </select>
+                            <input id="customSpeciesInterval" type="number" min="1" max="30" value="1" placeholder="Every N days" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                            <input id="customSpeciesFood" type="text" placeholder="Default food..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                          </div>
+                          <button type="button" id="btnApplyCustomSpecies" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">Use Custom Species ♡</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Pet Name</label><input id="editPetName" type="text" required placeholder="e.g. Mochi, Lily..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Nama di Kandang (opt)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Default: Pet Name" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Interval (days)</label><input id="editPetInterval" type="number" min="1" max="30" required class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Last Fed</label><input id="editPetLastFed" type="date" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div class="col-span-2 text-[9.5px] font-semibold text-[#946A7D] -mt-1" data-i18n="speciesDefaultNote">Default is a general adult estimate — adjust for age, size, or vet guidance.</div>
+                    <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Feeder / Food</label><input id="editPetFood" type="text" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="careModeHint">Care Note / Extra Routine</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, brush fur, water change, UVB..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                  </div>
+                  <label id="editPetPremoltWrap" class="flex items-center gap-2 text-xs font-bold text-[#4E2A3A] cursor-pointer">
+                    <input id="editPetPremolt" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
+                    <span data-i18n="premoltShedLabel">Premolt / Shedding mode (pause feeding due)</span>
+                  </label>
+                  <div id="editPetCareModeHint" class="hidden text-[10.5px] font-bold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl px-2.5 py-1.5">
+                    Routine care active — use Care Note above for grooming, water changes, or vet reminders ♡
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="submit" class="flex-1 soft-btn mint py-2 text-xs font-extrabold">Save Changes</button>
+                    <button type="button" id="btnDeletePet" class="soft-btn pink px-4 py-2 text-xs font-extrabold">Delete</button>
+                  </div>
+                </form>
               </div>
             </div>
 
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Pet Name</label><input id="editPetName" type="text" required placeholder="e.g. Mochi, Lily..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Nama di Kandang (opt)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Default: Pet Name" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Interval (days)</label><input id="editPetInterval" type="number" min="1" max="30" required class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Last Fed</label><input id="editPetLastFed" type="date" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div class="col-span-2 text-[9.5px] font-semibold text-[#946A7D] -mt-1" data-i18n="speciesDefaultNote">Default is a general adult estimate — adjust for age, size, or vet guidance.</div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Feeder / Food</label><input id="editPetFood" type="text" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="careModeHint">Care Note / Extra Routine</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, brush fur, water change, UVB..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-          </div>
-          <label id="editPetPremoltWrap" class="flex items-center gap-2 text-xs font-bold text-[#4E2A3A] cursor-pointer">
-            <input id="editPetPremolt" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
-            <span data-i18n="premoltShedLabel">Premolt / Shedding mode (pause feeding due)</span>
-          </label>
-          <div id="editPetCareModeHint" class="hidden text-[10.5px] font-bold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl px-2.5 py-1.5">
-            Routine care active — use Care Note above for grooming, water changes, or vet reminders ♡
-          </div>
-          <div class="flex gap-2">
-            <button type="submit" class="flex-1 soft-btn mint py-2 text-xs font-extrabold">Save Changes</button>
-            <button type="button" id="btnDeletePet" class="soft-btn pink px-4 py-2 text-xs font-extrabold">Delete</button>
-          </div>
-        </form>
-      </div>
+            <!-- PETS SUB-TAB 2: PET HABITS & CARE NOTEBOOK -->
+            <div id="petsSubHabits" class="hidden book-single-pane space-y-3.5">
+              <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2">
+                  <span data-icon-slot="mist_leaf" data-icon-size="22"></span>
+                  <div>
+                    <h2 class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="petHabitsTitle">Pet Habits &amp; Care Log</h2>
+                    <div class="text-[10px] font-bold text-[#946A7D]" data-i18n="petHabitsSub">Catat rutinitas harian, misting, ganti air &amp; observasi hewan ♡</div>
+                  </div>
+                </div>
+                <span id="petHabitCountBadge" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E]">0/0</span>
+              </div>
 
-      <!-- NO-PETS OOTD BOUTIQUE CLOSET VIEW (Active when Room Corner = wardrobe) -->
-      <div id="closetModeCard" class="hidden cozy-card p-3.5 sm:p-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
-          <div class="flex items-center gap-2">
-            <span data-icon-slot="hanger" data-icon-size="24"></span>
-            <div>
-              <h2 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="closetHubTitle">OOTD &amp; Boutique Closet ♡</h2>
-              <div class="text-[10px] font-bold text-[#946A7D]">No-Pet Room Mode · Lemari Baju &amp; Mirror aktif di 3D Room</div>
+              <!-- Filter by Specific Pet -->
+              <div id="petHabitFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+              <!-- Add New Pet Habit Form -->
+              <form id="petHabitAddForm" class="bg-[#EDF8F1]/75 rounded-2xl p-2.5 space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <input id="petHabitNameInput" type="text" required placeholder="Tambah habit hewan (mist, ganti air, bersihkan kandang)..." class="flex-1 min-w-0 text-xs font-semibold px-3 py-2 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                  <button type="submit" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Add</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <select id="petHabitPetSelect" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
+                    <option value="all">Semua Hewan (All Pets)</option>
+                  </select>
+                  <select id="petHabitFreqSelect" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
+                    <option value="Daily">Harian (Daily)</option>
+                    <option value="Every 2d">Tiap 2 hr (Every 2d)</option>
+                    <option value="Weekly">Mingguan (Weekly)</option>
+                  </select>
+                </div>
+              </form>
+
+              <!-- Pet Habits Checklist -->
+              <div id="petHabitList" class="divide-y divide-dashed divide-[#EED2DD]"></div>
+
+              <!-- Ruled Pet Care Notes / Journal Area -->
+              <div class="bg-[#FFF6DC]/65 rounded-2xl p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-title text-xs text-[#4E2A3A]">Catatan &amp; Jurnal Hewan (Molt · Nafsu Makan · Vet)</span>
+                  <div class="flex items-center gap-1.5">
+                    <select id="petNotePetSelect" class="text-xs font-bold px-2.5 py-1 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
+                      <option value="general">Umum (All Pets)</option>
+                    </select>
+                    <span id="petNoteSavedBadge" class="text-[9.5px] font-extrabold text-[#2D5A3E] opacity-0 transition-opacity">Saved ♡</span>
+                  </div>
+                </div>
+                <textarea id="petCareNotesArea" rows="6" placeholder="Tulis kebiasaan hewan, jadwal ganti kulit/molting, berat badan, atau catatan dokter hewan..." class="w-full font-hand text-[17px] leading-[32px] px-3 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A] resize-y" style="background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 30.5px,#F0CEDC 30.5px,#F0CEDC 32px);background-attachment:local;"></textarea>
+              </div>
+            </div>
+
+            <button id="btnPetsDogEarNext" type="button" class="book-dog-ear border-0 p-0" title="Flip to next pet page"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: DEDICATED OOTD & BOUTIQUE CLOSET SPIRAL BOOK! ===================== -->
+    <section id="tabPaneCloset" class="hidden space-y-3">
+      <div id="closetBookShell" class="spiral-book-shell">
+        <div class="spiral-book-outer">
+          <div class="book-ribbon"></div>
+          <div id="closetPaperStage" class="book-paper-stage paper-dot">
+            <div class="book-left-spiral" id="closetLeftSpiral"></div>
+
+            <div id="closetModeCard" class="book-single-pane space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2">
+                  <span data-icon-slot="hanger" data-icon-size="24"></span>
+                  <div>
+                    <h2 class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="closetHubTitle">OOTD &amp; Boutique Closet ♡</h2>
+                    <div class="text-[10px] font-bold text-[#946A7D]">Catat OOTD, lemari digital, outfit chibi &amp; packing list kamu</div>
+                  </div>
+                </div>
+                <span id="closetItemCountPill" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">0 items</span>
+              </div>
+
+              <!-- Optional 3D Room Corner Toggle (Put Boutique Closet in 3D Room if user prefers no-pet corner!) -->
+              <div class="bg-[#FCEEF2]/65 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-extrabold text-[#4E2A3A]">Tampilkan Lemari OOTD di Pojok Kamar 3D</div>
+                  <div id="closetCornerStatusTxt" class="text-[9.5px] font-bold text-[#946A7D]">Opsional untuk mode tanpa kandang pet di kamar 3D</div>
+                </div>
+                <button type="button" id="btnToggleCloset3DCorner" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Pasang di 3D</button>
+              </div>
+
+              <div id="closetHubTodayBox" class="bg-gradient-to-r from-[#FCEEF2] via-[#FFFDFB] to-[#FFF6DC] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0 flex-1">
+                  <div class="font-title text-sm text-[#4E2A3A]">Today's OOTD Look ♡</div>
+                  <div id="closetHubTodayStatus" class="text-[11px] font-bold text-[#946A7D]">Belum ada OOTD hari ini — tap Log OOTD untuk simpan look kamu!</div>
+                </div>
+                <button type="button" id="btnClosetOpenOotd" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Log OOTD</button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" id="btnClosetOpenWardrobe" class="soft-btn bg-[#FCEEF2]/80 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+                  <span data-icon-slot="hanger" data-icon-size="22"></span>
+                  <span>Digital Wardrobe</span>
+                </button>
+                <button type="button" id="btnClosetOpenChibi" class="soft-btn bg-[#FFF6DC]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+                  <span data-icon-slot="bow" data-icon-size="22"></span>
+                  <span>2D Chibi Outfits</span>
+                </button>
+                <button type="button" id="btnClosetOpenPacking" class="soft-btn bg-[#EDF8F1]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+                  <span data-icon-slot="checklist" data-icon-size="22"></span>
+                  <span>Packing Lists</span>
+                </button>
+                <button type="button" id="btnClosetOpen3d" class="soft-btn bg-[#F3EEFA]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+                  <span data-icon-slot="home" data-icon-size="22"></span>
+                  <span>3D Room Decor</span>
+                </button>
+              </div>
+
+              <div id="closetRecentLooks" class="space-y-2"></div>
             </div>
           </div>
-          <span id="closetItemCountPill" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">0 items</span>
         </div>
-
-        <div class="bg-[#FCEEF2]/65 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[10px] font-extrabold text-[#946A7D] px-1">Room Corner:</span>
-          <div class="flex items-center gap-1 flex-wrap">
-            <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
-            <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
-            <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Aquarium</button>
-            <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Bird Cage</button>
-            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">OOTD Closet</button>
-          </div>
-        </div>
-
-        <div id="closetHubTodayBox" class="bg-gradient-to-r from-[#FCEEF2] via-[#FFFDFB] to-[#FFF6DC] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-1 min-w-0 flex-1">
-            <div class="font-title text-sm text-[#4E2A3A]">Today's OOTD Look ♡</div>
-            <div id="closetHubTodayStatus" class="text-[11px] font-bold text-[#946A7D]">Belum ada OOTD hari ini — tap Log OOTD untuk simpan look kamu!</div>
-          </div>
-          <button type="button" id="btnClosetOpenOotd" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Log OOTD</button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" id="btnClosetOpenWardrobe" class="soft-btn bg-[#FCEEF2]/80 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
-            <span data-icon-slot="hanger" data-icon-size="22"></span>
-            <span>Digital Wardrobe</span>
-          </button>
-          <button type="button" id="btnClosetOpenChibi" class="soft-btn bg-[#FFF6DC]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
-            <span data-icon-slot="bow" data-icon-size="22"></span>
-            <span>2D Chibi Outfits</span>
-          </button>
-          <button type="button" id="btnClosetOpenPacking" class="soft-btn bg-[#EDF8F1]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
-            <span data-icon-slot="checklist" data-icon-size="22"></span>
-            <span>Packing Lists</span>
-          </button>
-          <button type="button" id="btnClosetOpen3d" class="soft-btn bg-[#F3EEFA]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
-            <span data-icon-slot="home" data-icon-size="22"></span>
-            <span>3D Room Decor</span>
-          </button>
-        </div>
-
-        <div id="closetRecentLooks" class="space-y-2"></div>
       </div>
     </section>
 
@@ -3108,31 +3249,41 @@
       </div>
     </section>
 
+    <footer class="pt-3 pb-2 text-center select-none">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFFDFB]/80 text-[10px] font-extrabold tracking-[0.08em] text-[#946A7D]" style="border:1.5px dashed #EED2DD;">
+        ✦ RoseLock · Crafted with ♡ by <span class="text-[#6B3F52]">Liliebe Studio</span> ✦
+      </span>
+    </footer>
+
   </div>
 
   <!-- =========================================================================
-       FLOATING 4-TAB BOTTOM DOCK + PERCHED 7-DOT RAINBOW STREAK PILL
+       FLOATING 5-TAB BOTTOM DOCK (HOME | PLAN | PETS | CLOSET | JOURNAL) + 7-DOT STREAK PILL
        ========================================================================= -->
   <nav class="bottom-dock" aria-label="Main Navigation">
     <!-- Perched 7-dot pastel rainbow streak pill on upper-center rim -->
     <div id="dockStreakPerch" class="dock-streak-perch" title="7-Day Cozy Streak"></div>
-    <div class="grid grid-cols-4 gap-1">
+    <div class="grid grid-cols-5 gap-0.5 sm:gap-1">
       <button data-main-tab="home" class="dock-tab active">
-        <span data-icon-slot="home" data-icon-size="24"></span>
-        <span class="dock-label text-[10px] font-extrabold" data-i18n="navHome">Home</span>
+        <span data-icon-slot="home" data-icon-size="22"></span>
+        <span class="dock-label text-[9.5px] sm:text-[10px] font-extrabold" data-i18n="navHome">Home</span>
       </button>
       <button data-main-tab="plan" class="dock-tab">
-        <span data-icon-slot="week" data-icon-size="24"></span>
-        <span class="dock-label text-[10px] font-extrabold" data-i18n="navPlan">Plan</span>
+        <span data-icon-slot="week" data-icon-size="22"></span>
+        <span class="dock-label text-[9.5px] sm:text-[10px] font-extrabold" data-i18n="navPlan">Plan</span>
       </button>
       <button data-main-tab="pets" class="dock-tab">
-        <span data-icon-slot="terrarium" data-icon-size="24"></span>
-        <span class="dock-label text-[10px] font-extrabold" data-i18n="navPets">Pets</span>
-        <span id="dockPetDot" class="hidden absolute top-1.5 right-4 w-2 h-2 rounded-full bg-[#F46B96]"></span>
+        <span data-icon-slot="terrarium" data-icon-size="22"></span>
+        <span class="dock-label text-[9.5px] sm:text-[10px] font-extrabold" data-i18n="navPets">Pets</span>
+        <span id="dockPetDot" class="hidden absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#F46B96]"></span>
+      </button>
+      <button data-main-tab="closet" class="dock-tab">
+        <span data-icon-slot="hanger" data-icon-size="22"></span>
+        <span class="dock-label text-[9.5px] sm:text-[10px] font-extrabold" data-i18n="navCloset">Closet</span>
       </button>
       <button data-main-tab="journal" class="dock-tab">
-        <span data-icon-slot="journal" data-icon-size="24"></span>
-        <span class="dock-label text-[10px] font-extrabold" data-i18n="navJournal">Journal</span>
+        <span data-icon-slot="journal" data-icon-size="22"></span>
+        <span class="dock-label text-[9.5px] sm:text-[10px] font-extrabold" data-i18n="navJournal">Journal</span>
       </button>
     </div>
   </nav>
@@ -3149,11 +3300,31 @@
           <label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Focus Quest Name</label>
           <input id="pomoQuestName" type="text" value="Coding Cozy Diorama" class="w-full text-xs font-bold px-3 py-2 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none" />
         </div>
-        <div class="grid grid-cols-4 gap-2">
-          <button type="button" data-min="15" class="pomo-preset soft-btn py-2 text-xs font-extrabold">15m</button>
-          <button type="button" data-min="25" class="pomo-preset soft-btn butter py-2 text-xs font-extrabold">25m</button>
-          <button type="button" data-min="45" class="pomo-preset soft-btn py-2 text-xs font-extrabold">45m</button>
-          <button type="button" data-min="60" class="pomo-preset soft-btn py-2 text-xs font-extrabold">60m</button>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-min="2" class="pomo-preset soft-btn pink py-1.5 text-[11px] font-extrabold">2m Micro</button>
+          <button type="button" data-min="5" class="pomo-preset soft-btn pink py-1.5 text-[11px] font-extrabold">5m Start ♡</button>
+          <button type="button" data-min="15" class="pomo-preset soft-btn py-1.5 text-[11px] font-extrabold">15m</button>
+          <button type="button" data-min="25" class="pomo-preset soft-btn butter py-1.5 text-[11px] font-extrabold">25m</button>
+          <button type="button" data-min="45" class="pomo-preset soft-btn py-1.5 text-[11px] font-extrabold">45m</button>
+          <button type="button" data-min="60" class="pomo-preset soft-btn py-1.5 text-[11px] font-extrabold">60m</button>
+        </div>
+        <div class="bg-[#F3EEFA]/80 rounded-2xl p-2.5 space-y-1.5">
+          <label class="flex items-center justify-between text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
+            <span>Body Doubling (Chibi nemenin &amp; kasih semangat)</span>
+            <input id="chkBodyDoubling" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+          </label>
+          <label class="flex items-center justify-between text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
+            <span>Gentle Transition Chime (ingat 5m sebelum selesai)</span>
+            <input id="chkTransitionChime" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+          </label>
+          <div class="flex items-center justify-between gap-1.5 pt-1" style="border-top: 1px dashed #DFCBE8;">
+            <span class="text-[10.5px] font-extrabold text-[#6B3F52]">Focus Sound:</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-quick-noise="brown" class="quick-noise-btn soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Brown</button>
+              <button type="button" data-quick-noise="rain" class="quick-noise-btn soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Rain</button>
+              <button type="button" data-quick-noise="off" class="quick-noise-btn soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Off</button>
+            </div>
+          </div>
         </div>
         <button id="btnStartPomodoro" class="w-full soft-btn mint py-2.5 text-xs font-extrabold">Start Focus Session</button>
       </div>
@@ -4298,6 +4469,154 @@
             </div>
             <div id="idb2dStatus" class="text-[10px] font-bold text-[#946A7D]">2D Dress-Up Chibi active inside 3D Cozy Room ♡</div>
           </div>
+        </div>
+
+        <!-- Studio Credit -->
+        <div class="pt-3 mt-1 text-center select-none" style="border-top:1.5px dashed #EED2DD;">
+          <div class="text-[10px] font-extrabold text-[#946A7D] tracking-[0.06em]">
+            ✦ RoseLock Cozy Planner · Made with ♡ by <span class="text-[#6B3F52]">Liliebe Studio</span> ✦
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADHD COZY MODAL 1: INSTANT BRAIN DUMP (TEXT + APPLE PENCIL SCRIBBLE!) ================= -->
+  <div id="winBrainDump" class="cozy-modal">
+    <div class="cozy-window" style="max-width: 440px;">
+      <div class="cozy-win-head">
+        <span class="flex items-center gap-1.5">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10.2a1.5 1.5 0 0 1-.44 1.06l-3.3 3.3a1.5 1.5 0 0 1-1.06.44H5A1.5 1.5 0 0 1 3.5 19V5.5A1.5 1.5 0 0 1 5 4Z" fill="#FFF6DC" stroke="#6B3F52" stroke-width="1.7"/><path d="M7.5 9h9M7.5 13h6" stroke="#D88A38" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span data-i18n="adhdDumpTitle">Quick Brain Dump</span>
+        </span>
+        <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
+      </div>
+      <div class="cozy-win-body space-y-3">
+        <div class="flex items-center gap-1.5 bg-[#FFF6DC]/80 p-1 rounded-full">
+          <button type="button" data-dump-tab="list" class="dump-tab-btn soft-btn active flex-1 py-1 text-[10.5px] font-extrabold">Ketik Cepat</button>
+          <button type="button" data-dump-tab="sketch" class="dump-tab-btn soft-btn bg-transparent flex-1 py-1 text-[10.5px] font-extrabold">Coret Apple Pencil</button>
+        </div>
+
+        <!-- Pane 1: Quick Text Inbox + 1-Tap Triage -->
+        <div id="dumpPaneList" class="space-y-2.5">
+          <p class="text-[11px] font-semibold text-[#946A7D] m-0">Taruh semua pikiran acak di sini dulu biar kepala lega — nanti tinggal pindahin ke Quest, Grocery, atau Wishlist ♡</p>
+          <form id="brainDumpForm" class="flex gap-1.5">
+            <input id="brainDumpInput" type="text" required placeholder="Eh keinget sesuatu... (beli kapas, balas chat, ide...)" class="flex-1 text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
+            <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0">Parkir ♡</button>
+          </form>
+          <div id="brainDumpList" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <!-- Pane 2: Apple Pencil Quick Scribble Pad (Saved to IndexedDB!) -->
+        <div id="dumpPaneSketch" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-dump-col="#4E2A3A" class="dump-col-btn w-5 h-5 rounded-full border-2 border-[#FFFDFB] ring-2 ring-[#6B3F52] cursor-pointer" style="background:#4E2A3A"></button>
+              <button type="button" data-dump-col="#E86F94" class="dump-col-btn w-5 h-5 rounded-full border-2 border-[#FFFDFB] cursor-pointer" style="background:#E86F94"></button>
+              <button type="button" data-dump-col="#63A87C" class="dump-col-btn w-5 h-5 rounded-full border-2 border-[#FFFDFB] cursor-pointer" style="background:#63A87C"></button>
+              <button type="button" data-dump-col="#6BA3D6" class="dump-col-btn w-5 h-5 rounded-full border-2 border-[#FFFDFB] cursor-pointer" style="background:#6BA3D6"></button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" id="btnDumpErase" class="soft-btn px-2.5 py-1 text-[10px] font-extrabold">Erase</button>
+              <button type="button" id="btnDumpClearSketch" class="soft-btn pink px-2.5 py-1 text-[10px] font-extrabold">Clear</button>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-[#FFFBF2] border border-[#EED2DD]" style="background-image:radial-gradient(#EED2DD 1px, transparent 1px); background-size:16px 16px;">
+            <canvas id="brainDumpCanvas" width="380" height="230" class="w-full h-[220px] block" style="touch-action:none;"></canvas>
+          </div>
+          <div class="text-[10px] font-bold text-[#946A7D] text-center">Coretan otomatis tersimpan di iPad / HP kamu ♡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADHD COZY MODAL 2: DOPAMINE MENU (HEALTHY RECHARGE!) ================= -->
+  <div id="winDopamine" class="cozy-modal">
+    <div class="cozy-window" style="max-width: 440px;">
+      <div class="cozy-win-head">
+        <span class="flex items-center gap-1.5">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.2 14.3 9l6.2.6-4.7 4 1.4 6-5.2-3.2-5.2 3.2 1.4-6-4.7-4 6.2-.6Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span data-i18n="adhdDopaTitle">Cozy Dopamine Menu</span>
+        </span>
+        <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
+      </div>
+      <div class="cozy-win-body space-y-3">
+        <div class="bg-[#EDF8F1] rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-title text-xs text-[#2D5A3E]">Butuh boost tanpa doomscrolling?</div>
+            <div id="dopaTodayStat" class="text-[10px] font-bold text-[#4E7A5F]">0x healthy recharge hari ini · tiap pilih +5 XP</div>
+          </div>
+          <button id="btnSpinDopamine" type="button" class="soft-btn butter px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Spin Boost ✦</button>
+        </div>
+        <div id="dopaSpinResult" class="hidden rounded-2xl bg-[#FCEEF2] p-3 text-center space-y-1.5">
+          <div class="text-[10px] font-extrabold text-[#946A7D]">REKOMENDASI BUATMU SEKARANG:</div>
+          <div id="dopaSpinText" class="font-title text-base text-[#4E2A3A]"></div>
+          <button id="btnDoSpunDopa" type="button" class="soft-btn mint px-4 py-1 text-[10.5px] font-extrabold">Lakuin Sekarang (+5 XP) ♡</button>
+        </div>
+        <div id="dopamineMenuContainer" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
+        <form id="dopamineAddForm" class="flex flex-wrap gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
+          <input id="dopaAddInput" type="text" required placeholder="Tambah menu dopamin sehatmu..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
+          <select id="dopaAddCat" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724]">
+            <option value="quick">1–3m Cepat</option>
+            <option value="main">5–15m Recharge</option>
+            <option value="treat">Cozy Treat</option>
+          </select>
+          <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0">+ Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADHD COZY MODAL 3: AUDIO SFX & FOCUS SOUNDSCAPES (BROWN NOISE / RAIN!) ================= -->
+  <div id="winAudioStudio" class="cozy-modal">
+    <div class="cozy-window" style="max-width: 390px;">
+      <div class="cozy-win-head">
+        <span class="flex items-center gap-1.5"><span data-icon-slot="speaker" data-icon-size="18"></span> <span data-i18n="adhdAudioTitle">Cozy Audio &amp; Focus Noise</span></span>
+        <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
+      </div>
+      <div class="cozy-win-body space-y-3">
+        <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-title text-xs text-[#4E2A3A]">Efek Suara UI (Klik, Chime, Chest)</div>
+            <div class="text-[10px] font-semibold text-[#946A7D]">Suara tombol &amp; notifikasi halus</div>
+          </div>
+          <button id="btnAudioSfxToggle" type="button" class="soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold">SFX: ON</button>
+        </div>
+
+        <div class="bg-[#F3EEFA]/85 rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-title text-xs text-[#4E2A3A]">ADHD Focus Soundscapes (Offline)</div>
+              <div class="text-[10px] font-semibold text-[#7A5E9E]">Brown noise bikin otak yang ramai lebih tenang ♡</div>
+            </div>
+            <span id="noiseActivePill" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">OFF</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-noise-mode="brown" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+              <span>Brown Noise</span>
+              <span class="text-[9px] font-semibold text-[#946A7D]">Hangat &amp; dalam</span>
+            </button>
+            <button type="button" data-noise-mode="pink" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+              <span>Pink Noise</span>
+              <span class="text-[9px] font-semibold text-[#946A7D]">Air terjun lembut</span>
+            </button>
+            <button type="button" data-noise-mode="rain" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+              <span>Soft Rain</span>
+              <span class="text-[9px] font-semibold text-[#946A7D]">Hujan rintik cozy</span>
+            </button>
+            <button type="button" data-noise-mode="lofi" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+              <span>Warm Hum</span>
+              <span class="text-[9px] font-semibold text-[#946A7D]">Kamar tenang</span>
+            </button>
+          </div>
+          <div class="bg-[#FFFDFB] rounded-xl px-3 py-2 space-y-1">
+            <div class="flex items-center justify-between text-[10px] font-extrabold text-[#4E2A3A]">
+              <span>Volume Soundscape</span>
+              <span id="noiseVolLbl" class="pixel-font text-[9.5px] text-[#E87FA8]">35%</span>
+            </div>
+            <input id="noiseVolSlider" type="range" min="5" max="100" value="35" class="w-full accent-[#E87FA8] cursor-pointer" />
+          </div>
+          <button id="btnStopFocusNoise" type="button" class="w-full soft-btn pink py-1.5 text-[10.5px] font-extrabold">Matikan Focus Sound</button>
         </div>
       </div>
     </div>
@@ -7103,6 +7422,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (hpBar) hpBar.style.width = "100%";
         document.getElementById("pillQuestLabel").textContent = hungry ? ("Feed " + hungry.name) : nextH ? nextH.name : "All quests clear!";
       }
+      if (typeof window.adhdUpdateVisualPie === "function") {
+        window.adhdUpdateVisualPie(q.remainSec, q.totalSec, q.active);
+      }
     }
 
     setInterval(() => {
@@ -7110,6 +7432,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (state.quest.remainSec > 0) {
         state.quest.remainSec--;
         renderQuestPill();
+        if (typeof window.adhdOnTimerTick === "function") window.adhdOnTimerTick(state.quest);
         if (state.quest.remainSec === 0) triggerQuestClear();
         saveState();
       }
@@ -7129,10 +7452,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     function renderHeaderStats() {
+      const dispName = typeof window.getActiveDisplayName === "function" ? window.getActiveDisplayName() : (state.userName || "Liliebe");
       document.getElementById("hdrRoomTitleText").textContent = "♥ " + (state.roomTitle || "MY ROOM").toUpperCase() + " ♥";
       document.getElementById("roomWindowTitle").textContent = state.lang === "id"
-        ? ("Kamar Cozy " + (state.userName || "Liliebe") + " ♡")
-        : ((state.userName || "Liliebe") + "'s Cozy Room ♡");
+        ? ("Kamar Cozy " + dispName + " ♡")
+        : (dispName + "'s Cozy Room ♡");
       document.getElementById("osLevelPill").textContent = "LV." + state.level;
       document.getElementById("osXpBar").style.width = Math.min(100, state.xp) + "%";
       document.getElementById("osXpText").textContent = Math.min(99, state.xp) + "/100";
@@ -7149,8 +7473,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     function renderQuestChestCard() {
       const doneCnt = state.habits.filter(h => h.done).length;
-      const tot = state.habits.length || 1;
-      const pct = Math.round((doneCnt / tot) * 100);
+      const lowBat = typeof window.isLowBatteryToday === "function" && window.isLowBatteryToday();
+      const targetTot = lowBat ? Math.min(3, state.habits.length || 3) : (state.habits.length || 1);
+      const pct = Math.min(100, Math.round((doneCnt / Math.max(1, targetTot)) * 100));
       const pending = state.pendingChests.length;
       document.getElementById("chestProgressBar").style.width = pct + "%";
       document.getElementById("chestCardIconWrap").classList.toggle("anim-wiggle", pending > 0);
@@ -7159,6 +7484,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (pending > 0) {
         hd.textContent = state.lang === "id" ? (pending + " QUEST CHEST SIAP!") : (pending + " QUEST CHEST READY!");
         sub.textContent = state.lang === "id" ? "Tap buka outfit & dekorasi 3D ✨" : "Tap to unlock 3D themes & decor ✨";
+      } else if (lowBat) {
+        hd.textContent = "LOW-BATTERY CHEST (" + Math.min(doneCnt, targetTot) + "/" + targetTot + ")";
+        sub.textContent = state.lang === "id" ? "Mode hemat energi aktif · 3 tugas ringan sudah cukup ♡" : "Low-battery pace · 3 gentle basics is enough ♡";
       } else {
         hd.textContent = state.lang === "id" ? ("QUEST CHEST (" + doneCnt + "/" + state.habits.length + ")") : ("QUEST CHEST (" + doneCnt + "/" + state.habits.length + ")");
         sub.textContent = state.lang === "id" ? "Selesaikan quest untuk dapat chest baru" : "Complete a quest to earn your next chest";
@@ -7567,24 +7895,35 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("chipHabitsTxt").textContent = "Habits (" + doneCnt + "/" + state.habits.length + ")";
       renderQuestChestCard();
 
-      document.getElementById("hubHabitList").innerHTML = state.habits.map(h => {
+      const visHabits = typeof window.adhdGetVisibleHomeHabits === "function"
+        ? window.adhdGetVisibleHomeHabits(state.habits)
+        : state.habits;
+
+      document.getElementById("hubHabitList").innerHTML = visHabits.map(h => {
         const mins = parseInt(h.minutes, 10) || 0;
-        return '<div class="notebook-row py-2.5 flex items-center justify-between gap-2">' +
-          '<button type="button" data-hub-ht="' + h.id + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
-            svgCheckCircle(h.done) +
-            '<span class="text-[13px] font-bold truncate ' + (h.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</span>' +
-          '</button>' +
-          '<div class="flex items-center gap-1.5 shrink-0">' +
-            (mins > 0 && !h.done
-              ? '<button type="button" data-start-habit-timer="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Mulai timer ' + mins + ' menit">▶ ' + mins + 'm</button>'
-              : '') +
-            '<span class="pixel-font text-[9px] font-bold px-2.5 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ' +
-              (h.done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' +
-              (h.done ? "DONE" : uiIconHtml("coin", 12) + "+" + (h.xp || 15) + " XP") +
-            '</span>' +
+        const stepBtn = typeof window.adhdHabitStepsBtnHtml === "function" ? window.adhdHabitStepsBtnHtml(h) : "";
+        const stepDrawer = typeof window.adhdHabitDrawerHtml === "function" ? window.adhdHabitDrawerHtml(h) : "";
+        return '<div class="notebook-row py-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<button type="button" data-hub-ht="' + h.id + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
+              svgCheckCircle(h.done) +
+              '<span class="text-[13px] font-bold truncate ' + (h.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</span>' +
+            '</button>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              stepBtn +
+              (mins > 0 && !h.done
+                ? '<button type="button" data-start-habit-timer="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Mulai timer ' + mins + ' menit">▶ ' + mins + 'm</button>'
+                : '') +
+              '<span class="pixel-font text-[9px] font-bold px-2 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ' +
+                (h.done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' +
+                (h.done ? "DONE" : uiIconHtml("coin", 12) + "+" + (h.xp || 15)) +
+              '</span>' +
+            '</div>' +
           '</div>' +
+          stepDrawer +
         '</div>';
       }).join("");
+      if (typeof window.syncAdhdHomeBars === "function") window.syncAdhdHomeBars();
 
       document.getElementById("shelfPopoverList").innerHTML = state.habits.map(h =>
         '<button type="button" data-shelf-ht="' + h.id + '" class="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border-0 text-left text-[11px] font-bold cursor-pointer ' + (h.done ? "bg-[#EDF8F1] line-through text-[#946A7D]" : "bg-[#FCEEF2]/60 hover:bg-[#FCEEF2] text-[#4E2A3A]") + '">' +
@@ -7627,6 +7966,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     document.getElementById("hubHabitList").addEventListener("click", e => {
+      if (typeof window.adhdHandleHabitClick === "function" && window.adhdHandleHabitClick(e)) return;
       const startId = e.target.closest("[data-start-habit-timer]")?.dataset.startHabitTimer;
       if (startId) {
         const h = state.habits.find(x => x.id === startId);
@@ -7635,6 +7975,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
       const id = e.target.closest("[data-hub-ht]")?.dataset.hubHt;
       if (id) toggleHabitDone(id, true);
+    });
+    document.getElementById("hubHabitList").addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.matches("[data-adhd-step-input]")) {
+        e.preventDefault();
+        const hid = e.target.dataset.adhdStepInput;
+        document.querySelector('[data-adhd-step-add="' + hid + '"]')?.click();
+      }
     });
     document.getElementById("shelfPopoverList").addEventListener("click", e => { const id = e.target.closest("[data-shelf-ht]")?.dataset.shelfHt; if (id) toggleHabitDone(id, true); });
     document.getElementById("hubHabitAddForm").addEventListener("submit", e => {
@@ -7900,8 +8247,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         mp.appendChild(b);
       });
       const doneItems = state.schedule.filter(s=>s.done), totM = doneItems.reduce((a,b)=>a+b.minutes,0), doneH = state.habits.filter(h=>h.done), now = new Date();
+      const dispName = typeof window.getActiveDisplayName === "function" ? window.getActiveDisplayName() : (state.userName || "Liliebe");
       document.getElementById("receiptPreview").innerHTML =
-        '<div class="text-center"><div class="pixel-font text-xs font-bold tracking-[0.14em]">' + esc((state.userName || "LILIEBE").toUpperCase()) + '&#39;S DAY</div><div class="text-[10px] text-[#946A7D]">Cozy Daily Thermal Receipt</div></div>' +
+        '<div class="text-center"><div class="pixel-font text-xs font-bold tracking-[0.14em]">' + esc(dispName.toUpperCase()) + '&#39;S DAY</div><div class="text-[10px] text-[#946A7D]">Cozy Daily Thermal Receipt</div></div>' +
         '<div class="receipt-divider pt-2 text-[10px] space-y-0.5"><div class="flex justify-between"><span>NO. 000'+state.level+'</span><span>'+todayIso()+'</span></div><div class="flex justify-between"><span>PRINTED</span><span>'+String(now.getHours()).padStart(2,"0")+':'+String(now.getMinutes()).padStart(2,"0")+'</span></div></div>' +
         '<div class="receipt-divider pt-2 text-[10px] space-y-0.5"><div class="flex justify-between"><span>Wake up</span><span>'+esc(state.receipt.wake)+'</span></div><div class="flex justify-between"><span>Sleep</span><span>'+esc(state.receipt.sleep)+'</span></div></div>' +
         '<div class="receipt-divider pt-2 text-[10px] space-y-1"><div class="font-black">COMPLETED</div>' + (doneItems.length ? doneItems.map(i=>'<div class="flex justify-between gap-2"><span class="truncate">• '+esc(i.title)+'</span><span>'+i.minutes+'m</span></div>').join("") : '<div class="text-[#946A7D]">No completed quests yet</div>') + '<div class="flex justify-between font-black pt-1 border-t border-dotted border-[#DFBAC9]"><span>SUBTOTAL ('+doneItems.length+')</span><span>'+Math.floor(totM/60)+'h '+totM%60+'m</span></div></div>' +
@@ -7911,6 +8259,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         '<div class="receipt-divider pt-3 flex flex-col items-center gap-1.5">' +
           '<div class="inline-block px-3.5 py-1 rounded-full border-2 border-dashed border-[#E87099] text-[#D85583] pixel-font text-[9px] font-bold" style="transform:rotate(-4deg);">GOOD JOB TODAY ♡</div>' +
           '<div class="text-[9px] text-[#946A7D]">THANK YOU FOR SHOWING UP</div>' +
+          '<div class="pixel-font text-[8px] tracking-[0.12em] text-[#B8899C] pt-0.5">✦ ROSELOCK BY LILIEBE STUDIO ✦</div>' +
         '</div>';
     }
     ["recWake","recSleep","recNotes"].forEach(id => document.getElementById(id).addEventListener("input", e => {
@@ -7918,10 +8267,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }));
     document.getElementById("btnSaveReceiptImg").addEventListener("click", () => {
       const c = document.createElement("canvas"), doneItems = state.schedule.filter(s=>s.done);
-      c.width = 460; c.height = 460 + doneItems.length * 22;
+      const dispName = typeof window.getActiveDisplayName === "function" ? window.getActiveDisplayName() : (state.userName || "Liliebe");
+      c.width = 460; c.height = 486 + doneItems.length * 22;
       const ctx = c.getContext("2d"); ctx.fillStyle = "#FFFDF8"; ctx.fillRect(0,0,c.width,c.height);
       ctx.strokeStyle = "#6B3F52"; ctx.lineWidth = 4; ctx.strokeRect(8,8,c.width-16,c.height-16);
-      ctx.fillStyle = "#4E2A3A"; ctx.textAlign = "center"; ctx.font = "bold 22px monospace"; ctx.fillText((state.userName||"LILIEBE").toUpperCase()+"'S DAY", c.width/2, 48);
+      ctx.fillStyle = "#4E2A3A"; ctx.textAlign = "center"; ctx.font = "bold 22px monospace"; ctx.fillText(dispName.toUpperCase()+"'S DAY", c.width/2, 48);
       ctx.font = "13px monospace"; ctx.fillStyle = "#946A7D"; ctx.fillText("Cozy Daily Receipt · " + todayIso(), c.width/2, 70);
       let y = 104; ctx.textAlign = "left"; ctx.fillStyle = "#4E2A3A";
       const line = (l, r="") => { ctx.fillText(l, 28, y); if(r){ctx.textAlign="right"; ctx.fillText(r, c.width-28, y); ctx.textAlign="left";} y+=22; };
@@ -7931,29 +8281,56 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       dash(); line("Habits: " + state.habits.filter(h=>h.done).length + "/" + state.habits.length); line("Mood: " + (state.receipt.moods||[]).join(" "));
       dash(); line((state.receipt.notes||"-").slice(0,42));
       y += 14; ctx.textAlign = "center"; ctx.fillStyle = "#D85583"; ctx.font = "bold 16px monospace"; ctx.fillText("GOOD JOB TODAY ♡", c.width/2, y);
-      const a = document.createElement("a"); a.download = "liliebe-receipt-" + todayIso() + ".png"; a.href = c.toDataURL("image/png"); a.click();
+      y += 22; ctx.fillStyle = "#B8899C"; ctx.font = "bold 11px monospace"; ctx.fillText("✦ ROSELOCK BY LILIEBE STUDIO ✦", c.width/2, y);
+      const slug = dispName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "roselock";
+      const a = document.createElement("a"); a.download = slug + "-receipt-" + todayIso() + ".png"; a.href = c.toDataURL("image/png"); a.click();
       sfx.done(); showToast("Receipt saved as PNG!");
     });
 
     // =========================================================================
-    // 13. 4-TAB NAVIGATION, HEADER BUTTONS, MODALS & 4-TAB SETTINGS WIRING
+    // 13. 5-TAB NAVIGATION (HOME | PLAN | PETS | CLOSET | JOURNAL) & SPIRAL BOOKS
     // =========================================================================
-    let activeMainTab = "home", activePlanSub = "today", activeJournalSub = "habits";
+    let activeMainTab = "home", activePlanSub = "today", activePetsSub = "care", activeJournalSub = "habits";
     function switchMainTab(tab, sub = null) {
       activeMainTab = tab;
       document.getElementById("tabPaneHome").classList.toggle("hidden", tab !== "home");
       document.getElementById("tabPanePlan").classList.toggle("hidden", tab !== "plan");
       document.getElementById("tabPanePets").classList.toggle("hidden", tab !== "pets");
+      document.getElementById("tabPaneCloset")?.classList.toggle("hidden", tab !== "closet");
       document.getElementById("tabPaneJournal").classList.toggle("hidden", tab !== "journal");
       document.querySelectorAll("[data-main-tab]").forEach(b => b.classList.toggle("active", b.dataset.mainTab === tab));
       if (tab === "plan") switchPlanSub(sub || activePlanSub, false);
       if (tab === "pets") {
-        renderPets();
+        switchPetsSub(sub || activePetsSub, false);
+        if (typeof renderRoomCornerUI === "function") renderRoomCornerUI();
+      }
+      if (tab === "closet") {
+        if (typeof renderClosetTabHub === "function") renderClosetTabHub();
         if (typeof renderRoomCornerUI === "function") renderRoomCornerUI();
       }
       if (tab === "journal") switchJournalSub(sub || activeJournalSub);
       if (tab === "home") { renderHabits(); renderQuestPill(); if (typeof renderHomeLifestyleAlerts === "function") renderHomeLifestyleAlerts(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    const PETS_SUB_ORDER = ["care", "habits"];
+    function switchPetsSub(sub, animateFlip = true) {
+      const prevSub = activePetsSub;
+      activePetsSub = PETS_SUB_ORDER.includes(sub) ? sub : "care";
+      const paneMap = {
+        care: document.getElementById("petsSubCare"),
+        habits: document.getElementById("petsSubHabits")
+      };
+      Object.entries(paneMap).forEach(([k, el]) => { if (el) el.classList.toggle("hidden", k !== activePetsSub); });
+      if (animateFlip && prevSub && prevSub !== activePetsSub && typeof triggerBookFlipAnim === "function") {
+        const dir = PETS_SUB_ORDER.indexOf(activePetsSub) >= PETS_SUB_ORDER.indexOf(prevSub) ? "next" : "prev";
+        triggerBookFlipAnim(dir, paneMap[activePetsSub], "petsFlipLeaf");
+      }
+      document.querySelectorAll("[data-pets-sub]").forEach(b => {
+        const on = b.dataset.petsSub === activePetsSub;
+        b.classList.toggle("active", on); b.classList.toggle("bg-transparent", !on);
+      });
+      if (activePetsSub === "care") renderPets();
+      if (activePetsSub === "habits" && typeof window.renderPetHabitsPage === "function") window.renderPetHabitsPage();
     }
     const PLAN_SUB_ORDER = ["today", "week", "calendar", "diet", "meds", "events", "content"];
     function getVisiblePlanSubs() {
@@ -8038,6 +8415,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     document.querySelectorAll("[data-main-tab]").forEach(b => b.addEventListener("click", () => { sfx.click(); closeAllWins(); switchMainTab(b.dataset.mainTab); }));
     document.querySelectorAll("[data-plan-sub]").forEach(b => b.addEventListener("click", () => { switchPlanSub(b.dataset.planSub, true); }));
+    document.querySelectorAll("[data-pets-sub]").forEach(b => b.addEventListener("click", () => { switchPetsSub(b.dataset.petsSub, true); }));
+    document.getElementById("btnPetsDogEarNext")?.addEventListener("click", () => {
+      const idx = PETS_SUB_ORDER.indexOf(activePetsSub);
+      const nextSub = PETS_SUB_ORDER[(idx + 1) % PETS_SUB_ORDER.length];
+      switchPetsSub(nextSub, true);
+    });
     document.querySelectorAll("[data-journal-sub]").forEach(b => b.addEventListener("click", () => { switchJournalSub(b.dataset.journalSub, true); }));
     document.getElementById("btnJournalDogEarNext")?.addEventListener("click", () => {
       const idx = JOURNAL_SUB_ORDER.indexOf(activeJournalSub);
@@ -8046,7 +8429,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     function syncSettingsUI() {
-      document.getElementById("setUserName").value = state.userName || "Liliebe";
+      const dispName = typeof window.getActiveDisplayName === "function" ? window.getActiveDisplayName() : (state.userName || "Liliebe");
+      document.getElementById("setUserName").value = dispName;
       document.getElementById("setRoomTitle").value = state.roomTitle || "MY ROOM";
       document.getElementById("langSelect").value = state.lang || "id";
       document.getElementById("chkSoundOn").checked = state.soundEnabled !== false;
@@ -8119,8 +8503,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }));
 
     // Settings Controls Listeners
-    document.getElementById("setUserName").addEventListener("input", e => { state.userName = e.target.value.trim() || "Liliebe"; saveState(); renderHeaderStats(); });
-    document.getElementById("setRoomTitle").addEventListener("input", e => { state.roomTitle = e.target.value.trim() || "MY ROOM"; saveState(); renderHeaderStats(); });
+    document.getElementById("setUserName").addEventListener("input", e => { state.userName = e.target.value.trim() || "Liliebe"; saveState(); renderHeaderStats(); renderReceipt(); });
+    document.getElementById("setRoomTitle").addEventListener("input", e => { state.roomTitle = e.target.value.trim() || "MY ROOM"; saveState(); renderHeaderStats(); renderReceipt(); });
     document.getElementById("chkSoundOn").addEventListener("change", e => { state.soundEnabled = e.target.checked; saveState(); renderHeaderStats(); });
     document.getElementById("chkRemindersOn")?.addEventListener("change", e => { state.remindersEnabled = e.target.checked; saveState(); showToast(state.remindersEnabled ? "Cozy reminders on ♡" : "Reminders paused"); });
     document.getElementById("setAiProxyUrl")?.addEventListener("input", e => { state.aiProxyUrl = e.target.value.trim(); saveState(); });
@@ -8222,7 +8606,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     const commitRoomTitle = () => {
       const v = titleInput.value.trim(); if (v) { state.roomTitle = v; saveState(); }
-      titleInput.classList.add("hidden"); titleBtn.classList.remove("hidden"); renderHeaderStats();
+      titleInput.classList.add("hidden"); titleBtn.classList.remove("hidden"); renderHeaderStats(); renderReceipt();
     };
     titleInput.addEventListener("blur", commitRoomTitle);
     titleInput.addEventListener("keydown", e => { if (e.key === "Enter") commitRoomTitle(); if (e.key === "Escape") { titleInput.classList.add("hidden"); titleBtn.classList.remove("hidden"); } });
@@ -8230,14 +8614,26 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("btnUtilPets").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
     document.getElementById("btnUtilHabits").addEventListener("click", () => { sfx.click(); switchMainTab("journal", "habits"); });
     document.getElementById("btnOpenDressUp").addEventListener("click", () => { sfx.click(); openWin("winDressUp"); });
-    document.getElementById("btnHeroPetFeed").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
+    document.getElementById("btnHeroPetFeed").addEventListener("click", () => {
+      sfx.click();
+      const isCloset = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
+      switchMainTab(isCloset ? "closet" : "pets");
+    });
     document.getElementById("btnHeroDressUp").addEventListener("click", () => { sfx.click(); openWin("winDressUp"); });
-    document.getElementById("btnSoundToggle").addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); renderHeaderStats(); if (state.soundEnabled) sfx.click(); showToast(state.soundEnabled ? "Sound SFX on" : "Sound SFX muted"); });
+    document.getElementById("btnSoundToggle").addEventListener("click", () => {
+      sfx.click();
+      if (typeof window.syncFocusNoiseUI === "function") window.syncFocusNoiseUI();
+      openWin("winAudioStudio");
+    });
     document.getElementById("btnOpenSettings").addEventListener("click", () => { sfx.click(); openWin("winSettings"); });
     document.getElementById("pet3dAlert").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
 
     // Tidy Tap Objek pills inside Hero Room Card
-    document.getElementById("chipTerrarium").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
+    document.getElementById("chipTerrarium").addEventListener("click", () => {
+      sfx.click();
+      const isCloset = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
+      switchMainTab(isCloset ? "closet" : "pets");
+    });
     document.getElementById("chipShelfHabits").addEventListener("click", () => { sfx.click(); toggleShelfPopover(); });
     document.getElementById("chipFortune").addEventListener("click", () => { sfx.click(); openFortunePopup(); });
     document.getElementById("chipWorkout").addEventListener("click", () => { sfx.click(); apply3DPose("workout", true); openWin("winFit"); });
@@ -8529,6 +8925,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     buildSpiralRings("bookLeftSpiral", 12);
     buildSpiralRings("bookCenterSpiral", 12);
     buildSpiralRings("journalLeftSpiral", 12);
+    buildSpiralRings("petsLeftSpiral", 12);
+    buildSpiralRings("closetLeftSpiral", 12);
 
     // Real Illustrated Cover PNG loader + IndexedDB Custom Cover Uploader + Graceful CSS Fallback
     const introCoverImg = document.getElementById("introCoverImg");
@@ -12288,6 +12686,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       writeAccountsMap(map);
     }
 
+    function getActiveDisplayName() {
+      const activeKey = getActiveAccountKey();
+      const map = readAccountsMap();
+      const acc = activeKey ? map[activeKey] : null;
+      const rawName = (state.userName || "").trim();
+      if (acc && acc.name && (!rawName || rawName.toLowerCase() === "liliebe")) {
+        return acc.name.trim();
+      }
+      if (rawName && rawName.toLowerCase() !== "liliebe") return rawName;
+      const rt = (state.roomTitle || "").trim();
+      if (rt && !/^(my room|liliebe|liliebe's room|roselock)$/i.test(rt)) {
+        const cleaned = rt.replace(/['’]ss*(room|planner|day)?$/i, "").replace(/s+room$/i, "").trim();
+        if (cleaned) return cleaned;
+      }
+      return rawName || "Liliebe";
+    }
+    window.getActiveDisplayName = getActiveDisplayName;
+
     function applyWorkspaceSnapshot(snap, fallbackName) {
       if (snap && snap[STORAGE_KEY]) localStorage.setItem(STORAGE_KEY, JSON.stringify(snap[STORAGE_KEY]));
       else {
@@ -12300,7 +12716,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         else localStorage.removeItem(k);
       });
       state = loadState();
-      if (fallbackName && !snap) { state.userName = fallbackName; saveState(); }
+      if (fallbackName && (!snap || !state.userName || state.userName.toLowerCase() === "liliebe")) {
+        state.userName = fallbackName;
+        saveState();
+      }
       waterData = lsRead(LS_KEYS.water, { goalMl: 2000, garnish: "lemon", rewardedDates: {}, days: {} });
       foodLogs = lsRead(LS_KEYS.foods, {});
       customFoods = lsRead(LS_KEYS.customFoods, []);
@@ -12312,16 +12731,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       mealPlans = lsRead(LS_KEYS.mealPlans, {});
       groceryList = lsRead(LS_KEYS.grocery, []);
       if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
+      if (typeof window.reloadAdhdFromStorage === "function") window.reloadAdhdFromStorage();
       apply3DRoomTheme(state.roomTheme, true); sync3DDecorProps(); sync3DTerrariumPets(); apply3DPose(state.activePose || "idle", false);
       applyTranslations(); renderHeaderStats(); renderDockStreak(); renderPets(); renderHabits(); renderQuestPill();
       renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
+      if (typeof renderReceipt === "function") renderReceipt();
     }
 
     function renderAccountUI() {
       const map = readAccountsMap();
       const activeKey = getActiveAccountKey();
       const acc = activeKey ? map[activeKey] : null;
-      const displayName = acc ? acc.name : (state.userName || "Guest Profile");
+      const displayName = acc ? acc.name : (getActiveDisplayName() || "Guest Profile");
       const initial = (displayName || "L").trim().charAt(0).toUpperCase() || "L";
 
       const badge = document.getElementById("accAvatarBadge"); if (badge) badge.textContent = initial;
@@ -12398,7 +12819,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       writeAccountsMap(map);
       setActiveAccountKey(key);
       e.target.reset();
-      renderAccountUI(); renderHeaderStats(); syncIntroCoverAppearance(); closeAllWins();
+      renderAccountUI(); renderHeaderStats(); syncIntroCoverAppearance(); if (typeof renderReceipt === "function") renderReceipt(); closeAllWins();
       sfx.done(); showToast("Welcome, " + name + "! Account created ♡");
     });
 
@@ -12494,7 +12915,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           mealPlans = lsRead(LS_KEYS.mealPlans, mealPlans);
           groceryList = lsRead(LS_KEYS.grocery, groceryList);
           if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
-          applyTranslations(); renderPets(); renderHabits(); renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
+          if (typeof window.reloadAdhdFromStorage === "function") window.reloadAdhdFromStorage();
+          applyTranslations(); renderHeaderStats(); renderPets(); renderHabits(); renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
+          if (typeof renderReceipt === "function") renderReceipt();
           sfx.done(); showToast("Backup restored successfully! ♡");
         } catch {
           showToast("Invalid backup JSON file");
@@ -15318,10 +15741,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         b.classList.toggle("bg-[#FFFDFB]", !on);
       });
 
-      // 3. Toggle Tab 3 card (Pets/Anabul/Aquarium/Bird Cage vs No-Pet OOTD Boutique Closet)
-      document.getElementById("petsModeCard")?.classList.toggle("hidden", isCloset);
-      document.getElementById("closetModeCard")?.classList.toggle("hidden", !isCloset);
+      // 3. Keep Pets Book and Closet Book cleanly separated (never hide Pets tab or hijack dock Pets label!)
       document.getElementById("anabulQuickBar")?.classList.toggle("hidden", !isAnabul);
+      const closetToggleBtn = document.getElementById("btnToggleCloset3DCorner");
+      const closetCornerTxt = document.getElementById("closetCornerStatusTxt");
+      if (closetToggleBtn) {
+        closetToggleBtn.textContent = isCloset ? "Aktif di Kamar 3D ✓" : "Pasang di 3D";
+        closetToggleBtn.classList.toggle("active", isCloset);
+        closetToggleBtn.classList.toggle("mint", isCloset);
+        closetToggleBtn.classList.toggle("bg-[#FFFDFB]", !isCloset);
+      }
+      if (closetCornerTxt) {
+        closetCornerTxt.textContent = isCloset
+          ? "Lemari OOTD sedang aktif di pojok kanan kamar 3D ♡ (tap lagi untuk kembali ke kandang pet)"
+          : "Opsional untuk mode tanpa kandang pet di pojok kanan kamar 3D";
+      }
 
       // Update Pet Care header for active enclosure mode
       const pTitle = document.getElementById("petsHeaderTitle");
@@ -15337,18 +15771,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           (isAnabul ? "Kucing · Anjing · Kelinci · Hamster" : isAquarium ? "Cupang · Mas Koki · Udang · Axolotl" : isBirdcage ? "Lovebird · Cockatiel · Parkit · Kenari" : "Lily · Liebe · Lulu · Lala");
       }
 
-      // 4. Adapt Bottom Dock Tab 3, Header Button, Hero Button, Home Chip & Pose Bar!
-      const dockTab3 = document.querySelector('[data-main-tab="pets"]');
-      if (dockTab3) {
-        const iconSlot = dockTab3.querySelector("[data-icon-slot]");
-        const lbl = dockTab3.querySelector(".dock-label");
-        const wantedIcon = isCloset ? "hanger" : (isAnabul ? "pet" : "terrarium");
-        if (iconSlot && iconSlot.dataset.iconSlot !== wantedIcon) {
-          iconSlot.dataset.iconSlot = wantedIcon;
-          if (typeof hydrateIconSlots === "function") hydrateIconSlots(dockTab3);
-        }
-        if (lbl) lbl.textContent = isCloset ? "Closet" : (isAnabul ? "Anabul" : isAquarium ? "Aquarium" : isBirdcage ? "Birds" : tr("navPets"));
-      }
+      // 4. Keep Bottom Dock Tab 3 always Pets (separated cleanly from dedicated Closet tab!)
       const topPetsBadge = document.getElementById("topPetsBadge");
       if (topPetsBadge && isCloset) topPetsBadge.classList.add("hidden");
       const heroPetBtn = document.getElementById("btnHeroPetFeed");
@@ -15363,9 +15786,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const pet3dAlert = document.getElementById("pet3dAlert");
       if (pet3dAlert && isCloset) pet3dAlert.classList.add("hidden");
 
-      if (isCloset) renderClosetTabHub();
+      renderClosetTabHub();
     }
     window.renderRoomCornerUI = renderRoomCornerUI;
+    document.getElementById("btnToggleCloset3DCorner")?.addEventListener("click", () => {
+      sfx.click();
+      setRoomCornerMode(roomCornerMode === "wardrobe" ? "terrarium" : "wardrobe", true);
+    });
 
     function setRoomCornerMode(mode, showMsg = true) {
       roomCornerMode = VALID_CORNER_MODES.includes(mode) ? mode : "terrarium";
@@ -16797,6 +17224,1037 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     window.renderSpecies2DSpriteDataUrl = renderSpecies2DSpriteDataUrl;
     window.EXACT_SP_112 = EXACT_SP_112;
+
+
+    // =========================================================================
+    // 16B. ADHD COZY TOOLKIT (I18N + STORAGE + SOUNDSCAPES + MICRO-STEPS + DOPAMINE)
+    // =========================================================================
+    const I18N_ADHD = {
+      id: {
+        adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Low Bat", adhdDopaBtn:"Dopamine",
+        adhdPick1:"Pick 1", adhdLowBatTitle:"Low-Battery Day · Streak Aman ♡",
+        adhdLowBatSub:"Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)",
+        adhdFocusOneNote:"Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡",
+        adhdRolloverBtn:"Geser ke Besok →", adhdDumpTitle:"Quick Brain Dump",
+        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Cozy Audio & Focus Noise"
+      },
+      en: {
+        adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Low Bat", adhdDopaBtn:"Dopamine",
+        adhdPick1:"Pick 1", adhdLowBatTitle:"Low-Battery Day · Streak Protected ♡",
+        adhdLowBatSub:"Gentle pace today! Just 3 cozy basics (Water · Meal · Pets)",
+        adhdFocusOneNote:"Just 1 Thing Mode — hiding the rest so your brain stays calm ♡",
+        adhdRolloverBtn:"Move to Tomorrow →", adhdDumpTitle:"Quick Brain Dump",
+        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Cozy Audio & Focus Noise"
+      },
+      ja: {
+        adhdDumpBtn:"ブレインダンプ", adhdFocusOneBtn:"1つ集中", adhdLowBatBtn:"省エネ日", adhdDopaBtn:"ご褒美",
+        adhdPick1:"1つ選ぶ", adhdLowBatTitle:"省エネデー・連続記録キープ ♡",
+        adhdLowBatSub:"無理しないでOK！今日は水・ごはん・ペットの3つだけで花丸",
+        adhdFocusOneNote:"1つだけ集中モード — 他のタスクは一時お休み ♡",
+        adhdRolloverBtn:"明日へ移動 →", adhdDumpTitle:"クイック・ブレインダンプ",
+        adhdDopaTitle:"ドーパミンメニュー", adhdAudioTitle:"音声＆集中ノイズ"
+      },
+      ko: {
+        adhdDumpBtn:"브레인덤프", adhdFocusOneBtn:"1개 집중", adhdLowBatBtn:"저전력", adhdDopaBtn:"도파민",
+        adhdPick1:"1개 뽑기", adhdLowBatTitle:"저전력 데이 · 스트릭 보호 ♡",
+        adhdLowBatSub:"천천히 해요! 오늘은 물 · 식사 · 반려동물 3가지만 챙겨도 충분해요",
+        adhdFocusOneNote:"딱 1개 집중 모드 — 나머지는 잠시 숨겨둘게요 ♡",
+        adhdRolloverBtn:"내일로 미루기 →", adhdDumpTitle:"빠른 브레인 덤프",
+        adhdDopaTitle:"코지 도파민 메뉴", adhdAudioTitle:"오디오 & 집중 사운드"
+      },
+      zh: {
+        adhdDumpBtn:"灵感速记", adhdFocusOneBtn:"专注1件", adhdLowBatBtn:"低电量", adhdDopaBtn:"多巴胺",
+        adhdPick1:"随机1件", adhdLowBatTitle:"低电量日 · 连胜保护中 ♡",
+        adhdLowBatSub:"慢慢来！今天只需完成3件小事（喝水·吃饭·照顾宠物）",
+        adhdFocusOneNote:"只看1件事模式 — 暂时隐藏其他任务，安心开始 ♡",
+        adhdRolloverBtn:"移到明天 →", adhdDumpTitle:"快速清空大脑",
+        adhdDopaTitle:"健康多巴胺菜单", adhdAudioTitle:"音效与专注白噪音"
+      },
+      es: {
+        adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Solo 1", adhdLowBatBtn:"Baja Bat.", adhdDopaBtn:"Dopamina",
+        adhdPick1:"Elegir 1", adhdLowBatTitle:"Día de Baja Energía · Racha Segura ♡",
+        adhdLowBatSub:"Sin presión hoy: solo 3 básicos suaves (Agua · Comida · Mascotas)",
+        adhdFocusOneNote:"Modo Solo 1 Tarea — ocultando lo demás para calma mental ♡",
+        adhdRolloverBtn:"Mover a Mañana →", adhdDumpTitle:"Vaciado Mental Rápido",
+        adhdDopaTitle:"Menú de Dopamina", adhdAudioTitle:"Audio y Ruido de Enfoque"
+      },
+      fr: {
+        adhdDumpBtn:"Vide-tête", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Batterie Basse", adhdDopaBtn:"Dopamine",
+        adhdPick1:"Choisir 1", adhdLowBatTitle:"Journée Douce · Série Protégée ♡",
+        adhdLowBatSub:"À ton rythme ! Juste 3 essentiels aujourd'hui (Eau · Repas · Animaux)",
+        adhdFocusOneNote:"Mode 1 Seule Tâche — le reste attend gentiment ♡",
+        adhdRolloverBtn:"Décaler à Demain →", adhdDumpTitle:"Vide-tête Rapide",
+        adhdDopaTitle:"Menu Dopamine", adhdAudioTitle:"Audio & Bruits de Focus"
+      },
+      th: {
+        adhdDumpBtn:"จดกันลืม", adhdFocusOneBtn:"โฟกัส 1", adhdLowBatBtn:"แบตต่ำ", adhdDopaBtn:"โดพามีน",
+        adhdPick1:"สุ่ม 1 อย่าง", adhdLowBatTitle:"วันแบตต่ำ · รักษาสถิติไว้ให้ ♡",
+        adhdLowBatSub:"ค่อยๆ ไปนะ! วันนี้แค่ 3 อย่างเบาๆ (ดื่มน้ำ · กินข้าว · ดูแลสัตว์เลี้ยง)",
+        adhdFocusOneNote:"โหมดโฟกัสทีละ 1 อย่าง — ซ่อนอย่างอื่นไว้ก่อนให้สบายใจ ♡",
+        adhdRolloverBtn:"เลื่อนไปพรุ่งนี้ →", adhdDumpTitle:"จดความคิดไวๆ",
+        adhdDopaTitle:"เมนูดอพามีนฮีลใจ", adhdAudioTitle:"เสียงและไวท์นอยส์โฟกัส"
+      }
+    };
+    Object.keys(I18N_ADHD).forEach(code => { if (I18N[code]) Object.assign(I18N[code], I18N_ADHD[code]); });
+
+    const ADHD_KEYS = {
+      dump: "liliebe_adhd_braindump",
+      steps: "liliebe_adhd_microsteps",
+      dopa: "liliebe_adhd_dopamine",
+      prefs: "liliebe_adhd_prefs"
+    };
+    if (typeof LS_KEYS === "object") Object.assign(LS_KEYS, ADHD_KEYS);
+
+    const DEFAULT_DOPAMINE_MENU = [
+      { id: "dp_1", cat: "quick", text: "Minum 1 gelas air dingin / es matcha" },
+      { id: "dp_2", cat: "quick", text: "Lihat & sapa Lily, Liebe, Lulu, Lala" },
+      { id: "dp_3", cat: "quick", text: "Stretching bahu & leher 60 detik" },
+      { id: "dp_4", cat: "quick", text: "Buka jendela & tarik napas dalam 3x" },
+      { id: "dp_5", cat: "main",  text: "Putar 1–2 lagu favorit & goyang santai" },
+      { id: "dp_6", cat: "main",  text: "Jalan santai 5 menit tanpa pegang HP" },
+      { id: "dp_7", cat: "main",  text: "Coret-coret bebas di buku planner pakai Apple Pencil" },
+      { id: "dp_8", cat: "treat", text: "Pakai lip balm / hand cream wangi favorit" },
+      { id: "dp_9", cat: "treat", text: "Ganti outfit chibi lucu di Dress Up ♡" }
+    ];
+
+    function adhdRead(k, fb) {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+    }
+    function adhdWrite(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    }
+
+    let adhdBrainDump = adhdRead(ADHD_KEYS.dump, []);
+    if (!Array.isArray(adhdBrainDump)) adhdBrainDump = [];
+    let adhdMicroSteps = adhdRead(ADHD_KEYS.steps, {});
+    if (!adhdMicroSteps || typeof adhdMicroSteps !== "object") adhdMicroSteps = {};
+    let adhdDopamine = adhdRead(ADHD_KEYS.dopa, { items: DEFAULT_DOPAMINE_MENU, countDate: "", count: 0 });
+    if (!adhdDopamine || !Array.isArray(adhdDopamine.items)) adhdDopamine = { items: DEFAULT_DOPAMINE_MENU, countDate: "", count: 0 };
+    let adhdPrefs = Object.assign({
+      lowBatteryDate: "",
+      focusOneMode: false,
+      focusOneId: "",
+      bodyDoubling: true,
+      transitionChime: true,
+      noiseVol: 35,
+      expandedHabitId: "",
+      rolledDate: ""
+    }, adhdRead(ADHD_KEYS.prefs, {}));
+
+    function saveAdhdPrefs() { adhdWrite(ADHD_KEYS.prefs, adhdPrefs); }
+    function isLowBatteryToday() { return adhdPrefs.lowBatteryDate === todayIso(); }
+    window.isLowBatteryToday = isLowBatteryToday;
+    window.reloadAdhdFromStorage = function() {
+      adhdBrainDump = adhdRead(ADHD_KEYS.dump, []);
+      if (!Array.isArray(adhdBrainDump)) adhdBrainDump = [];
+      adhdMicroSteps = adhdRead(ADHD_KEYS.steps, {});
+      if (!adhdMicroSteps || typeof adhdMicroSteps !== "object") adhdMicroSteps = {};
+      adhdDopamine = adhdRead(ADHD_KEYS.dopa, { items: DEFAULT_DOPAMINE_MENU, countDate: "", count: 0 });
+      if (!adhdDopamine || !Array.isArray(adhdDopamine.items)) adhdDopamine = { items: DEFAULT_DOPAMINE_MENU, countDate: "", count: 0 };
+      adhdPrefs = Object.assign({
+        lowBatteryDate: "", focusOneMode: false, focusOneId: "", bodyDoubling: true,
+        transitionChime: true, noiseVol: 35, expandedHabitId: "", rolledDate: ""
+      }, adhdRead(ADHD_KEYS.prefs, {}));
+      if (typeof syncAdhdHomeBars === "function") syncAdhdHomeBars();
+      if (typeof syncFocusNoiseUI === "function") syncFocusNoiseUI();
+    };
+
+    // =========================================================================
+    // 1. OFFLINE WEB AUDIO FOCUS SOUNDSCAPE ENGINE (BROWN / PINK / RAIN / WARM HUM)
+    // =========================================================================
+    const focusAudio = { ctx: null, gain: null, nodes: [], mode: "off" };
+
+    function stopFocusNoise(silent = false) {
+      focusAudio.nodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} });
+      focusAudio.nodes = [];
+      focusAudio.mode = "off";
+      syncFocusNoiseUI();
+      if (!silent) showToast("Focus sound dimatikan");
+    }
+
+    function startFocusNoise(mode) {
+      if (!mode || mode === "off") { stopFocusNoise(false); return; }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!focusAudio.ctx) focusAudio.ctx = new AC();
+        if (focusAudio.ctx.state === "suspended") focusAudio.ctx.resume();
+        stopFocusNoise(true);
+        const ctx = focusAudio.ctx;
+        const sr = ctx.sampleRate;
+        const len = sr * 4;
+        const buf = ctx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+
+        if (mode === "brown") {
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (last + 0.02 * white) / 1.02;
+            last = data[i];
+            data[i] *= 3.2;
+          }
+        } else if (mode === "pink") {
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+            b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+            b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            data[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.11;
+            b6 = w * 0.115926;
+          }
+        } else if (mode === "rain") {
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            const droplet = Math.random() > 0.9992 ? (Math.random() * 0.65) : 0;
+            last = last * 0.92 + w * 0.08;
+            data[i] = (last * 1.4 + w * 0.14 + droplet) * 0.55;
+          }
+        } else {
+          // Warm cozy room hum + soft dreamy harmonic drone
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.015 * w) / 1.015;
+            const t = i / sr;
+            const pad = Math.sin(t * Math.PI * 2 * 130.81) * 0.05 + Math.sin(t * Math.PI * 2 * 196.0) * 0.035 + Math.sin(t * Math.PI * 2 * 246.94) * 0.025;
+            data[i] = last * 2.1 + pad;
+          }
+        }
+
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = mode === "rain" ? "bandpass" : "lowpass";
+        filter.frequency.value = mode === "brown" ? 420 : mode === "pink" ? 950 : mode === "rain" ? 1350 : 520;
+        if (mode === "rain") filter.Q.value = 0.65;
+
+        const master = ctx.createGain();
+        const targetVol = Math.max(0.02, (adhdPrefs.noiseVol || 35) / 100) * 0.36;
+        master.gain.setValueAtTime(0.001, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(targetVol, ctx.currentTime + 0.45);
+
+        src.connect(filter);
+        filter.connect(master);
+        master.connect(ctx.destination);
+        src.start();
+
+        focusAudio.gain = master;
+        focusAudio.nodes = [src, filter, master];
+        focusAudio.mode = mode;
+        syncFocusNoiseUI();
+        const labels = { brown: "Brown Noise", pink: "Pink Noise", rain: "Soft Rain", lofi: "Warm Hum" };
+        showToast((labels[mode] || mode) + " aktif ♡");
+      } catch (err) {
+        showToast("Tap sekali lagi untuk menyalakan audio ♡");
+      }
+    }
+
+    function syncFocusNoiseUI() {
+      const m = focusAudio.mode || "off";
+      document.getElementById("soundNoiseDot")?.classList.toggle("hidden", m === "off");
+      const pill = document.getElementById("noiseActivePill");
+      if (pill) pill.textContent = m === "off" ? "OFF" : m.toUpperCase();
+      document.querySelectorAll(".noise-mode-btn").forEach(b => {
+        const on = b.dataset.noiseMode === m;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-[#FFFDFB]", !on);
+      });
+      document.querySelectorAll(".quick-noise-btn").forEach(b => {
+        const on = b.dataset.quickNoise === m;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-[#FFFDFB]", !on);
+      });
+      const sfxBtn = document.getElementById("btnAudioSfxToggle");
+      if (sfxBtn) {
+        const on = state.soundEnabled !== false;
+        sfxBtn.textContent = on ? "SFX: ON" : "SFX: OFF";
+        sfxBtn.classList.toggle("mint", on);
+        sfxBtn.classList.toggle("pink", !on);
+      }
+      const volSl = document.getElementById("noiseVolSlider");
+      const volLb = document.getElementById("noiseVolLbl");
+      if (volSl) volSl.value = String(adhdPrefs.noiseVol || 35);
+      if (volLb) volLb.textContent = (adhdPrefs.noiseVol || 35) + "%";
+    }
+    window.syncFocusNoiseUI = syncFocusNoiseUI;
+
+    document.querySelectorAll(".noise-mode-btn").forEach(b => b.addEventListener("click", () => {
+      if (focusAudio.mode === b.dataset.noiseMode) stopFocusNoise(false);
+      else startFocusNoise(b.dataset.noiseMode);
+    }));
+    document.querySelectorAll(".quick-noise-btn").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.quickNoise === "off") stopFocusNoise(false);
+      else startFocusNoise(b.dataset.quickNoise);
+    }));
+    document.getElementById("btnStopFocusNoise")?.addEventListener("click", () => stopFocusNoise(false));
+    document.getElementById("noiseVolSlider")?.addEventListener("input", e => {
+      adhdPrefs.noiseVol = Math.max(5, Math.min(100, parseInt(e.target.value, 10) || 35));
+      saveAdhdPrefs();
+      const volLb = document.getElementById("noiseVolLbl");
+      if (volLb) volLb.textContent = adhdPrefs.noiseVol + "%";
+      if (focusAudio.gain && focusAudio.ctx) {
+        focusAudio.gain.gain.setTargetAtTime((adhdPrefs.noiseVol / 100) * 0.36, focusAudio.ctx.currentTime, 0.08);
+      }
+    });
+    document.getElementById("btnAudioSfxToggle")?.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderHeaderStats();
+      syncFocusNoiseUI();
+      if (state.soundEnabled) sfx.click();
+      showToast(state.soundEnabled ? "Efek suara UI aktif" : "Efek suara UI dimatikan");
+    });
+
+    // =========================================================================
+    // 2. VISUAL COUNTDOWN PIE + TRANSITION CHIME + BODY DOUBLING CHIBI BUBBLES
+    // =========================================================================
+    let adhdLastChimeQuestKey = "";
+    let adhdLastCheerSec = -1;
+    const BODY_DOUBLE_LINES_ID = [
+      "Masih bareng aku ya ♡ pelan-pelan aja!",
+      "Kamu keren banget udah mulai ♡",
+      "Jangan lupa minum seteguk air ya 💧",
+      "Satu langkah kecil tetap kemajuan ♡",
+      "Otak lagi ramai? Parkir dulu di Brain Dump ya!"
+    ];
+    const BODY_DOUBLE_LINES_EN = [
+      "Still right here with you ♡ gentle pace!",
+      "Proud of you for starting ♡",
+      "Take a tiny sip of water!",
+      "Tiny steps still count ♡",
+      "Random thought? Park it in Brain Dump!"
+    ];
+
+    function playGentleTransitionChime() {
+      if (state.soundEnabled === false) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const c = new AC();
+        const now = c.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(freq, now + i * 0.18);
+          g.gain.setValueAtTime(0.001, now + i * 0.18);
+          g.gain.linearRampToValueAtTime(0.08, now + i * 0.18 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.65);
+          o.connect(g); g.connect(c.destination);
+          o.start(now + i * 0.18); o.stop(now + i * 0.18 + 0.7);
+        });
+      } catch {}
+    }
+
+    window.adhdUpdateVisualPie = function(remainSec, totalSec, active) {
+      const pie = document.getElementById("pillVisualPie");
+      if (!pie) return;
+      if (!active || !totalSec) { pie.classList.add("hidden"); return; }
+      pie.classList.remove("hidden");
+      const frac = Math.max(0, Math.min(1, remainSec / totalSec));
+      const deg = Math.round(frac * 360);
+      const col = frac > 0.35 ? "#F48DA9" : (frac > 0.15 ? "#FFB366" : "#9BD9B4");
+      pie.style.background = "conic-gradient(" + col + " " + deg + "deg, #FCEEF2 0deg)";
+    };
+
+    window.adhdOnTimerTick = function(q) {
+      if (!q || !q.active || !q.running) return;
+      // 1. Gentle Transition Chime (5 min left for >= 15m timers, or 1 min left for 2m-10m micro-starts)
+      if (adhdPrefs.transitionChime) {
+        const warnAt = q.totalSec >= 900 ? 300 : (q.totalSec >= 180 ? 60 : -1);
+        const key = q.title + "_" + q.totalSec;
+        if (warnAt > 0 && q.remainSec === warnAt && adhdLastChimeQuestKey !== key) {
+          adhdLastChimeQuestKey = key;
+          playGentleTransitionChime();
+          const minTxt = Math.round(warnAt / 60);
+          const msg = state.lang === "id"
+            ? (minTxt + " menit lagi selesai — siap-siap transisi pelan ya ♡")
+            : (minTxt + "m left — gentle transition heads-up ♡");
+          showToast(msg);
+          if (typeof showChibiBubble === "function") showChibiBubble(msg);
+        }
+      }
+      // 2. Body Doubling Chibi Encouragement every 4 minutes while running
+      if (adhdPrefs.bodyDoubling) {
+        const elapsed = q.totalSec - q.remainSec;
+        if (elapsed > 0 && elapsed % 240 === 0 && adhdLastCheerSec !== elapsed) {
+          adhdLastCheerSec = elapsed;
+          const pool = state.lang === "id" ? BODY_DOUBLE_LINES_ID : BODY_DOUBLE_LINES_EN;
+          const line = pool[Math.floor(Math.random() * pool.length)];
+          if (typeof showChibiBubble === "function") showChibiBubble(line);
+        }
+      }
+    };
+
+    document.getElementById("chkBodyDoubling")?.addEventListener("change", e => {
+      adhdPrefs.bodyDoubling = e.target.checked; saveAdhdPrefs();
+    });
+    document.getElementById("chkTransitionChime")?.addEventListener("change", e => {
+      adhdPrefs.transitionChime = e.target.checked; saveAdhdPrefs();
+    });
+
+    // =========================================================================
+    // 3. LOW-BATTERY MODE · FOCUS 1 MODE · MICRO-STEPS · ZERO-GUILT ROLLOVER
+    // =========================================================================
+    function generateSmartMicroSteps(title) {
+      const t = String(title || "").toLowerCase();
+      if (/(kamar|beres|clean|tidy|rapih|rapi|laundry|cuci)/.test(t)) {
+        return ["Ambil 3 barang yang berserakan dulu (1m)", "Taruh baju/sampah ke tempatnya (2m)", "Rapikan 1 permukaan meja aja ♡"];
+      }
+      if (/(konten|content|reel|tiktok|video|edit|post|foto|shoot)/.test(t)) {
+        return ["Tulis 1 kalimat hook / ide utama", "Siapkan lighting / bahan 2 menit", "Rekam atau edit 15 detik pertama dulu"];
+      }
+      if (/(code|coding|kerja|work|tugas|nugas|belajar|study|baca|tulis|write)/.test(t)) {
+        return ["Buka file / tab yang dibutuhkan saja", "Kerjakan 1 bagian paling kecil selama 5 menit", "Catat titik berhenti biar gampang lanjut"];
+      }
+      if (/(pilates|workout|cardio|olahraga|gym|stretch|lari|yoga)/.test(t)) {
+        return ["Ganti baju olahraga & gelar matras", "Pemanasan 2 menit pelan-pelan", "Mulai 5 menit pertama (boleh berhenti kapan aja ♡)"];
+      }
+      if (/(pet|lily|liebe|lulu|lala|kandang|terrarium|ikan|burung|kucing|anjing)/.test(t)) {
+        return ["Cek air minum / kelembapan kandang", "Siapkan pakan secukupnya", "Kasih makan & catat di tab Pets ♡"];
+      }
+      return ["Siapkan 1 hal paling kecil untuk mulai (1m)", "Kerjakan versi mini selama 3–5 menit", "Cukup dulu & kasih apresiasi ke diri sendiri ♡"];
+    }
+
+    function syncAdhdHomeBars() {
+      const lowOn = isLowBatteryToday();
+      document.getElementById("adhdLowBatBanner")?.classList.toggle("hidden", !lowOn);
+      const lbBtn = document.getElementById("btnToggleLowBattery");
+      if (lbBtn) { lbBtn.classList.toggle("active", lowOn); }
+
+      const fOn = !!adhdPrefs.focusOneMode;
+      document.getElementById("adhdFocusOneBar")?.classList.toggle("hidden", !fOn);
+      const fBtn = document.getElementById("btnToggleFocusOne");
+      if (fBtn) { fBtn.classList.toggle("active", fOn); fBtn.classList.toggle("bg-[#FCEEF2]", !fOn); }
+
+      const dumpBadge = document.getElementById("adhdDumpBadge");
+      if (dumpBadge) {
+        dumpBadge.classList.toggle("hidden", adhdBrainDump.length === 0);
+        dumpBadge.textContent = String(adhdBrainDump.length);
+      }
+
+      const unfinished = (state.habits || []).filter(h => !h.done);
+      const rollBar = document.getElementById("adhdRolloverBar");
+      if (rollBar) rollBar.classList.toggle("hidden", unfinished.length === 0);
+
+      const chkBD = document.getElementById("chkBodyDoubling");
+      if (chkBD) chkBD.checked = adhdPrefs.bodyDoubling !== false;
+      const chkTC = document.getElementById("chkTransitionChime");
+      if (chkTC) chkTC.checked = adhdPrefs.transitionChime !== false;
+    }
+    window.syncAdhdHomeBars = syncAdhdHomeBars;
+
+    function toggleLowBatteryMode(forceVal = null) {
+      const next = forceVal === null ? !isLowBatteryToday() : !!forceVal;
+      adhdPrefs.lowBatteryDate = next ? todayIso() : "";
+      saveAdhdPrefs();
+      if (next) {
+        const dayIdx = (new Date().getDay() + 6) % 7;
+        state.streakDays[dayIdx] = true;
+        saveState();
+        renderDockStreak();
+        if (typeof showChibiBubble === "function") showChibiBubble("Low-Battery Day ♡ Istirahat & pelan-pelan aja ya!");
+        showToast("Low-Battery Mode ON · Streak hari ini aman ♡");
+      } else {
+        showToast("Low-Battery Mode OFF");
+      }
+      syncAdhdHomeBars();
+      renderQuestChestCard();
+      renderHabits();
+    }
+
+    function pickRandomUnfinishedHabit(excludeId = "") {
+      const unfinished = (state.habits || []).filter(h => !h.done);
+      if (!unfinished.length) return null;
+      const pool = unfinished.length > 1 ? unfinished.filter(h => h.id !== excludeId) : unfinished;
+      return pool[Math.floor(Math.random() * pool.length)] || unfinished[0];
+    }
+
+    function activateFocusOne(pickRandom = false) {
+      const target = pickRandom
+        ? pickRandomUnfinishedHabit(adhdPrefs.focusOneId)
+        : ((state.habits || []).find(h => !h.done && h.id === adhdPrefs.focusOneId) || pickRandomUnfinishedHabit());
+      if (!target) {
+        adhdPrefs.focusOneMode = false; saveAdhdPrefs(); syncAdhdHomeBars(); renderHabits();
+        showToast("Semua quest hari ini sudah selesai! Keren banget ♡");
+        return;
+      }
+      adhdPrefs.focusOneMode = true;
+      adhdPrefs.focusOneId = target.id;
+      adhdPrefs.expandedHabitId = target.id;
+      saveAdhdPrefs();
+      sfx.click();
+      syncAdhdHomeBars();
+      renderHabits();
+      showToast("Fokus 1 tugas dulu: " + target.name + " ♡");
+    }
+
+    window.adhdGetVisibleHomeHabits = function(habits) {
+      if (!adhdPrefs.focusOneMode) return habits;
+      const pick = habits.find(h => h.id === adhdPrefs.focusOneId && !h.done) || habits.find(h => !h.done);
+      if (!pick) {
+        adhdPrefs.focusOneMode = false; saveAdhdPrefs();
+        setTimeout(syncAdhdHomeBars, 0);
+        return habits;
+      }
+      adhdPrefs.focusOneId = pick.id;
+      return [pick];
+    };
+
+    window.adhdHabitStepsBtnHtml = function(h) {
+      const steps = adhdMicroSteps[h.id] || [];
+      const done = steps.filter(s => s.done).length;
+      const isOpen = adhdPrefs.expandedHabitId === h.id;
+      const lbl = steps.length ? (done + "/" + steps.length) : "Steps";
+      return '<button type="button" data-adhd-steps-toggle="' + h.id + '" class="soft-btn ' + (isOpen ? "active" : (steps.length ? "lav" : "bg-[#FCEEF2]/80")) + ' px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Pecah jadi langkah kecil">' + lbl + '</button>';
+    };
+
+    window.adhdHabitDrawerHtml = function(h) {
+      if (adhdPrefs.expandedHabitId !== h.id) return "";
+      const steps = adhdMicroSteps[h.id] || [];
+      return '<div class="mt-2 mb-1 rounded-2xl bg-[#FCEEF2]/55 p-2.5 space-y-2">' +
+        '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+          '<span class="text-[10px] font-extrabold text-[#6B3F52]">Langkah Mini (+5 XP tiap centang)</span>' +
+          '<div class="flex items-center gap-1">' +
+            '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">✦ Auto-Pecah</button>' +
+            '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>' +
+            '<button type="button" data-adhd-postpone="' + h.id + '" class="soft-btn lav px-2 py-0.5 text-[9px] font-extrabold" title="Geser ke besok tanpa rasa bersalah">→ Besok</button>' +
+          '</div>' +
+        '</div>' +
+        (steps.length
+          ? '<div class="space-y-1">' + steps.map(st =>
+              '<div class="flex items-center justify-between gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5">' +
+                '<button type="button" data-adhd-step-check="' + h.id + '|' + st.id + '" class="flex items-center gap-2 text-left flex-1 min-w-0 bg-transparent border-0 p-0 cursor-pointer">' +
+                  '<span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[9px] font-black ' + (st.done ? "bg-[#9BD9B4] text-[#FFFDFB]" : "bg-[#FCEEF2] text-transparent") + '">✓</span>' +
+                  '<span class="text-[11px] font-bold truncate ' + (st.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(st.text) + '</span>' +
+                '</button>' +
+                '<button type="button" data-adhd-step-del="' + h.id + '|' + st.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 px-1 cursor-pointer">✕</button>' +
+              '</div>'
+            ).join("") + '</div>'
+          : '<div class="text-[10px] font-semibold text-[#946A7D]">Tap <b>✦ Auto-Pecah</b> atau tulis langkah super kecil di bawah biar gampang mulai ♡</div>') +
+        '<div class="flex gap-1.5">' +
+          '<input type="text" data-adhd-step-input="' + h.id + '" placeholder="Langkah mini (mis. buka laptop aja)..." class="flex-1 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />' +
+          '<button type="button" data-adhd-step-add="' + h.id + '" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">+</button>' +
+        '</div>' +
+      '</div>';
+    };
+
+    window.adhdHandleHabitClick = function(e) {
+      const tgl = e.target.closest("[data-adhd-steps-toggle]")?.dataset.adhdStepsToggle;
+      if (tgl) {
+        sfx.click();
+        adhdPrefs.expandedHabitId = adhdPrefs.expandedHabitId === tgl ? "" : tgl;
+        saveAdhdPrefs(); renderHabits(); return true;
+      }
+      const autoId = e.target.closest("[data-adhd-autosplit]")?.dataset.adhdAutosplit;
+      if (autoId) {
+        const h = state.habits.find(x => x.id === autoId);
+        if (h) {
+          adhdMicroSteps[autoId] = generateSmartMicroSteps(h.name).map((txt, i) => ({ id: "ms_" + Date.now() + "_" + i, text: txt, done: false }));
+          adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+          sfx.done(); renderHabits(); showToast("Dipecah jadi 3 langkah mini ♡");
+        }
+        return true;
+      }
+      const s5 = e.target.closest("[data-adhd-start5]")?.dataset.adhdStart5;
+      if (s5) {
+        const h = state.habits.find(x => x.id === s5);
+        if (h) startQuest(h.name + " (5m Start)", 5);
+        return true;
+      }
+      const postId = e.target.closest("[data-adhd-postpone]")?.dataset.adhdPostpone;
+      if (postId) {
+        const h = state.habits.find(x => x.id === postId);
+        if (h) {
+          const tm = new Date(); tm.setDate(tm.getDate() + 1);
+          const tmIso = tm.getFullYear() + "-" + String(tm.getMonth()+1).padStart(2,"0") + "-" + String(tm.getDate()).padStart(2,"0");
+          state.dailyNotes[tmIso] = ((state.dailyNotes[tmIso] || "").trim() ? (state.dailyNotes[tmIso].trim() + "\n") : "") + "→ " + h.name;
+          h.done = true;
+          adhdPrefs.expandedHabitId = "";
+          saveState(); saveAdhdPrefs(); renderHabits(); renderWeek();
+          sfx.click(); showToast("'" + h.name + "' digeser tenang ke besok ♡");
+        }
+        return true;
+      }
+      const chk = e.target.closest("[data-adhd-step-check]")?.dataset.adhdStepCheck;
+      if (chk) {
+        const [hid, sid] = chk.split("|");
+        const arr = adhdMicroSteps[hid] || [];
+        const st = arr.find(x => x.id === sid);
+        if (st) {
+          st.done = !st.done;
+          adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+          if (st.done) {
+            sfx.done(); awardXp(5, 2);
+            if (typeof triggerChibiTap === "function") triggerChibiTap("+5 XP langkah mini ♡");
+            if (arr.length > 0 && arr.every(x => x.done)) {
+              const parent = state.habits.find(x => x.id === hid);
+              if (parent && !parent.done) toggleHabitDone(hid, true);
+            }
+          } else sfx.click();
+          renderHabits();
+        }
+        return true;
+      }
+      const del = e.target.closest("[data-adhd-step-del]")?.dataset.adhdStepDel;
+      if (del) {
+        const [hid, sid] = del.split("|");
+        adhdMicroSteps[hid] = (adhdMicroSteps[hid] || []).filter(x => x.id !== sid);
+        adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+        sfx.click(); renderHabits(); return true;
+      }
+      const addId = e.target.closest("[data-adhd-step-add]")?.dataset.adhdStepAdd;
+      if (addId) {
+        const inp = document.querySelector('[data-adhd-step-input="' + addId + '"]');
+        const txt = (inp?.value || "").trim();
+        if (!txt) return true;
+        if (!adhdMicroSteps[addId]) adhdMicroSteps[addId] = [];
+        adhdMicroSteps[addId].push({ id: "ms_" + Date.now(), text: txt, done: false });
+        adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+        sfx.click(); renderHabits(); showToast("Langkah mini ditambahkan ♡");
+        return true;
+      }
+      return false;
+    };
+
+    document.getElementById("btnToggleLowBattery")?.addEventListener("click", () => { sfx.click(); toggleLowBatteryMode(); });
+    document.getElementById("btnExitLowBat")?.addEventListener("click", () => { sfx.click(); toggleLowBatteryMode(false); });
+    document.getElementById("btnToggleFocusOne")?.addEventListener("click", () => {
+      if (adhdPrefs.focusOneMode) { adhdPrefs.focusOneMode = false; saveAdhdPrefs(); sfx.click(); syncAdhdHomeBars(); renderHabits(); }
+      else activateFocusOne(false);
+    });
+    document.getElementById("btnPickOneSpin")?.addEventListener("click", () => activateFocusOne(true));
+    document.getElementById("btnFocusOneNext")?.addEventListener("click", () => activateFocusOne(true));
+    document.getElementById("btnFocusOneExit")?.addEventListener("click", () => {
+      adhdPrefs.focusOneMode = false; saveAdhdPrefs(); sfx.click(); syncAdhdHomeBars(); renderHabits();
+    });
+    document.getElementById("btnFocusOneStart5")?.addEventListener("click", () => {
+      const h = (state.habits || []).find(x => x.id === adhdPrefs.focusOneId && !x.done) || (state.habits || []).find(x => !x.done);
+      if (h) startQuest(h.name + " (5m Start)", 5);
+    });
+    document.getElementById("btnRolloverTomorrow")?.addEventListener("click", () => {
+      const unfinished = (state.habits || []).filter(h => !h.done);
+      if (!unfinished.length) return;
+      const tm = new Date(); tm.setDate(tm.getDate() + 1);
+      const tmIso = tm.getFullYear() + "-" + String(tm.getMonth()+1).padStart(2,"0") + "-" + String(tm.getDate()).padStart(2,"0");
+      const lines = unfinished.map(h => "→ " + h.name).join("\n");
+      state.dailyNotes[tmIso] = ((state.dailyNotes[tmIso] || "").trim() ? (state.dailyNotes[tmIso].trim() + "\n") : "") + lines;
+      unfinished.forEach(h => { h.done = true; });
+      adhdPrefs.focusOneMode = false;
+      saveState(); saveAdhdPrefs();
+      sfx.done(); syncAdhdHomeBars(); renderHabits(); renderWeek();
+      showToast(unfinished.length + " quest digeser tenang ke catatan besok ♡");
+      if (typeof showChibiBubble === "function") showChibiBubble("Sisanya buat besok aja — kamu udah hebat hari ini ♡");
+    });
+
+    // =========================================================================
+    // 4. INSTANT BRAIN DUMP (TEXT TRIAGE + APPLE PENCIL SCRIBBLE PAD)
+    // =========================================================================
+    function renderBrainDumpList() {
+      syncAdhdHomeBars();
+      const box = document.getElementById("brainDumpList");
+      if (!box) return;
+      if (!adhdBrainDump.length) {
+        box.innerHTML = '<div class="rounded-2xl bg-[#FFF6DC]/65 p-4 text-center text-[11px] font-bold text-[#946A7D]">Kepala lagi tenang &amp; bersih ♡<br/>Kalau tiba-tiba keinget sesuatu, langsung ketik di atas ya!</div>';
+        return;
+      }
+      box.innerHTML = adhdBrainDump.map(item =>
+        '<div class="rounded-2xl bg-[#FFFDFB] p-2.5 space-y-1.5" style="border-bottom: 1.5px dashed #EED2DD;">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<span class="text-xs font-bold text-[#4E2A3A] break-words flex-1">' + esc(item.text) + '</span>' +
+            '<button type="button" data-dump-del="' + item.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 cursor-pointer px-1">✕</button>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-1">' +
+            '<button type="button" data-dump-to-quest="' + item.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold">+ Quest</button>' +
+            '<button type="button" data-dump-to-grocery="' + item.id + '" class="soft-btn butter px-2 py-0.5 text-[9.5px] font-extrabold">+ Grocery</button>' +
+            '<button type="button" data-dump-to-wish="' + item.id + '" class="soft-btn lav px-2 py-0.5 text-[9.5px] font-extrabold">+ Wishlist</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+    window.renderBrainDumpList = renderBrainDumpList;
+
+    document.getElementById("btnOpenBrainDump")?.addEventListener("click", () => {
+      sfx.click(); renderBrainDumpList(); openWin("winBrainDump");
+      setTimeout(() => document.getElementById("brainDumpInput")?.focus(), 120);
+    });
+    document.getElementById("brainDumpForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("brainDumpInput");
+      const txt = (inp?.value || "").trim();
+      if (!txt) return;
+      adhdBrainDump.unshift({ id: "bd_" + Date.now(), text: txt, at: Date.now() });
+      adhdWrite(ADHD_KEYS.dump, adhdBrainDump);
+      inp.value = "";
+      sfx.click(); renderBrainDumpList();
+      showToast("Diparkir di Brain Dump ♡");
+    });
+    document.getElementById("brainDumpList")?.addEventListener("click", e => {
+      const del = e.target.closest("[data-dump-del]")?.dataset.dumpDel;
+      const toQ = e.target.closest("[data-dump-to-quest]")?.dataset.dumpToQuest;
+      const toG = e.target.closest("[data-dump-to-grocery]")?.dataset.dumpToGrocery;
+      const toW = e.target.closest("[data-dump-to-wish]")?.dataset.dumpToWish;
+      const id = del || toQ || toG || toW;
+      if (!id) return;
+      const item = adhdBrainDump.find(x => x.id === id);
+      if (!item) return;
+      if (toQ) {
+        addNewHabit(item.text, 0);
+        showToast("Dipindah ke Today's Quests ♡");
+      } else if (toG) {
+        try {
+          const g = JSON.parse(localStorage.getItem("liliebe_diet_grocery") || "[]");
+          g.unshift({ id: "gr_" + Date.now(), text: item.text, done: false });
+          localStorage.setItem("liliebe_diet_grocery", JSON.stringify(g));
+          if (typeof renderDietPage === "function") renderDietPage();
+        } catch {}
+        sfx.done(); showToast("Dipindah ke Plan → Diet Grocery ♡");
+      } else if (toW) {
+        try {
+          const w = JSON.parse(localStorage.getItem("liliebe_savings_goals") || "[]");
+          w.unshift({ id: "sg_" + Date.now(), name: item.text, category: "Other", priority: "Fun", target: 100000, saved: 0, coolingUntil: Date.now() + 7 * DAY_MS, createdAt: Date.now() });
+          localStorage.setItem("liliebe_savings_goals", JSON.stringify(w));
+          if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
+        } catch {}
+        sfx.done(); showToast("Masuk Wishlist (Wait 7 Days) ♡");
+      } else sfx.click();
+      adhdBrainDump = adhdBrainDump.filter(x => x.id !== id);
+      adhdWrite(ADHD_KEYS.dump, adhdBrainDump);
+      renderBrainDumpList();
+    });
+
+    // Apple Pencil Quick Scribble Pad inside Brain Dump
+    let dumpSketchCol = "#4E2A3A", dumpSketchErase = false, dumpSketchInit = false;
+    function initBrainDumpSketch() {
+      if (dumpSketchInit) return;
+      dumpSketchInit = true;
+      const cv = document.getElementById("brainDumpCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      let drawing = false, lastX = 0, lastY = 0;
+      const getPos = ev => {
+        const r = cv.getBoundingClientRect();
+        return [(ev.clientX - r.left) * (cv.width / r.width), (ev.clientY - r.top) * (cv.height / r.height)];
+      };
+      const saveSketch = () => { try { idbSet("adhd_braindump_sketch", cv.toDataURL("image/png")); } catch {} };
+      cv.addEventListener("pointerdown", ev => {
+        cv.setPointerCapture(ev.pointerId);
+        drawing = true;
+        [lastX, lastY] = getPos(ev);
+      });
+      cv.addEventListener("pointermove", ev => {
+        if (!drawing) return;
+        const [x, y] = getPos(ev);
+        const pres = ev.pointerType === "pen" && ev.pressure > 0 ? ev.pressure : 0.55;
+        ctx.save();
+        ctx.globalCompositeOperation = dumpSketchErase ? "destination-out" : "source-over";
+        ctx.strokeStyle = dumpSketchCol;
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.lineWidth = dumpSketchErase ? 16 : (2.2 + pres * 3.8);
+        ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y); ctx.stroke();
+        ctx.restore();
+        lastX = x; lastY = y;
+      });
+      const endDraw = () => { if (!drawing) return; drawing = false; saveSketch(); };
+      cv.addEventListener("pointerup", endDraw);
+      cv.addEventListener("pointercancel", endDraw);
+
+      idbGet("adhd_braindump_sketch").then(url => {
+        if (!url) return;
+        const img = new Image();
+        img.onload = () => { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height); };
+        img.src = url;
+      }).catch(() => {});
+    }
+
+    document.querySelectorAll(".dump-tab-btn").forEach(b => b.addEventListener("click", () => {
+      sfx.click();
+      const t = b.dataset.dumpTab;
+      document.querySelectorAll(".dump-tab-btn").forEach(x => { const on = x === b; x.classList.toggle("active", on); x.classList.toggle("bg-transparent", !on); });
+      document.getElementById("dumpPaneList")?.classList.toggle("hidden", t !== "list");
+      document.getElementById("dumpPaneSketch")?.classList.toggle("hidden", t !== "sketch");
+      if (t === "sketch") initBrainDumpSketch();
+    }));
+    document.querySelectorAll(".dump-col-btn").forEach(b => b.addEventListener("click", () => {
+      dumpSketchCol = b.dataset.dumpCol; dumpSketchErase = false;
+      document.querySelectorAll(".dump-col-btn").forEach(x => x.classList.toggle("ring-2", x === b));
+      document.getElementById("btnDumpErase")?.classList.remove("active");
+    }));
+    document.getElementById("btnDumpErase")?.addEventListener("click", e => {
+      dumpSketchErase = !dumpSketchErase;
+      e.currentTarget.classList.toggle("active", dumpSketchErase);
+    });
+    document.getElementById("btnDumpClearSketch")?.addEventListener("click", () => {
+      const cv = document.getElementById("brainDumpCanvas");
+      if (cv) { cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); idbSet("adhd_braindump_sketch", ""); }
+      sfx.click(); showToast("Coretan Brain Dump dibersihkan ♡");
+    });
+
+    // =========================================================================
+    // 5. COZY DOPAMINE MENU (HEALTHY RECHARGE + SPIN + +5 XP!)
+    // =========================================================================
+    let lastSpunDopa = null;
+    function renderDopamineMenu() {
+      const box = document.getElementById("dopamineMenuContainer");
+      if (!box) return;
+      if (adhdDopamine.countDate !== todayIso()) { adhdDopamine.countDate = todayIso(); adhdDopamine.count = 0; adhdWrite(ADHD_KEYS.dopa, adhdDopamine); }
+      const stat = document.getElementById("dopaTodayStat");
+      if (stat) stat.textContent = adhdDopamine.count + "x healthy recharge hari ini · tiap pilih +5 XP";
+
+      const cats = [
+        { k: "quick", title: "Appetizers · 1–3 Menit Cepat", bg: "#FFF6DC" },
+        { k: "main",  title: "Mains · 5–15 Menit Recharge", bg: "#EDF8F1" },
+        { k: "treat", title: "Cozy Treats · Self-Reward",   bg: "#FCEEF2" }
+      ];
+      box.innerHTML = cats.map(c => {
+        const list = adhdDopamine.items.filter(x => x.cat === c.k);
+        if (!list.length) return "";
+        return '<div class="rounded-2xl p-2.5 space-y-1.5" style="background:' + c.bg + ';">' +
+          '<div class="text-[10px] font-extrabold text-[#6B3F52]">' + c.title + '</div>' +
+          '<div class="space-y-1">' + list.map(it =>
+            '<div class="flex items-center justify-between gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5">' +
+              '<button type="button" data-dopa-do="' + it.id + '" class="text-left text-[11.5px] font-bold text-[#4E2A3A] flex-1 bg-transparent border-0 p-0 cursor-pointer">✦ ' + esc(it.text) + '</button>' +
+              '<button type="button" data-dopa-del="' + it.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 px-1 cursor-pointer">✕</button>' +
+            '</div>'
+          ).join("") + '</div></div>';
+      }).join("");
+    }
+    window.renderDopamineMenu = renderDopamineMenu;
+
+    function completeDopamineBoost(text) {
+      if (adhdDopamine.countDate !== todayIso()) { adhdDopamine.countDate = todayIso(); adhdDopamine.count = 0; }
+      adhdDopamine.count++;
+      adhdWrite(ADHD_KEYS.dopa, adhdDopamine);
+      sfx.done(); awardXp(5, 3);
+      renderDopamineMenu();
+      closeAllWins();
+      if (typeof showChibiBubble === "function") showChibiBubble("Recharge: " + text + " ♡");
+      showToast("Healthy Dopamine +5 XP ♡ " + text);
+    }
+
+    document.getElementById("btnOpenDopamine")?.addEventListener("click", () => {
+      sfx.click(); renderDopamineMenu();
+      document.getElementById("dopaSpinResult")?.classList.add("hidden");
+      openWin("winDopamine");
+    });
+    document.getElementById("btnSpinDopamine")?.addEventListener("click", () => {
+      if (!adhdDopamine.items.length) return;
+      sfx.click();
+      lastSpunDopa = adhdDopamine.items[Math.floor(Math.random() * adhdDopamine.items.length)];
+      document.getElementById("dopaSpinText").textContent = lastSpunDopa.text;
+      document.getElementById("dopaSpinResult")?.classList.remove("hidden");
+    });
+    document.getElementById("btnDoSpunDopa")?.addEventListener("click", () => {
+      if (lastSpunDopa) completeDopamineBoost(lastSpunDopa.text);
+    });
+    document.getElementById("dopamineMenuContainer")?.addEventListener("click", e => {
+      const doId = e.target.closest("[data-dopa-do]")?.dataset.dopaDo;
+      const delId = e.target.closest("[data-dopa-del]")?.dataset.dopaDel;
+      if (doId) {
+        const it = adhdDopamine.items.find(x => x.id === doId);
+        if (it) completeDopamineBoost(it.text);
+      } else if (delId) {
+        adhdDopamine.items = adhdDopamine.items.filter(x => x.id !== delId);
+        adhdWrite(ADHD_KEYS.dopa, adhdDopamine);
+        sfx.click(); renderDopamineMenu();
+      }
+    });
+    document.getElementById("dopamineAddForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("dopaAddInput");
+      const txt = (inp?.value || "").trim();
+      if (!txt) return;
+      const cat = document.getElementById("dopaAddCat")?.value || "quick";
+      adhdDopamine.items.push({ id: "dp_" + Date.now(), cat, text: txt });
+      adhdWrite(ADHD_KEYS.dopa, adhdDopamine);
+      inp.value = ""; sfx.click(); renderDopamineMenu(); showToast("Ditambahkan ke Dopamine Menu ♡");
+    });
+
+    // =========================================================================
+    // 8. PET HABITS & CARE LOG BOOK PAGE (SYNCED TO PETS SPIRAL BOOK!)
+    // =========================================================================
+    const I18N_PETBOOK = {
+      id: { navCloset:"Closet", petsSubCare:"Makan & Kandang", petsSubHabits:"Habit & Jurnal Hewan", petHabitsTitle:"Habit & Jurnal Hewan", petHabitsSub:"Catat rutinitas harian, misting, ganti air & observasi hewan ♡" },
+      en: { navCloset:"Closet", petsSubCare:"Care & Feeding", petsSubHabits:"Pet Habits & Log", petHabitsTitle:"Pet Habits & Care Log", petHabitsSub:"Track daily pet routines, misting, water changes & observations ♡" },
+      ja: { navCloset:"クローゼット", petsSubCare:"お世話・ごはん", petsSubHabits:"ペット習慣＆日誌", petHabitsTitle:"ペット習慣＆お世話日誌", petHabitsSub:"霧吹き・水換え・お掃除や観察メモを記録 ♡" },
+      ko: { navCloset:"옷장", petsSubCare:"돌봄 & 급여", petsSubHabits:"반려동물 습관 & 일지", petHabitsTitle:"반려동물 습관 & 돌봄 일지", petHabitsSub:"미스팅, 물갈이, 청소, 관찰 메모를 기록해요 ♡" },
+      zh: { navCloset:"衣橱", petsSubCare:"喂食与护理", petsSubHabits:"宠物习惯与日记", petHabitsTitle:"宠物习惯与护理日记", petHabitsSub:"记录日常喷水、换水、清理与观察笔记 ♡" },
+      es: { navCloset:"Armario", petsSubCare:"Cuidado", petsSubHabits:"Hábitos y Diario", petHabitsTitle:"Hábitos y Diario de Mascotas", petHabitsSub:"Registra rutinas, agua fresca, limpieza y notas ♡" },
+      fr: { navCloset:"Dressing", petsSubCare:"Soins & Repas", petsSubHabits:"Habitudes & Carnet", petHabitsTitle:"Habitudes & Carnet Animaux", petHabitsSub:"Suis les routines, brumisation, eau fraîche et notes ♡" },
+      th: { navCloset:"ตู้เสื้อผ้า", petsSubCare:"ดูแลและให้อาหาร", petsSubHabits:"กิจวัตรและบันทึกสัตว์เลี้ยง", petHabitsTitle:"กิจวัตรและบันทึกสัตว์เลี้ยง", petHabitsSub:"จดบันทึกการพ่นน้ำ เปลี่ยนน้ำ และสังเกตอาการน้องๆ ♡" }
+    };
+    Object.keys(I18N_PETBOOK).forEach(c => { if (I18N[c]) Object.assign(I18N[c], I18N_PETBOOK[c]); });
+
+    const PETBOOK_KEYS = { petHabits: "liliebe_pet_habits", petNotes: "liliebe_pet_notes" };
+    if (typeof LS_KEYS === "object") Object.assign(LS_KEYS, PETBOOK_KEYS);
+
+    const DEFAULT_PET_HABITS = [
+      { id: "ph_1", name: "Mist terrarium & cek kelembapan", petId: "all", freq: "Daily", doneDate: "", streak: 1 },
+      { id: "ph_2", name: "Ganti air minum / wadah air segar", petId: "all", freq: "Daily", doneDate: "", streak: 1 },
+      { id: "ph_3", name: "Spot-clean kandang & cek suhu", petId: "all", freq: "Every 2d", doneDate: "", streak: 1 }
+    ];
+
+    let petHabitsList = adhdRead(PETBOOK_KEYS.petHabits, null);
+    if (!Array.isArray(petHabitsList)) { petHabitsList = DEFAULT_PET_HABITS; adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList); }
+    let petNotesMap = adhdRead(PETBOOK_KEYS.petNotes, {});
+    if (!petNotesMap || typeof petNotesMap !== "object") petNotesMap = {};
+    let activePetHabitFilter = "all";
+    let activePetNoteKey = "general";
+
+    const origReloadAdhd = window.reloadAdhdFromStorage;
+    window.reloadAdhdFromStorage = function() {
+      if (typeof origReloadAdhd === "function") origReloadAdhd();
+      const loadedPh = adhdRead(PETBOOK_KEYS.petHabits, null);
+      petHabitsList = Array.isArray(loadedPh) ? loadedPh : DEFAULT_PET_HABITS;
+      const loadedPn = adhdRead(PETBOOK_KEYS.petNotes, {});
+      petNotesMap = loadedPn && typeof loadedPn === "object" ? loadedPn : {};
+      if (typeof renderPetHabitsPage === "function") renderPetHabitsPage();
+    };
+
+    function syncPetHabitSelects() {
+      const pets = Array.isArray(state.pets) ? state.pets : [];
+      const petSel = document.getElementById("petHabitPetSelect");
+      if (petSel) {
+        const prev = petSel.value || "all";
+        petSel.innerHTML = '<option value="all">Semua Hewan (All Pets)</option>' +
+          pets.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
+        petSel.value = pets.some(p => p.id === prev) ? prev : "all";
+      }
+      const noteSel = document.getElementById("petNotePetSelect");
+      if (noteSel) {
+        const prevN = activePetNoteKey || "general";
+        noteSel.innerHTML = '<option value="general">Umum (All Pets)</option>' +
+          pets.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
+        noteSel.value = (prevN === "general" || pets.some(p => p.id === prevN)) ? prevN : "general";
+        activePetNoteKey = noteSel.value;
+      }
+      const filterBar = document.getElementById("petHabitFilterBar");
+      if (filterBar) {
+        const chips = [{ id: "all", label: "All Pets" }, ...pets.map(p => ({ id: p.id, label: p.name }))];
+        filterBar.innerHTML = chips.map(c => {
+          const on = activePetHabitFilter === c.id;
+          return '<button type="button" data-ph-filter="' + esc(c.id) + '" class="soft-btn ' + (on ? "active" : "bg-[#FFFDFB]") + ' px-3 py-1 text-[10px] font-extrabold shrink-0">' + esc(c.label) + '</button>';
+        }).join("");
+      }
+    }
+
+    function renderPetHabitsPage() {
+      syncPetHabitSelects();
+      const today = todayIso();
+      const pets = Array.isArray(state.pets) ? state.pets : [];
+      const petNameOf = (id) => {
+        if (!id || id === "all") return "All Pets";
+        const f = pets.find(p => p.id === id);
+        return f ? f.name : "Pet";
+      };
+      const visible = activePetHabitFilter === "all"
+        ? petHabitsList
+        : petHabitsList.filter(h => h.petId === "all" || h.petId === activePetHabitFilter);
+      const doneCnt = visible.filter(h => h.doneDate === today).length;
+      const cntBadge = document.getElementById("petHabitCountBadge");
+      if (cntBadge) cntBadge.textContent = doneCnt + "/" + visible.length;
+
+      const listEl = document.getElementById("petHabitList");
+      if (listEl) {
+        if (!visible.length) {
+          listEl.innerHTML = '<div class="text-center py-5 text-xs font-bold text-[#946A7D]">Belum ada habit hewan — tambahkan rutinitas perawatan di atas ♡</div>';
+        } else {
+          listEl.innerHTML = visible.map(h => {
+            const done = h.doneDate === today;
+            return '<div class="py-2.5 flex items-center justify-between gap-2">' +
+              '<button type="button" data-ph-toggle="' + esc(h.id) + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
+                svgCheckCircle(done) +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="text-[12.5px] font-bold truncate ' + (done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</div>' +
+                  '<div class="flex items-center gap-1.5 mt-0.5">' +
+                    '<span class="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#7A3552] text-[9px] font-extrabold">' + esc(petNameOf(h.petId)) + '</span>' +
+                    '<span class="px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E] text-[9px] font-extrabold">' + esc(h.freq || "Daily") + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</button>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full ' + (done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' + (done ? "DONE" : ((h.streak || 1) + "d ★")) + '</span>' +
+                '<button type="button" data-ph-del="' + esc(h.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      const notesEl = document.getElementById("petCareNotesArea");
+      if (notesEl) notesEl.value = petNotesMap[activePetNoteKey] || "";
+    }
+    window.renderPetHabitsPage = renderPetHabitsPage;
+
+    document.getElementById("petHabitFilterBar")?.addEventListener("click", e => {
+      const f = e.target.closest("[data-ph-filter]")?.dataset.phFilter;
+      if (!f) return;
+      sfx.click(); activePetHabitFilter = f; renderPetHabitsPage();
+    });
+
+    document.getElementById("petHabitAddForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("petHabitNameInput");
+      const name = (inp?.value || "").trim();
+      if (!name) return;
+      const petId = document.getElementById("petHabitPetSelect")?.value || "all";
+      const freq = document.getElementById("petHabitFreqSelect")?.value || "Daily";
+      petHabitsList.push({ id: "ph_" + Date.now(), name, petId, freq, doneDate: "", streak: 1 });
+      adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList);
+      inp.value = ""; sfx.click(); renderPetHabitsPage();
+      showToast("Habit hewan ditambahkan ♡");
+    });
+
+    document.getElementById("petHabitList")?.addEventListener("click", e => {
+      const tid = e.target.closest("[data-ph-toggle]")?.dataset.phToggle;
+      if (tid) {
+        const it = petHabitsList.find(x => x.id === tid);
+        if (!it) return;
+        const today = todayIso();
+        if (it.doneDate === today) {
+          it.doneDate = "";
+          sfx.click();
+        } else {
+          it.doneDate = today;
+          it.streak = (it.streak || 0) + 1;
+          sfx.done();
+          if (typeof awardXp === "function") awardXp(10, 5);
+          showToast("Pet habit done! +10 XP ♡");
+        }
+        adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList);
+        renderPetHabitsPage();
+        return;
+      }
+      const did = e.target.closest("[data-ph-del]")?.dataset.phDel;
+      if (did) {
+        petHabitsList = petHabitsList.filter(x => x.id !== did);
+        adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList);
+        sfx.click(); renderPetHabitsPage();
+      }
+    });
+
+    document.getElementById("petNotePetSelect")?.addEventListener("change", e => {
+      activePetNoteKey = e.target.value || "general";
+      const notesEl = document.getElementById("petCareNotesArea");
+      if (notesEl) notesEl.value = petNotesMap[activePetNoteKey] || "";
+    });
+
+    let petNoteTimer = null;
+    document.getElementById("petCareNotesArea")?.addEventListener("input", e => {
+      petNotesMap[activePetNoteKey] = e.target.value;
+      clearTimeout(petNoteTimer);
+      petNoteTimer = setTimeout(() => {
+        adhdWrite(PETBOOK_KEYS.petNotes, petNotesMap);
+        const b = document.getElementById("petNoteSavedBadge");
+        if (b) { b.style.opacity = "1"; setTimeout(() => { b.style.opacity = "0"; }, 1200); }
+      }, 280);
+    });
+
+    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book
+    syncAdhdHomeBars();
+    syncFocusNoiseUI();
+    renderPetHabitsPage();
 
 
     // =========================================================================
