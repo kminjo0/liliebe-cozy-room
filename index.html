@@ -1515,6 +1515,9 @@
               </div>
               <span id="pillVisualPie" class="hidden w-5 h-5 rounded-full shrink-0 border border-[#6B3F52]/40 transition-all duration-500" title="Visual Time Pie" style="background:conic-gradient(#F48DA9 360deg, #FCEEF2 0deg);"></span>
               <span id="pillTimer" class="pixel-font text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#4E2A3A] shrink-0">25:00</span>
+              <button id="btnQuestPillSpotify" type="button" class="w-6 h-6 rounded-full flex items-center justify-center border-0 cursor-pointer shrink-0" style="background:#E6F8EE;" title="Buka Spotify Playlist sambil beraktivitas ♡">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
             </div>
 
             <!-- Projected 3D Tooltips & Yellow-Lime 2! Hungry Badge -->
@@ -1641,6 +1644,7 @@
             <button id="chipTerrarium" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold shrink-0"><span data-icon-slot="terrarium" data-icon-size="14"></span><span id="chipTerrariumTxt">Terrarium</span></button>
             <button id="chipShelfHabits" class="soft-btn lav px-2.5 py-1 text-[10px] font-extrabold shrink-0"><span data-icon-slot="sprout" data-icon-size="14"></span><span id="chipHabitsTxt" data-i18n="dockHabits">Habits</span></button>
             <button id="chipFortune" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0"><span data-icon-slot="fortune" data-icon-size="14"></span>Fortune</button>
+            <button id="chipBathSpotify" class="soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" style="background:#E6F8EE;color:#1F6644;"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="bathSpotifyChip">Berendam · Spotify</span></button>
             <button id="chipSleep" class="soft-btn lav px-2.5 py-1 text-[10px] font-extrabold shrink-0"><span data-icon-slot="alarm" data-icon-size="14"></span><span id="chipSleepTxt">8h 15m</span></button>
           </div>
         </div>
@@ -1753,6 +1757,7 @@
                 <button type="button" data-routine-preset="Mandi & skincare pagi|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Pagi</button>
                 <button type="button" data-routine-preset="Workout / Pilates|afternoon|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Workout (20m)</button>
                 <button type="button" data-routine-preset="Fokus kerja / belajar|afternoon|25" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Fokus Kerja (25m)</button>
+                <button type="button" data-routine-preset="Berendam santai + Spotify|evening|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Berendam (20m)</button>
                 <button type="button" data-routine-preset="Mandi & skincare malam|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Malam</button>
                 <button type="button" data-routine-preset="Siapkan baju & barang besok|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Siapkan Besok</button>
               </div>
@@ -1815,6 +1820,7 @@
                   <div class="text-[10px] font-bold text-[#946A7D]">Bingung mulai dari mana? Ikuti 4 langkah urut ini aja!</div>
                 </div>
                 <div class="flex items-center gap-1.5">
+                  <button type="button" id="btnExpressSpotify" class="soft-btn px-2.5 py-1 text-[10px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="Putar playlist Spotify sambil beres-beres ♡">♪ Spotify</button>
                   <button type="button" id="btnStartExpress5mTimer" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold" title="Opsional: nyalakan timer 5 menit">▶ 5m</button>
                   <button type="button" id="btnToggleExpressReset" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold">Buka 4 Langkah</button>
                 </div>
@@ -3444,6 +3450,13 @@
               <button type="button" data-quick-noise="off" class="quick-noise-btn soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Off</button>
             </div>
           </div>
+          <div class="flex items-center justify-between gap-1.5 pt-1" style="border-top: 1px dashed #DFCBE8;">
+            <span class="text-[10.5px] font-extrabold text-[#1F6644] shrink-0">♪ Spotify:</span>
+            <select id="pomoSpotifySelect" class="flex-1 min-w-0 text-xs font-bold px-2.5 py-1 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
+              <option value="">Tanpa Spotify</option>
+            </select>
+            <button type="button" id="btnPomoOpenSpotify" class="soft-btn px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" style="background:#E6F8EE;color:#1F6644;">+ Link</button>
+          </div>
         </div>
         <button id="btnStartPomodoro" class="w-full soft-btn mint py-2.5 text-xs font-extrabold">Start Focus Session</button>
       </div>
@@ -4686,56 +4699,148 @@
     </div>
   </div>
 
-  <!-- ================= ADHD COZY MODAL 3: AUDIO SFX & FOCUS SOUNDSCAPES (BROWN NOISE / RAIN!) ================= -->
+  <!-- ================= COZY AUDIO STUDIO: SPOTIFY PLAYLISTS (+ BATH/ACTIVITY TIMER) & FOCUS NOISE ================= -->
   <div id="winAudioStudio" class="cozy-modal">
-    <div class="cozy-window" style="max-width: 390px;">
+    <div class="cozy-window" style="max-width: 520px;">
       <div class="cozy-win-head">
-        <span class="flex items-center gap-1.5"><span data-icon-slot="speaker" data-icon-size="18"></span> <span data-i18n="adhdAudioTitle">Cozy Audio &amp; Focus Noise</span></span>
+        <span class="flex items-center gap-1.5"><span data-icon-slot="speaker" data-icon-size="18"></span> <span data-i18n="adhdAudioTitle">Spotify &amp; Cozy Audio</span></span>
         <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
       </div>
       <div class="cozy-win-body space-y-3">
-        <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-title text-xs text-[#4E2A3A]">Efek Suara UI (Klik, Chime, Chest)</div>
-            <div class="text-[10px] font-semibold text-[#946A7D]">Suara tombol &amp; notifikasi halus</div>
-          </div>
-          <button id="btnAudioSfxToggle" type="button" class="soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold">SFX: ON</button>
+        <!-- 2 Clean Inner Pill Sub-Tabs: Spotify Playlists | Focus Noise -->
+        <div class="flex items-center gap-1 bg-[#FCEEF2] p-1 rounded-full">
+          <button type="button" data-audio-tab="spotify" class="audio-tab-btn soft-btn active flex-1 py-1.5 text-[11px] font-extrabold">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span data-i18n="tabSpotify">Spotify &amp; Berendam</span>
+          </button>
+          <button type="button" data-audio-tab="noise" class="audio-tab-btn soft-btn bg-transparent flex-1 py-1.5 text-[11px] font-extrabold">
+            <span data-icon-slot="speaker" data-icon-size="14"></span>
+            <span data-i18n="tabFocusNoise">Focus Noise &amp; SFX</span>
+          </button>
         </div>
 
-        <div class="bg-[#F3EEFA]/85 rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
+        <!-- AUDIO TAB 1: SPOTIFY PLAYLIST LIBRARY + ACTIVITY / BATH TIMER (Mirrors YouTube Workout UX!) -->
+        <div id="audioPaneSpotify" class="space-y-3">
+          <!-- Inline Spotify Embed Player + Activity/Bath Timer Bar (Hidden until Play tapped) -->
+          <div id="spPlayerCard" class="hidden bg-[#EDF8F1]/85 rounded-2xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div id="spPlayerTitle" class="font-title text-xs text-[#2D5A3E] truncate">Spotify Playlist</div>
+                <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52]">Berendam · 20 menit</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="btnSpToggleSize" class="soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Full List</button>
+                <button type="button" id="btnCloseSpPlayer" class="soft-btn w-6 h-6 text-[10px] font-black">✕</button>
+              </div>
+            </div>
+
+            <!-- Cozy Bath / Activity Timer Bar right above Spotify Player -->
+            <div class="bg-[#FFFDFB] rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span id="spTimerLiveDigits" class="pixel-font text-sm font-bold text-[#4E2A3A]">20:00</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-sp-min="15" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">15m</button>
+                  <button type="button" data-sp-min="20" class="sp-min-preset soft-btn butter px-2 py-0.5 text-[9.5px] font-extrabold">20m</button>
+                  <button type="button" data-sp-min="30" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">30m</button>
+                  <button type="button" data-sp-min="45" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">45m</button>
+                </div>
+              </div>
+              <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Mulai Timer</button>
+            </div>
+
+            <!-- Official Spotify Embed Iframe -->
+            <div class="w-full rounded-xl overflow-hidden bg-[#2A1926]">
+              <iframe id="spPlayerIframe" class="w-full border-0 transition-[height] duration-200" style="height:152px;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]">Buka di Spotify ↗</a>
+              <button type="button" id="btnSpMarkDone" class="soft-btn lime px-3.5 py-1.5 text-[10.5px] font-extrabold">✓ Selesai (+15 XP)</button>
+            </div>
+          </div>
+
+          <!-- Add Spotify Playlist / Track Form (Identical Easy UX to YouTube Workout!) -->
+          <form id="spAddForm" class="bg-[#FFF6DC]/75 rounded-2xl p-3 space-y-2">
+            <div class="font-title text-xs text-[#4E2A3A]">+ Simpan Link Spotify (Berendam · Fokus · Bersih Kamar · Santai)</div>
+            <input id="spUrlInput" type="text" required placeholder="Paste link Spotify (open.spotify.com/playlist/... / album / track)" class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+            <div class="grid grid-cols-12 gap-1.5">
+              <input id="spTitleInput" type="text" placeholder="Judul (mis. Berendam Santai ♡)" class="col-span-6 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+              <select id="spCatInput" class="col-span-4 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
+                <option value="Berendam">Berendam</option>
+                <option value="Fokus">Fokus</option>
+                <option value="Bersih Kamar">Bersih Kamar</option>
+                <option value="Workout">Workout</option>
+                <option value="Santai">Santai</option>
+                <option value="Tidur">Tidur</option>
+              </select>
+              <input id="spDurInput" type="number" min="5" max="180" value="20" title="Durasi timer (menit)" class="col-span-2 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
+            </div>
+            <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold">+ Simpan ke Library Spotify</button>
+          </form>
+
+          <!-- Category Filter Row -->
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-sp-filter="all" class="sp-filt-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All</button>
+            <button type="button" data-sp-filter="fav" class="sp-filt-btn soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0">★ Favorites</button>
+            <button type="button" data-sp-filter="Berendam" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Berendam</button>
+            <button type="button" data-sp-filter="Fokus" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Fokus</button>
+            <button type="button" data-sp-filter="Bersih Kamar" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Bersih Kamar</button>
+            <button type="button" data-sp-filter="Workout" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Workout</button>
+            <button type="button" data-sp-filter="Santai" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Santai</button>
+            <button type="button" data-sp-filter="Tidur" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Tidur</button>
+          </div>
+
+          <div id="spLibraryList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          <div class="text-[9.5px] font-semibold text-[#946A7D] text-center">
+            Tips: Login ke <b>open.spotify.com</b> di Safari untuk putar lagu penuh di sini, atau tap <b>Buka di Spotify ↗</b> sambil timer tetap jalan ♡
+          </div>
+        </div>
+
+        <!-- AUDIO TAB 2: OFFLINE FOCUS SOUNDSCAPES & UI SFX -->
+        <div id="audioPaneNoise" class="hidden space-y-3">
+          <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex items-center justify-between gap-2">
             <div>
-              <div class="font-title text-xs text-[#4E2A3A]">ADHD Focus Soundscapes (Offline)</div>
-              <div class="text-[10px] font-semibold text-[#7A5E9E]">Brown noise bikin otak yang ramai lebih tenang ♡</div>
+              <div class="font-title text-xs text-[#4E2A3A]">Efek Suara UI (Klik, Chime, Chest)</div>
+              <div class="text-[10px] font-semibold text-[#946A7D]">Suara tombol &amp; notifikasi halus</div>
             </div>
-            <span id="noiseActivePill" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">OFF</span>
+            <button id="btnAudioSfxToggle" type="button" class="soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold">SFX: ON</button>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-noise-mode="brown" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
-              <span>Brown Noise</span>
-              <span class="text-[9px] font-semibold text-[#946A7D]">Hangat &amp; dalam</span>
-            </button>
-            <button type="button" data-noise-mode="pink" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
-              <span>Pink Noise</span>
-              <span class="text-[9px] font-semibold text-[#946A7D]">Air terjun lembut</span>
-            </button>
-            <button type="button" data-noise-mode="rain" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
-              <span>Soft Rain</span>
-              <span class="text-[9px] font-semibold text-[#946A7D]">Hujan rintik cozy</span>
-            </button>
-            <button type="button" data-noise-mode="lofi" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
-              <span>Warm Hum</span>
-              <span class="text-[9px] font-semibold text-[#946A7D]">Kamar tenang</span>
-            </button>
-          </div>
-          <div class="bg-[#FFFDFB] rounded-xl px-3 py-2 space-y-1">
-            <div class="flex items-center justify-between text-[10px] font-extrabold text-[#4E2A3A]">
-              <span>Volume Soundscape</span>
-              <span id="noiseVolLbl" class="pixel-font text-[9.5px] text-[#E87FA8]">35%</span>
+
+          <div class="bg-[#F3EEFA]/85 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-title text-xs text-[#4E2A3A]">ADHD Focus Soundscapes (Offline)</div>
+                <div class="text-[10px] font-semibold text-[#7A5E9E]">Brown noise bikin otak yang ramai lebih tenang ♡</div>
+              </div>
+              <span id="noiseActivePill" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">OFF</span>
             </div>
-            <input id="noiseVolSlider" type="range" min="5" max="100" value="35" class="w-full accent-[#E87FA8] cursor-pointer" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-noise-mode="brown" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+                <span>Brown Noise</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]">Hangat &amp; dalam</span>
+              </button>
+              <button type="button" data-noise-mode="pink" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+                <span>Pink Noise</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]">Air terjun lembut</span>
+              </button>
+              <button type="button" data-noise-mode="rain" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+                <span>Soft Rain</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]">Hujan rintik cozy</span>
+              </button>
+              <button type="button" data-noise-mode="lofi" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
+                <span>Warm Hum</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]">Kamar tenang</span>
+              </button>
+            </div>
+            <div class="bg-[#FFFDFB] rounded-xl px-3 py-2 space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-extrabold text-[#4E2A3A]">
+                <span>Volume Soundscape</span>
+                <span id="noiseVolLbl" class="pixel-font text-[9.5px] text-[#E87FA8]">35%</span>
+              </div>
+              <input id="noiseVolSlider" type="range" min="5" max="100" value="35" class="w-full accent-[#E87FA8] cursor-pointer" />
+            </div>
+            <button id="btnStopFocusNoise" type="button" class="w-full soft-btn pink py-1.5 text-[10.5px] font-extrabold">Matikan Focus Sound</button>
           </div>
-          <button id="btnStopFocusNoise" type="button" class="w-full soft-btn pink py-1.5 text-[10.5px] font-extrabold">Matikan Focus Sound</button>
         </div>
       </div>
     </div>
@@ -8647,6 +8752,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.getElementById("sleepWakeInput").value = state.sleepLog.wakeUp || state.receipt.wake || "07:30";
         document.getElementById("sleepComputedDur").textContent = calcSleepDur(document.getElementById("sleepBedInput").value, document.getElementById("sleepWakeInput").value);
       }
+      if (id === "winPomodoro" && typeof window.syncPomoSpotifySelect === "function") window.syncPomoSpotifySelect();
+      if (id === "winAudioStudio" && typeof window.renderSpotifyLibrary === "function") window.renderSpotifyLibrary();
       document.getElementById(id)?.classList.add("open");
     }
     function closeAllWins() { document.querySelectorAll(".cozy-modal").forEach(m => m.classList.remove("open")); }
@@ -8830,7 +8937,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     let pomoMin = 25;
     document.querySelectorAll(".pomo-preset").forEach(b => b.addEventListener("click", () => { sfx.click(); pomoMin = parseInt(b.dataset.min, 10); document.querySelectorAll(".pomo-preset").forEach(x => x.classList.toggle("butter", x === b)); }));
-    document.getElementById("btnStartPomodoro").addEventListener("click", () => { const title = document.getElementById("pomoQuestName").value.trim() || "Coding Focus"; closeAllWins(); startQuest(title, pomoMin, "working"); });
+    document.getElementById("btnStartPomodoro").addEventListener("click", () => {
+      const title = document.getElementById("pomoQuestName").value.trim() || "Coding Focus";
+      const spId = document.getElementById("pomoSpotifySelect")?.value || "";
+      closeAllWins();
+      startQuest(title, pomoMin, "working");
+      if (spId && typeof window.openSpotifyPlayerById === "function") {
+        window.openSpotifyPlayerById(spId, false);
+        showToast("Timer " + pomoMin + "m dimulai! Tap Play di Spotify ♡");
+      }
+    });
 
     let napMin = 20;
     const syncSleepPreview = () => { document.getElementById("sleepComputedDur").textContent = calcSleepDur(document.getElementById("sleepBedInput").value, document.getElementById("sleepWakeInput").value); };
@@ -17895,6 +18011,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           '<div class="flex items-center gap-1">' +
             '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">✦ Auto-Pecah</button>' +
             (isLight ? '' : '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>') +
+            '<button type="button" data-adhd-open-spotify="' + h.id + '" class="soft-btn px-2 py-0.5 text-[9px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="Putar Spotify sambil kerjain ini ♡">♪ Spotify</button>' +
             '<button type="button" data-adhd-postpone="' + h.id + '" class="soft-btn lav px-2 py-0.5 text-[9px] font-extrabold" title="Geser ke besok tanpa rasa bersalah">→ Besok</button>' +
           '</div>' +
         '</div>' +
@@ -17917,6 +18034,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     };
 
     window.adhdHandleHabitClick = function(e) {
+      const spHid = e.target.closest("[data-adhd-open-spotify]")?.dataset.adhdOpenSpotify;
+      if (spHid) {
+        const h = state.habits.find(x => x.id === spHid);
+        if (typeof window.openSpotifyStudioForContext === "function") {
+          window.openSpotifyStudioForContext(h ? h.name : "");
+        }
+        return true;
+      }
       const tgl = e.target.closest("[data-adhd-steps-toggle]")?.dataset.adhdStepsToggle;
       if (tgl) {
         sfx.click();
@@ -18813,7 +18938,339 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       showToast("Jadwal bersih ditambahkan ♡");
     });
 
-    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset
+    // =========================================================================
+    // 10. SPOTIFY PLAYLIST LIBRARY + BATH / ACTIVITY TIMER (MIRRORS YOUTUBE WORKOUT!)
+    // =========================================================================
+    const I18N_SPOTIFY = {
+      id: { bathSpotifyChip:"Berendam · Spotify", tabSpotify:"Spotify & Berendam", tabFocusNoise:"Focus Noise & SFX" },
+      en: { bathSpotifyChip:"Bath · Spotify", tabSpotify:"Spotify & Soak", tabFocusNoise:"Focus Noise & SFX" },
+      ja: { bathSpotifyChip:"お風呂・Spotify", tabSpotify:"Spotify＆入浴タイマー", tabFocusNoise:"集中ノイズ＆効果音" },
+      ko: { bathSpotifyChip:"반신욕 · Spotify", tabSpotify:"Spotify & 타이머", tabFocusNoise:"집중 사운드 & 효과음" },
+      zh: { bathSpotifyChip:"泡澡 · Spotify", tabSpotify:"Spotify 歌单与计时", tabFocusNoise:"专注白噪音与音效" },
+      es: { bathSpotifyChip:"Baño · Spotify", tabSpotify:"Spotify y Relajación", tabFocusNoise:"Ruido de Enfoque" },
+      fr: { bathSpotifyChip:"Bain · Spotify", tabSpotify:"Spotify & Bain", tabFocusNoise:"Bruits de Focus" },
+      th: { bathSpotifyChip:"แช่น้ำ · Spotify", tabSpotify:"Spotify และจับเวลา", tabFocusNoise:"เสียงโฟกัสและเอฟเฟกต์" }
+    };
+    Object.keys(I18N_SPOTIFY).forEach(c => { if (I18N[c]) Object.assign(I18N[c], I18N_SPOTIFY[c]); });
+
+    const SPOTIFY_KEYS = { spotifyPlaylists: "liliebe_spotify_playlists" };
+    if (typeof LS_KEYS === "object") Object.assign(LS_KEYS, SPOTIFY_KEYS);
+
+    let spotifyPlaylists = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
+    if (!Array.isArray(spotifyPlaylists)) spotifyPlaylists = [];
+    let activeSpotifyFilter = "all";
+    let currentSpItem = null;
+    let spTimerMin = 20;
+    let spPlayerExpanded = false;
+
+    const origReloadWithSpotify = window.reloadAdhdFromStorage;
+    window.reloadAdhdFromStorage = function() {
+      if (typeof origReloadWithSpotify === "function") origReloadWithSpotify();
+      const loadedSp = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
+      spotifyPlaylists = Array.isArray(loadedSp) ? loadedSp : [];
+      renderSpotifyLibrary();
+    };
+
+    function parseSpotifyUrl(raw) {
+      const s = String(raw || "").trim();
+      const re = new RegExp("(?:open\\.spotify\\.com/(?:intl-[a-z-]+/)?(?:embed/)?|spotify:)(playlist|album|track|episode|show)[/:]([A-Za-z0-9]+)", "i");
+      const m = s.match(re);
+      if (!m) return null;
+      const kind = m[1].toLowerCase();
+      const id = m[2];
+      return {
+        kind,
+        id,
+        embedUrl: "https://open.spotify.com/embed/" + kind + "/" + id + "?utm_source=generator&theme=0",
+        extUrl: "https://open.spotify.com/" + kind + "/" + id
+      };
+    }
+
+    function switchAudioStudioTab(tab) {
+      const t = tab === "noise" ? "noise" : "spotify";
+      document.getElementById("audioPaneSpotify")?.classList.toggle("hidden", t !== "spotify");
+      document.getElementById("audioPaneNoise")?.classList.toggle("hidden", t !== "noise");
+      document.querySelectorAll(".audio-tab-btn").forEach(b => {
+        const on = b.dataset.audioTab === t;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-transparent", !on);
+      });
+      if (t === "spotify") renderSpotifyLibrary();
+      else syncFocusNoiseUI();
+    }
+    window.switchAudioStudioTab = switchAudioStudioTab;
+
+    function syncPomoSpotifySelect() {
+      const sel = document.getElementById("pomoSpotifySelect");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Tanpa Spotify</option>' +
+        spotifyPlaylists.map(p => '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(p.cat) + ')</option>').join("");
+      if (spotifyPlaylists.some(p => p.id === prev)) sel.value = prev;
+    }
+    window.syncPomoSpotifySelect = syncPomoSpotifySelect;
+
+    function syncSpTimerDigits() {
+      const dig = document.getElementById("spTimerLiveDigits");
+      const btn = document.getElementById("btnSpStartTimer");
+      if (!dig) return;
+      if (state.quest && state.quest.active && state.quest.running) {
+        dig.textContent = fmtTime(state.quest.remainSec);
+        if (btn) { btn.textContent = "⏸ Pause Timer"; btn.classList.remove("pink"); btn.classList.add("butter"); }
+      } else if (state.quest && state.quest.active && !state.quest.running) {
+        dig.textContent = fmtTime(state.quest.remainSec);
+        if (btn) { btn.textContent = "▶ Lanjut Timer"; btn.classList.add("pink"); btn.classList.remove("butter"); }
+      } else {
+        dig.textContent = String(spTimerMin).padStart(2, "0") + ":00";
+        if (btn) { btn.textContent = "▶ Mulai " + spTimerMin + "m"; btn.classList.add("pink"); btn.classList.remove("butter"); }
+      }
+    }
+
+    function openSpotifyPlayerItem(item, autoStartTimer = false) {
+      if (!item) return;
+      const parsed = parseSpotifyUrl(item.url);
+      if (!parsed) { showToast("Link Spotify tidak valid"); return; }
+      currentSpItem = item;
+      spTimerMin = Math.max(5, parseInt(item.dur, 10) || 20);
+      document.querySelectorAll(".sp-min-preset").forEach(b => {
+        const on = parseInt(b.dataset.spMin, 10) === spTimerMin;
+        b.classList.toggle("butter", on);
+        b.classList.toggle("bg-[#FCEEF2]", !on);
+      });
+      const card = document.getElementById("spPlayerCard");
+      const titleEl = document.getElementById("spPlayerTitle");
+      const metaEl = document.getElementById("spPlayerMeta");
+      const iframe = document.getElementById("spPlayerIframe");
+      const ext = document.getElementById("spOpenExtLink");
+      if (titleEl) titleEl.textContent = item.title;
+      if (metaEl) metaEl.textContent = (item.cat || "Berendam") + " · " + spTimerMin + " menit (" + parsed.kind + ")";
+      if (iframe && iframe.src !== parsed.embedUrl) iframe.src = parsed.embedUrl;
+      if (ext) ext.href = parsed.extUrl;
+      card?.classList.remove("hidden");
+      syncSpTimerDigits();
+      if (autoStartTimer) {
+        const pose = (item.cat === "Workout") ? "workout" : (item.cat === "Berendam" || item.cat === "Santai" || item.cat === "Tidur") ? "sleeping" : "working";
+        startQuest(item.title, spTimerMin, pose);
+        openWin("winAudioStudio");
+        switchAudioStudioTab("spotify");
+        syncSpTimerDigits();
+        showToast("Timer " + spTimerMin + "m jalan! Tap Play di Spotify bawah ♡");
+      }
+    }
+    window.openSpotifyPlayerById = function(id, autoStart = false) {
+      const it = spotifyPlaylists.find(x => x.id === id);
+      if (it) {
+        openWin("winAudioStudio");
+        switchAudioStudioTab("spotify");
+        openSpotifyPlayerItem(it, autoStart);
+      }
+    };
+
+    window.openSpotifyStudioForContext = function(contextText = "") {
+      sfx.click();
+      const t = String(contextText || "").toLowerCase();
+      if (/(berendam|mandi|bath|spa|soak)/.test(t)) activeSpotifyFilter = "Berendam";
+      else if (/(kamar|bersih|clean|reset|laundry|sapu)/.test(t)) activeSpotifyFilter = "Bersih Kamar";
+      else if (/(workout|pilates|cardio|gym|yoga|stretch)/.test(t)) activeSpotifyFilter = "Workout";
+      else if (/(tidur|sleep|malam|skincare)/.test(t)) activeSpotifyFilter = "Tidur";
+      else if (/(kerja|work|belajar|study|code|baca)/.test(t)) activeSpotifyFilter = "Fokus";
+      else activeSpotifyFilter = "all";
+      openWin("winAudioStudio");
+      switchAudioStudioTab("spotify");
+      // Auto-select matching favorite/first playlist if available in filtered category
+      const pool = activeSpotifyFilter === "all" ? spotifyPlaylists : spotifyPlaylists.filter(p => p.cat === activeSpotifyFilter);
+      if (pool.length && !currentSpItem) openSpotifyPlayerItem(pool[0], false);
+    };
+
+    function renderSpotifyLibrary() {
+      syncPomoSpotifySelect();
+      document.querySelectorAll(".sp-filt-btn").forEach(b => {
+        const on = b.dataset.spFilter === activeSpotifyFilter;
+        b.classList.toggle("active", on);
+      });
+      const listEl = document.getElementById("spLibraryList");
+      if (!listEl) return;
+      const filtered = spotifyPlaylists.filter(p => {
+        if (activeSpotifyFilter === "all") return true;
+        if (activeSpotifyFilter === "fav") return !!p.fav;
+        return p.cat === activeSpotifyFilter;
+      });
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center py-5 rounded-2xl bg-[#FCEEF2]/50 space-y-1">' +
+          '<div class="text-xs font-extrabold text-[#6B3F52]">Belum ada playlist Spotify di sini ♡</div>' +
+          '<div class="text-[10px] font-bold text-[#946A7D]">Copy link playlist dari Spotify lalu paste di kotak atas — persis kayak YouTube Workout!</div>' +
+        '</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(p => {
+        const isPlaying = currentSpItem && currentSpItem.id === p.id;
+        return '<div class="rounded-2xl p-2.5 flex items-center justify-between gap-2 ' + (isPlaying ? "bg-[#EDF8F1]" : "bg-[#FCEEF2]/55") + '">' +
+          '<div class="flex items-center gap-2 min-w-0 flex-1">' +
+            '<div class="w-9 h-9 rounded-xl bg-[#E6F8EE] flex items-center justify-center shrink-0">' +
+              '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '</div>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="text-xs font-extrabold text-[#4E2A3A] truncate">' + esc(p.title) + '</div>' +
+              '<div class="flex items-center gap-1 mt-0.5">' +
+                '<span class="px-2 py-0.2 rounded-full bg-[#FFFDFB] text-[#2D5A3E] text-[9px] font-extrabold">' + esc(p.cat || "Berendam") + '</span>' +
+                '<span class="pixel-font text-[8.5px] text-[#946A7D]">' + (p.dur || 20) + 'm</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 shrink-0">' +
+            '<button type="button" data-sp-fav="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-xs ' + (p.fav ? "butter" : "bg-[#FFFDFB]") + '" title="Favorite">' + (p.fav ? "★" : "☆") + '</button>' +
+            '<button type="button" data-sp-play="' + esc(p.id) + '" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold">▶ Play</button>' +
+            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold" title="Putar + nyalakan timer ' + (p.dur || 20) + ' menit">+ Timer</button>' +
+            '<button type="button" data-sp-del="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+    window.renderSpotifyLibrary = renderSpotifyLibrary;
+
+    // Hook into 1-second timer updates so #spTimerLiveDigits ticks live!
+    const origAdhdTick = window.adhdOnTimerTick;
+    window.adhdOnTimerTick = function(q) {
+      if (typeof origAdhdTick === "function") origAdhdTick(q);
+      if (document.getElementById("winAudioStudio")?.classList.contains("open")) {
+        syncSpTimerDigits();
+      }
+    };
+
+    document.querySelectorAll(".audio-tab-btn").forEach(b => b.addEventListener("click", () => {
+      sfx.click(); switchAudioStudioTab(b.dataset.audioTab);
+    }));
+    document.getElementById("chipBathSpotify")?.addEventListener("click", () => {
+      window.openSpotifyStudioForContext("berendam");
+    });
+    document.getElementById("btnQuestPillSpotify")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.openSpotifyStudioForContext(state.quest?.title || "");
+    });
+    document.getElementById("btnExpressSpotify")?.addEventListener("click", () => {
+      window.openSpotifyStudioForContext("bersih kamar");
+    });
+    document.getElementById("btnPomoOpenSpotify")?.addEventListener("click", () => {
+      window.openSpotifyStudioForContext(document.getElementById("pomoQuestName")?.value || "fokus");
+    });
+
+    document.getElementById("spAddForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const urlInp = document.getElementById("spUrlInput");
+      const rawUrl = (urlInp?.value || "").trim();
+      const parsed = parseSpotifyUrl(rawUrl);
+      if (!parsed) {
+        showToast("Paste link Spotify yang valid (open.spotify.com/playlist/...) ♡");
+        return;
+      }
+      const cat = document.getElementById("spCatInput")?.value || "Berendam";
+      const dur = Math.max(5, Math.min(180, parseInt(document.getElementById("spDurInput")?.value, 10) || 20));
+      const title = (document.getElementById("spTitleInput")?.value || "").trim() || (cat + " Playlist ♡");
+      const item = { id: "sp_" + Date.now(), title, url: parsed.extUrl, kind: parsed.kind, cat, dur, fav: false };
+      spotifyPlaylists.unshift(item);
+      adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists);
+      urlInp.value = "";
+      document.getElementById("spTitleInput").value = "";
+      activeSpotifyFilter = "all";
+      sfx.done();
+      renderSpotifyLibrary();
+      openSpotifyPlayerItem(item, false);
+      showToast("Playlist Spotify tersimpan! ♡");
+    });
+
+    document.querySelectorAll(".sp-filt-btn").forEach(b => b.addEventListener("click", () => {
+      sfx.click(); activeSpotifyFilter = b.dataset.spFilter; renderSpotifyLibrary();
+    }));
+
+    document.getElementById("spLibraryList")?.addEventListener("click", e => {
+      const playId = e.target.closest("[data-sp-play]")?.dataset.spPlay;
+      if (playId) {
+        const it = spotifyPlaylists.find(x => x.id === playId);
+        if (it) { sfx.click(); openSpotifyPlayerItem(it, false); renderSpotifyLibrary(); }
+        return;
+      }
+      const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
+      if (playTimerId) {
+        const it = spotifyPlaylists.find(x => x.id === playTimerId);
+        if (it) { sfx.done(); openSpotifyPlayerItem(it, true); renderSpotifyLibrary(); }
+        return;
+      }
+      const favId = e.target.closest("[data-sp-fav]")?.dataset.spFav;
+      if (favId) {
+        const it = spotifyPlaylists.find(x => x.id === favId);
+        if (it) { it.fav = !it.fav; adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists); sfx.click(); renderSpotifyLibrary(); }
+        return;
+      }
+      const delId = e.target.closest("[data-sp-del]")?.dataset.spDel;
+      if (delId) {
+        spotifyPlaylists = spotifyPlaylists.filter(x => x.id !== delId);
+        adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists);
+        if (currentSpItem && currentSpItem.id === delId) {
+          currentSpItem = null;
+          document.getElementById("spPlayerCard")?.classList.add("hidden");
+        }
+        sfx.click(); renderSpotifyLibrary();
+      }
+    });
+
+    document.querySelectorAll(".sp-min-preset").forEach(b => b.addEventListener("click", () => {
+      sfx.click();
+      spTimerMin = parseInt(b.dataset.spMin, 10) || 20;
+      document.querySelectorAll(".sp-min-preset").forEach(x => {
+        const on = x === b;
+        x.classList.toggle("butter", on);
+        x.classList.toggle("bg-[#FCEEF2]", !on);
+      });
+      syncSpTimerDigits();
+    }));
+
+    document.getElementById("btnSpStartTimer")?.addEventListener("click", () => {
+      sfx.click();
+      if (state.quest && state.quest.active) {
+        state.quest.running = !state.quest.running;
+        saveState(); renderQuestPill(); syncSpTimerDigits();
+        return;
+      }
+      const label = currentSpItem ? currentSpItem.title : "Berendam Santai ♡";
+      const pose = currentSpItem && currentSpItem.cat === "Workout" ? "workout"
+        : (currentSpItem && (currentSpItem.cat === "Fokus" || currentSpItem.cat === "Bersih Kamar")) ? "working"
+        : "sleeping";
+      startQuest(label, spTimerMin, pose);
+      openWin("winAudioStudio");
+      switchAudioStudioTab("spotify");
+      syncSpTimerDigits();
+      showToast("Timer " + spTimerMin + "m dimulai! Selesai bakal ada bunyi halus ♡");
+    });
+
+    document.getElementById("btnSpToggleSize")?.addEventListener("click", () => {
+      sfx.click();
+      spPlayerExpanded = !spPlayerExpanded;
+      const ifr = document.getElementById("spPlayerIframe");
+      if (ifr) ifr.style.height = spPlayerExpanded ? "352px" : "152px";
+      const btn = document.getElementById("btnSpToggleSize");
+      if (btn) btn.textContent = spPlayerExpanded ? "Compact" : "Full List";
+    });
+    document.getElementById("btnCloseSpPlayer")?.addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("spPlayerCard")?.classList.add("hidden");
+      const ifr = document.getElementById("spPlayerIframe");
+      if (ifr) ifr.src = "about:blank";
+      currentSpItem = null;
+      renderSpotifyLibrary();
+    });
+    document.getElementById("btnSpMarkDone")?.addEventListener("click", () => {
+      sfx.done();
+      awardXp(15, 10);
+      if (state.quest && state.quest.active) {
+        state.quest.active = false; state.quest.running = false; saveState(); renderQuestPill();
+      }
+      const label = currentSpItem ? currentSpItem.title : "Berendam Santai";
+      if (typeof triggerChibiTap === "function") triggerChibiTap("Selesai: " + label + " +15 XP ♡");
+      showToast("Selesai! +15 XP · Badan & pikiran makin fresh ♡");
+      syncSpTimerDigits();
+    });
+
+    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset + Spotify Library
     syncRoutinePeriodButtons();
     syncAdhdHomeBars();
     syncFocusNoiseUI();
@@ -18821,6 +19278,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     renderHomeChores();
     renderExpressReset();
     renderDailyCompass();
+    renderSpotifyLibrary();
     renderHabits();
 
 
