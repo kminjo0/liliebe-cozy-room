@@ -2591,7 +2591,9 @@
           <div class="flex items-center gap-1 flex-wrap">
             <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
             <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
-            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">No Pet · OOTD Closet</button>
+            <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Aquarium</button>
+            <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Bird Cage</button>
+            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">OOTD Closet</button>
           </div>
         </div>
 
@@ -2615,6 +2617,9 @@
           <div id="petScheduleStrip" class="grid grid-cols-7 gap-1.5 text-center"></div>
         </div>
 
+        <!-- Category Filter Chips (auto-shown when user owns > 4 pets!) -->
+        <div id="petOwnedCatFilterBar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
         <div id="petListContainer"></div>
 
         <button id="btnAddPet" class="w-full soft-btn mint py-2 text-xs font-extrabold">
@@ -2630,19 +2635,75 @@
           <!-- Live 4-Pose 2D Pixel Art Preview Strip -->
           <div id="petEditorSpritePreview" class="bg-[#FFFDFB] rounded-2xl p-2 grid grid-cols-4 gap-1.5 text-center"></div>
           <input type="hidden" id="editPetId" />
+          <input type="hidden" id="editPetSpecies" />
+          <input type="hidden" id="editPetSpeciesLabel" />
+          <input type="hidden" id="editPetSpeciesCat" />
+
           <div class="grid grid-cols-2 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="speciesLabel">Species</label>
+              <button type="button" id="btnToggleSpeciesPicker" class="w-full bg-[#FFFDFB] rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border-0 cursor-pointer text-left shadow-sm">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span id="speciesTriggerThumb" class="shrink-0 flex items-center"></span>
+                  <div class="min-w-0 flex-1">
+                    <div id="speciesTriggerName" class="text-xs font-extrabold text-[#4E2A3A] truncate">Dumpy Tree Frog</div>
+                    <div id="speciesTriggerSub" class="text-[9.5px] font-bold text-[#946A7D] truncate">Amphibians · Tree Frogs</div>
+                  </div>
+                </div>
+                <span class="soft-btn pink px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesChange">Change ▾</span>
+              </button>
+
+              <!-- Expandable Searchable Species Picker Panel -->
+              <div id="speciesPickerPanel" class="hidden mt-2 bg-[#FFFDFB] rounded-2xl p-2.5 space-y-2 shadow-sm" style="border:1.5px solid #EED2DD;">
+                <input id="speciesSearchInput" type="search" autocomplete="off" placeholder="Search species (cat, gecko, betta, snake, isopod...)" data-i18n-ph="speciesSearchPh" class="w-full text-xs font-bold px-3 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                <div id="speciesCatBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+                  <button type="button" data-sp-cat="all" class="sp-cat-chip soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAll">All</button>
+                  <button type="button" data-sp-cat="mammals" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatMammals">Mammals</button>
+                  <button type="button" data-sp-cat="birds" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatBirds">Birds</button>
+                  <button type="button" data-sp-cat="reptiles" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatReptiles">Reptiles</button>
+                  <button type="button" data-sp-cat="amphibians" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAmphibians">Amphibians</button>
+                  <button type="button" data-sp-cat="inverts" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatInverts">Inverts &amp; Crabs</button>
+                  <button type="button" data-sp-cat="aquatic" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatAquatic">Fish &amp; Aquatic</button>
+                  <button type="button" data-sp-cat="custom" class="sp-cat-chip soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="speciesCatCustom">Custom</button>
+                </div>
+                <div id="speciesPickerList" class="max-h-60 overflow-y-auto pr-0.5 space-y-0.5"></div>
+                <!-- Inline Custom Species Creator -->
+                <div id="speciesCustomCreator" class="hidden bg-[#F3EEFA]/75 rounded-xl p-2.5 space-y-2">
+                  <div class="font-title text-[11px] text-[#5D4285]" data-i18n="speciesAddCustom">+ Custom Species</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <input id="customSpeciesName" type="text" placeholder="Species name..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <select id="customSpeciesCat" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                      <option value="mammals">Mammals</option>
+                      <option value="birds">Birds</option>
+                      <option value="reptiles">Reptiles</option>
+                      <option value="amphibians">Amphibians</option>
+                      <option value="inverts">Inverts &amp; Crabs</option>
+                      <option value="aquatic">Fish &amp; Aquatic</option>
+                      <option value="custom">Other / Custom</option>
+                    </select>
+                    <input id="customSpeciesInterval" type="number" min="1" max="30" value="1" placeholder="Every N days" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="customSpeciesFood" type="text" placeholder="Default food..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  </div>
+                  <button type="button" id="btnApplyCustomSpecies" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">Use Custom Species ♡</button>
+                </div>
+              </div>
+            </div>
+
             <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Pet Name</label><input id="editPetName" type="text" required placeholder="e.g. Mochi, Lily..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Species (12 Pixel Pets)</label><select id="editPetSpecies" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"></select></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Nama di Kandang / Cage Nameplate (opsional)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Kosongkan = pakai Nama Pet (misal: MOCHI ♡, KANDANG BOBA)" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+            <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Nama di Kandang (opt)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Default: Pet Name" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
             <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Interval (days)</label><input id="editPetInterval" type="number" min="1" max="30" required class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
             <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Last Fed</label><input id="editPetLastFed" type="date" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+            <div class="col-span-2 text-[9.5px] font-semibold text-[#946A7D] -mt-1" data-i18n="speciesDefaultNote">Default is a general adult estimate — adjust for age, size, or vet guidance.</div>
             <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Feeder / Food</label><input id="editPetFood" type="text" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Care Notes</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, brush fur, refresh water..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="careModeHint">Care Note / Extra Routine</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, brush fur, water change, UVB..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
           </div>
-          <label class="flex items-center gap-2 text-xs font-bold text-[#4E2A3A] cursor-pointer">
+          <label id="editPetPremoltWrap" class="flex items-center gap-2 text-xs font-bold text-[#4E2A3A] cursor-pointer">
             <input id="editPetPremolt" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
-            <span>Premolt / Fasting mode</span>
+            <span data-i18n="premoltShedLabel">Premolt / Shedding mode (pause feeding due)</span>
           </label>
+          <div id="editPetCareModeHint" class="hidden text-[10.5px] font-bold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl px-2.5 py-1.5">
+            Routine care active — use Care Note above for grooming, water changes, or vet reminders ♡
+          </div>
           <div class="flex gap-2">
             <button type="submit" class="flex-1 soft-btn mint py-2 text-xs font-extrabold">Save Changes</button>
             <button type="button" id="btnDeletePet" class="soft-btn pink px-4 py-2 text-xs font-extrabold">Delete</button>
@@ -2668,7 +2729,9 @@
           <div class="flex items-center gap-1 flex-wrap">
             <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
             <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
-            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">No Pet · OOTD Closet</button>
+            <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Aquarium</button>
+            <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Bird Cage</button>
+            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">OOTD Closet</button>
           </div>
         </div>
 
@@ -3194,10 +3257,12 @@
               <span class="font-title text-[11px] text-[#4E2A3A]">Right-Wall Corner (3D Room)</span>
               <span class="text-[9.5px] font-bold text-[#946A7D]">Ganti spot terrarium</span>
             </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active py-1.5 px-2 text-[10px] font-extrabold">Terrarium</button>
-              <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-2 text-[10px] font-extrabold">Anabul Corner</button>
-              <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-2 text-[10px] font-extrabold">OOTD Closet</button>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+              <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active py-1.5 px-1.5 text-[9.5px] font-extrabold">Terrarium</button>
+              <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-1.5 text-[9.5px] font-extrabold">Anabul</button>
+              <button type="button" data-corner-pick="aquarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-1.5 text-[9.5px] font-extrabold">Aquarium</button>
+              <button type="button" data-corner-pick="birdcage" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-1.5 text-[9.5px] font-extrabold">Bird Cage</button>
+              <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-1.5 text-[9.5px] font-extrabold col-span-2 sm:col-span-1">OOTD Closet</button>
             </div>
           </div>
           <div class="flex items-center gap-1.5 bg-[#FFF6DC]/80 p-1 rounded-full">
@@ -3952,11 +4017,13 @@
             <div class="flex items-center justify-between gap-2 pt-1" style="border-top: 1px dashed #EED2DD;">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-[#4E2A3A]" data-i18n="roomCornerLabel">Room Right Corner</div>
-                <div class="text-[10px] font-semibold text-[#946A7D]">Terrarium / Kandang Anabul / Lemari OOTD (No Pet)</div>
+                <div class="text-[10px] font-semibold text-[#946A7D]">Terrarium / Anabul / Aquarium / Bird Cage / Lemari OOTD</div>
               </div>
               <select id="selRoomCornerMode" aria-label="Room Right Corner" class="text-xs font-extrabold bg-[#FFFDFB] text-[#4E2A3A] rounded-full px-3 py-1.5 border border-[#6B3F52]/30 outline-none cursor-pointer shrink-0">
                 <option value="terrarium">Terrarium (Exotic)</option>
                 <option value="anabul">Anabul Corner</option>
+                <option value="aquarium">Aquarium (Ikan / Akuatik)</option>
+                <option value="birdcage">Bird Cage (Tempat Burung)</option>
                 <option value="wardrobe">OOTD Closet (No Pet)</option>
               </select>
             </div>
@@ -5114,6 +5181,105 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           ctx.beginPath(); ctx.arc(88, 168, 4.5, 0, Math.PI*2); ctx.fill();
           ctx.beginPath(); ctx.arc(124, 168, 4.5, 0, Math.PI*2); ctx.fill();
 
+        } else if (petType === "bird") {
+          ctx.fillStyle = "rgba(74,44,58,0.16)";
+          ctx.beginPath(); ctx.ellipse(128, 210, 52, 12, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 6; ctx.lineCap = "round";
+          // Little legs
+          ctx.strokeStyle = "#E89A58"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(112, 188); ctx.lineTo(108, 206); ctx.moveTo(144, 188); ctx.lineTo(148, 206); ctx.stroke();
+          // Fluffy tail & crest tuft
+          ctx.strokeStyle = outline; ctx.lineWidth = 5.5;
+          ctx.fillStyle = "#F8BBD0";
+          ctx.beginPath(); ctx.ellipse(180, 174, 24, 12, 0.35, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#FFE18D";
+          ctx.beginPath(); ctx.moveTo(114, 78); ctx.quadraticCurveTo(106, 46, 124, 66); ctx.quadraticCurveTo(132, 42, 138, 72); ctx.closePath(); ctx.fill(); ctx.stroke();
+          // Chubby round bird body
+          ctx.fillStyle = "#FFF1B8";
+          ctx.beginPath(); ctx.ellipse(126, 144, 54, 52, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Pastel wing
+          ctx.fillStyle = "#FFD6E5";
+          ctx.beginPath(); ctx.ellipse(148, 152, 26, 20, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Eyes + cheeks + cute beak
+          [[98, 126], [134, 126]].forEach(([ex, ey]) => {
+            ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(ex, ey, 8.5, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-2.5, ey-2.5, 3, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "rgba(255,130,165,0.55)";
+          ctx.beginPath(); ctx.ellipse(86, 140, 9, 5.5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(146, 140, 9, 5.5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#FFAC66"; ctx.strokeStyle = outline; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(108, 134); ctx.lineTo(124, 134); ctx.lineTo(116, 149); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        } else if (petType === "fish") {
+          // Cute chubby pastel betta / tropical fish + bubbles!
+          ctx.strokeStyle = outline; ctx.lineWidth = 5.5;
+          // Flowing pastel tail & dorsal fin
+          ctx.fillStyle = "#F8BBD0";
+          ctx.beginPath(); ctx.moveTo(164, 134); ctx.quadraticCurveTo(214, 92, 218, 122); ctx.quadraticCurveTo(206, 138, 220, 158); ctx.quadraticCurveTo(202, 186, 164, 148); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#C8EEFB";
+          ctx.beginPath(); ctx.ellipse(128, 92, 30, 16, -0.15, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Round fish body
+          ctx.fillStyle = "#9EDDF8";
+          ctx.beginPath(); ctx.ellipse(116, 140, 58, 42, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Soft pink belly highlight
+          ctx.fillStyle = "#FFE6F0";
+          ctx.beginPath(); ctx.ellipse(106, 154, 34, 18, 0.1, 0, Math.PI*2); ctx.fill();
+          // Cute side fin
+          ctx.fillStyle = "#FFD6E5";
+          ctx.beginPath(); ctx.ellipse(128, 150, 16, 11, 0.4, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Eye + blush + smile
+          ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(88, 130, 9, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(85, 127, 3.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = "rgba(255,130,165,0.55)"; ctx.beginPath(); ctx.ellipse(98, 146, 8, 5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(68, 144, 7, 0.2, 2.2); ctx.stroke();
+          // Cute bubbles
+          ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.strokeStyle = "#79C5E8"; ctx.lineWidth = 3;
+          [[48, 108, 8], [38, 86, 5.5], [56, 72, 4]].forEach(([bx, by, br]) => { ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI*2); ctx.fill(); ctx.stroke(); });
+
+        } else if (petType === "snake") {
+          ctx.fillStyle = "rgba(74,44,58,0.18)";
+          ctx.beginPath(); ctx.ellipse(128, 204, 72, 14, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 6;
+          // Coiled pastel body
+          ctx.fillStyle = "#FBE3A6";
+          ctx.beginPath(); ctx.ellipse(128, 172, 68, 30, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#F5C67E";
+          ctx.beginPath(); ctx.ellipse(134, 146, 52, 24, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Sweet round head
+          ctx.fillStyle = "#FFF0C2";
+          ctx.beginPath(); ctx.ellipse(108, 114, 34, 26, -0.05, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          [[92, 110], [120, 110]].forEach(([ex, ey]) => {
+            ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(ex, ey, 7.5, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-2, ey-2, 2.5, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "rgba(255,130,165,0.52)";
+          ctx.beginPath(); ctx.ellipse(82, 121, 7, 4, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(130, 121, 7, 4, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "#E86A92"; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(106, 134); ctx.lineTo(106, 146); ctx.moveTo(106, 146); ctx.lineTo(100, 152); ctx.moveTo(106, 146); ctx.lineTo(112, 152); ctx.stroke();
+
+        } else if (petType === "crab" || petType === "shrimp") {
+          ctx.fillStyle = "rgba(74,44,58,0.18)";
+          ctx.beginPath(); ctx.ellipse(128, 206, 66, 14, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = outline; ctx.lineWidth = 5.5;
+          // Cute pastel spiraled shell or shrimp tail
+          ctx.fillStyle = petType === "shrimp" ? "#FFADC4" : "#F5D7B8";
+          ctx.beginPath(); ctx.ellipse(144, 146, 48, 38, -0.25, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Cute face/body
+          ctx.fillStyle = petType === "shrimp" ? "#FF92B0" : "#F5A08C";
+          ctx.beginPath(); ctx.ellipse(104, 164, 38, 30, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          // Tiny claws
+          ctx.beginPath(); ctx.arc(62, 174, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          [[90, 156], [116, 156]].forEach(([ex, ey]) => {
+            ctx.fillStyle = "#2A1822"; ctx.beginPath(); ctx.arc(ex, ey, 7.5, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(ex-2, ey-2, 2.5, 0, Math.PI*2); ctx.fill();
+          });
+          ctx.fillStyle = "rgba(255,130,165,0.55)";
+          ctx.beginPath(); ctx.ellipse(78, 168, 7, 4.5, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(126, 168, 7, 4.5, 0, 0, Math.PI*2); ctx.fill();
+
         } else {
           // Crisp Kawaii 2D illustration for Axolotl, Turtle, Cat, Bunny, Puppy, Hamster!
           const pal = {
@@ -5817,13 +5983,221 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       tagInteractive(wardrobeGroup, "wardrobe_corner", "OOTD Boutique Closet — Tap to open OOTD & Wardrobe ♡");
       addShadows(wardrobeGroup); wardrobeGroup.visible = false; root.add(wardrobeGroup);
 
+      // ---- ALT CORNER 4: COZY PASTEL AQUARIUM (Ikan / Udang / Akuatik + 4 Live 2D Pet Slots + Custom Nameplates!) ----
+      const aquariumGroup = new THREE.Group(); aquariumGroup.position.set(3.52, 0, 0.72);
+      const aqCreamMat = clayMat("#FFFBF5");
+      const aqAquaMat = clayMat("#C8EEFB");
+      const aqGoldMat = new THREE.MeshStandardMaterial({ color: "#E7C278", roughness: 0.30, metalness: 0.55 });
+      // Cream-aqua aquarium stand cabinet (y: 0..1.02)
+      const aqCab = new THREE.Mesh(new RoundedBoxGeometry(0.98, 1.00, 1.84, 3, 0.03), aqCreamMat);
+      aqCab.position.set(0.02, 0.50, 0); aquariumGroup.add(aqCab);
+      const aqDoorL = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.74, 0.78, 2, 0.015), aqAquaMat);
+      aqDoorL.position.set(-0.47, 0.44, -0.44); aquariumGroup.add(aqDoorL);
+      const aqDoorR = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.74, 0.78, 2, 0.015), aqAquaMat);
+      aqDoorR.position.set(-0.47, 0.44, 0.44); aquariumGroup.add(aqDoorR);
+      [-0.14, 0.14].forEach(kz => {
+        const aqKnob = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), aqGoldMat);
+        aqKnob.position.set(-0.50, 0.46, kz); aquariumGroup.add(aqKnob);
+      });
+      const aqTopRim = new THREE.Mesh(new RoundedBoxGeometry(1.04, 0.07, 1.90, 3, 0.02), clayMat("#F8BBD0"));
+      aqTopRim.position.set(0.02, 1.02, 0); aquariumGroup.add(aqTopRim);
+      // Twin custom tank nameplate plaques on cabinet apron
+      const aqPlateLMat = clayMat("#FFFFFF", { map: createLabelTex("AQUARIUM") });
+      const aqPlateL = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.14), aqPlateLMat);
+      aqPlateL.rotation.y = -Math.PI / 2; aqPlateL.position.set(-0.49, 0.90, -0.46); aquariumGroup.add(aqPlateL);
+      const aqPlateRMat = clayMat("#FFFFFF", { map: createLabelTex("COZY TANK") });
+      const aqPlateR = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.14), aqPlateRMat);
+      aqPlateR.rotation.y = -Math.PI / 2; aqPlateR.position.set(-0.49, 0.90, 0.46); aquariumGroup.add(aqPlateR);
+      // Glowing pastel aqua tank interior + warm sand + pebbles + pastel aquatic plants + bubbles
+      const aqBackMat = new THREE.MeshStandardMaterial({ color: "#9FE3FA", emissive: "#5CC8F0", emissiveIntensity: 0.24, roughness: 0.35 });
+      const aqBack = new THREE.Mesh(new RoundedBoxGeometry(0.05, 1.24, 1.72, 2, 0.01), aqBackMat);
+      aqBack.position.set(0.46, 1.68, 0); aquariumGroup.add(aqBack);
+      const aqSand = new THREE.Mesh(new RoundedBoxGeometry(0.84, 0.13, 1.70, 3, 0.04), clayMat("#F7E2C2"));
+      aqSand.position.set(0.02, 1.12, 0); aquariumGroup.add(aqSand);
+      // Cute pastel river pebbles & pink coral arch
+      [[-0.12, -0.62, 0.08, "#FCE2EC"], [0.16, -0.34, 0.10, "#E4D8F8"], [-0.04, 0.42, 0.09, "#FFF0A5"], [0.14, 0.66, 0.08, "#FFD6E5"]].forEach(([px, pz, pr, pcol]) => {
+        const aqPeb = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 8), clayMat(pcol));
+        aqPeb.scale.set(1.2, 0.65, 1.1); aqPeb.position.set(px, 1.18, pz); aquariumGroup.add(aqPeb);
+      });
+      const aqArch = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.055, 8, 16, Math.PI), clayMat("#F4A8C4"));
+      aqArch.rotation.y = Math.PI / 2; aqArch.position.set(0.14, 1.16, 0.02); aquariumGroup.add(aqArch);
+      // Aquatic plants
+      [[-0.70, 0.56, "#7CD4A0"], [-0.58, 0.42, "#9CE8B8"], [0.62, 0.62, "#7CD4A0"], [0.74, 0.46, "#A6EBC0"], [0.24, 0.36, "#8ADCA8"]].forEach(([pz, ph, pcol]) => {
+        const aqLeaf = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.045, ph, 7), clayMat(pcol));
+        aqLeaf.position.set(0.28, 1.16 + ph / 2, pz); aqLeaf.rotation.z = 0.08; aquariumGroup.add(aqLeaf);
+      });
+      // Translucent floating water bubbles
+      const aqBubMat = new THREE.MeshStandardMaterial({ color: "#FFFFFF", transparent: true, opacity: 0.62, roughness: 0.1 });
+      [[-0.58, 1.98, 0.036], [-0.52, 2.12, 0.024], [0.54, 1.86, 0.032], [0.58, 2.08, 0.022], [0.06, 2.02, 0.028]].forEach(([bz, by, br]) => {
+        const aqBub = new THREE.Mesh(new THREE.SphereGeometry(br, 8, 8), aqBubMat);
+        aqBub.position.set(0.18, by, bz); aquariumGroup.add(aqBub);
+      });
+      // Clear glossy water volume & glass panels
+      const aqGlassMat = new THREE.MeshStandardMaterial({ color: "#D6F5FF", transparent: true, opacity: 0.18, roughness: 0.08, metalness: 0.1, depthWrite: false });
+      const aqFrontGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 1.24), aqGlassMat);
+      aqFrontGlass.rotation.y = -Math.PI / 2; aqFrontGlass.position.set(-0.42, 1.68, 0); aquariumGroup.add(aqFrontGlass);
+      const aqSideGlassL = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 1.24), aqGlassMat);
+      aqSideGlassL.position.set(0.02, 1.68, -0.86); aquariumGroup.add(aqSideGlassL);
+      const aqSideGlassR = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 1.24), aqGlassMat);
+      aqSideGlassR.rotation.y = Math.PI; aqSideGlassR.position.set(0.02, 1.68, 0.86); aquariumGroup.add(aqSideGlassR);
+      // Slim cream tank corner posts + overhead LED aquarium light bar
+      [[-0.42, -0.86], [-0.42, 0.86], [0.46, -0.86], [0.46, 0.86]].forEach(([cx, cz]) => {
+        const aqPost = new THREE.Mesh(new RoundedBoxGeometry(0.04, 1.28, 0.04, 2, 0.01), aqCreamMat);
+        aqPost.position.set(cx, 1.69, cz); aquariumGroup.add(aqPost);
+      });
+      const aqHoodRim = new THREE.Mesh(new RoundedBoxGeometry(0.94, 0.05, 1.78, 2, 0.015), aqCreamMat);
+      aqHoodRim.position.set(0.02, 2.33, 0); aquariumGroup.add(aqHoodRim);
+      [-0.70, 0.70].forEach(lz => {
+        const aqBrk = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 8), aqGoldMat);
+        aqBrk.position.set(0.02, 2.45, lz); aquariumGroup.add(aqBrk);
+      });
+      const aqLedBar = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.055, 1.56, 2, 0.015), new THREE.MeshStandardMaterial({ color: "#FFFDFB", emissive: "#C8F2FF", emissiveIntensity: 0.75, roughness: 0.2 }));
+      aqLedBar.position.set(0.02, 2.57, 0); aquariumGroup.add(aqLedBar);
+      // 4 Live 2D Pet Slots swimming inside the Aquarium!
+      const aquariumSlotCoords = [
+        { x: -0.08, baseY: 1.48, z: -0.52, h: 0.46 },
+        { x:  0.04, baseY: 1.72, z: -0.16, h: 0.44 },
+        { x: -0.06, baseY: 1.38, z:  0.22, h: 0.46 },
+        { x:  0.04, baseY: 1.68, z:  0.56, h: 0.44 }
+      ];
+      threeApp.refs.aquariumSlots = [];
+      threeApp.refs.aquariumTagMats = [aqPlateLMat, aqPlateRMat];
+      aquariumSlotCoords.forEach((sc, slotIdx) => {
+        const aqPGroup = new THREE.Group();
+        aqPGroup.position.set(sc.x, sc.baseY + sc.h * 0.5, sc.z);
+        const aqPMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.14, side: THREE.DoubleSide });
+        const aqPPlane = new THREE.Mesh(new THREE.PlaneGeometry(sc.h, sc.h), aqPMat);
+        aqPPlane.rotation.y = -Math.PI / 2;
+        aqPPlane.renderOrder = 3;
+        aqPGroup.add(aqPPlane);
+        aqPGroup.userData.baseY = aqPGroup.position.y;
+        aqPGroup.userData.plane = aqPPlane;
+        threeApp.refs.miniPets.push(aqPGroup);
+        threeApp.refs.aquariumSlots.push({ slotIdx, baseY: sc.baseY, h: sc.h, petMat: aqPMat, petPlane: aqPPlane, pGroup: aqPGroup });
+        aquariumGroup.add(aqPGroup);
+      });
+      tagInteractive(aquariumGroup, "terrarium", "Cozy Aquarium — Tap to feed & care ♡");
+      addShadows(aquariumGroup); aquariumGroup.visible = false; root.add(aquariumGroup);
+
+      // ---- ALT CORNER 5: COZY PASTEL BIRD CAGE / AVIARY (Tempat Burung + Perches + Swing + 4 Live 2D Pet Slots!) ----
+      const birdcageGroup = new THREE.Group(); birdcageGroup.position.set(3.52, 0, 0.72);
+      const bcCreamMat = clayMat("#FFFBF5");
+      const bcButterMat = clayMat("#FFF2C2");
+      const bcPinkMat = clayMat("#F8BBD0");
+      const bcWoodMat = clayMat("#CFA276");
+      const bcGoldMat = new THREE.MeshStandardMaterial({ color: "#E7C278", roughness: 0.28, metalness: 0.60 });
+      // Pastel pedestal table stand (y: 0..0.92)
+      const bcStandTop = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.10, 1.78, 3, 0.03), bcPinkMat);
+      bcStandTop.position.set(0.02, 0.90, 0); birdcageGroup.add(bcStandTop);
+      const bcStandShelf = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.07, 1.64, 3, 0.02), bcCreamMat);
+      bcStandShelf.position.set(0.02, 0.28, 0); birdcageGroup.add(bcStandShelf);
+      [[-0.40, -0.78], [-0.40, 0.78], [0.44, -0.78], [0.44, 0.78]].forEach(([lx, lz]) => {
+        const bcLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.028, 0.90, 10), bcCreamMat);
+        bcLeg.position.set(lx, 0.45, lz); birdcageGroup.add(bcLeg);
+      });
+      // Seed jar & pastel storage basket on lower shelf
+      const bcJar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 14), clayMat("#FFE18D"));
+      bcJar.position.set(0.02, 0.44, -0.44); birdcageGroup.add(bcJar);
+      const bcBasket = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.22, 0.56, 3, 0.04), clayMat("#FCEEF2"));
+      bcBasket.position.set(0.02, 0.42, 0.32); birdcageGroup.add(bcBasket);
+      // Twin custom bird cage nameplate plaques on the stand apron
+      const bcPlateLMat = clayMat("#FFFFFF", { map: createLabelTex("BIRD CAGE") });
+      const bcPlateL = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.14), bcPlateLMat);
+      bcPlateL.rotation.y = -Math.PI / 2; bcPlateL.position.set(-0.50, 0.80, -0.44); birdcageGroup.add(bcPlateL);
+      const bcPlateRMat = clayMat("#FFFFFF", { map: createLabelTex("COZY NEST") });
+      const bcPlateR = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.14), bcPlateRMat);
+      bcPlateR.rotation.y = -Math.PI / 2; bcPlateR.position.set(-0.50, 0.80, 0.44); birdcageGroup.add(bcPlateR);
+      // Butter-cream birdcage tray base (y: 0.95..1.14)
+      const bcTray = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.16, 1.66, 3, 0.03), bcButterMat);
+      bcTray.position.set(0.02, 1.03, 0); birdcageGroup.add(bcTray);
+      // Seed & water cups inside cage base
+      const bcCup1 = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.09, 12), clayMat("#FFD6E5"));
+      bcCup1.position.set(-0.22, 1.15, -0.58); birdcageGroup.add(bcCup1);
+      const bcCup2 = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.09, 12), clayMat("#C8F28B"));
+      bcCup2.position.set(-0.22, 1.15, 0.58); birdcageGroup.add(bcCup2);
+      // Champagne-gold aviary cage frame & thin vertical bars (back + sides + wide-spaced front corners so 2D birds are crystal clear!)
+      const bcFrameH = 1.64;
+      const bcBarY = 1.11 + bcFrameH / 2;
+      // Back bars
+      for (let bz = -0.78; bz <= 0.79; bz += 0.17) {
+        const bcBar = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, bcFrameH, 6), bcGoldMat);
+        bcBar.position.set(0.45, bcBarY, bz); birdcageGroup.add(bcBar);
+      }
+      // Side bars
+      for (let bx = -0.38; bx <= 0.42; bx += 0.18) {
+        const bcBarL = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, bcFrameH, 6), bcGoldMat);
+        bcBarL.position.set(bx, bcBarY, -0.79); birdcageGroup.add(bcBarL);
+        const bcBarR = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, bcFrameH, 6), bcGoldMat);
+        bcBarR.position.set(bx, bcBarY, 0.79); birdcageGroup.add(bcBarR);
+      }
+      // Front corner pillars + delicate outer front bars (center front open so birds shine!)
+      [-0.79, -0.66, 0.66, 0.79].forEach(fz => {
+        const bcFBar = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, bcFrameH, 6), bcGoldMat);
+        bcFBar.position.set(-0.41, bcBarY, fz); birdcageGroup.add(bcFBar);
+      });
+      // Mid & top horizontal gold cage rails + arched scalloped roof canopy + finial ring
+      [1.13, 1.92, 2.74].forEach(ry => {
+        const bcRailB = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 1.62, 2, 0.01), bcGoldMat); bcRailB.position.set(0.45, ry, 0); birdcageGroup.add(bcRailB);
+        const bcRailF = new THREE.Mesh(new RoundedBoxGeometry(0.03, 0.03, 1.62, 2, 0.01), bcGoldMat); bcRailF.position.set(-0.41, ry, 0); birdcageGroup.add(bcRailF);
+        const bcRailL = new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.03, 0.03, 2, 0.01), bcGoldMat); bcRailL.position.set(0.02, ry, -0.79); birdcageGroup.add(bcRailL);
+        const bcRailR = new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.03, 0.03, 2, 0.01), bcGoldMat); bcRailR.position.set(0.02, ry, 0.79); birdcageGroup.add(bcRailR);
+      });
+      const bcDome = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.56, 0.34, 4), bcPinkMat);
+      bcDome.rotation.y = Math.PI / 4; bcDome.scale.set(1.02, 1, 1.72); bcDome.position.set(0.02, 2.91, 0); birdcageGroup.add(bcDome);
+      const bcRing = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.02, 8, 16), bcGoldMat);
+      bcRing.position.set(0.02, 3.16, 0); birdcageGroup.add(bcRing);
+      // Natural wooden perches & hanging bird swing inside the cage!
+      const bcPerch1 = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.84, 8), bcWoodMat);
+      bcPerch1.rotation.z = Math.PI / 2; bcPerch1.position.set(0.02, 1.38, -0.44); birdcageGroup.add(bcPerch1);
+      const bcPerch2 = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.84, 8), bcWoodMat);
+      bcPerch2.rotation.z = Math.PI / 2; bcPerch2.position.set(0.02, 1.54, 0.44); birdcageGroup.add(bcPerch2);
+      const bcPerch3 = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.48, 8), bcWoodMat);
+      bcPerch3.rotation.x = Math.PI / 2; bcPerch3.position.set(0.14, 2.08, 0.0); birdcageGroup.add(bcPerch3);
+      // Hanging swing in upper-center
+      [-0.14, 0.14].forEach(sz => {
+        const bcSwStr = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 6), bcGoldMat);
+        bcSwStr.position.set(-0.06, 2.50, sz); birdcageGroup.add(bcSwStr);
+      });
+      const bcSwBar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.34, 8), bcPinkMat);
+      bcSwBar.rotation.x = Math.PI / 2; bcSwBar.position.set(-0.06, 2.28, 0); birdcageGroup.add(bcSwBar);
+      // 4 Live 2D Pet Slots perched inside the Bird Cage!
+      const birdcageSlotCoords = [
+        { x: -0.02, baseY: 1.39, z: -0.44, h: 0.48 },
+        { x: -0.02, baseY: 1.55, z:  0.44, h: 0.48 },
+        { x:  0.04, baseY: 2.09, z: -0.34, h: 0.46 },
+        { x: -0.06, baseY: 2.29, z:  0.04, h: 0.46 }
+      ];
+      threeApp.refs.birdcageSlots = [];
+      threeApp.refs.birdcageTagMats = [bcPlateLMat, bcPlateRMat];
+      birdcageSlotCoords.forEach((sc, slotIdx) => {
+        const bcPGroup = new THREE.Group();
+        bcPGroup.position.set(sc.x, sc.baseY + sc.h * 0.5, sc.z);
+        const bcPMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.14, side: THREE.DoubleSide });
+        const bcPPlane = new THREE.Mesh(new THREE.PlaneGeometry(sc.h, sc.h), bcPMat);
+        bcPPlane.rotation.y = -Math.PI / 2;
+        bcPPlane.renderOrder = 3;
+        bcPGroup.add(bcPPlane);
+        bcPGroup.userData.baseY = bcPGroup.position.y;
+        bcPGroup.userData.plane = bcPPlane;
+        threeApp.refs.miniPets.push(bcPGroup);
+        threeApp.refs.birdcageSlots.push({ slotIdx, baseY: sc.baseY, h: sc.h, petMat: bcPMat, petPlane: bcPPlane, pGroup: bcPGroup });
+        birdcageGroup.add(bcPGroup);
+      });
+      tagInteractive(birdcageGroup, "terrarium", "Cozy Bird Cage — Tap to feed & care ♡");
+      addShadows(birdcageGroup); birdcageGroup.visible = false; root.add(birdcageGroup);
+
       threeApp.refs.rackGroup = rackGroup;
       threeApp.refs.anabulGroup = anabulGroup;
+      threeApp.refs.aquariumGroup = aquariumGroup;
+      threeApp.refs.birdcageGroup = birdcageGroup;
       threeApp.refs.wardrobeGroup = wardrobeGroup;
       threeApp.setRoomCornerMode = function(mode) {
-        const m = (mode === "anabul" || mode === "wardrobe") ? mode : "terrarium";
+        const valid = ["terrarium", "anabul", "aquarium", "birdcage", "wardrobe"];
+        const m = valid.includes(mode) ? mode : "terrarium";
         if (threeApp.refs.rackGroup) threeApp.refs.rackGroup.visible = (m === "terrarium");
         if (threeApp.refs.anabulGroup) threeApp.refs.anabulGroup.visible = (m === "anabul");
+        if (threeApp.refs.aquariumGroup) threeApp.refs.aquariumGroup.visible = (m === "aquarium");
+        if (threeApp.refs.birdcageGroup) threeApp.refs.birdcageGroup.visible = (m === "birdcage");
         if (threeApp.refs.wardrobeGroup) threeApp.refs.wardrobeGroup.visible = (m === "wardrobe");
         if (typeof threeApp.renderOnce === "function") threeApp.renderOnce();
       };
@@ -6082,13 +6456,41 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return 0.36;
     }
     function getPetSpriteDataUrl(pet, forceMood = null) {
-      const sp = getSpecies(pet.species);
+      const sp = getSpecies(pet);
       const mood = forceMood || getPetRealMood(pet);
       if (sp.fileGroup) {
         return "./sprites/pets/" + sp.fileGroup + "_" + mood + ".png?v=1";
       }
       if (!sp.realGroup) return null;
       return REAL_PET_SPRITES[sp.realGroup + "_" + mood] || REAL_PET_SPRITES[sp.realGroup + "_idle"] || null;
+    }
+    function resolve2DPetFallbackKey(sp, pet) {
+      if (!sp) return "cat";
+      if (sp.spriteKey) return sp.spriteKey;
+      const txt = ((sp.name || "") + " " + (sp.subGroup || "") + " " + (pet?.species || "")).toLowerCase();
+      if (sp.category === "birds") return "bird";
+      if (sp.category === "aquatic") {
+        if (txt.includes("shrimp") || txt.includes("udang") || txt.includes("crayfish") || txt.includes("crab")) return "shrimp";
+        if (txt.includes("turtle") || txt.includes("kura")) return "turtle";
+        return "fish";
+      }
+      if (sp.category === "reptiles") {
+        if (txt.includes("snake") || txt.includes("python") || txt.includes("boa") || txt.includes("ular")) return "snake";
+        if (txt.includes("tortoise") || txt.includes("turtle") || txt.includes("kura")) return "turtle";
+        return "leopard_gecko";
+      }
+      if (sp.category === "amphibians") return txt.includes("axolotl") || txt.includes("salamander") || txt.includes("newt") ? "axolotl" : "dumpy_frog";
+      if (sp.category === "inverts") {
+        if (txt.includes("tarantula") || txt.includes("spider") || txt.includes("laba")) return "curly_tarantula";
+        return "crab";
+      }
+      if (sp.category === "mammals") {
+        if (txt.includes("rabbit") || txt.includes("kelinci") || txt.includes("bunny")) return "bunny";
+        if (txt.includes("dog") || txt.includes("anjing") || txt.includes("puppy") || txt.includes("corgi") || txt.includes("poodle")) return "puppy";
+        if (txt.includes("hamster") || txt.includes("guinea") || txt.includes("gerbil") || txt.includes("mouse") || txt.includes("rat") || txt.includes("hedgehog") || txt.includes("landak") || txt.includes("glider")) return "hamster";
+        return "cat";
+      }
+      return "cat";
     }
     function applyRealSpriteToTier(tier, dataUrl, targetH) {
       const setGeom = (tex, aspect) => {
@@ -6135,7 +6537,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (realUrl) {
           applyRealSpriteToTier(tier, realUrl, targetH);
         } else {
-          const tex = create2DPetSpriteTex(sp.spriteKey || pet.species);
+          const tex = create2DPetSpriteTex(resolve2DPetFallbackKey(sp, pet));
           tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
           tier.petMat.map = tex; tier.petMat.needsUpdate = true;
           tier.petPlane.geometry.dispose();
@@ -6147,14 +6549,26 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         tier.subMat.color.set(sp.sub || "#9A7A62");
         tier.dish.visible = pet.species === "dumpy_frog" || pet.species === "axolotl" || pet.species === "turtle";
       });
-      // Sync 4 Live 2D Pixel Pets & Custom Cage Nameplates in 3D Anabul Corner too!
-      if (threeApp.refs.anabulSlots?.length) {
-        threeApp.refs.anabulSlots.forEach((slot, idx) => {
+      // Sync 4 Live 2D Pet Slots & Custom Cage Nameplates across Anabul, Aquarium & Bird Cage!
+      function sync2DSlotGroup(slots, tagMats, defL, defR) {
+        if (!slots?.length) return;
+        slots.forEach((slot, idx) => {
           const pet = state.pets[idx];
           if (!pet) { slot.pGroup.visible = false; return; }
           slot.pGroup.visible = true;
           const url = getPetSpriteDataUrl(pet);
-          if (!url) { slot.pGroup.visible = false; return; }
+          if (!url) {
+            const spA = getSpecies(pet);
+            const tex = create2DPetSpriteTex(resolve2DPetFallbackKey(spA, pet));
+            tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+            slot.petMat.map = tex; slot.petMat.needsUpdate = true;
+            slot.petPlane.geometry.dispose();
+            slot.petPlane.geometry = new THREE.PlaneGeometry(slot.h * 1.05, slot.h * 1.05);
+            const yPos = slot.baseY + slot.h * 0.5;
+            slot.pGroup.position.y = yPos;
+            slot.pGroup.userData.baseY = yPos;
+            return;
+          }
           const applyA = (tex, aspect) => {
             slot.petMat.map = tex; slot.petMat.needsUpdate = true;
             const h = slot.h, w = Math.min(0.84, h * aspect);
@@ -6182,12 +6596,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             img.src = url;
           }
         });
-        if (threeApp.refs.anabulTagMats?.length) {
+        if (tagMats?.length) {
           const names = state.pets.slice(0, 4).map(p => (p.cageLabel && p.cageLabel.trim()) ? p.cageLabel.trim() : p.name);
-          const leftTxt = names[0] ? (names[1] ? (names[0].slice(0, 7) + "·" + names[1].slice(0, 7)) : names[0]) : "ANABUL";
-          const rightTxt = names[2] ? (names[3] ? (names[2].slice(0, 7) + "·" + names[3].slice(0, 7)) : names[2]) : (names[1] || "COZY ♡");
+          const leftTxt = names[0] ? (names[1] ? (names[0].slice(0, 7) + "·" + names[1].slice(0, 7)) : names[0]) : defL;
+          const rightTxt = names[2] ? (names[3] ? (names[2].slice(0, 7) + "·" + names[3].slice(0, 7)) : names[2]) : (names[1] || defR);
           [leftTxt, rightTxt].forEach((txt, i) => {
-            const tm = threeApp.refs.anabulTagMats[i];
+            const tm = tagMats[i];
             if (!tm) return;
             if (tm.map) tm.map.dispose();
             tm.map = createLabelTex(txt);
@@ -6195,6 +6609,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           });
         }
       }
+      sync2DSlotGroup(threeApp.refs.anabulSlots, threeApp.refs.anabulTagMats, "ANABUL", "COZY ♡");
+      sync2DSlotGroup(threeApp.refs.aquariumSlots, threeApp.refs.aquariumTagMats, "AQUARIUM", "COZY TANK");
+      sync2DSlotGroup(threeApp.refs.birdcageSlots, threeApp.refs.birdcageTagMats, "BIRD CAGE", "COZY NEST");
     }
 
     function setChibiFace(expr) {
@@ -6868,7 +7285,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     // 10. PET CARE SYSTEM (UNIFORM ALIGNED CARDS + LULU=CURLY-HAIR / LALA=BROWN!)
     // =========================================================================
-    const getSpecies = id => PET_SPECIES.find(s => s.id === id) || PET_SPECIES[0];
+    const getSpecies = idOrPet => {
+      if (typeof window.getSpeciesRecord === "function") return window.getSpeciesRecord(idOrPet);
+      const rawId = typeof idOrPet === "string" ? idOrPet : (idOrPet?.species || "");
+      return PET_SPECIES.find(s => s.id === rawId) || PET_SPECIES[0];
+    };
     const daysUntilFeed = p => p.premolt ? 999 : (p.lastFedAt + p.intervalDays * DAY_MS - Date.now()) / DAY_MS;
     const isPetDue = p => !p.premolt && daysUntilFeed(p) <= 0.15;
 
@@ -6908,7 +7329,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     function petCircleAvatarHtml(pet, size = 44) {
-      const sp = getSpecies(pet.species);
+      const sp = getSpecies(pet);
       const customKey = !sp.fileGroup && sp.uiIcon && activeUiIcons[sp.uiIcon] ? sp.uiIcon : null;
       const bg = sp.badgeBg || "#FFF0D6";
       const spriteUrl = getPetSpriteDataUrl(pet, "idle");
@@ -6916,7 +7337,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ? uiIconHtml(customKey, Math.round(size * 0.78))
         : (spriteUrl
           ? '<img src="' + spriteUrl + '" alt="" style="width:' + Math.round(size*0.84) + 'px;height:' + Math.round(size*0.84) + 'px;object-fit:contain;" class="ui-px-icon" />'
-          : uiIconHtml("terrarium", Math.round(size * 0.65)));
+          : (typeof catSvgIcon === "function" ? catSvgIcon(sp.category || "custom", Math.round(size * 0.62)) : uiIconHtml("terrarium", Math.round(size * 0.65))));
       return '<div class="rounded-full flex items-center justify-center shrink-0 overflow-hidden" style="width:' + size + 'px;height:' + size + 'px;background:' + bg + ';">' + inner + '</div>';
     }
 
@@ -6930,6 +7351,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (ct) {
         if (cMode === "wardrobe") ct.textContent = "OOTD Closet";
         else if (cMode === "anabul") ct.textContent = dueCount > 0 ? ("Anabul (" + dueCount + ")") : "Anabul";
+        else if (cMode === "aquarium") ct.textContent = dueCount > 0 ? ("Aquarium (" + dueCount + ")") : "Aquarium";
+        else if (cMode === "birdcage") ct.textContent = dueCount > 0 ? ("Bird Cage (" + dueCount + ")") : "Bird Cage";
         else ct.textContent = dueCount > 0 ? ("Terrarium (" + dueCount + ")") : "Terrarium";
       }
       const hp = document.getElementById("petsHungryPill");
@@ -6947,32 +7370,40 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             '<div class="text-[11px] font-black text-[#4E2A3A]">' + dt.getDate() + '</div>' +
             '<div class="flex items-center justify-center flex-wrap gap-0.5 min-h-[18px]">' +
               (due.length ? due.slice(0, 3).map(p => {
-                const sp0 = getSpecies(p.species);
+                const sp0 = getSpecies(p);
                 const u0 = getPetSpriteDataUrl(p, "idle");
                 return (!sp0.fileGroup && sp0.uiIcon && activeUiIcons[sp0.uiIcon])
                   ? uiIconHtml(sp0.uiIcon, 14)
-                  : (u0 ? '<img src="' + u0 + '" alt="" style="width:15px;height:15px;object-fit:contain;" class="ui-px-icon" />' : uiIconHtml("terrarium", 14));
+                  : (u0 ? '<img src="' + u0 + '" alt="" style="width:15px;height:15px;object-fit:contain;" class="ui-px-icon" />' : (typeof catSvgIcon === "function" ? catSvgIcon(sp0.category || "custom", 14) : uiIconHtml("terrarium", 14)));
               }).join("") : '<span class="text-[10px] text-[#D7BCC8]">·</span>') +
             '</div>';
           strip.appendChild(c);
         }
       }
 
+      if (typeof window.renderOwnedPetCategoryFilter === "function") window.renderOwnedPetCategoryFilter();
+      const activeCat = typeof window.getActiveOwnedPetCat === "function" ? window.getActiveOwnedPetCat() : "all";
+
       const list = document.getElementById("petListContainer");
       if (!list) return;
-      list.innerHTML = state.pets.map((pet, idx) => {
-        const sp = getSpecies(pet.species), st = getPetStatusInfo(pet);
+      const rows = state.pets
+        .map((pet, idx) => ({ pet, idx, sp: getSpecies(pet) }))
+        .filter(row => activeCat === "all" || (row.sp.category || "custom") === activeCat);
+
+      list.innerHTML = rows.map(({ pet, idx, sp }) => {
+        const st = getPetStatusInfo(pet);
         const cageTxt = (pet.cageLabel && pet.cageLabel.trim()) ? pet.cageLabel.trim() : "";
+        const displaySpecies = pet.speciesLabel || sp.name;
         return '<div class="notebook-row py-2.5 flex items-center justify-between gap-2">' +
           '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
             petCircleAvatarHtml(pet, 46) +
             '<div class="min-w-0 flex-1">' +
               '<div class="flex items-center gap-1.5 flex-wrap">' +
                 '<span class="font-title text-[14px] text-[#4E2A3A]">' + esc(pet.name) + '</span>' +
-                (idx < 4 ? '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">3D #' + (idx + 1) + '</span>' : '') +
+                (idx < 4 ? '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">Kandang #' + (idx + 1) + '</span>' : '') +
                 '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ' + st.cls + '">' + esc(st.label) + '</span>' +
               '</div>' +
-              '<div class="text-[10px] font-bold text-[#946A7D] leading-snug truncate">' + esc(sp.name) + ' · <span class="text-[#6B3F52] whitespace-nowrap">' + tr("everyD", { n: pet.intervalDays }) + '</span>' + (cageTxt ? ' · <span class="text-[#D95B86]">Kandang: ' + esc(cageTxt) + '</span>' : '') + '</div>' +
+              '<div class="text-[10px] font-bold text-[#946A7D] leading-snug truncate">' + esc(displaySpecies) + ' · <span class="text-[#6B3F52] whitespace-nowrap">' + tr("everyD", { n: pet.intervalDays }) + '</span>' + (cageTxt ? ' · <span class="text-[#D95B86]">Kandang: ' + esc(cageTxt) + '</span>' : '') + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
@@ -6987,53 +7418,64 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }).join("");
     }
 
-    const spSel = document.getElementById("editPetSpecies");
-    PET_SPECIES.forEach(sp => { const o = document.createElement("option"); o.value = sp.id; o.textContent = sp.name; spSel.appendChild(o); });
-    function renderPetEditorSpritePreview(speciesId) {
+    function renderPetEditorSpritePreview(spOrId) {
       const box = document.getElementById("petEditorSpritePreview");
       if (!box) return;
-      const fakePet = { id: "preview", species: speciesId || spSel.value };
-      const sp = getSpecies(fakePet.species);
-      const moods = [
-        { k: "idle", lbl: "Idle" },
-        { k: "happy", lbl: "Happy" },
-        { k: "eat", lbl: "Eat" },
-        { k: "sleep", lbl: "Sleep" }
-      ];
-      box.innerHTML = moods.map(m => {
-        const u = getPetSpriteDataUrl(fakePet, m.k);
-        return '<div class="rounded-xl p-1.5 flex flex-col items-center gap-0.5" style="background:' + (sp.badgeBg || "#FCEEF2") + ';">' +
-          (u ? '<img src="' + u + '" alt="" class="w-11 h-11 object-contain ui-px-icon" />' : uiIconHtml("terrarium", 34)) +
-          '<span class="text-[9px] font-extrabold text-[#6B3F52]">' + m.lbl + '</span>' +
-        '</div>';
-      }).join("");
-    }
-    spSel.addEventListener("change", () => {
-      renderPetEditorSpritePreview(spSel.value);
-      if (!document.getElementById("editPetId").value) {
-        const sp = getSpecies(spSel.value);
-        if (sp.defaultFood) document.getElementById("editPetFood").value = sp.defaultFood;
-        if (sp.defaultInterval) document.getElementById("editPetInterval").value = sp.defaultInterval;
+      const sp = typeof spOrId === "object" && spOrId ? spOrId : getSpecies(spOrId || document.getElementById("editPetSpecies")?.value);
+      const fakePet = { id: "preview", species: sp.id, speciesLabel: sp.name, speciesCategory: sp.category };
+      const has2dSprite = !!(sp.realGroup || sp.fileGroup);
+      if (has2dSprite) {
+        box.className = "bg-[#FFFDFB] rounded-2xl p-2 grid grid-cols-4 gap-1.5 text-center";
+        const moods = [
+          { k: "idle", lbl: "Idle" },
+          { k: "happy", lbl: "Happy" },
+          { k: "eat", lbl: "Eat" },
+          { k: "sleep", lbl: "Sleep" }
+        ];
+        box.innerHTML = moods.map(m => {
+          const u = getPetSpriteDataUrl(fakePet, m.k);
+          return '<div class="rounded-xl p-1.5 flex flex-col items-center gap-0.5" style="background:' + (sp.badgeBg || "#FCEEF2") + ';">' +
+            (u ? '<img src="' + u + '" alt="" class="w-11 h-11 object-contain ui-px-icon" />' : uiIconHtml("terrarium", 34)) +
+            '<span class="text-[9px] font-extrabold text-[#6B3F52]">' + m.lbl + '</span>' +
+          '</div>';
+        }).join("");
+      } else {
+        box.className = "bg-[#FFFDFB] rounded-2xl p-2.5 flex items-center gap-3 text-left";
+        box.innerHTML =
+          '<div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background:' + (sp.badgeBg || "#FCEEF2") + ';">' +
+            (typeof catSvgIcon === "function" ? catSvgIcon(sp.category || "custom", 30) : uiIconHtml("terrarium", 28)) +
+          '</div>' +
+          '<div class="min-w-0 flex-1 space-y-0.5">' +
+            '<div class="font-title text-xs text-[#4E2A3A] truncate">' + esc(sp.name) + '</div>' +
+            '<div class="text-[10px] font-bold text-[#946A7D] truncate">' + esc(sp.careHint || sp.defaultFood || "") + '</div>' +
+          '</div>';
       }
-    });
+    }
+    window.renderPetEditorSpritePreview = renderPetEditorSpritePreview;
+
     function openPetEditor(pet = null) {
       const cMode = typeof window.getRoomCornerMode === "function" ? window.getRoomCornerMode() : "terrarium";
-      const defaultSp = cMode === "anabul" ? "cat" : "dumpy_frog";
-      const spObj = getSpecies(pet?.species || defaultSp);
+      const defaultSpId = cMode === "anabul" ? "cat" : "dumpy_frog";
+      const spObj = getSpecies(pet || defaultSpId);
       document.getElementById("petEditorForm").classList.remove("hidden");
+      document.getElementById("speciesPickerPanel")?.classList.add("hidden");
+      const sInp = document.getElementById("speciesSearchInput");
+      if (sInp) sInp.value = "";
       document.getElementById("petEditorTitle").textContent = pet ? "Edit " + pet.name : "Add New Pet";
       document.getElementById("editPetId").value = pet?.id || "";
       document.getElementById("editPetName").value = pet?.name || "";
-      document.getElementById("editPetSpecies").value = spObj.id;
       const clEl = document.getElementById("editPetCageLabel");
       if (clEl) clEl.value = pet?.cageLabel || "";
-      document.getElementById("editPetInterval").value = pet?.intervalDays || spObj.defaultInterval || 2;
+      if (typeof window.updateSelectedSpeciesUI === "function") {
+        window.updateSelectedSpeciesUI(spObj, !pet);
+      }
+      document.getElementById("editPetInterval").value = pet?.intervalDays || spObj.defaultIntervalDays || spObj.defaultInterval || 2;
       document.getElementById("editPetLastFed").value = dateFromMs(pet?.lastFedAt || Date.now());
       document.getElementById("editPetFood").value = pet?.food || spObj.defaultFood || "Crickets / Dubia";
-      document.getElementById("editPetNotes").value = pet?.notes || "";
-      document.getElementById("editPetPremolt").checked = !!pet?.premolt;
+      document.getElementById("editPetNotes").value = pet?.notes ?? spObj.careHint ?? "";
+      document.getElementById("editPetPremolt").checked = !!(pet?.premolt && spObj.supportsMolt);
       document.getElementById("btnDeletePet").classList.toggle("hidden", !pet);
-      renderPetEditorSpritePreview(spObj.id);
+      renderPetEditorSpritePreview(spObj);
     }
     document.getElementById("petListContainer").addEventListener("click", e => {
       const f = e.target.closest("[data-feed-pet]")?.dataset.feedPet;
@@ -7060,14 +7502,20 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const id = document.getElementById("editPetId").value;
       const lastStr = document.getElementById("editPetLastFed").value;
       const lastFedAt = lastStr ? new Date(lastStr + "T12:00:00").getTime() : Date.now();
+      const spId = document.getElementById("editPetSpecies").value || "dumpy_frog";
+      const spLbl = (document.getElementById("editPetSpeciesLabel")?.value || "").trim();
+      const spCat = document.getElementById("editPetSpeciesCat")?.value || getSpecies(spId).category || "custom";
+      const spRec = getSpecies({ species: spId, speciesLabel: spLbl, speciesCategory: spCat });
       const p = {
         name: document.getElementById("editPetName").value.trim(),
-        species: spSel.value,
+        species: spId,
+        speciesLabel: spLbl || spRec.name,
+        speciesCategory: spCat,
         cageLabel: (document.getElementById("editPetCageLabel")?.value || "").trim(),
         intervalDays: Math.max(1, parseInt(document.getElementById("editPetInterval").value, 10) || 2),
         food: document.getElementById("editPetFood").value.trim(),
         notes: document.getElementById("editPetNotes").value.trim(),
-        premolt: document.getElementById("editPetPremolt").checked,
+        premolt: spRec.supportsMolt ? document.getElementById("editPetPremolt").checked : false,
         lastFedAt
       };
       if (!p.name) return;
@@ -7906,6 +8354,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const k = el.dataset.i18n;
         const v = (I18N[state.lang] || I18N.en)[k] ?? I18N.en[k];
         if (typeof v === "string") el.textContent = v;
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const k = el.dataset.i18nPh;
+        const v = (I18N[state.lang] || I18N.en)[k] ?? I18N.en[k];
+        if (typeof v === "string") el.placeholder = v;
       });
       renderHeaderStats(); renderPets(); renderHabits(); renderQuestPill();
       if (typeof syncIntroCoverAppearance === "function") syncIntroCoverAppearance();
@@ -12293,10 +12746,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     let creatorEnabled = (() => {
       try { return localStorage.getItem(LS_KEYS.creatorEnabled) !== "false"; } catch { return true; }
     })();
+    const VALID_CORNER_MODES = ["terrarium", "anabul", "aquarium", "birdcage", "wardrobe"];
     let roomCornerMode = (() => {
       try {
         const v = localStorage.getItem(LS_KEYS.roomCornerMode);
-        return (v === "anabul" || v === "wardrobe") ? v : "terrarium";
+        return VALID_CORNER_MODES.includes(v) ? v : "terrarium";
       } catch { return "terrarium"; }
     })();
 
@@ -14851,6 +15305,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const mode = roomCornerMode;
       const isCloset = mode === "wardrobe";
       const isAnabul = mode === "anabul";
+      const isAquarium = mode === "aquarium";
+      const isBirdcage = mode === "birdcage";
 
       // 1. Live 3D Room Corner swap
       if (typeof threeApp !== "undefined" && threeApp && typeof threeApp.setRoomCornerMode === "function") {
@@ -14866,16 +15322,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         b.classList.toggle("bg-[#FFFDFB]", !on);
       });
 
-      // 3. Toggle Tab 3 card (Pets/Anabul vs No-Pet OOTD Boutique Closet)
+      // 3. Toggle Tab 3 card (Pets/Anabul/Aquarium/Bird Cage vs No-Pet OOTD Boutique Closet)
       document.getElementById("petsModeCard")?.classList.toggle("hidden", isCloset);
       document.getElementById("closetModeCard")?.classList.toggle("hidden", !isCloset);
       document.getElementById("anabulQuickBar")?.classList.toggle("hidden", !isAnabul);
 
-      // Update Pet Care header for Terrarium vs Anabul
+      // Update Pet Care header for active enclosure mode
       const pTitle = document.getElementById("petsHeaderTitle");
       const pSub = document.getElementById("petsHeaderSub");
-      if (pTitle) pTitle.textContent = isAnabul ? "Anabul Cozy Corner ♡" : tr("petTitle");
-      if (pSub) pSub.textContent = (state.pets || []).map(p => p.name).join(" · ") || (isAnabul ? "Kucing · Anjing · Kelinci · Hamster" : "Lily · Liebe · Lulu · Lala");
+      if (pTitle) {
+        if (isAnabul) pTitle.textContent = "Anabul Cozy Corner ♡";
+        else if (isAquarium) pTitle.textContent = "Cozy Aquarium Corner ♡";
+        else if (isBirdcage) pTitle.textContent = "Bird Aviary Corner ♡";
+        else pTitle.textContent = tr("petTitle");
+      }
+      if (pSub) {
+        pSub.textContent = (state.pets || []).map(p => p.name).join(" · ") ||
+          (isAnabul ? "Kucing · Anjing · Kelinci · Hamster" : isAquarium ? "Cupang · Mas Koki · Udang · Axolotl" : isBirdcage ? "Lovebird · Cockatiel · Parkit · Kenari" : "Lily · Liebe · Lulu · Lala");
+      }
 
       // 4. Adapt Bottom Dock Tab 3, Header Button, Hero Button, Home Chip & Pose Bar!
       const dockTab3 = document.querySelector('[data-main-tab="pets"]');
@@ -14887,17 +15351,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           iconSlot.dataset.iconSlot = wantedIcon;
           if (typeof hydrateIconSlots === "function") hydrateIconSlots(dockTab3);
         }
-        if (lbl) lbl.textContent = isCloset ? "Closet" : (isAnabul ? "Anabul" : tr("navPets"));
+        if (lbl) lbl.textContent = isCloset ? "Closet" : (isAnabul ? "Anabul" : isAquarium ? "Aquarium" : isBirdcage ? "Birds" : tr("navPets"));
       }
       const topPetsBadge = document.getElementById("topPetsBadge");
       if (topPetsBadge && isCloset) topPetsBadge.classList.add("hidden");
       const heroPetBtn = document.getElementById("btnHeroPetFeed");
       if (heroPetBtn) {
         const sp = heroPetBtn.querySelector("span:last-child");
-        if (sp) sp.textContent = isCloset ? "OOTD" : (isAnabul ? "Anabul" : tr("petFeedBtn"));
+        if (sp) sp.textContent = isCloset ? "OOTD" : (isAnabul ? "Anabul" : isAquarium ? "Aquarium" : isBirdcage ? "Birds" : tr("petFeedBtn"));
       }
       const chipTerrTxt = document.getElementById("chipTerrariumTxt");
-      if (chipTerrTxt) chipTerrTxt.textContent = isCloset ? "OOTD Closet" : (isAnabul ? "Anabul" : "Terrarium");
+      if (chipTerrTxt) chipTerrTxt.textContent = isCloset ? "OOTD Closet" : (isAnabul ? "Anabul" : isAquarium ? "Aquarium" : isBirdcage ? "Bird Cage" : "Terrarium");
       const petPoseBtn = document.querySelector('#poseSwitcher [data-pose="pet_care"]');
       if (petPoseBtn) petPoseBtn.classList.toggle("hidden", isCloset);
       const pet3dAlert = document.getElementById("pet3dAlert");
@@ -14908,7 +15372,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     window.renderRoomCornerUI = renderRoomCornerUI;
 
     function setRoomCornerMode(mode, showMsg = true) {
-      roomCornerMode = (mode === "anabul" || mode === "wardrobe") ? mode : "terrarium";
+      roomCornerMode = VALID_CORNER_MODES.includes(mode) ? mode : "terrarium";
       saveRoomCornerMode();
       renderRoomCornerUI();
       renderPets();
@@ -14916,10 +15380,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       renderWeek();
       if (typeof renderBookPetStrip === "function") renderBookPetStrip();
       if (showMsg) {
-        const msg = roomCornerMode === "wardrobe"
-          ? "Sudut kamar diganti jadi Lemari OOTD (No Pet Mode) ♡"
-          : (roomCornerMode === "anabul" ? "Sudut kamar diganti jadi Kandang & Kasur Anabul ♡" : "Sudut kamar kembali ke Terrarium Rack ♡");
-        showToast(msg);
+        const msgs = {
+          wardrobe: "Sudut kamar diganti jadi Lemari OOTD (No Pet Mode) ♡",
+          anabul: "Sudut kamar diganti jadi Kandang & Kasur Anabul ♡",
+          aquarium: "Sudut kamar diganti jadi Aquarium Ikan & Akuatik ♡",
+          birdcage: "Sudut kamar diganti jadi Sangkar / Tempat Burung ♡",
+          terrarium: "Sudut kamar kembali ke Terrarium Rack ♡"
+        };
+        showToast(msgs[roomCornerMode] || msgs.terrarium);
       }
     }
 
@@ -14995,7 +15463,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sickEpisodes = lsRead(LS_KEYS.sickEpisodes, []);
       contentPosts = lsRead(LS_KEYS.contentPosts, []);
       creatorEnabled = (() => { try { return localStorage.getItem(LS_KEYS.creatorEnabled) !== "false"; } catch { return true; } })();
-      roomCornerMode = (() => { try { const v = localStorage.getItem(LS_KEYS.roomCornerMode); return (v === "anabul" || v === "wardrobe") ? v : "terrarium"; } catch { return "terrarium"; } })();
+      roomCornerMode = (() => { try { const v = localStorage.getItem(LS_KEYS.roomCornerMode); return VALID_CORNER_MODES.includes(v) ? v : "terrarium"; } catch { return "terrarium"; } })();
       pushPrefs = lsRead(LS_KEYS.pushPrefs, pushPrefs);
       applyContentPlannerVisibility();
       renderRoomCornerUI();
@@ -15344,6 +15812,854 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       await rebuild2DChibiBillboardFrames();
       if (threeApp.ok && threeApp.chibi) apply3DPose(state.activePose, false);
     };
+
+
+    // =========================================================================
+    // 10B. 8-LANGUAGE I18N FOR SEARCHABLE SPECIES PICKER & PET CATEGORIES
+    // =========================================================================
+    const I18N_SPECIES = {
+      id: {
+        speciesLabel:"Jenis / Spesies", speciesChange:"Ganti ▾",
+        speciesSearchPh:"Cari spesies (kucing, gecko, cupang, ular, isopod...)",
+        speciesCatAll:"Semua", speciesCatMammals:"Mamalia", speciesCatBirds:"Burung",
+        speciesCatReptiles:"Reptil", speciesCatAmphibians:"Amfibi",
+        speciesCatInverts:"Invertebrata", speciesCatAquatic:"Ikan & Akuatik", speciesCatCustom:"Custom",
+        speciesDefaultNote:"Default hanyalah estimasi umum dewasa — sesuaikan usia, ukuran, atau saran dokter hewan.",
+        speciesAddCustom:"+ Tambah Spesies Custom",
+        premoltShedLabel:"Mode Premolt / Ganti Kulit (jeda jadwal makan)",
+        careModeHint:"Catatan Perawatan / Rutinitas (mis. grooming, ganti air, UVB)"
+      },
+      en: {
+        speciesLabel:"Species", speciesChange:"Change ▾",
+        speciesSearchPh:"Search species (cat, gecko, betta, snake, isopod...)",
+        speciesCatAll:"All", speciesCatMammals:"Mammals", speciesCatBirds:"Birds",
+        speciesCatReptiles:"Reptiles", speciesCatAmphibians:"Amphibians",
+        speciesCatInverts:"Inverts & Crabs", speciesCatAquatic:"Fish & Aquatic", speciesCatCustom:"Custom",
+        speciesDefaultNote:"Default is a general adult estimate — adjust for age, size, or vet guidance.",
+        speciesAddCustom:"+ Custom Species",
+        premoltShedLabel:"Premolt / Shedding mode (pause feeding due)",
+        careModeHint:"Care Note / Extra Routine (e.g. misting, water change, grooming)"
+      },
+      ja: {
+        speciesLabel:"種類・ペット種", speciesChange:"変更 ▾",
+        speciesSearchPh:"種類を検索（猫、ヤモリ、ベタ、ヘビ、ダンゴムシ…）",
+        speciesCatAll:"すべて", speciesCatMammals:"哺乳類", speciesCatBirds:"鳥類",
+        speciesCatReptiles:"爬虫類", speciesCatAmphibians:"両生類",
+        speciesCatInverts:"奇蟲・カニ", speciesCatAquatic:"魚・水生", speciesCatCustom:"カスタム",
+        speciesDefaultNote:"初期値は成体の目安です。年齢・体格・獣医の指導に合わせて調整してください。",
+        speciesAddCustom:"+ カスタム種を追加",
+        premoltShedLabel:"脱皮前・脱皮中モード（給餌リマインダー一時停止）",
+        careModeHint:"ケアメモ・日課（霧吹き、換水、ブラッシング等）"
+      },
+      ko: {
+        speciesLabel:"종류 / 품종", speciesChange:"변경 ▾",
+        speciesSearchPh:"종류 검색 (고양이, 게코, 베타, 뱀, 등각류...)",
+        speciesCatAll:"전체", speciesCatMammals:"포유류", speciesCatBirds:"조류",
+        speciesCatReptiles:"파충류", speciesCatAmphibians:"양서류",
+        speciesCatInverts:"절지동물/게", speciesCatAquatic:"물고기/수생", speciesCatCustom:"직접 입력",
+        speciesDefaultNote:"기본값은 성체 일반 기준입니다. 나이, 크기 또는 수의사 안내에 맞춰 조정하세요.",
+        speciesAddCustom:"+ 커스텀 종류 추가",
+        premoltShedLabel:"탈피 전 / 탈피 모드 (급여 알림 일시 중지)",
+        careModeHint:"케어 메모 / 루틴 (분무, 환수, 빗질 등)"
+      },
+      zh: {
+        speciesLabel:"物种 / 品种", speciesChange:"更改 ▾",
+        speciesSearchPh:"搜索物种（猫、守宫、斗鱼、蛇、鼠妇…）",
+        speciesCatAll:"全部", speciesCatMammals:"哺乳类", speciesCatBirds:"鸟类",
+        speciesCatReptiles:"爬宠", speciesCatAmphibians:"两栖",
+        speciesCatInverts:"节肢与蟹类", speciesCatAquatic:"鱼类与水生", speciesCatCustom:"自定义",
+        speciesDefaultNote:"默认值仅为成年通用参考，请按年龄、体型或兽医建议调整。",
+        speciesAddCustom:"+ 自定义物种",
+        premoltShedLabel:"蜕皮期模式（暂停喂食提醒）",
+        careModeHint:"护理备注 / 额外日常（喷水、换水、梳毛等）"
+      },
+      es: {
+        speciesLabel:"Especie", speciesChange:"Cambiar ▾",
+        speciesSearchPh:"Buscar especie (gato, gecko, betta, serpiente...)",
+        speciesCatAll:"Todos", speciesCatMammals:"Mamíferos", speciesCatBirds:"Aves",
+        speciesCatReptiles:"Reptiles", speciesCatAmphibians:"Anfibios",
+        speciesCatInverts:"Invertebrados", speciesCatAquatic:"Peces y Acuáticos", speciesCatCustom:"Personalizado",
+        speciesDefaultNote:"El valor por defecto es una estimación adulta general — ajústalo según edad o veterinario.",
+        speciesAddCustom:"+ Especie Personalizada",
+        premoltShedLabel:"Modo Premuda / Muda (pausar recordatorio)",
+        careModeHint:"Nota de Cuidado / Rutina (rocío, cambio de agua, cepillado)"
+      },
+      fr: {
+        speciesLabel:"Espèce", speciesChange:"Changer ▾",
+        speciesSearchPh:"Rechercher (chat, gecko, betta, serpent, cloporte...)",
+        speciesCatAll:"Tous", speciesCatMammals:"Mammifères", speciesCatBirds:"Oiseaux",
+        speciesCatReptiles:"Reptiles", speciesCatAmphibians:"Amphibiens",
+        speciesCatInverts:"Invertébrés", speciesCatAquatic:"Poissons & Aquatique", speciesCatCustom:"Personnalisé",
+        speciesDefaultNote:"La valeur par défaut est une estimation adulte générale — ajustez selon l'âge ou le vétérinaire.",
+        speciesAddCustom:"+ Espèce Personnalisée",
+        premoltShedLabel:"Mode Prémue / Mue (pause repas)",
+        careModeHint:"Note de Soin / Routine (brumisation, changement d'eau, brossage)"
+      },
+      th: {
+        speciesLabel:"สายพันธุ์", speciesChange:"เปลี่ยน ▾",
+        speciesSearchPh:"ค้นหาสายพันธุ์ (แมว, ตุ๊กแก, ปลากัด, งู, ไอโซพอด...)",
+        speciesCatAll:"ทั้งหมด", speciesCatMammals:"สัตว์เลี้ยงลูกด้วยนม", speciesCatBirds:"นก",
+        speciesCatReptiles:"สัตว์เลื้อยคลาน", speciesCatAmphibians:"สัตว์ครึ่งบกครึ่งน้ำ",
+        speciesCatInverts:"สัตว์ไม่มีกระดูกสันหลัง", speciesCatAquatic:"ปลาและสัตว์น้ำ", speciesCatCustom:"กำหนดเอง",
+        speciesDefaultNote:"ค่าเริ่มต้นเป็นประมาณการสำหรับสัตว์โตเต็มวัย — ปรับตามอายุ ขนาด หรือคำแนะนำสัตวแพทย์ได้",
+        speciesAddCustom:"+ เพิ่มสายพันธุ์เอง",
+        premoltShedLabel:"โหมดลอกคราบ (พักการเตือนให้อาหาร)",
+        careModeHint:"บันทึกการดูแลเพิ่มเติม (พ่นน้ำ, เปลี่ยนน้ำ, แปรงขน)"
+      }
+    };
+    Object.keys(I18N_SPECIES).forEach(code => {
+      if (I18N[code]) Object.assign(I18N[code], I18N_SPECIES[code]);
+    });
+
+    // =========================================================================
+    // 10C. CENTRALIZED SPECIES_CATALOG (ALL 6 CATEGORIES, COMPACT PRESET BUILDER)
+    // =========================================================================
+    const SPECIES_CAT_META = {
+      mammals:    { key: "mammals",    i18n: "speciesCatMammals",    label: "Mammals",         bg: "#FFF1DC", sub: "#F5D5E2", fg: "#8B5A2B" },
+      birds:      { key: "birds",      i18n: "speciesCatBirds",      label: "Birds",           bg: "#FFF6DC", sub: "#E6CFAF", fg: "#7A5724" },
+      reptiles:   { key: "reptiles",   i18n: "speciesCatReptiles",   label: "Reptiles",        bg: "#FFF0D6", sub: "#C8A478", fg: "#8A5628" },
+      amphibians: { key: "amphibians", i18n: "speciesCatAmphibians", label: "Amphibians",      bg: "#E1F5EB", sub: "#7BA56E", fg: "#2D5A3E" },
+      inverts:    { key: "inverts",    i18n: "speciesCatInverts",    label: "Inverts & Crabs", bg: "#EDE2DE", sub: "#8D6E58", fg: "#5C3D31" },
+      aquatic:    { key: "aquatic",    i18n: "speciesCatAquatic",    label: "Fish & Aquatic",  bg: "#E3F5FD", sub: "#90C8E8", fg: "#235C7A" },
+      custom:     { key: "custom",     i18n: "speciesCatCustom",     label: "Custom",          bg: "#F3EEFA", sub: "#C8B8E0", fg: "#5D4285" }
+    };
+
+    function catSvgIcon(cat, size = 18) {
+      const s = Number(size) || 18;
+      if (cat === "mammals") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><circle cx="7" cy="8.5" r="2.1" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.5"/><circle cx="12" cy="6.8" r="2.1" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.5"/><circle cx="17" cy="8.5" r="2.1" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.5"/><path d="M7.5 14.5c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4c0 2-1.4 3.5-4.5 3.5s-4.5-1.5-4.5-3.5Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.6"/></svg>';
+      if (cat === "birds") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M5 15c0-4.5 3.2-8 7.5-8 2.8 0 4.8 1.5 5.5 3.5l2.5 1-2.3 1.4c-.5 3.5-3.4 6.1-7.2 6.1H6.5L4 20l1-5Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14.2" cy="10.2" r="1.1" fill="#4E2A3A"/></svg>';
+      if (cat === "reptiles") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M5 15c1-4 4.2-6.5 8.5-6.5 3 0 5.5 1.4 6.5 3.5-1.2 2.4-3.8 4-7 4H9c-2 0-3 1.2-3 2.5" fill="#FDE1A8" stroke="#6B3F52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.2" cy="11.2" r="1" fill="#4E2A3A"/></svg>';
+      if (cat === "amphibians") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><circle cx="8.5" cy="8.5" r="2.6" fill="#C2EED6" stroke="#6B3F52" stroke-width="1.5"/><circle cx="15.5" cy="8.5" r="2.6" fill="#C2EED6" stroke="#6B3F52" stroke-width="1.5"/><ellipse cx="12" cy="14" rx="7" ry="5" fill="#C2EED6" stroke="#6B3F52" stroke-width="1.6"/><circle cx="8.5" cy="8.5" r="1" fill="#4E2A3A"/><circle cx="15.5" cy="8.5" r="1" fill="#4E2A3A"/><path d="M9.5 14.5q2.5 1.8 5 0" fill="none" stroke="#6B3F52" stroke-width="1.4" stroke-linecap="round"/></svg>';
+      if (cat === "inverts") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><ellipse cx="12" cy="13" rx="4.2" ry="3.8" fill="#D9B9AE" stroke="#6B3F52" stroke-width="1.5"/><circle cx="12" cy="8.2" r="2.3" fill="#C49A8E" stroke="#6B3F52" stroke-width="1.5"/><path d="M8 10L4.5 7.5M8 13L4 13.5M8.5 15.5L5.5 18.5M16 10l3.5-2.5M16 13l4 .5M15.5 15.5l3 3" stroke="#6B3F52" stroke-width="1.4" stroke-linecap="round"/></svg>';
+      if (cat === "aquatic") return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M16.5 12c-2.2-3.4-6.2-4.6-9.5-3.2L4 7.5v9l3-1.3c3.3 1.4 7.3.2 9.5-3.2Z" fill="#9EDDF8" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 12l3.8-3v6l-3.8-3Z" fill="#8AD8F5" stroke="#6B3F52" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10.2" cy="11.2" r="1" fill="#4E2A3A"/></svg>';
+      return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><path d="M12 4l2.3 5.2 5.7.5-4.3 3.7 1.3 5.6L12 16l-5 3 1.3-5.6L4 9.7l5.7-.5Z" fill="#EAE0FF" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    }
+
+    function slugifySpecies(str) {
+      return String(str || "custom").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    }
+
+    function buildSpeciesCatalog() {
+      const out = [];
+      const seen = new Set();
+
+      // Existing visual sprite mappings so ZERO duplicate species exist and every existing saved pet matches!
+      const EXISTING_OVERRIDES = {
+        "Domestik / Kampung|Cats": { id: "cat", fileGroup: "cat_calico", badgeBg: "#FFF1DC" },
+        "British Shorthair|Cats": { id: "cat_bsh", fileGroup: "cat_bsh", badgeBg: "#EBF0F7" },
+        "Corgi (Pembroke / Cardigan)|Dogs": { id: "puppy", fileGroup: "puppy_corgi", badgeBg: "#FCEBD8" },
+        "Poodle (Toy / Mini)|Dogs": { id: "puppy_poodle", fileGroup: "puppy_poodle", badgeBg: "#FCEEF4" },
+        "Sugar Glider|Other Small Mammals": { id: "sugar_glider", fileGroup: "sugar_glider", badgeBg: "#EFE8FB" },
+        "Leopard Gecko|Insectivore Geckos": { id: "leopard_gecko", realGroup: "lily", uiIcon: "lily", badgeBg: "#FFF0D6", sub: "#D9B282" },
+        "Crested Gecko|Frugivore / Tropical Geckos": { id: "crested_gecko", fileGroup: "crested_gecko", badgeBg: "#FCE6D4", sub: "#A68468" },
+        "Dumpy Tree Frog (White's Tree Frog)|Tree Frogs": { id: "dumpy_frog", realGroup: "liebe", uiIcon: "liebe", badgeBg: "#E1F5EB", sub: "#7BA56E" },
+        "Axolotl|Aquatic Amphibians & Salamanders": { id: "axolotl", fileGroup: "axolotl", badgeBg: "#FFE3F0", sub: "#B4DCF0" },
+        "Curly Hair Tarantula (Tliltocatl albopilosus)|Tarantulas": { id: "curly_tarantula", realGroup: "lulu", uiIcon: "lulu", badgeBg: "#EDE2DE", sub: "#8D6E58" },
+        "Mexican Redknee Tarantula|Tarantulas": { id: "redknee_tarantula", realGroup: "lulu", uiIcon: "lulu", badgeBg: "#FFE4D9", sub: "#8A6552" },
+        "Red-Eared Slider (Kura-Kura Brazil)|Aquatic & Semi-Aquatic Turtles": { id: "turtle", fileGroup: "turtle", badgeBg: "#DCF5E6", sub: "#8EBD87" }
+      };
+
+      const addGroup = (category, subGroup, defaults, entries) => {
+        const cMeta = SPECIES_CAT_META[category] || SPECIES_CAT_META.custom;
+        entries.forEach(raw => {
+          const item = typeof raw === "string" ? { name: raw } : raw;
+          const ov = EXISTING_OVERRIDES[item.name + "|" + subGroup] || {};
+          const id = item.id || ov.id || (category.slice(0, 3) + "_" + slugifySpecies(item.name));
+          if (seen.has(id)) return;
+          seen.add(id);
+          const merged = {
+            id,
+            name: item.name,
+            category,
+            subGroup,
+            defaultIntervalDays: item.defaultIntervalDays ?? defaults.defaultIntervalDays ?? 1,
+            defaultFood: item.defaultFood ?? defaults.defaultFood ?? "Pet Food & Fresh Water",
+            careHint: item.careHint ?? defaults.careHint ?? "Daily care & enclosure check",
+            supportsMolt: item.supportsMolt ?? defaults.supportsMolt ?? false,
+            aliases: ((defaults.aliases || "") + " " + (item.aliases || "") + " " + subGroup + " " + category).trim(),
+            badgeBg: ov.badgeBg || item.badgeBg || defaults.badgeBg || cMeta.bg,
+            sub: ov.sub || item.sub || defaults.sub || cMeta.sub,
+            realGroup: ov.realGroup || item.realGroup || defaults.realGroup || null,
+            fileGroup: ov.fileGroup || item.fileGroup || defaults.fileGroup || null,
+            uiIcon: ov.uiIcon || item.uiIcon || null
+          };
+          out.push(merged);
+        });
+      };
+
+      // ---- CATEGORY 1: MAMMALS (ANABUL & MAMALIA) ----
+      addGroup("mammals", "Cats", {
+        defaultIntervalDays: 1, defaultFood: "Wet/Dry Cat Food & Fresh Water",
+        careHint: "Scoop litter box & brush coat", supportsMolt: false,
+        aliases: "kucing cat anabul meong kitty kitten", fileGroup: "cat_calico"
+      }, [
+        "Domestik / Kampung",
+        { name: "British Shorthair", fileGroup: "cat_bsh", aliases: "bsh abu grey" },
+        { name: "British Longhair", fileGroup: "cat_bsh", aliases: "blh" },
+        { name: "Scottish Fold", fileGroup: "cat_bsh" },
+        "Munchkin", "Persia", "Anggora Turki", "Himalayan", "Maine Coon",
+        "Ragdoll", "Bengal",
+        { name: "Russian Blue", fileGroup: "cat_bsh", aliases: "abu grey" },
+        "Siam (Siamese)", "Sphynx", "Exotic Shorthair", "Abyssinian",
+        "Burmese", "Devon Rex", "Norwegian Forest", "Ocicat"
+      ]);
+
+      addGroup("mammals", "Dogs", {
+        defaultIntervalDays: 1, defaultFood: "Dog Food & Fresh Water",
+        careHint: "Daily walk, play & brushing", supportsMolt: false,
+        aliases: "anjing dog puppy anabul guguk", fileGroup: "puppy_corgi"
+      }, [
+        "Domestik / Mix", "Kintamani",
+        { name: "Pomeranian", fileGroup: "puppy_poodle", aliases: "pom" },
+        { name: "Poodle (Toy / Mini)", fileGroup: "puppy_poodle", aliases: "pudel" },
+        { name: "Shih Tzu", fileGroup: "puppy_poodle" },
+        { name: "Maltese", fileGroup: "puppy_poodle" },
+        "Chihuahua", "Pug",
+        { name: "Bichon Frise", fileGroup: "puppy_poodle" },
+        { name: "Yorkshire Terrier", fileGroup: "puppy_poodle", aliases: "yorkie" },
+        "Dachshund (Tekel)", "French Bulldog", "Corgi (Pembroke / Cardigan)",
+        "Beagle", "Jack Russell Terrier", "Miniature Schnauzer", "Shiba Inu",
+        "Golden Retriever", "Labrador Retriever", "Siberian Husky",
+        { name: "Samoyed", fileGroup: "puppy_poodle" },
+        "Alaskan Malamute", "Border Collie", "German Shepherd", "Chow Chow"
+      ]);
+
+      addGroup("mammals", "Small Rodents", {
+        defaultIntervalDays: 1, defaultFood: "Hamster/Rodent Mix & Fresh Water",
+        careHint: "Spot-clean bedding & check wheel", supportsMolt: false,
+        aliases: "hamster tikus mencit rodent pengerat anabul", fileGroup: "sugar_glider"
+      }, [
+        "Syrian Hamster", "Campbell Hamster", "Winter White Hamster",
+        "Roborovski Hamster", "Chinese Hamster", "Fancy Rat (Tikus Hias)",
+        "Fancy Mouse (Mencit Hias)", "Gerbil", "Degu"
+      ]);
+
+      addGroup("mammals", "Rabbits & Guinea Pigs", {
+        defaultIntervalDays: 1, defaultFood: "Hay, Pellets, Leafy Veggies & Water",
+        careHint: "Refresh hay, clean litter/bedding", supportsMolt: false,
+        aliases: "kelinci rabbit bunny marmut guinea pig chinchilla anabul", fileGroup: "puppy_poodle"
+      }, [
+        "Guinea Pig — American", "Guinea Pig — Abyssinian", "Guinea Pig — Peruvian",
+        "Guinea Pig — Skinny Pig", "Chinchilla",
+        "Rabbit — Holland Lop", "Rabbit — Netherland Dwarf", "Rabbit — Lionhead",
+        "Rabbit — Rex", "Rabbit — Fuzzy Lop", "Rabbit — English Angora", "Rabbit — Flemish Giant"
+      ]);
+
+      addGroup("mammals", "Other Small Mammals", {
+        defaultIntervalDays: 1, careHint: "Daily enclosure spot-clean & enrichment",
+        supportsMolt: false, aliases: "mamalia kecil small mammal exotic anabul", fileGroup: "sugar_glider"
+      }, [
+        { name: "Landak Mini (African Pygmy Hedgehog)", defaultFood: "Insectivore/Cat Kibble & Feeder Insects", aliases: "hedgehog landak" },
+        { name: "Sugar Glider", defaultFood: "Balanced Glider Diet, Fruit & Insects", aliases: "sg glider" },
+        { name: "Tupai Mini (Chipmunk)", defaultFood: "Nuts, Seeds, Fruit & Fresh Water", aliases: "tupai squirrel" },
+        { name: "Bajing Kelapa", defaultFood: "Nuts, Seeds, Fruit & Fresh Water", aliases: "bajing tupai" },
+        { name: "Tupai Terbang (Flying Squirrel)", defaultFood: "Nuts, Seeds, Fruit & Fresh Water", aliases: "tupai" },
+        { name: "Ferret", defaultFood: "High-Protein Ferret Diet & Fresh Water", aliases: "musang ferret" },
+        { name: "Musang Pandan", defaultFood: "Fruit, Protein & Fresh Water", aliases: "civet luwak musang" },
+        { name: "Musang Bulan", defaultFood: "Fruit, Protein & Fresh Water", aliases: "civet musang" },
+        { name: "Prairie Dog", defaultFood: "Timothy Hay, Pellets & Veggies" },
+        { name: "Short-tailed Opossum", defaultFood: "Insects & Balanced Opossum Diet", aliases: "opossum" },
+        { name: "Babi Mini (Mini Pig)", defaultFood: "Mini Pig Pellets, Veggies & Water", aliases: "piggy babi" }
+      ]);
+
+      // ---- CATEGORY 2: BIRDS (BURUNG / AVES) ----
+      addGroup("birds", "Parrots & Hookbills", {
+        defaultIntervalDays: 1, defaultFood: "Pellets, Seed Mix & Veggies",
+        careHint: "Change water daily & clean tray", supportsMolt: false,
+        aliases: "burung bird parrot paruh bengkok aves"
+      }, [
+        "Parkit (Budgerigar)", "Lovebird", "Falk (Cockatiel)", "Sun Conure",
+        "Green-cheeked Conure", "Monk Parakeet (Quaker)", "Parrotlet",
+        "Bourke's Parakeet", "Rosella", "Indian Ringneck", "Caique",
+        "Senegal Parrot", "Eclectus (Bayan)", "African Grey", "Amazon Parrot",
+        "Lorikeet (Nuri Pelangi)", "Kakatua (Cockatoo)", "Macaw"
+      ]);
+
+      addGroup("birds", "Finches, Canaries & Doves", {
+        defaultIntervalDays: 1, defaultFood: "Seed Mix, Greens & Fresh Water",
+        careHint: "Clean perches & refresh bath water", supportsMolt: false,
+        aliases: "burung bird finch kenari merpati dara"
+      }, [
+        "Kenari (Canary)", "Zebra Finch", "Society / Bengalese Finch",
+        "Gouldian Finch", "Strawberry Finch", "Gelatik Jawa (Java Sparrow)",
+        "Perkutut", "Tekukur / Derkuku", "Diamond Dove", "Merpati Hias"
+      ]);
+
+      addGroup("birds", "Songbirds / Kicau", {
+        defaultIntervalDays: 1, defaultFood: "Voer, Extra Food (Insects/Fruit) & Water",
+        careHint: "Morning sun/air & clean cage", supportsMolt: false,
+        aliases: "burung kicau songbird kicaumania"
+      }, [
+        "Murai Batu", "Kacer", "Cucak Ijo", "Cucak Rowo", "Pleci",
+        "Jalak Suren", "Jalak Kebo", "Cendet", "Anis Merah", "Anis Kembang", "Branjangan"
+      ]);
+
+      addGroup("birds", "Ornamental Poultry", {
+        defaultIntervalDays: 1, defaultFood: "Poultry Feed & Clean Water",
+        careHint: "Keep bedding dry & refresh water", supportsMolt: false,
+        aliases: "unggas ayam bebek puyuh poultry"
+      }, [
+        "Puyuh Hias (Button / King Quail)", "Ayam Kapas (Silkie)",
+        "Ayam Serama", "Ayam Polish", "Call Duck"
+      ]);
+
+      // ---- CATEGORY 3: REPTILES (REPTIL / EXOPET) ----
+      addGroup("reptiles", "Insectivore Geckos", {
+        defaultIntervalDays: 2, defaultFood: "Crickets / Dubia Roaches + Calcium",
+        careHint: "Check warm/cool temp & humid hide", supportsMolt: true,
+        aliases: "gecko tokek kadal reptil exopet", realGroup: "lily"
+      }, [
+        "Leopard Gecko", "African Fat-Tailed Gecko", "Knob-tailed Gecko", "Tokek Morph (Tokay Gecko)"
+      ]);
+
+      addGroup("reptiles", "Frugivore / Tropical Geckos", {
+        defaultIntervalDays: 2, defaultFood: "Crested Gecko Diet (CGD) & Insects",
+        careHint: "Mist enclosure & check humidity", supportsMolt: true,
+        aliases: "gecko kadal reptil exopet", fileGroup: "crested_gecko"
+      }, [
+        "Crested Gecko", "Gargoyle Gecko", "Day Gecko (Giant / Gold Dust)", "Mourning Gecko"
+      ]);
+
+      addGroup("reptiles", "Herbivore / Omnivore Lizards", {
+        careHint: "Check UVB, basking temp & fresh water", supportsMolt: true,
+        aliases: "kadal lizard iguana skink tegu beardie reptil", fileGroup: "crested_gecko"
+      }, [
+        { name: "Uromastyx", defaultIntervalDays: 1, defaultFood: "Leafy Greens & Squash" },
+        { name: "Iguana Hijau / Merah", defaultIntervalDays: 1, defaultFood: "Leafy Greens & Squash", aliases: "green red iguana" },
+        { name: "Bearded Dragon (Pogona)", defaultIntervalDays: 1, defaultFood: "Leafy Greens, Veggies & Feeder Insects", aliases: "bd beardie" },
+        { name: "Blue-Tongue Skink (Kadal Lidah Biru)", defaultIntervalDays: 2, defaultFood: "Omnivore Mix (Greens, Protein & Insects)", aliases: "bts panana" },
+        { name: "Pink-Tongue Skink", defaultIntervalDays: 2, defaultFood: "Omnivore Mix (Greens, Protein & Insects)" },
+        { name: "Argentine Black & White Tegu", defaultIntervalDays: 2, defaultFood: "Omnivore Mix (Greens, Protein & Insects)" },
+        { name: "Sudan Plated Lizard", defaultIntervalDays: 2, defaultFood: "Omnivore Mix (Greens, Protein & Insects)" }
+      ]);
+
+      addGroup("reptiles", "Insectivore / Carnivore Lizards", {
+        careHint: "Check UVB/humidity & mist as needed", supportsMolt: true,
+        aliases: "kadal lizard bunglon chameleon biawak monitor reptil", fileGroup: "crested_gecko"
+      }, [
+        { name: "Fire Skink", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium" },
+        { name: "Emerald Tree Skink", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium" },
+        { name: "Veiled Chameleon", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium", aliases: "bunglon" },
+        { name: "Panther Chameleon", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium", aliases: "bunglon" },
+        { name: "Jackson's Chameleon", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium", aliases: "bunglon" },
+        { name: "Anole (Green / Brown)", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium" },
+        { name: "Chinese Water Dragon", defaultIntervalDays: 2, defaultFood: "Feeder Insects + Calcium" },
+        { name: "Savannah Monitor", defaultIntervalDays: 3, defaultFood: "Insects / Appropriate Protein", aliases: "biawak savmon" },
+        { name: "Ackie Monitor", defaultIntervalDays: 3, defaultFood: "Insects / Appropriate Protein", aliases: "biawak" }
+      ]);
+
+      addGroup("reptiles", "Snakes (Non-Venomous)", {
+        defaultIntervalDays: 7, defaultFood: "Frozen-Thawed Rodent / Feeder",
+        careHint: "Check temp gradient, water & shed signs", supportsMolt: true,
+        aliases: "ular snake snakes python boa colubrid reptil"
+      }, [
+        "Corn Snake", "Ball Python", "Boa Constrictor", "Kenyan Sand Boa", "Rosy Boa",
+        "Reticulated Python (Dwarf / Morph)", "Carpet Python", "Children's / Spotted Python",
+        "Green Tree Python", "Milk Snake", "California / Mexican Black Kingsnake",
+        "Western Hognose", "Bullsnake / Gopher Snake", "Rainbow Boa",
+        { name: "Garter Snake", defaultIntervalDays: 3, defaultFood: "Fish / Worms / Appropriate Feeder" }
+      ]);
+
+      addGroup("reptiles", "Tortoises", {
+        defaultIntervalDays: 1, defaultFood: "Leafy Greens, Weeds & Calcium",
+        careHint: "Check UVB/basking & periodic soak", supportsMolt: true,
+        aliases: "kura kura darat tortoise torto sulcata reptil", fileGroup: "turtle"
+      }, [
+        "Sulcata Tortoise", "Russian (Horsfield's) Tortoise", "Hermann's Tortoise",
+        "Greek Tortoise", "Red-Footed Tortoise", "Cherry-Head Tortoise",
+        "Leopard Tortoise", "Indian Star Tortoise", "Aldabra Tortoise"
+      ]);
+
+      addGroup("reptiles", "Aquatic & Semi-Aquatic Turtles", {
+        defaultIntervalDays: 2, defaultFood: "Turtle Pellets, Greens & Protein",
+        careHint: "Filter check, UVB & basking dock", supportsMolt: true,
+        aliases: "kura kura air turtle res brazil labi reptil", fileGroup: "turtle"
+      }, [
+        "Red-Eared Slider (Kura-Kura Brazil)", "Kura-Kura Ambon (Malayan Box Turtle)",
+        "Musk Turtle", "Mud Turtle", "Map Turtle", "Painted Turtle",
+        "Reeves' Turtle", "Softshell Turtle (Labi-Labi Mini)", "Matamata Turtle"
+      ]);
+
+      // ---- CATEGORY 4: AMPHIBIANS (AMFIBI) ----
+      addGroup("amphibians", "Tree Frogs", {
+        defaultIntervalDays: 2, defaultFood: "Crickets / Roaches + Calcium",
+        careHint: "Mist with dechlorinated water & clean bowl", supportsMolt: true,
+        aliases: "kodok katak frog amfibi tree frog", realGroup: "liebe"
+      }, [
+        "Dumpy Tree Frog (White's Tree Frog)", "Red-Eyed Tree Frog",
+        "Amazon Milk Frog", "Vietnamese Mossy Frog",
+        { name: "Poison Dart Frog", defaultFood: "Fruit Flies + Vitamin", aliases: "dart frog" }
+      ]);
+
+      addGroup("amphibians", "Ground Frogs & Toads", {
+        defaultFood: "Insects / Feeder + Calcium",
+        careHint: "Check damp substrate & dechlorinated water", supportsMolt: true,
+        aliases: "kodok katak frog toad pacman amfibi", realGroup: "liebe"
+      }, [
+        { name: "Fire-Bellied Toad", defaultIntervalDays: 2 },
+        { name: "Tomato Frog", defaultIntervalDays: 3 },
+        { name: "Chubby Frog (Asian Painted Frog)", defaultIntervalDays: 3 },
+        { name: "Pixie Frog (African Bullfrog)", defaultIntervalDays: 3 },
+        { name: "Pacman Frog (Horned Frog)", defaultIntervalDays: 4 }
+      ]);
+
+      addGroup("amphibians", "Aquatic Amphibians & Salamanders", {
+        careHint: "Check cool clean water & parameters", supportsMolt: true,
+        aliases: "amfibi salamander newt axolotl kodok air", fileGroup: "axolotl"
+      }, [
+        { name: "African Dwarf Frog", defaultIntervalDays: 2, defaultFood: "Pellets / Bloodworms / Earthworms", realGroup: "liebe", fileGroup: null },
+        { name: "African Clawed Frog", defaultIntervalDays: 2, defaultFood: "Pellets / Bloodworms / Earthworms", realGroup: "liebe", fileGroup: null },
+        { name: "Axolotl", defaultIntervalDays: 2, defaultFood: "Pellets / Bloodworms / Earthworms" },
+        { name: "Fire-Bellied Newt", defaultIntervalDays: 2, defaultFood: "Pellets / Bloodworms / Earthworms" },
+        { name: "Spanish Ribbed Newt", defaultIntervalDays: 2, defaultFood: "Pellets / Bloodworms / Earthworms" },
+        { name: "Tiger Salamander", defaultIntervalDays: 3, defaultFood: "Earthworms / Insects" },
+        { name: "Fire Salamander", defaultIntervalDays: 3, defaultFood: "Earthworms / Insects" }
+      ]);
+
+      // ---- CATEGORY 5: INVERTS & CRABS (INVERTEBRATA & KRUSTASEA DARAT) ----
+      addGroup("inverts", "Tarantulas", {
+        defaultIntervalDays: 7, defaultFood: "Crickets / Dubia Roaches",
+        careHint: "Keep water dish full & watch for premolt", supportsMolt: true,
+        aliases: "tarantula laba spider arachnid invert", realGroup: "lulu"
+      }, [
+        "Curly Hair Tarantula (Tliltocatl albopilosus)",
+        { id: "tarantula", name: "Brown Tarantula", realGroup: "lala", uiIcon: "lala", badgeBg: "#F7E4DA", sub: "#9A7A62" },
+        "Mexican Redknee Tarantula", "Mexican Redleg Tarantula", "Mexican Fireleg Tarantula",
+        { name: "Chilean Rose Hair Tarantula", realGroup: "lala" },
+        { name: "Chaco Golden Knee Tarantula", realGroup: "lala" },
+        "Brazilian Black Tarantula", "Salmon Pink Birdeater",
+        { name: "Goliath Birdeater", realGroup: "lala" },
+        "Pink Toe Tarantula (Avicularia)", "Antilles Pink Toe (Caribena versicolor)",
+        "Greenbottle Blue (GBB)", "Cobalt Blue Tarantula"
+      ]);
+
+      addGroup("inverts", "True Spiders", {
+        supportsMolt: true, aliases: "laba spider jumping velvet invert", realGroup: "lala"
+      }, [
+        { name: "Jumping Spider (Phidippus)", defaultIntervalDays: 3, defaultFood: "Fruit Flies / Small Crickets", careHint: "Light misting on wall" },
+        { name: "Velvet Spider", defaultIntervalDays: 5, defaultFood: "Small Feeder Insects", careHint: "Dry/low-humidity check" }
+      ]);
+
+      addGroup("inverts", "Scorpions", {
+        defaultIntervalDays: 7, defaultFood: "Crickets / Roaches",
+        careHint: "Check moisture & fresh water dish", supportsMolt: true,
+        aliases: "kalajengking scorpion invert"
+      }, [
+        "Asian Forest Scorpion", "Emperor Scorpion", "Desert Hairy Scorpion"
+      ]);
+
+      addGroup("inverts", "Millipedes & Centipedes", {
+        supportsMolt: true, aliases: "kaki seribu luwing kelabang lipan millipede centipede invert"
+      }, [
+        { name: "African Giant Millipede", defaultIntervalDays: 2, defaultFood: "Veggies, Leaf Litter & Calcium", careHint: "Keep substrate deep & moist" },
+        { name: "Scarlet Millipede", defaultIntervalDays: 2, defaultFood: "Veggies, Leaf Litter & Calcium", careHint: "Keep substrate moist" },
+        { name: "Bumblebee Millipede", defaultIntervalDays: 2, defaultFood: "Veggies, Leaf Litter & Calcium", careHint: "Keep substrate moist" },
+        { name: "Ivory Millipede", defaultIntervalDays: 2, defaultFood: "Veggies, Leaf Litter & Calcium", careHint: "Keep substrate moist" },
+        { name: "Giant Centipede", defaultIntervalDays: 5, defaultFood: "Feeder Insects", careHint: "Secure lid & check humidity" }
+      ]);
+
+      addGroup("inverts", "Mantises", {
+        defaultIntervalDays: 3, defaultFood: "Flies / Small Insects",
+        careHint: "Light misting & molt space", supportsMolt: true,
+        aliases: "belalang sembah mantis serangga invert"
+      }, [
+        "Orchid Mantis", "Ghost Mantis", "Giant Asian Mantis", "Spiny Flower Mantis"
+      ]);
+
+      addGroup("inverts", "Stick & Leaf Insects", {
+        defaultIntervalDays: 2, defaultFood: "Fresh Host Leaves",
+        careHint: "Light misting & replace dry leaves", supportsMolt: true,
+        aliases: "serangga ranting daun stick leaf insect invert"
+      }, [
+        "Indian Stick Insect", "Giant Prickly Stick Insect", "Sungaya Stick Insect", "Leaf Insect"
+      ]);
+
+      addGroup("inverts", "Beetles", {
+        defaultIntervalDays: 3, defaultFood: "Beetle Jelly / Fresh Fruit",
+        careHint: "Check substrate moisture", supportsMolt: true,
+        aliases: "kumbang beetle serangga invert"
+      }, [
+        "Hercules Beetle", "Kabutomushi (Japanese Rhino Beetle)", "Atlas Beetle",
+        "Stag Beetle", "Flower / Sun Beetle",
+        { name: "Blue Death Feigning Beetle", careHint: "Dry sand & protein/fruit jelly", aliases: "bdfb" }
+      ]);
+
+      addGroup("inverts", "Roaches & Ants", {
+        defaultIntervalDays: 2, careHint: "Check barrier, moisture & clean old food",
+        supportsMolt: true, aliases: "kecoa semut roach ant invert"
+      }, [
+        { name: "Madagascar Hissing Cockroach", defaultFood: "Veggies, Oats & Fruit" },
+        { name: "Domino Roach", defaultFood: "Veggies, Oats & Fruit" },
+        { name: "Semut Koloni (Ant Farm)", defaultFood: "Sugar Water & Tiny Protein", aliases: "semut ant" }
+      ]);
+
+      addGroup("inverts", "Isopods & Springtails", {
+        defaultIntervalDays: 3, defaultFood: "Leaf Litter, Calcium & Supplemental Flakes",
+        careHint: "Mist damp moss side, keep dry gradient", supportsMolt: true,
+        aliases: "isopod kutu kayu springtail cleanup crew invert"
+      }, [
+        "Isopod — Dairy Cow", "Isopod — Zebra", "Isopod — Panda King",
+        "Isopod — Rubber Ducky", "Isopod — Magic Potion", "Isopod — Clown",
+        "Isopod Darat (Other Morph)", "Springtail"
+      ]);
+
+      addGroup("inverts", "Land Snails", {
+        defaultIntervalDays: 2, defaultFood: "Leafy Veggies & Cuttlebone (Calcium)",
+        careHint: "Mist humidity & remove wilted food", supportsMolt: true,
+        aliases: "siput bekicot snail gals invert"
+      }, [
+        "Giant African Land Snail (GALS)", "Garden Snail"
+      ]);
+
+      addGroup("inverts", "Land & Hermit Crabs", {
+        defaultIntervalDays: 2, defaultFood: "Veggies, Protein Pellets & Cuttlebone",
+        careHint: "Check fresh + brackish water dishes & humidity", supportsMolt: true,
+        aliases: "kelomang kepiting crab lalandi hermit vampire invert"
+      }, [
+        "Kelomang (Land Hermit Crab)", "Vampire Crab (Geosesarma)", "Kepiting Lalandi",
+        "Red Claw Crab", "Halloween Moon Crab", "Fiddler Crab"
+      ]);
+
+      // ---- CATEGORY 6: AQUATIC (IKAN & HEWAN AKUATIK) ----
+      addGroup("aquatic", "Freshwater Fish", {
+        defaultIntervalDays: 1, defaultFood: "Flakes / Pellets / Frozen Food",
+        careHint: "Temp check & weekly partial water change", supportsMolt: false,
+        aliases: "ikan fish air tawar freshwater aquarium akuarium"
+      }, [
+        { name: "Cupang (Betta)", aliases: "betta cupang" },
+        "Guppy", "Endler's Livebearer", "Molly", "Platy", "Swordtail",
+        "Neon Tetra", "Cardinal Tetra", "Rummy-nose Tetra", "Ember Tetra", "Black Skirt / GloFish Tetra",
+        "Mas Koki — Oranda", "Mas Koki — Ranchu", "Mas Koki — Ryukin", "Mas Koki — Teleskop", "Mas Koki — Comet",
+        "Koi", "Discus", "Angelfish (Manfish)", "Oscar", "Flowerhorn (Louhan)",
+        "Arwana (Arowana)", "Channa (Gabus Hias)", "Peacock Bass", "African Cichlid",
+        "Ram Cichlid", "Apistogramma", "Gourami (Dwarf / Honey / Sparkling)",
+        "Zebra Danio", "Celestial Pearl Danio", "Harlequin / Chili Rasbora",
+        "Corydoras", "Pleco (Sapu-Sapu Hias)", "Otocinclus", "Kuhli / Clown Loach",
+        "Killifish", "Rainbowfish", "Pea Puffer", "Bichir (Palmmas)", "Rope Fish",
+        "Black Ghost Knife", "Siamese Algae Eater (SAE)"
+      ]);
+
+      addGroup("aquatic", "Marine Fish", {
+        defaultIntervalDays: 1, defaultFood: "Marine Pellets / Mysis / Nori",
+        careHint: "Salinity, temp & reef-parameter check", supportsMolt: false,
+        aliases: "ikan laut marine reef saltwater nemo fish"
+      }, [
+        "Clownfish (Ocellaris / Percula)", "Blue Tang", "Yellow Tang", "Royal Gramma",
+        "Banggai Cardinalfish", "Firefish Goby", "Watchman Goby", "Mandarin Dragonet",
+        "Blenny (Bicolor / Tailspot)", "Damselfish / Chromis", "Seahorse (Kuda Laut)", "Dwarf Lionfish"
+      ]);
+
+      addGroup("aquatic", "Freshwater & Marine Shrimp", {
+        defaultIntervalDays: 2, defaultFood: "Biofilm, Algae Wafer & Shrimp Food",
+        careHint: "Stable water parameters", supportsMolt: true,
+        aliases: "udang shrimp aquascape neocaridina caridina"
+      }, [
+        "Udang Neocaridina — Red Cherry", "Udang Neocaridina — Blue Dream", "Udang Neocaridina — Yellow",
+        "Udang Caridina — Crystal Red / Black", "Udang Amano", "Bamboo / Vampire Shrimp",
+        "Cleaner / Peppermint / Pistol Shrimp"
+      ]);
+
+      addGroup("aquatic", "Crayfish", {
+        defaultIntervalDays: 2, defaultFood: "Sinking Pellets & Veggies",
+        careHint: "Secure lid & water check", supportsMolt: true,
+        aliases: "lobster air tawar crayfish cpo"
+      }, [
+        "Mexican Dwarf Crayfish (CPO)", "Electric Blue Crayfish"
+      ]);
+
+      addGroup("aquatic", "Aquatic Snails, Clams & Jellyfish", {
+        defaultIntervalDays: 2, defaultFood: "Algae Wafer / Biofilm / Specialty Feed",
+        careHint: "Water quality & calcium check", supportsMolt: false,
+        aliases: "keong siput air kerang ubur ubur snail clam jellyfish"
+      }, [
+        "Mystery Snail", "Nerite Snail", "Ramshorn Snail", "Assassin Snail",
+        "Rabbit Snail", "Freshwater Clam",
+        { name: "Moon Jellyfish", defaultIntervalDays: 1, defaultFood: "Live Brine Shrimp", careHint: "Check flow, salinity & temp" }
+      ]);
+
+      return out;
+    }
+
+    const SPECIES_CATALOG = buildSpeciesCatalog();
+    // Backward-compat aliases for legacy saved IDs (bunny, hamster, etc.)
+    const LEGACY_SPECIES_ALIAS = {
+      bunny: "mam_rabbit_holland_lop",
+      hamster: "mam_syrian_hamster"
+    };
+
+    window.SPECIES_CATALOG = SPECIES_CATALOG;
+    window.getSpeciesRecord = function(idOrPet) {
+      const rawId = typeof idOrPet === "string" ? idOrPet : (idOrPet?.species || "");
+      const mapped = LEGACY_SPECIES_ALIAS[rawId] || rawId;
+      const found = SPECIES_CATALOG.find(s => s.id === mapped);
+      if (found) return found;
+      if (typeof idOrPet === "object" && idOrPet) {
+        const cat = idOrPet.speciesCategory || "custom";
+        const cm = SPECIES_CAT_META[cat] || SPECIES_CAT_META.custom;
+        return {
+          id: rawId || "custom_pet",
+          name: idOrPet.speciesLabel || rawId || "Custom Pet",
+          category: cat,
+          subGroup: "Custom",
+          defaultIntervalDays: idOrPet.intervalDays || 1,
+          defaultFood: idOrPet.food || "Pet Food",
+          careHint: idOrPet.notes || "",
+          supportsMolt: cat === "reptiles" || cat === "amphibians" || cat === "inverts",
+          aliases: "",
+          badgeBg: cm.bg,
+          sub: cm.sub,
+          realGroup: null,
+          fileGroup: null,
+          uiIcon: null
+        };
+      }
+      return SPECIES_CATALOG[0];
+    };
+
+    // =========================================================================
+    // 10D. SEARCHABLE SPECIES PICKER UI & OWNED-CATEGORY PET LIST FILTER
+    // =========================================================================
+    let spPickerCategory = "all";
+    let spPickerQuery = "";
+    let spSelectedObj = SPECIES_CATALOG.find(s => s.id === "dumpy_frog") || SPECIES_CATALOG[0];
+    let activeOwnedPetCat = "all";
+
+    function speciesMiniThumbHtml(sp, size = 28) {
+      if (sp.realGroup && REAL_PET_SPRITES[sp.realGroup + "_idle"]) {
+        return '<img src="' + REAL_PET_SPRITES[sp.realGroup + "_idle"] + '" alt="" style="width:'+size+'px;height:'+size+'px;object-fit:contain;" class="ui-px-icon shrink-0" />';
+      }
+      if (sp.fileGroup) {
+        return '<img src="./sprites/pets/' + sp.fileGroup + '_idle.png?v=1" alt="" style="width:'+size+'px;height:'+size+'px;object-fit:contain;" class="ui-px-icon shrink-0" />';
+      }
+      return '<span class="inline-flex items-center justify-center rounded-full shrink-0" style="width:'+size+'px;height:'+size+'px;background:'+(sp.badgeBg || "#FCEEF2")+';">' + catSvgIcon(sp.category, Math.round(size * 0.68)) + '</span>';
+    }
+    window.speciesMiniThumbHtml = speciesMiniThumbHtml;
+
+    function updateSelectedSpeciesUI(sp, autoFillFields = false) {
+      spSelectedObj = sp || SPECIES_CATALOG[0];
+      const idEl = document.getElementById("editPetSpecies");
+      const lblEl = document.getElementById("editPetSpeciesLabel");
+      const catEl = document.getElementById("editPetSpeciesCat");
+      if (idEl) idEl.value = spSelectedObj.id;
+      if (lblEl) lblEl.value = spSelectedObj.name;
+      if (catEl) catEl.value = spSelectedObj.category || "custom";
+
+      const trigThumb = document.getElementById("speciesTriggerThumb");
+      const trigName = document.getElementById("speciesTriggerName");
+      const trigSub = document.getElementById("speciesTriggerSub");
+      if (trigThumb) trigThumb.innerHTML = speciesMiniThumbHtml(spSelectedObj, 30);
+      if (trigName) trigName.textContent = spSelectedObj.name;
+      if (trigSub) {
+        const cm = SPECIES_CAT_META[spSelectedObj.category] || SPECIES_CAT_META.custom;
+        trigSub.textContent = (tr(cm.i18n) || cm.label) + (spSelectedObj.subGroup ? (" · " + spSelectedObj.subGroup) : "");
+      }
+
+      // Toggle Premolt/Shedding vs Care Mode hint cleanly based on supportsMolt
+      const moltWrap = document.getElementById("editPetPremoltWrap");
+      const careModeWrap = document.getElementById("editPetCareModeHint");
+      const supportsMolt = !!spSelectedObj.supportsMolt;
+      if (moltWrap) moltWrap.classList.toggle("hidden", !supportsMolt);
+      if (careModeWrap) careModeWrap.classList.toggle("hidden", supportsMolt);
+      if (!supportsMolt) {
+        const cb = document.getElementById("editPetPremolt");
+        if (cb) cb.checked = false;
+      }
+
+      if (autoFillFields) {
+        const ivEl = document.getElementById("editPetInterval");
+        const fdEl = document.getElementById("editPetFood");
+        const ntEl = document.getElementById("editPetNotes");
+        if (ivEl) ivEl.value = spSelectedObj.defaultIntervalDays || 1;
+        if (fdEl) fdEl.value = spSelectedObj.defaultFood || "";
+        if (ntEl) ntEl.value = spSelectedObj.careHint || "";
+      }
+
+      if (typeof renderPetEditorSpritePreview === "function") {
+        renderPetEditorSpritePreview(spSelectedObj);
+      }
+    }
+    window.updateSelectedSpeciesUI = updateSelectedSpeciesUI;
+
+    function renderSpeciesPickerList() {
+      const listEl = document.getElementById("speciesPickerList");
+      const customBox = document.getElementById("speciesCustomCreator");
+      if (!listEl) return;
+
+      document.querySelectorAll(".sp-cat-chip").forEach(b => {
+        const on = b.dataset.spCat === spPickerCategory;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-[#FFFDFB]", !on);
+      });
+
+      if (spPickerCategory === "custom") {
+        listEl.classList.add("hidden");
+        if (customBox) customBox.classList.remove("hidden");
+        return;
+      }
+      listEl.classList.remove("hidden");
+
+      const q = spPickerQuery.trim().toLowerCase();
+      const words = q ? q.split(/\s+/).filter(Boolean) : [];
+      const matches = SPECIES_CATALOG.filter(sp => {
+        if (spPickerCategory !== "all" && sp.category !== spPickerCategory) return false;
+        if (!words.length) return true;
+        const hay = (sp.name + " " + sp.subGroup + " " + sp.aliases + " " + sp.defaultFood).toLowerCase();
+        return words.every(w => hay.includes(w));
+      });
+
+      if (customBox) customBox.classList.toggle("hidden", matches.length > 0);
+
+      if (!matches.length) {
+        listEl.innerHTML =
+          '<div class="text-center py-3 space-y-1">' +
+            '<div class="text-xs font-extrabold text-[#4E2A3A]">Tidak ditemukan "' + esc(spPickerQuery) + '"</div>' +
+            '<div class="text-[10.5px] font-semibold text-[#946A7D]">Tambahkan langsung lewat form Custom Species di bawah ♡</div>' +
+          '</div>';
+        const cName = document.getElementById("customSpeciesName");
+        if (cName && spPickerQuery.trim() && !cName.value) cName.value = spPickerQuery.trim();
+        return;
+      }
+
+      // Group compactly by subGroup (cap rendered rows cleanly when unfiltered search is huge, show count note)
+      const shown = words.length || spPickerCategory !== "all" ? matches.slice(0, 120) : matches.slice(0, 60);
+      const groups = new Map();
+      shown.forEach(sp => {
+        if (!groups.has(sp.subGroup)) groups.set(sp.subGroup, []);
+        groups.get(sp.subGroup).push(sp);
+      });
+
+      let html = "";
+      groups.forEach((items, grpName) => {
+        html += '<div class="px-2 pt-2 pb-1 text-[9.5px] font-extrabold uppercase tracking-wide text-[#946A7D]">' + esc(grpName) + '</div>';
+        html += items.map(sp => {
+          const isSel = spSelectedObj && spSelectedObj.id === sp.id;
+          return '<button type="button" data-pick-species="' + esc(sp.id) + '" class="w-full text-left px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 border-0 cursor-pointer transition-colors ' + (isSel ? 'bg-[#FCEEF2] ring-1 ring-[#E87FA8]' : 'bg-transparent hover:bg-[#FCEEF2]/65') + '" style="border-bottom:1px dashed #F3DCE4;">' +
+            '<div class="flex items-center gap-2 min-w-0 flex-1">' +
+              speciesMiniThumbHtml(sp, 28) +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="text-[11.5px] font-extrabold text-[#4E2A3A] truncate">' + esc(sp.name) + '</div>' +
+                '<div class="text-[9.5px] font-semibold text-[#946A7D] truncate">' + esc(sp.defaultFood) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#7A5724] shrink-0 whitespace-nowrap">' + tr("everyD", { n: sp.defaultIntervalDays }) + '</span>' +
+          '</button>';
+        }).join("");
+      });
+
+      if (matches.length > shown.length) {
+        html += '<div class="text-center text-[10px] font-bold text-[#946A7D] py-2">Menampilkan ' + shown.length + ' dari ' + matches.length + ' spesies — ketik nama atau pilih kategori di atas untuk filter ♡</div>';
+      }
+      html += '<button type="button" id="btnOpenCustomSpeciesInline" class="w-full mt-1.5 soft-btn lav py-1.5 text-[10.5px] font-extrabold">' + esc(tr("speciesAddCustom")) + '</button>';
+      listEl.innerHTML = html;
+    }
+    window.renderSpeciesPickerList = renderSpeciesPickerList;
+
+    document.getElementById("btnToggleSpeciesPicker")?.addEventListener("click", () => {
+      sfx.click();
+      const panel = document.getElementById("speciesPickerPanel");
+      if (!panel) return;
+      const opening = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden");
+      if (opening) {
+        renderSpeciesPickerList();
+        document.getElementById("speciesSearchInput")?.focus();
+      }
+    });
+    document.getElementById("speciesSearchInput")?.addEventListener("input", e => {
+      spPickerQuery = e.target.value || "";
+      if (spPickerCategory === "custom" && spPickerQuery.trim()) spPickerCategory = "all";
+      renderSpeciesPickerList();
+    });
+    document.getElementById("speciesCatBar")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-sp-cat]");
+      if (!btn) return;
+      sfx.click();
+      spPickerCategory = btn.dataset.spCat;
+      renderSpeciesPickerList();
+    });
+    document.getElementById("speciesPickerList")?.addEventListener("click", e => {
+      if (e.target.closest("#btnOpenCustomSpeciesInline")) {
+        sfx.click();
+        spPickerCategory = "custom";
+        renderSpeciesPickerList();
+        return;
+      }
+      const btn = e.target.closest("[data-pick-species]");
+      if (!btn) return;
+      const sp = SPECIES_CATALOG.find(x => x.id === btn.dataset.pickSpecies);
+      if (!sp) return;
+      sfx.click();
+      updateSelectedSpeciesUI(sp, true);
+      document.getElementById("speciesPickerPanel")?.classList.add("hidden");
+    });
+    document.getElementById("btnApplyCustomSpecies")?.addEventListener("click", () => {
+      const name = (document.getElementById("customSpeciesName")?.value || "").trim();
+      if (!name) { showToast("Isi nama spesies custom dulu ya ♡"); return; }
+      const cat = document.getElementById("customSpeciesCat")?.value || "custom";
+      const iv = Math.max(1, parseInt(document.getElementById("customSpeciesInterval")?.value, 10) || 1);
+      const fd = (document.getElementById("customSpeciesFood")?.value || "").trim() || "Pet Food & Fresh Water";
+      const cm = SPECIES_CAT_META[cat] || SPECIES_CAT_META.custom;
+      const customObj = {
+        id: "custom_" + slugifySpecies(name),
+        name,
+        category: cat,
+        subGroup: "Custom",
+        defaultIntervalDays: iv,
+        defaultFood: fd,
+        careHint: "Custom care routine",
+        supportsMolt: cat === "reptiles" || cat === "amphibians" || cat === "inverts",
+        aliases: name.toLowerCase(),
+        badgeBg: cm.bg,
+        sub: cm.sub,
+        realGroup: null,
+        fileGroup: null,
+        uiIcon: null
+      };
+      sfx.done();
+      updateSelectedSpeciesUI(customObj, true);
+      document.getElementById("speciesPickerPanel")?.classList.add("hidden");
+      showToast("Custom species: " + name + " ♡");
+    });
+
+    // Owned-category filter bar (appears automatically when user owns > 4 pets!)
+    function renderOwnedPetCategoryFilter() {
+      const bar = document.getElementById("petOwnedCatFilterBar");
+      if (!bar) return;
+      if (!Array.isArray(state.pets) || state.pets.length <= 4) {
+        activeOwnedPetCat = "all";
+        bar.classList.add("hidden");
+        return;
+      }
+      const ownedCats = [];
+      state.pets.forEach(p => {
+        const c = (window.getSpeciesRecord(p)?.category) || "custom";
+        if (!ownedCats.includes(c)) ownedCats.push(c);
+      });
+      if (ownedCats.length <= 1) {
+        activeOwnedPetCat = "all";
+        bar.classList.add("hidden");
+        return;
+      }
+      if (activeOwnedPetCat !== "all" && !ownedCats.includes(activeOwnedPetCat)) activeOwnedPetCat = "all";
+      bar.classList.remove("hidden");
+      bar.innerHTML =
+        '<button type="button" data-owned-pet-cat="all" class="soft-btn ' + (activeOwnedPetCat === "all" ? "active" : "bg-[#FFFDFB]") + ' px-2.5 py-1 text-[10px] font-extrabold shrink-0">' + esc(tr("speciesCatAll")) + ' (' + state.pets.length + ')</button>' +
+        ownedCats.map(c => {
+          const cm = SPECIES_CAT_META[c] || SPECIES_CAT_META.custom;
+          const cnt = state.pets.filter(p => (window.getSpeciesRecord(p)?.category || "custom") === c).length;
+          return '<button type="button" data-owned-pet-cat="' + esc(c) + '" class="soft-btn ' + (activeOwnedPetCat === c ? "active" : "bg-[#FFFDFB]") + ' px-2.5 py-1 text-[10px] font-extrabold shrink-0">' + catSvgIcon(c, 13) + '<span>' + esc(tr(cm.i18n) || cm.label) + ' (' + cnt + ')</span></button>';
+        }).join("");
+    }
+    window.renderOwnedPetCategoryFilter = renderOwnedPetCategoryFilter;
+    window.getActiveOwnedPetCat = () => activeOwnedPetCat;
+
+    document.getElementById("petOwnedCatFilterBar")?.addEventListener("click", e => {
+      const b = e.target.closest("[data-owned-pet-cat]");
+      if (!b) return;
+      sfx.click();
+      activeOwnedPetCat = b.dataset.ownedPetCat;
+      renderPets();
+    });
 
 
     // =========================================================================
