@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Liliebe's Cozy Room & Planner</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FDE4EC'/%3E%3Cpath d='M32 50C20 41 13 33 13 24a10 10 0 0 1 19-4.5A10 10 0 0 1 51 24c0 9-7 17-19 26Z' fill='%23F48DA9' stroke='%236B3F52' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <title>RoseLock · Liliebe's Cozy Room & Planner</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <meta name="theme-color" content="#381E32" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RoseLock" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -3497,6 +3503,63 @@
               <span>Sick Mode Synergy (Rest pose, Water & Freeze Fit nags)</span>
               <input id="chkSickSynergy" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
             </label>
+          </div>
+
+          <!-- REMINDERS & PUSH NOTIFICATIONS (PWA Lock Screen + Local + Master .ICS!) -->
+          <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-title text-xs text-[#4E2A3A]">Reminders &amp; Notifications</div>
+              <span id="notifStatusBadge" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">Checking...</span>
+            </div>
+            <div id="notifIosTip" class="hidden rounded-xl bg-[#FCEEF2] px-2.5 py-2 text-[10.5px] font-bold text-[#6B3F52]">
+              iPhone / iPad Tip: Tap <b>Share → Add to Home Screen</b> dulu lalu buka dari icon RoseLock biar notif Lock Screen aktif ♡
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 cursor-pointer">
+                <input id="chkRemMeds" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+                <span>Meds &amp; Vitamins</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 cursor-pointer">
+                <input id="chkRemPets" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+                <span>Pet Feeding</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 cursor-pointer">
+                <input id="chkRemEvents" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+                <span>Events (H-7/H-1)</span>
+              </label>
+              <div class="flex items-center justify-between gap-1 bg-[#FFFDFB] rounded-xl px-2.5 py-1">
+                <span class="text-[10px] text-[#946A7D]">Water</span>
+                <select id="selRemWaterInt" class="text-[11px] font-extrabold bg-transparent border-0 outline-none text-[#4E2A3A]">
+                  <option value="2">Every 2h</option>
+                  <option value="3" selected>Every 3h</option>
+                  <option value="0">Off</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+              <div class="bg-[#FFFDFB] rounded-xl px-2 py-1"><label class="block text-[9px] text-[#946A7D]">Pet Time</label><input id="inpRemPetTime" type="time" value="10:00" class="w-full text-xs font-bold bg-transparent border-0 outline-none" /></div>
+              <div class="bg-[#FFFDFB] rounded-xl px-2 py-1"><label class="block text-[9px] text-[#946A7D]">Quiet Start</label><input id="inpRemQuietStart" type="time" value="22:30" class="w-full text-xs font-bold bg-transparent border-0 outline-none" /></div>
+              <div class="bg-[#FFFDFB] rounded-xl px-2 py-1"><label class="block text-[9px] text-[#946A7D]">Quiet End</label><input id="inpRemQuietEnd" type="time" value="07:00" class="w-full text-xs font-bold bg-transparent border-0 outline-none" /></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnEnableNotifs" class="flex-1 soft-btn pink py-1.5 px-3 text-[11px] font-extrabold">Enable Notifications ♡</button>
+              <button type="button" id="btnTestNotif" class="soft-btn bg-[#FFFDFB] py-1.5 px-3 text-[11px] font-extrabold">Test Notif</button>
+            </div>
+            <button type="button" id="btnExportMasterIcs" class="w-full soft-btn mint py-1.5 text-[11px] font-extrabold">
+              Export All Reminders to Apple Calendar (.ics)
+            </button>
+            <details class="bg-[#FFFDFB]/85 rounded-xl p-2">
+              <summary class="cursor-pointer text-[10px] font-extrabold text-[#6B3F52] list-none flex items-center justify-between">
+                <span>Lock Screen Push Worker URL (Cloudflare)</span><span>▾</span>
+              </summary>
+              <div class="pt-2 space-y-1.5">
+                <input id="setPushWorkerUrl" type="url" placeholder="https://roselock-push.yourname.workers.dev" class="w-full text-xs font-semibold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                <div class="flex items-center justify-between gap-2">
+                  <span id="pushSyncStatusTxt" class="text-[9.5px] font-bold text-[#946A7D]">Optional: paste Worker URL for Lock Screen push</span>
+                  <button type="button" id="btnSyncPushNow" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0">Sync Now</button>
+                </div>
+              </div>
+            </details>
           </div>
 
           <div class="bg-[#EDF8F1]/75 rounded-2xl p-3 space-y-2">
@@ -12784,8 +12847,33 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     // =========================================================================
-    // 35. UNIFIED .ICS CALENDAR EXPORT (UPCOMING EVENTS + DAILY/SICK MEDS!)
+    // 35. MASTER .ICS APPLE CALENDAR EXPORT (EVENTS + MEDS + PETS + WATER!)
     // =========================================================================
+    LS_KEYS_LIFE.pushPrefs = "liliebe_push_prefs";
+    LS_KEYS.pushPrefs = "liliebe_push_prefs";
+    let pushPrefs = lsRead(LS_KEYS.pushPrefs, {
+      workerUrl: "",
+      deviceId: "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4),
+      medsEnabled: true,
+      petsEnabled: true,
+      eventsEnabled: true,
+      waterIntervalHrs: 3,
+      petTime: "10:00",
+      quietStart: "22:30",
+      quietEnd: "07:00"
+    });
+    if (!pushPrefs.deviceId) pushPrefs.deviceId = "dev_" + Math.random().toString(36).slice(2, 10);
+    function savePushPrefs() { lsWrite(LS_KEYS.pushPrefs, pushPrefs); }
+
+    function getPetNextDueIso(pet) {
+      const iv = Math.max(1, Number(pet.intervalDays) || 2);
+      const baseMs = Number(pet.lastFedAt) || Date.now();
+      const dueDate = new Date(baseMs + iv * DAY_MS);
+      const todayMs = new Date(todayIso() + "T00:00:00").getTime();
+      const target = dueDate.getTime() < todayMs ? new Date(todayMs) : dueDate;
+      return target.getFullYear() + "-" + String(target.getMonth() + 1).padStart(2, "0") + "-" + String(target.getDate()).padStart(2, "0");
+    }
+
     function exportCozyIcsFile() {
       const lines = [
         "BEGIN:VCALENDAR",
@@ -12793,59 +12881,398 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         "PRODID:-//RoseLock Liliebe Cozy Planner//EN",
         "CALSCALE:GREGORIAN"
       ];
-      const pad = n => String(n).padStart(2, "0");
       const escIcs = s => String(s || "").replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
       const todayCompact = todayIso().replace(/-/g, "");
 
-      // 1. Upcoming Events
-      specialEvents.filter(ev => ev.date && ev.status !== "Attended").forEach(ev => {
-        const dt = ev.date.replace(/-/g, "");
-        const tm = (ev.showTime || ev.gateTime || "19:00").replace(":", "") + "00";
-        lines.push(
-          "BEGIN:VEVENT",
-          "UID:" + ev.id + "@roselock.liliebeworld.my.id",
-          "DTSTART:" + dt + "T" + tm,
-          "SUMMARY:" + escIcs("[" + (ev.category || "Event") + "] " + ev.title),
-          ev.venue ? ("LOCATION:" + escIcs(ev.venue)) : "",
-          "DESCRIPTION:" + escIcs((ev.seat ? "Seat: " + ev.seat + " | " : "") + (ev.notes || "")),
-          "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Event tomorrow!", "END:VALARM",
-          "END:VEVENT"
-        );
-      });
-
-      // 2. Enabled Daily / Active Sick Mode Meds
-      medsList.filter(m => !m.archived && m.schedule !== "prn").forEach(m => {
-        const activeInMode = wellnessMode === "sick" ? true : (m.showIn === "daily" || m.showIn === "both");
-        if (!activeInMode) return;
-        (m.times || ["08:00"]).forEach((tm, idx) => {
-          const cleanT = tm.replace(":", "") + "00";
+      // 1. Upcoming Events (with H-7, H-1, and 1h-before alarms!)
+      if (pushPrefs.eventsEnabled !== false) {
+        specialEvents.filter(ev => ev.date && ev.status !== "Attended").forEach(ev => {
+          const dt = ev.date.replace(/-/g, "");
+          const tm = (ev.showTime || ev.gateTime || "19:00").replace(":", "") + "00";
           lines.push(
             "BEGIN:VEVENT",
-            "UID:" + m.id + "_" + idx + "@roselock.liliebeworld.my.id",
-            "DTSTART:" + todayCompact + "T" + cleanT,
-            "RRULE:FREQ=DAILY" + (m.courseDays > 0 ? (";COUNT=" + m.courseDays) : ";COUNT=30"),
-            "SUMMARY:" + escIcs("Med/Vitamin: " + m.name + (m.dose ? (" (" + m.dose + ")") : "")),
-            "DESCRIPTION:" + escIcs((m.mealTiming || "") + (m.notes ? (" - " + m.notes) : "")),
+            "UID:" + ev.id + "@roselock.liliebeworld.my.id",
+            "DTSTART:" + dt + "T" + tm,
+            "SUMMARY:" + escIcs("[" + (ev.category || "Event") + "] " + ev.title),
+            ev.venue ? ("LOCATION:" + escIcs(ev.venue)) : "",
+            "DESCRIPTION:" + escIcs((ev.seat ? "Seat: " + ev.seat + " | " : "") + (ev.notes || "")),
+            "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", "DESCRIPTION:H-7 Event reminder!", "END:VALARM",
+            "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Besok event kamu!", "END:VALARM",
+            "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:1 jam lagi!", "END:VALARM",
             "END:VEVENT"
           );
         });
-      });
+      }
+
+      // 2. Enabled Daily / Active Sick Mode Meds & Vitamins
+      if (pushPrefs.medsEnabled !== false) {
+        medsList.filter(m => !m.archived && m.schedule !== "prn").forEach(m => {
+          const activeInMode = wellnessMode === "sick" ? true : (m.showIn === "daily" || m.showIn === "both");
+          if (!activeInMode) return;
+          (m.times || ["08:00"]).forEach((tm, idx) => {
+            const cleanT = tm.replace(":", "") + "00";
+            lines.push(
+              "BEGIN:VEVENT",
+              "UID:" + m.id + "_" + idx + "@roselock.liliebeworld.my.id",
+              "DTSTART:" + todayCompact + "T" + cleanT,
+              "RRULE:FREQ=DAILY" + (m.courseDays > 0 ? (";COUNT=" + m.courseDays) : ";COUNT=30"),
+              "SUMMARY:" + escIcs("RoseLock · " + m.name + (m.dose ? (" (" + m.dose + ")") : "")),
+              "DESCRIPTION:" + escIcs((m.mealTiming || "") + (m.notes ? (" - " + m.notes) : "")),
+              "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Waktunya vitamin/obat ♡", "END:VALARM",
+              "END:VEVENT"
+            );
+          });
+        });
+      }
+
+      // 3. Pet Feeding Schedule (Lily, Liebe every 2d; Lulu, Lala every 7d!)
+      if (pushPrefs.petsEnabled !== false && Array.isArray(state.pets)) {
+        const pTime = (pushPrefs.petTime || "10:00").replace(":", "") + "00";
+        state.pets.filter(p => !p.premolt).forEach(p => {
+          const iv = Math.max(1, Number(p.intervalDays) || 2);
+          const nextIso = getPetNextDueIso(p).replace(/-/g, "");
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:pet_" + p.id + "@roselock.liliebeworld.my.id",
+            "DTSTART:" + nextIso + "T" + pTime,
+            "RRULE:FREQ=DAILY;INTERVAL=" + iv + ";COUNT=20",
+            "SUMMARY:" + escIcs("RoseLock · Feed " + p.name + " ♡"),
+            "DESCRIPTION:" + escIcs((p.food || "") + (p.notes ? (" · " + p.notes) : "")),
+            "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Waktunya kasih makan " + escIcs(p.name), "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+      }
+
+      // 4. Water Hydration Reminders (09:00 - 21:00)
+      const wInt = parseInt(pushPrefs.waterIntervalHrs, 10) || 0;
+      if (wInt > 0) {
+        for (let h = 9; h <= 21; h += wInt) {
+          const cleanT = String(h).padStart(2, "0") + "0000";
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:water_" + h + "@roselock.liliebeworld.my.id",
+            "DTSTART:" + todayCompact + "T" + cleanT,
+            "RRULE:FREQ=DAILY;COUNT=14",
+            "SUMMARY:RoseLock · Minum Air Dulu Yuk ♡",
+            "DESCRIPTION:Stay hydrated! Target harian " + (waterData?.goalMl || 2000) + " ml.",
+            "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Minum air dulu yuk ♡", "END:VALARM",
+            "END:VEVENT"
+          );
+        }
+      }
 
       lines.push("END:VCALENDAR");
       const blob = new Blob([lines.filter(Boolean).join("\r\n")], { type: "text/calendar;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "roselock-events-meds-" + todayIso() + ".ics";
+      a.download = "roselock-all-reminders-" + todayIso() + ".ics";
       a.click();
       sfx.done();
-      showToast("Exported Events & Meds (.ics) ♡");
+      showToast("Exported All Reminders (.ics) for Apple Calendar ♡");
     }
     document.getElementById("btnExportIcsEvents")?.addEventListener("click", exportCozyIcsFile);
     document.getElementById("btnExportIcsMeds")?.addEventListener("click", exportCozyIcsFile);
+    document.getElementById("btnExportMasterIcs")?.addEventListener("click", exportCozyIcsFile);
 
     // =========================================================================
-    // 36. SETTINGS SICK SYNERGY, ACTIVE-SESSION REMINDERS & BACKUP/ACCOUNT HOOKS
+    // 36. PWA SERVICE WORKER + WEB PUSH SYNC + IN-APP LOCAL REMINDER ENGINE!
     // =========================================================================
+    let swReg = null;
+    const localSentToday = { date: todayIso(), tags: new Set() };
+
+    function isStandalonePwa() {
+      return window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+    }
+    function isIosDevice() {
+      const ua = navigator.userAgent || "";
+      return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    }
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = atob(base64);
+      const output = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) output[i] = rawData.charCodeAt(i);
+      return output;
+    }
+
+    function updateNotifStatusUI() {
+      const badge = document.getElementById("notifStatusBadge");
+      const tip = document.getElementById("notifIosTip");
+      const syncTxt = document.getElementById("pushSyncStatusTxt");
+      const perm = typeof Notification !== "undefined" ? Notification.permission : "unsupported";
+      const pwa = isStandalonePwa();
+
+      if (tip) tip.classList.toggle("hidden", !(isIosDevice() && !pwa));
+      if (badge) {
+        if (perm === "granted") {
+          badge.textContent = pushPrefs.workerUrl ? "Push Active ♡" : "Local Active ♡";
+          badge.style.background = "#EDF8F1"; badge.style.color = "#2D5A3E";
+        } else if (perm === "denied") {
+          badge.textContent = "Blocked";
+          badge.style.background = "#FFD6E5"; badge.style.color = "#C93664";
+        } else {
+          badge.textContent = pwa ? "PWA Ready" : "Not Enabled";
+          badge.style.background = "#FFFDFB"; badge.style.color = "#6B3F52";
+        }
+      }
+      if (syncTxt && !pushPrefs.workerUrl) {
+        syncTxt.textContent = "Optional: paste Worker URL for Lock Screen push";
+      }
+    }
+
+    function syncPushPrefsInputsUI() {
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v !== false; };
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v ?? ""); };
+      setChk("chkRemMeds", pushPrefs.medsEnabled);
+      setChk("chkRemPets", pushPrefs.petsEnabled);
+      setChk("chkRemEvents", pushPrefs.eventsEnabled);
+      setVal("selRemWaterInt", pushPrefs.waterIntervalHrs ?? 3);
+      setVal("inpRemPetTime", pushPrefs.petTime || "10:00");
+      setVal("inpRemQuietStart", pushPrefs.quietStart || "22:30");
+      setVal("inpRemQuietEnd", pushPrefs.quietEnd || "07:00");
+      setVal("setPushWorkerUrl", pushPrefs.workerUrl || "");
+      updateNotifStatusUI();
+    }
+
+    function buildReminderSyncPayload() {
+      const activeMeds = [];
+      medsList.filter(m => !m.archived && m.schedule !== "prn").forEach(m => {
+        const ok = wellnessMode === "sick" ? true : (m.showIn === "daily" || m.showIn === "both");
+        if (!ok) return;
+        (m.times || ["08:00"]).forEach(tm => activeMeds.push({ id: m.id, name: m.name, dose: m.dose || "", mealTiming: m.mealTiming || "", time: tm }));
+      });
+      const petsPayload = (state.pets || []).map(p => ({
+        id: p.id, name: p.name, premolt: !!p.premolt, nextDueIso: getPetNextDueIso(p)
+      }));
+      const eventsPayload = specialEvents
+        .filter(ev => ev.date && ev.status !== "Attended")
+        .map(ev => ({ id: ev.id, title: ev.title, date: ev.date, venue: ev.venue || "", gateTime: ev.gateTime || "" }));
+
+      return {
+        enabled: state.remindersEnabled !== false,
+        medsEnabled: pushPrefs.medsEnabled !== false,
+        petsEnabled: pushPrefs.petsEnabled !== false,
+        eventsEnabled: pushPrefs.eventsEnabled !== false,
+        waterIntervalHrs: parseInt(pushPrefs.waterIntervalHrs, 10) || 0,
+        petTime: pushPrefs.petTime || "10:00",
+        quietStart: pushPrefs.quietStart || "22:30",
+        quietEnd: pushPrefs.quietEnd || "07:00",
+        meds: activeMeds,
+        pets: petsPayload,
+        events: eventsPayload
+      };
+    }
+
+    async function ensureServiceWorker() {
+      if (!("serviceWorker" in navigator)) return null;
+      if (swReg) return swReg;
+      try {
+        swReg = await navigator.serviceWorker.register("./sw.js");
+        return swReg;
+      } catch {
+        return null;
+      }
+    }
+
+    async function syncRemindersToPushWorker(silent = true) {
+      const base = (pushPrefs.workerUrl || "").trim().replace(/\/+$/, "");
+      const syncTxt = document.getElementById("pushSyncStatusTxt");
+      if (!base) return false;
+      try {
+        const reg = await ensureServiceWorker();
+        if (!reg || !reg.pushManager) return false;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          const keyRes = await fetch(base + "/vapid-public-key");
+          if (!keyRes.ok) throw new Error("Worker VAPID key missing");
+          const { publicKey } = await keyRes.json();
+          if (!publicKey) throw new Error("Empty VAPID public key");
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey)
+          });
+        }
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Jakarta";
+        const resp = await fetch(base + "/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            deviceId: pushPrefs.deviceId,
+            subscription: sub.toJSON(),
+            timezone: tz,
+            reminders: buildReminderSyncPayload()
+          })
+        });
+        if (!resp.ok) throw new Error("Sync failed");
+        if (syncTxt) syncTxt.textContent = "Synced to Lock Screen Push (" + tz + ") ♡";
+        if (!silent) showToast("Jadwal reminder tersinkron ke Push Worker ♡");
+        updateNotifStatusUI();
+        return true;
+      } catch (err) {
+        if (syncTxt) syncTxt.textContent = "Worker sync error — cek URL & VAPID secret ya";
+        if (!silent) showToast("Gagal sync Worker — cek URL / izin notif ya");
+        return false;
+      }
+    }
+
+    function sendLocalNotification(title, body, url = "./") {
+      showToast(title + " — " + body);
+      if (state.soundEnabled) tone(880, 0, 0.1, "triangle", 0.05, 1174);
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        try {
+          if (swReg && swReg.showNotification) {
+            swReg.showNotification(title, { body, icon: "./icon-192.png", badge: "./icon-192.png", data: { url } });
+          } else {
+            new Notification(title, { body, icon: "./icon-192.png" });
+          }
+        } catch {}
+      }
+    }
+
+    function runInAppReminderTick() {
+      if (state.remindersEnabled === false) return;
+      const now = new Date();
+      const iso = todayIso();
+      if (localSentToday.date !== iso) { localSentToday.date = iso; localSentToday.tags.clear(); }
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const toM = s => { const [h, m] = String(s || "").split(":").map(Number); return isNaN(h) ? -1 : h * 60 + (m || 0); };
+      const qs = toM(pushPrefs.quietStart || "22:30"), qe = toM(pushPrefs.quietEnd || "07:00");
+      const inQuiet = qs >= 0 && qe >= 0 && (qs < qe ? (mins >= qs && mins < qe) : (mins >= qs || mins < qe));
+      if (inQuiet) return;
+
+      // 1. Meds due right now
+      if (pushPrefs.medsEnabled !== false) {
+        medsList.filter(m => !m.archived && m.schedule !== "prn").forEach(m => {
+          const ok = wellnessMode === "sick" ? true : (m.showIn === "daily" || m.showIn === "both");
+          if (!ok) return;
+          (m.times || []).forEach((tm, idx) => {
+            const target = toM(tm);
+            const tag = "med:" + m.id + ":" + tm;
+            const taken = medLogs[iso]?.[m.id + "@" + idx]?.status === "taken";
+            if (!taken && !localSentToday.tags.has(tag) && target >= 0 && mins >= target && mins <= target + 2) {
+              localSentToday.tags.add(tag);
+              sendLocalNotification("RoseLock · Waktunya Vitamin/Obat ♡", m.name + (m.dose ? (" (" + m.dose + ")") : ""), "./?tab=meds");
+            }
+          });
+        });
+      }
+
+      // 2. Water hydration interval
+      const wInt = parseInt(pushPrefs.waterIntervalHrs, 10) || 0;
+      if (wInt > 0 && now.getMinutes() <= 2 && now.getHours() >= 9 && now.getHours() <= 21 && (now.getHours() - 9) % wInt === 0) {
+        const tag = "water:" + now.getHours();
+        if (!localSentToday.tags.has(tag)) {
+          localSentToday.tags.add(tag);
+          sendLocalNotification("RoseLock · Minum Air Dulu Yuk ♡", "Target hari ini " + (waterData?.goalMl || 2000) + " ml!", "./?open=water");
+        }
+      }
+
+      // 3. Pet feeding at petTime
+      if (pushPrefs.petsEnabled !== false) {
+        const pt = toM(pushPrefs.petTime || "10:00");
+        const tag = "pets:" + iso;
+        if (!localSentToday.tags.has(tag) && pt >= 0 && mins >= pt && mins <= pt + 3) {
+          const dueNames = (state.pets || []).filter(isPetDue).map(p => p.name);
+          if (dueNames.length) {
+            localSentToday.tags.add(tag);
+            sendLocalNotification("RoseLock · Jadwal Makan Pet ♡", dueNames.join(", ") + " waktunya makan hari ini!", "./?tab=pets");
+          }
+        }
+      }
+    }
+
+    // Wire Settings -> Reminders & Push Notification buttons
+    ["chkRemMeds", "chkRemPets", "chkRemEvents", "selRemWaterInt", "inpRemPetTime", "inpRemQuietStart", "inpRemQuietEnd", "setPushWorkerUrl"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        pushPrefs.medsEnabled = document.getElementById("chkRemMeds")?.checked !== false;
+        pushPrefs.petsEnabled = document.getElementById("chkRemPets")?.checked !== false;
+        pushPrefs.eventsEnabled = document.getElementById("chkRemEvents")?.checked !== false;
+        pushPrefs.waterIntervalHrs = parseInt(document.getElementById("selRemWaterInt")?.value, 10) || 0;
+        pushPrefs.petTime = document.getElementById("inpRemPetTime")?.value || "10:00";
+        pushPrefs.quietStart = document.getElementById("inpRemQuietStart")?.value || "22:30";
+        pushPrefs.quietEnd = document.getElementById("inpRemQuietEnd")?.value || "07:00";
+        pushPrefs.workerUrl = (document.getElementById("setPushWorkerUrl")?.value || "").trim();
+        savePushPrefs();
+        updateNotifStatusUI();
+        if (pushPrefs.workerUrl && typeof Notification !== "undefined" && Notification.permission === "granted") {
+          syncRemindersToPushWorker(true);
+        }
+      });
+    });
+
+    document.getElementById("btnEnableNotifs")?.addEventListener("click", async () => {
+      sfx.click();
+      if (isIosDevice() && !isStandalonePwa()) {
+        showToast("Di iPhone/iPad: Share → Add to Home Screen dulu ya ♡");
+        return;
+      }
+      if (typeof Notification === "undefined") {
+        showToast("Browser belum mendukung Notification API — pakai Export .ics ya ♡");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotifStatusUI();
+      if (perm !== "granted") {
+        showToast("Izin notifikasi belum diaktifkan — bisa cek Pengaturan HP ya");
+        return;
+      }
+      await ensureServiceWorker();
+      if (pushPrefs.workerUrl) {
+        await syncRemindersToPushWorker(false);
+      } else {
+        sendLocalNotification("RoseLock ♡ Notifikasi Aktif!", "Reminder lokal aktif saat app dibuka. Tambah Worker URL untuk notif Lock Screen!");
+      }
+    });
+
+    document.getElementById("btnTestNotif")?.addEventListener("click", async () => {
+      sfx.click();
+      const base = (pushPrefs.workerUrl || "").trim().replace(/\/+$/, "");
+      if (base && swReg && swReg.pushManager) {
+        try {
+          const sub = await swReg.pushManager.getSubscription();
+          if (sub) {
+            const r = await fetch(base + "/test", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ subscription: sub.toJSON() })
+            });
+            if (r.ok) { showToast("Test Push terkirim ke Lock Screen! ♡"); return; }
+          }
+        } catch {}
+      }
+      sendLocalNotification("RoseLock ♡ Test Pengingat", "Halo! Pengingat obat, pet, air & event kamu siap jalan ♡");
+    });
+
+    document.getElementById("btnSyncPushNow")?.addEventListener("click", () => {
+      sfx.click();
+      pushPrefs.workerUrl = (document.getElementById("setPushWorkerUrl")?.value || "").trim();
+      savePushPrefs();
+      if (!pushPrefs.workerUrl) { showToast("Masukkan URL Cloudflare Worker dulu ya ♡"); return; }
+      syncRemindersToPushWorker(false);
+    });
+
+    // Deep-Link Handler (when tapping a Lock Screen notification -> jump directly to Meds/Pets/Events/Water!)
+    function handleNotificationDeepLink(urlStr) {
+      try {
+        const u = new URL(urlStr, window.location.href);
+        const tab = u.searchParams.get("tab");
+        const openModal = u.searchParams.get("open");
+        if (tab === "meds") { enterRoomFromIntro?.(true); switchMainTab("plan", "meds"); }
+        else if (tab === "events") { enterRoomFromIntro?.(true); switchMainTab("plan", "events"); }
+        else if (tab === "pets") { enterRoomFromIntro?.(true); switchMainTab("pets"); }
+        else if (openModal === "water") { enterRoomFromIntro?.(true); openWin("winWater"); }
+        if (tab || openModal) window.history.replaceState({}, "", window.location.pathname);
+      } catch {}
+    }
+
+    // Auto-sync push schedule softly whenever meds/events/pets change
+    const origSaveEventsData = saveEventsData;
+    saveEventsData = function() { origSaveEventsData(); if (pushPrefs.workerUrl) syncRemindersToPushWorker(true); };
+    const origSaveMedsData = saveMedsData;
+    saveMedsData = function() { origSaveMedsData(); if (pushPrefs.workerUrl) syncRemindersToPushWorker(true); };
+
     const chkSickSyn = document.getElementById("chkSickSynergy");
     if (chkSickSyn) {
       chkSickSyn.checked = state.sickSynergy !== false;
@@ -12867,12 +13294,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       medsList = lsRead(LS_KEYS.medsList, []);
       medLogs = lsRead(LS_KEYS.medLogs, {});
       sickEpisodes = lsRead(LS_KEYS.sickEpisodes, []);
+      pushPrefs = lsRead(LS_KEYS.pushPrefs, pushPrefs);
       renderHomeLifestyleAlerts();
       renderEventsPage();
       renderSavingsPage();
       renderStockPage();
       renderMedsPage();
       populateOotdAndPackEventSelects();
+      syncPushPrefsInputsUI();
     }
     window.reloadLifestyleFromStorage = reloadLifestyleFromStorage;
 
@@ -12883,9 +13312,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       renderSavingsPage();
       renderStockPage();
       renderMedsPage();
+      syncPushPrefsInputsUI();
 
-      // Active-session gentle reminder check (H-7 / H-1 events + due meds)
+      // Register PWA Service Worker & listen for notification click deep-links
+      ensureServiceWorker();
+      navigator.serviceWorker?.addEventListener("message", e => {
+        if (e.data?.type === "ROSELOCK_NAV" && e.data.url) handleNotificationDeepLink(e.data.url);
+      });
+      if (window.location.search.includes("tab=") || window.location.search.includes("open=")) {
+        setTimeout(() => handleNotificationDeepLink(window.location.href), 250);
+      }
+
+      // Live In-App Reminder Tick every 45 seconds + H-7/H-1 toast check
+      setInterval(runInAppReminderTick, 45000);
       setTimeout(() => {
+        runInAppReminderTick();
         if (state.remindersEnabled === false) return;
         const h1 = specialEvents.find(ev => ev.status !== "Attended" && (daysUntilIso(ev.date) === 1 || daysUntilIso(ev.date) === 7));
         if (h1) {
