@@ -13771,12 +13771,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     const DEFAULT_CHIBI2D = {
       outfit: "classic",
       aura: false,
-      autoPoseOutfit: false,
+      autoPoseOutfit: true,
+      autoPoseV1Migrated: true,
       useCustomPng: false
     };
 
     let chibi2dCfg = { ...DEFAULT_CHIBI2D, ...(lsRead(LS_KEYS.chibi2d, {}) || {}) };
     if (!CHIBI2D_OUTFITS.some(o => o.id === chibi2dCfg.outfit)) chibi2dCfg.outfit = "classic";
+    if (!chibi2dCfg.autoPoseV1Migrated) {
+      chibi2dCfg.autoPoseOutfit = true;
+      chibi2dCfg.autoPoseV1Migrated = true;
+      lsWrite(LS_KEYS.chibi2d, chibi2dCfg);
+    }
 
     function saveChibi2dCfg() {
       lsWrite(LS_KEYS.chibi2d, chibi2dCfg);
@@ -13920,9 +13926,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }, 280);
 
     function renderChibi2dStudio() {
-      const oMeta = CHIBI2D_OUTFITS.find(x => x.id === chibi2dCfg.outfit) || CHIBI2D_OUTFITS[0];
+      const effId = resolveOutfitForPose(chibi2dPreviewPose);
+      const oMeta = CHIBI2D_OUTFITS.find(x => x.id === effId) || CHIBI2D_OUTFITS[0];
       const sumEl = document.getElementById("chibi2dActiveSummary");
-      if (sumEl) sumEl.textContent = oMeta.name + " · 6 Animated Poses";
+      if (sumEl) {
+        const autoTag = chibi2dCfg.autoPoseOutfit && effId !== chibi2dCfg.outfit
+          ? (chibi2dPreviewPose === "workout" ? " (Auto Fit)" : " (Auto Rest)")
+          : "";
+        sumEl.textContent = oMeta.name + autoTag + " · 6 Animated Poses";
+      }
 
       const is2d = state.charMode === "2d";
       const b2 = document.getElementById("btnC2dUse2d");
