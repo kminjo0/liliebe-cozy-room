@@ -2672,8 +2672,10 @@
                     <button type="button" data-cnt-plat="All" class="cnt-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Platforms</button>
                     <button type="button" data-cnt-plat="Instagram" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
                     <button type="button" data-cnt-plat="TikTok" class="cnt-plat-btn soft-btn bg-[#F3EEFA]/75 px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
+                    <button type="button" data-cnt-plat="Threads" class="cnt-plat-btn soft-btn bg-[#F2ECEF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Threads</button>
+                    <button type="button" data-cnt-plat="Facebook" class="cnt-plat-btn soft-btn bg-[#E3F2FD] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Facebook</button>
                     <button type="button" data-cnt-plat="YouTube" class="cnt-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
-                    <button type="button" data-cnt-plat="X / Threads" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X / Threads</button>
+                    <button type="button" data-cnt-plat="X" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X</button>
                     <button type="button" data-cnt-plat="LinkedIn" class="cnt-plat-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">LinkedIn</button>
                     <button type="button" data-cnt-plat="Other" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Other</button>
                   </div>
@@ -2702,8 +2704,10 @@
                       <select id="cntPlatform" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
                         <option value="Instagram">Instagram</option>
                         <option value="TikTok">TikTok</option>
+                        <option value="Threads">Threads</option>
+                        <option value="Facebook">Facebook</option>
                         <option value="YouTube">YouTube</option>
-                        <option value="X / Threads">X / Threads</option>
+                        <option value="X">X</option>
                         <option value="LinkedIn">LinkedIn</option>
                         <option value="Pinterest">Pinterest</option>
                         <option value="Other">Other</option>
@@ -2781,13 +2785,15 @@
               <div id="csPaneAnalytics" class="hidden space-y-3">
                 <!-- Platform Filter + Import Trigger -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-1">
-                    <button type="button" data-cs-an-plat="All" class="cs-an-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">All</button>
-                    <button type="button" data-cs-an-plat="TikTok" class="cs-an-plat-btn soft-btn bg-[#F3EEFA] px-2.5 py-1 text-[10px] font-extrabold">TikTok</button>
-                    <button type="button" data-cs-an-plat="Instagram" class="cs-an-plat-btn soft-btn bg-[#FCEEF2] px-2.5 py-1 text-[10px] font-extrabold">Instagram</button>
-                    <button type="button" data-cs-an-plat="YouTube" class="cs-an-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold">YouTube</button>
+                  <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button type="button" data-cs-an-plat="All" class="cs-an-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All</button>
+                    <button type="button" data-cs-an-plat="TikTok" class="cs-an-plat-btn soft-btn bg-[#F3EEFA] px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
+                    <button type="button" data-cs-an-plat="Instagram" class="cs-an-plat-btn soft-btn bg-[#FCEEF2] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
+                    <button type="button" data-cs-an-plat="Threads" class="cs-an-plat-btn soft-btn bg-[#F2ECEF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Threads</button>
+                    <button type="button" data-cs-an-plat="Facebook" class="cs-an-plat-btn soft-btn bg-[#E3F2FD] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Facebook</button>
+                    <button type="button" data-cs-an-plat="YouTube" class="cs-an-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
                   </div>
-                  <button type="button" id="btnCsToggleImport" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold" data-i18n="csImportBtn">+ Import Data</button>
+                  <button type="button" id="btnCsToggleImport" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csImportBtn">+ Import Data</button>
                 </div>
 
                 <!-- 4 KPI Cards -->
@@ -2829,25 +2835,27 @@
                   <!-- Importer 1: AI Screenshot Copy-Paste -->
                   <div id="csImpPaneAi" class="space-y-2">
                     <div class="text-[10px] font-semibold text-[#6B3F52] leading-snug bg-[#F3EEFA]/75 rounded-xl p-2.5" data-i18n="csImpAiSteps">
-                      1. Screenshot your TikTok / IG Insights · 2. Tap Copy AI Prompt &amp; paste with screenshots into free ChatGPT / Gemini · 3. Paste the CSV output below &amp; save ♡
+                      1. Screenshot your TikTok / IG / Threads / FB Insights · 2. Tap Copy AI Prompt &amp; paste with screenshots into free ChatGPT / Gemini · 3. Paste the CSV output below &amp; save ♡
                     </div>
                     <div class="flex items-center gap-1.5">
                       <button type="button" id="btnCsCopyInsightPrompt" class="soft-btn lav flex-1 py-1.5 text-[10.5px] font-extrabold" data-i18n="csCopyInsightBtn">✦ Copy AI Prompt for Screenshots</button>
                       <button type="button" id="btnCsPasteClipboard" class="soft-btn butter px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="csPasteBtn">Paste</button>
                     </div>
-                    <textarea id="csAiCsvInput" rows="4" placeholder="platform,date,hour,title,views,likes,comments,shares,followers&#10;TikTok,2026-12-28,19,GRWM Cozy Room,18400,1420,95,210,12500" class="w-full text-[11px] font-mono p-2.5 bg-[#FCEEF2]/50 rounded-xl border-0 outline-none text-[#4E2A3A]"></textarea>
+                    <textarea id="csAiCsvInput" rows="4" placeholder="platform,date,hour,title,views,likes,comments,shares,followers&#10;Threads,2026-12-28,19,Cozy ADHD Tips,18400,1420,95,210,12500" class="w-full text-[11px] font-mono p-2.5 bg-[#FCEEF2]/50 rounded-xl border-0 outline-none text-[#4E2A3A]"></textarea>
                     <button type="button" id="btnCsParseAiCsv" class="w-full soft-btn mint py-1.5 text-xs font-extrabold" data-i18n="csSaveImportBtn">Parse &amp; Save to Analytics ♡</button>
                   </div>
 
-                  <!-- Importer 2: CSV File Upload (TikTok Studio / Meta Business Suite) -->
+                  <!-- Importer 2: CSV File Upload (TikTok Studio / Meta Business Suite / Threads / FB) -->
                   <div id="csImpPaneCsv" class="hidden space-y-2">
                     <div class="text-[10px] font-semibold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl p-2.5" data-i18n="csImpCsvHint">
-                      Upload .csv export from TikTok Studio (Content / Overview) or Meta Business Suite — auto-detects Views, Likes, Comments, Shares &amp; Dates ♡
+                      Upload .csv export from TikTok Studio or Meta Business Suite (Instagram / Facebook / Threads) — auto-detects Views, Likes, Comments, Shares &amp; Dates ♡
                     </div>
                     <div class="flex items-center gap-2">
                       <select id="csCsvPlatformHint" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none">
                         <option value="TikTok">TikTok Studio CSV</option>
                         <option value="Instagram">Instagram / Meta CSV</option>
+                        <option value="Threads">Threads CSV</option>
+                        <option value="Facebook">Facebook / Meta CSV</option>
                         <option value="YouTube">YouTube Studio CSV</option>
                       </select>
                       <input id="csCsvFileInput" type="file" accept=".csv,.txt" class="flex-1 text-[10.5px] font-bold text-[#6B3F52]" />
@@ -2860,6 +2868,8 @@
                       <select id="csManPlat" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none">
                         <option value="TikTok">TikTok</option>
                         <option value="Instagram">Instagram</option>
+                        <option value="Threads">Threads</option>
+                        <option value="Facebook">Facebook</option>
                         <option value="YouTube">YouTube</option>
                       </select>
                       <input id="csManDate" type="date" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
@@ -2928,6 +2938,8 @@
                     <select id="csIdeaPlat" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
                       <option value="TikTok">TikTok</option>
                       <option value="Instagram">Instagram</option>
+                      <option value="Threads">Threads</option>
+                      <option value="Facebook">Facebook</option>
                       <option value="YouTube">YouTube</option>
                     </select>
                   </div>
@@ -3137,6 +3149,8 @@
                     <input id="csMkNiche" type="text" placeholder="Niche (e.g. Cozy Lifestyle, Beauty, ADHD)" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
                     <input id="csMkTikTok" type="text" placeholder="@tiktok · e.g. 25K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#F3EEFA]/80 rounded-xl border-0 outline-none" />
                     <input id="csMkIg" type="text" placeholder="@instagram · e.g. 18K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/80 rounded-xl border-0 outline-none" />
+                    <input id="csMkThreads" type="text" placeholder="@threads · e.g. 12K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#F2ECEF] rounded-xl border-0 outline-none" />
+                    <input id="csMkFb" type="text" placeholder="Facebook Page · e.g. 20K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#E3F2FD]/85 rounded-xl border-0 outline-none" />
                     <input id="csMkEmail" type="text" placeholder="Business Email / WhatsApp..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
                     <textarea id="csMkBio" rows="2" placeholder="Short creator bio &amp; audience vibe (e.g. Gen-Z &amp; Millennial women in Indonesia who love cozy routines, self-care &amp; aesthetic finds)..." class="col-span-2 text-xs font-semibold p-2 bg-[#FCEEF2]/45 rounded-xl border-0 outline-none"></textarea>
                     <input id="csMkDemo" type="text" placeholder="Audience Demographics (e.g. 82% Women · 18-34 · Jakarta, Bandung, Surabaya)" class="col-span-2 text-xs font-semibold px-2.5 py-1.5 bg-[#FFF6DC]/80 rounded-xl border-0 outline-none" />
@@ -16182,7 +16196,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     const CONTENT_PLAT_STYLE = {
       "Instagram":   { bg: "#FCEEF2", fg: "#C64576" },
       "TikTok":      { bg: "#F3EEFA", fg: "#5D4285" },
+      "Threads":     { bg: "#F2ECEF", fg: "#3E2030" },
+      "Facebook":    { bg: "#E3F2FD", fg: "#1E5AA8" },
       "YouTube":     { bg: "#FFD6E5", fg: "#B9325E" },
+      "X":           { bg: "#FFF6DC", fg: "#7A5724" },
       "X / Threads": { bg: "#FFF6DC", fg: "#7A5724" },
       "LinkedIn":    { bg: "#E3F5FD", fg: "#235C7A" },
       "Pinterest":   { bg: "#FFE4D9", fg: "#A64B2A" },
@@ -21073,6 +21090,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               { id: "rc1", name: "TikTok Video (Dedicated 30-60s)", price: 1500000 },
               { id: "rc2", name: "Instagram Reels (Dedicated)", price: 1500000 },
               { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: 500000 },
+              { id: "rc3b", name: "Threads Post / Thread Series", price: 600000 },
+              { id: "rc3c", name: "Facebook Reels / Page Post", price: 1000000 },
               { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: 500000 },
               { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: 750000 },
               { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 2x Story", price: 2900000 }
@@ -21094,6 +21113,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             niche: "Cozy Lifestyle · Self-Care · Daily Routine",
             tiktok: "",
             ig: "",
+            threads: "",
+            fb: "",
             email: "",
             bio: "",
             demo: "80% Women · 18-34 · Jakarta, Bandung, Surabaya"
@@ -21545,7 +21566,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             : (hourMatch ? Math.max(0, Math.min(23, parseInt(hourMatch[1], 10) || 19)) : 19);
 
           const platRaw = (iPlat >= 0 && cols[iPlat]) ? cols[iPlat] : (defaultPlat || "TikTok");
-          const plat = /insta|ig/i.test(platRaw) ? "Instagram" : /you|yt/i.test(platRaw) ? "YouTube" : "TikTok";
+          const plat = /thread/i.test(platRaw) ? "Threads"
+            : /face|fb/i.test(platRaw) ? "Facebook"
+            : /insta|ig/i.test(platRaw) ? "Instagram"
+            : /you|yt/i.test(platRaw) ? "YouTube"
+            : "TikTok";
           const title = (iTitle >= 0 && cols[iTitle]) ? cols[iTitle].slice(0, 90) : (plat + " Post " + dateIso);
 
           csData.analytics.posts.unshift({
@@ -21599,11 +21624,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
       document.getElementById("btnCsCopyInsightPrompt")?.addEventListener("click", () => {
         const prompt = [
-          "Tolong baca semua screenshot TikTok / Instagram Insights yang aku kirimkan dan ubah menjadi tabel CSV murni TANPA penjelasan tambahan.",
+          "Tolong baca semua screenshot TikTok / Instagram / Threads / Facebook Insights yang aku kirimkan dan ubah menjadi tabel CSV murni TANPA penjelasan tambahan.",
           "Gunakan persis header berikut di baris pertama:",
           "platform,date,hour,title,views,likes,comments,shares,followers",
           "Aturan:",
-          "- platform: TikTok / Instagram / YouTube",
+          "- platform: TikTok / Instagram / Threads / Facebook / YouTube",
           "- date: format YYYY-MM-DD (kalau tidak terlihat, pakai tanggal hari ini)",
           "- hour: angka jam 0-23 (kalau tidak terlihat, isi 19)",
           "- semua angka tanpa titik/koma (contoh 18400 bukan 18.4K)",
@@ -21983,11 +22008,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         saveCsData();
 
         if (autoTask && Array.isArray(contentPosts)) {
+          const dealPlat = /thread/i.test(sow) ? "Threads"
+            : /fb|facebook/i.test(sow) ? "Facebook"
+            : /ig|insta|reel|story/i.test(sow) ? "Instagram"
+            : /yt|youtube/i.test(sow) ? "YouTube"
+            : "TikTok";
           contentPosts.unshift({
             id: "cnt_" + Date.now(),
             title: brand + " — " + sow,
-            platform: /ig|insta|reel|story/i.test(sow) ? "Instagram" : "TikTok",
-            format: /story/i.test(sow) ? "Story" : "Reel / Short",
+            platform: dealPlat,
+            format: /story/i.test(sow) ? "Story" : /thread/i.test(sow) ? "Thread / Blog" : "Reel / Short",
             stage: "Scripting",
             date,
             time: "19:00",
@@ -22051,6 +22081,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const video = round50k(rawVideo);
         const reels = round50k(rawVideo * 1.05);
         const story = round50k(rawVideo * 0.35);
+        const threads = round50k(rawVideo * 0.4);
+        const fbPost = round50k(rawVideo * 0.7);
         const mirror = round50k(rawVideo * 0.35);
         const ads = round50k(rawVideo * 0.5);
         const bundle = round50k((video + reels + story) * 0.85);
@@ -22058,6 +22090,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           { id: "rc1", name: "TikTok Video (Dedicated 30-60s)", price: video },
           { id: "rc2", name: "Instagram Reels (Dedicated)", price: reels },
           { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: story },
+          { id: "rc3b", name: "Threads Post / Thread Series", price: threads },
+          { id: "rc3c", name: "Facebook Reels / Page Post", price: fbPost },
           { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: mirror },
           { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: ads },
           { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 3x Story (-15%)", price: bundle }
@@ -22370,17 +22404,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         setV("csMkNiche", m.niche);
         setV("csMkTikTok", m.tiktok);
         setV("csMkIg", m.ig);
+        setV("csMkThreads", m.threads);
+        setV("csMkFb", m.fb);
         setV("csMkEmail", m.email || csData.billing.contact);
         setV("csMkBio", m.bio);
         setV("csMkDemo", m.demo);
       }
-      ["csMkName", "csMkNiche", "csMkTikTok", "csMkIg", "csMkEmail", "csMkBio", "csMkDemo"].forEach(id => {
+      ["csMkName", "csMkNiche", "csMkTikTok", "csMkIg", "csMkThreads", "csMkFb", "csMkEmail", "csMkBio", "csMkDemo"].forEach(id => {
         document.getElementById(id)?.addEventListener("input", () => {
           csData.mediaKit = {
             name: document.getElementById("csMkName")?.value || "",
             niche: document.getElementById("csMkNiche")?.value || "",
             tiktok: document.getElementById("csMkTikTok")?.value || "",
             ig: document.getElementById("csMkIg")?.value || "",
+            threads: document.getElementById("csMkThreads")?.value || "",
+            fb: document.getElementById("csMkFb")?.value || "",
             email: document.getElementById("csMkEmail")?.value || "",
             bio: document.getElementById("csMkBio")?.value || "",
             demo: document.getElementById("csMkDemo")?.value || ""
@@ -22474,6 +22512,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               '<div style="text-align:right;font-size:11px;line-height:1.6;">' +
                 (m.tiktok ? '<div>TikTok: <b>' + esc(m.tiktok) + '</b></div>' : '') +
                 (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
+                (m.threads ? '<div>Threads: <b>' + esc(m.threads) + '</b></div>' : '') +
+                (m.fb ? '<div>Facebook: <b>' + esc(m.fb) + '</b></div>' : '') +
                 (m.email || b.contact ? '<div>' + esc(m.email || b.contact) + '</div>' : '') +
               '</div>' +
             '</div>' +
@@ -22592,6 +22632,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               '<div style="text-align:right;font-size:11.5px;line-height:1.6;">' +
                 (m.tiktok ? '<div>TikTok: <b>' + esc(m.tiktok) + '</b></div>' : '') +
                 (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
+                (m.threads ? '<div>Threads: <b>' + esc(m.threads) + '</b></div>' : '') +
+                (m.fb ? '<div>Facebook: <b>' + esc(m.fb) + '</b></div>' : '') +
                 (m.email ? '<div>' + esc(m.email) + '</div>' : '') +
               '</div>' +
             '</div>' +
