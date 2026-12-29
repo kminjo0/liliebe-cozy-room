@@ -1268,6 +1268,13 @@
     }
     .med-photo-blur { filter: blur(12px); transform: scale(1.06); transition: filter 0.25s ease, transform 0.25s ease; }
     .med-photo-clear { filter: none; transform: scale(1); transition: filter 0.25s ease, transform 0.25s ease; }
+    #creatorPrintRoot { display: none; }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body > *:not(#creatorPrintRoot) { display: none !important; }
+      #creatorPrintRoot { display: block !important; position: static !important; width: 100% !important; color: #3A2230 !important; font-family: 'Quicksand', 'Nunito', sans-serif !important; }
+    }
   </style>
 </head>
 <body class="pb-[136px] flex flex-col items-center">
@@ -2583,14 +2590,14 @@
               <div id="eventsTicketList" class="space-y-3"></div>
             </div>
 
-            <!-- PLAN SUB-TAB 7 (OPTIONAL / HIDEABLE): CONTENT & SOCIAL MEDIA PLANNER -->
+            <!-- PLAN SUB-TAB 7 (OPTIONAL / HIDEABLE): COZY CREATOR STUDIO (5 MODULES!) -->
             <div id="planSubContent" class="hidden book-single-pane space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
                 <div class="flex items-center gap-2 min-w-0">
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="shrink-0"><rect x="3" y="6" width="18" height="13" rx="3" fill="#EAE0FF" stroke="#6B3F52" stroke-width="1.7"/><path d="M10 10.2l5 2.3-5 2.3Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.2" stroke-linejoin="round"/></svg>
                   <div class="min-w-0">
-                    <div class="font-title text-base sm:text-lg text-[#4E2A3A] leading-tight truncate" data-i18n="contentTitle">Content &amp; Social Planner</div>
-                    <div class="font-hand text-sm text-[#946A7D] leading-tight">creator studio · ideas, reels &amp; collabs ♡</div>
+                    <div class="font-title text-base sm:text-lg text-[#4E2A3A] leading-tight truncate" data-i18n="contentTitle">Cozy Creator Studio</div>
+                    <div class="font-hand text-sm text-[#946A7D] leading-tight" data-i18n="csSubtitle">pipeline · analytics · rate card · tax invoice · media kit ♡</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -2602,139 +2609,562 @@
                 </div>
               </div>
 
-              <!-- 4-Pill Pipeline Summary Strip -->
-              <div class="grid grid-cols-4 gap-1.5 text-center">
-                <div class="bg-[#FCEEF2]/80 rounded-2xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#946A7D]">Ideas</div>
-                  <div id="cntSumIdea" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">0</div>
+              <!-- 5-Module Creator Studio Navigation Pill Strip -->
+              <div id="csStudioTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-[#FCEEF2]/65 rounded-2xl p-1">
+                <button type="button" data-cs-tab="pipeline" class="cs-tab-btn soft-btn active px-3 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="csTabPipeline">Pipeline</button>
+                <button type="button" data-cs-tab="analytics" class="cs-tab-btn soft-btn bg-transparent px-3 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="csTabAnalytics">Analytics</button>
+                <button type="button" data-cs-tab="ideas" class="cs-tab-btn soft-btn bg-transparent px-3 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="csTabIdeas">Ideas &amp; Moments</button>
+                <button type="button" data-cs-tab="endorse" class="cs-tab-btn soft-btn bg-transparent px-3 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="csTabEndorse">Endorse &amp; Tax</button>
+                <button type="button" data-cs-tab="mediakit" class="cs-tab-btn soft-btn bg-transparent px-3 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="csTabMediaKit">Media Kit PDF</button>
+              </div>
+
+              <!-- ==================== MODULE 1: PIPELINE & KANBAN ==================== -->
+              <div id="csPanePipeline" class="space-y-3">
+                <!-- 4-Pill Pipeline Summary Strip -->
+                <div class="grid grid-cols-4 gap-1.5 text-center">
+                  <div class="bg-[#FCEEF2]/80 rounded-2xl p-2">
+                    <div class="text-[9px] font-extrabold text-[#946A7D]" data-i18n="csSumIdeas">Ideas</div>
+                    <div id="cntSumIdea" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">0</div>
+                  </div>
+                  <div class="bg-[#FFF6DC] rounded-2xl p-2">
+                    <div class="text-[9px] font-extrabold text-[#7A5724]" data-i18n="csSumProd">In Progress</div>
+                    <div id="cntSumProd" class="pixel-font text-[11px] font-bold text-[#9A6E1C] mt-0.5">0</div>
+                  </div>
+                  <div class="bg-[#F3EEFA] rounded-2xl p-2">
+                    <div class="text-[9px] font-extrabold text-[#5D4285]" data-i18n="csSumSched">Scheduled</div>
+                    <div id="cntSumSched" class="pixel-font text-[11px] font-bold text-[#5D4285] mt-0.5">0</div>
+                  </div>
+                  <div class="bg-[#EDF8F1] rounded-2xl p-2">
+                    <div class="text-[9px] font-extrabold text-[#2D5A3E]" data-i18n="csSumPosted">Posted ✓</div>
+                    <div id="cntSumPosted" class="pixel-font text-[11px] font-bold text-[#2D5A3E] mt-0.5">0</div>
+                  </div>
                 </div>
-                <div class="bg-[#FFF6DC] rounded-2xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#7A5724]">In Progress</div>
-                  <div id="cntSumProd" class="pixel-font text-[11px] font-bold text-[#9A6E1C] mt-0.5">0</div>
+
+                <!-- Optional Collab / Brand Earnings Summary Strip -->
+                <div id="cntCollabBar" class="hidden bg-gradient-to-r from-[#FFF6DC]/90 to-[#EDF8F1]/85 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold text-[#4E2A3A]">
+                  <span class="flex items-center gap-1.5"><span data-icon-slot="coin" data-icon-size="15"></span> Collab &amp; Work Tracker</span>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#2D5A3E]">Paid: <span id="cntFeePaid" class="pixel-font text-[9.5px]">Rp 0</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#9A6E1C]">Pending: <span id="cntFeePending" class="pixel-font text-[9.5px]">Rp 0</span></span>
+                  </div>
                 </div>
-                <div class="bg-[#F3EEFA] rounded-2xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#5D4285]">Scheduled</div>
-                  <div id="cntSumSched" class="pixel-font text-[11px] font-bold text-[#5D4285] mt-0.5">0</div>
+
+                <!-- View Switcher (Cards vs Kanban Board) + AI Storyline Helper -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1 bg-[#FFFDFB] rounded-xl p-1">
+                    <button type="button" data-cs-view="cards" class="cs-view-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold" data-i18n="csViewCards">Cards</button>
+                    <button type="button" data-cs-view="kanban" class="cs-view-btn soft-btn bg-transparent px-2.5 py-1 text-[10px] font-extrabold" data-i18n="csViewKanban">Kanban Board</button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <select id="csAiToneSelect" class="text-[10px] font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#5D4285]">
+                      <option value="cozy">Cozy Storyteller</option>
+                      <option value="viral">Fast Hook / FYP</option>
+                      <option value="softsell">Soft-Sell Endorse</option>
+                      <option value="edu">Mini Tutorial</option>
+                    </select>
+                    <button type="button" id="btnCsCopyStoryPrompt" class="soft-btn lav px-2.5 py-1 text-[10px] font-extrabold" data-i18n="csCopyStoryBtn">✦ Copy AI Storyline</button>
+                  </div>
                 </div>
-                <div class="bg-[#EDF8F1] rounded-2xl p-2">
-                  <div class="text-[9px] font-extrabold text-[#2D5A3E]">Posted ✓</div>
-                  <div id="cntSumPosted" class="pixel-font text-[11px] font-bold text-[#2D5A3E] mt-0.5">0</div>
+
+                <!-- Platform & Stage Filter Chips -->
+                <div class="space-y-1.5">
+                  <div id="cntPlatformBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button type="button" data-cnt-plat="All" class="cnt-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Platforms</button>
+                    <button type="button" data-cnt-plat="Instagram" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
+                    <button type="button" data-cnt-plat="TikTok" class="cnt-plat-btn soft-btn bg-[#F3EEFA]/75 px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
+                    <button type="button" data-cnt-plat="YouTube" class="cnt-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
+                    <button type="button" data-cnt-plat="X / Threads" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X / Threads</button>
+                    <button type="button" data-cnt-plat="LinkedIn" class="cnt-plat-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">LinkedIn</button>
+                    <button type="button" data-cnt-plat="Other" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Other</button>
+                  </div>
+                  <div id="cntStageBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button type="button" data-cnt-stage="All" class="cnt-stage-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Stages</button>
+                    <button type="button" data-cnt-stage="Idea" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Idea</button>
+                    <button type="button" data-cnt-stage="Scripting" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scripting</button>
+                    <button type="button" data-cnt-stage="Filming" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Filming</button>
+                    <button type="button" data-cnt-stage="Editing" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Editing</button>
+                    <button type="button" data-cnt-stage="Scheduled" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scheduled</button>
+                    <button type="button" data-cnt-stage="Posted" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Posted ✓</button>
+                  </div>
+                </div>
+
+                <!-- Add / Edit Content Form -->
+                <form id="contentEntryForm" class="hidden bg-[#F3EEFA]/70 rounded-2xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span id="cntFormHeading" class="font-title text-xs text-[#4E2A3A]">+ Plan New Content / Social Post</span>
+                    <button type="button" id="btnCancelContentForm" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
+                  </div>
+                  <input type="hidden" id="editContentId" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="cntTitle" type="text" required placeholder="Title / Hook (e.g. Cozy Desk Setup Reel)..." class="col-span-2 text-xs font-bold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Platform</label>
+                      <select id="cntPlatform" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                        <option value="Instagram">Instagram</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="X / Threads">X / Threads</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Pinterest">Pinterest</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Format</label>
+                      <select id="cntFormat" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                        <option value="Reel / Short">Reel / Short</option>
+                        <option value="Carousel">Carousel</option>
+                        <option value="Feed Post">Feed Post</option>
+                        <option value="Story">Story</option>
+                        <option value="Long Video">Long Video</option>
+                        <option value="Live">Live</option>
+                        <option value="Thread / Blog">Thread / Blog</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Stage</label>
+                      <select id="cntStage" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                        <option value="Idea">Idea</option>
+                        <option value="Scripting">Scripting</option>
+                        <option value="Filming">Filming</option>
+                        <option value="Editing">Editing</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Posted">Posted ✓</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Target Post Date (opt)</label>
+                      <input id="cntDate" type="date" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Post Time (opt)</label>
+                      <input id="cntTime" type="time" value="18:00" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Brand / Client (opt)</label>
+                      <input id="cntBrand" type="text" placeholder="Personal / Brand name..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Collab Fee / Rate (opt)</label>
+                      <input id="cntFee" type="number" min="0" placeholder="0" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    </div>
+                    <div class="flex items-end pb-1">
+                      <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer">
+                        <input id="cntPaid" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
+                        <span>Payment Received ✓</span>
+                      </label>
+                    </div>
+                    <div class="col-span-2">
+                      <div class="flex items-center justify-between mb-0.5">
+                        <label class="block text-[9.5px] font-extrabold text-[#946A7D]">Hook / Script Outline / Caption Draft</label>
+                        <button type="button" id="btnCsFormAiPrompt" class="text-[9.5px] font-extrabold text-[#5D4285] bg-[#FFFDFB] px-2 py-0.5 rounded-full border-0 cursor-pointer">✦ Copy AI Brief Prompt</button>
+                      </div>
+                      <textarea id="cntCaption" rows="3" placeholder="Opening hook, key bullet points, or full caption..." class="w-full text-xs font-semibold p-2.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
+                    </div>
+                    <input id="cntTags" type="text" placeholder="#hashtags / sound / audio note..." class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="cntRefUrl" type="url" placeholder="Inspo / Brief / Drive URL (opt)" class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <div class="col-span-2">
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Cover / Moodboard Reference (optional, IndexedDB)</label>
+                      <input id="cntPhotoInput" type="file" accept="image/*" class="w-full text-[10px] font-bold text-[#6B3F52]" />
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Content Plan ♡</button>
+                </form>
+
+                <!-- Content Cards List (default) -->
+                <div id="contentPostsList" class="space-y-3"></div>
+                <!-- Kanban Board View (Today / Tomorrow / Upcoming / Brand Follow-Up / Posted) -->
+                <div id="csKanbanBoard" class="hidden space-y-2.5"></div>
+              </div>
+
+              <!-- ==================== MODULE 2: ANALYTICS & DATA IMPORT ==================== -->
+              <div id="csPaneAnalytics" class="hidden space-y-3">
+                <!-- Platform Filter + Import Trigger -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-cs-an-plat="All" class="cs-an-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">All</button>
+                    <button type="button" data-cs-an-plat="TikTok" class="cs-an-plat-btn soft-btn bg-[#F3EEFA] px-2.5 py-1 text-[10px] font-extrabold">TikTok</button>
+                    <button type="button" data-cs-an-plat="Instagram" class="cs-an-plat-btn soft-btn bg-[#FCEEF2] px-2.5 py-1 text-[10px] font-extrabold">Instagram</button>
+                    <button type="button" data-cs-an-plat="YouTube" class="cs-an-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold">YouTube</button>
+                  </div>
+                  <button type="button" id="btnCsToggleImport" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold" data-i18n="csImportBtn">+ Import Data</button>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="bg-[#FFFDFB] rounded-2xl p-2.5 text-center">
+                    <div class="text-[9.5px] font-extrabold text-[#946A7D]" data-i18n="csKpiViews">Total Views</div>
+                    <div id="csKpiViews" class="pixel-font text-sm font-bold text-[#4E2A3A] mt-0.5">0</div>
+                    <div id="csKpiAvgViews" class="text-[9px] font-bold text-[#946A7D]">avg 0 / post</div>
+                  </div>
+                  <div class="bg-[#EDF8F1]/85 rounded-2xl p-2.5 text-center">
+                    <div class="text-[9.5px] font-extrabold text-[#2D5A3E]" data-i18n="csKpiEr">Avg Engagement</div>
+                    <div id="csKpiEr" class="pixel-font text-sm font-bold text-[#1F6644] mt-0.5">0%</div>
+                    <div id="csKpiLikes" class="text-[9px] font-bold text-[#4E7A5F]">0 likes</div>
+                  </div>
+                  <div class="bg-[#F3EEFA]/90 rounded-2xl p-2.5 text-center">
+                    <div class="text-[9.5px] font-extrabold text-[#5D4285]" data-i18n="csKpiFollowers">Followers</div>
+                    <div id="csKpiFollowers" class="pixel-font text-sm font-bold text-[#5D4285] mt-0.5">0</div>
+                    <div id="csKpiNewFoll" class="text-[9px] font-bold text-[#7A5E9E]">+0 new</div>
+                  </div>
+                  <div class="bg-[#FFF6DC]/90 rounded-2xl p-2.5 text-center">
+                    <div class="text-[9.5px] font-extrabold text-[#7A5724]" data-i18n="csKpiGolden">Golden Hour</div>
+                    <div id="csKpiGolden" class="pixel-font text-sm font-bold text-[#9A6E1C] mt-0.5">19:00</div>
+                    <div id="csKpiPostsCnt" class="text-[9px] font-bold text-[#946A7D]">0 tracked posts</div>
+                  </div>
+                </div>
+
+                <!-- 3-Way Data Importer Drawer (CSV Upload / AI Screenshot Paste / Quick Manual Entry) -->
+                <div id="csImportDrawer" class="hidden bg-[#FFFDFB] rounded-2xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csImportTitle">Import Analytics (100% Private in Browser)</div>
+                    <button type="button" id="btnCsCloseImport" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">✕</button>
+                  </div>
+                  <div class="flex items-center gap-1 bg-[#FCEEF2]/65 rounded-xl p-1">
+                    <button type="button" data-cs-imp="ai" class="cs-imp-btn soft-btn active flex-1 py-1 text-[10px] font-extrabold" data-i18n="csImpAiTab">AI Screenshot Paste</button>
+                    <button type="button" data-cs-imp="csv" class="cs-imp-btn soft-btn bg-transparent flex-1 py-1 text-[10px] font-extrabold" data-i18n="csImpCsvTab">CSV Upload</button>
+                    <button type="button" data-cs-imp="manual" class="cs-imp-btn soft-btn bg-transparent flex-1 py-1 text-[10px] font-extrabold" data-i18n="csImpManualTab">Quick Entry</button>
+                  </div>
+
+                  <!-- Importer 1: AI Screenshot Copy-Paste -->
+                  <div id="csImpPaneAi" class="space-y-2">
+                    <div class="text-[10px] font-semibold text-[#6B3F52] leading-snug bg-[#F3EEFA]/75 rounded-xl p-2.5" data-i18n="csImpAiSteps">
+                      1. Screenshot your TikTok / IG Insights · 2. Tap Copy AI Prompt &amp; paste with screenshots into free ChatGPT / Gemini · 3. Paste the CSV output below &amp; save ♡
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="btnCsCopyInsightPrompt" class="soft-btn lav flex-1 py-1.5 text-[10.5px] font-extrabold" data-i18n="csCopyInsightBtn">✦ Copy AI Prompt for Screenshots</button>
+                      <button type="button" id="btnCsPasteClipboard" class="soft-btn butter px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="csPasteBtn">Paste</button>
+                    </div>
+                    <textarea id="csAiCsvInput" rows="4" placeholder="platform,date,hour,title,views,likes,comments,shares,followers&#10;TikTok,2026-12-28,19,GRWM Cozy Room,18400,1420,95,210,12500" class="w-full text-[11px] font-mono p-2.5 bg-[#FCEEF2]/50 rounded-xl border-0 outline-none text-[#4E2A3A]"></textarea>
+                    <button type="button" id="btnCsParseAiCsv" class="w-full soft-btn mint py-1.5 text-xs font-extrabold" data-i18n="csSaveImportBtn">Parse &amp; Save to Analytics ♡</button>
+                  </div>
+
+                  <!-- Importer 2: CSV File Upload (TikTok Studio / Meta Business Suite) -->
+                  <div id="csImpPaneCsv" class="hidden space-y-2">
+                    <div class="text-[10px] font-semibold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl p-2.5" data-i18n="csImpCsvHint">
+                      Upload .csv export from TikTok Studio (Content / Overview) or Meta Business Suite — auto-detects Views, Likes, Comments, Shares &amp; Dates ♡
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <select id="csCsvPlatformHint" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none">
+                        <option value="TikTok">TikTok Studio CSV</option>
+                        <option value="Instagram">Instagram / Meta CSV</option>
+                        <option value="YouTube">YouTube Studio CSV</option>
+                      </select>
+                      <input id="csCsvFileInput" type="file" accept=".csv,.txt" class="flex-1 text-[10.5px] font-bold text-[#6B3F52]" />
+                    </div>
+                  </div>
+
+                  <!-- Importer 3: Quick Manual Metric / Account Stats Entry -->
+                  <form id="csManualStatForm" class="hidden space-y-2">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                      <select id="csManPlat" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none">
+                        <option value="TikTok">TikTok</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="YouTube">YouTube</option>
+                      </select>
+                      <input id="csManDate" type="date" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csManHour" type="number" min="0" max="23" value="19" placeholder="Hour (0-23)" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csManTitle" type="text" required placeholder="Post title / video..." class="col-span-2 sm:col-span-3 text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csManViews" type="number" min="0" required placeholder="Views" class="text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                      <input id="csManLikes" type="number" min="0" placeholder="Likes" class="text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                      <input id="csManComments" type="number" min="0" placeholder="Comments" class="text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                      <input id="csManShares" type="number" min="0" placeholder="Shares" class="text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                      <input id="csManFollowers" type="number" min="0" placeholder="Total Followers" class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#F3EEFA]/80 rounded-xl border-0 outline-none" />
+                    </div>
+                    <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold">+ Save Post Metric ♡</button>
+                  </form>
+                </div>
+
+                <!-- Monthly Goal Tracker -->
+                <div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csGoalTitle">Monthly Creator Goals</div>
+                    <button type="button" id="btnCsEditGoals" class="soft-btn butter px-2.5 py-0.5 text-[9.5px] font-extrabold" data-i18n="csGoalEdit">Set Targets</button>
+                  </div>
+                  <div id="csGoalEditForm" class="hidden grid grid-cols-3 gap-1.5 pt-1">
+                    <div>
+                      <label class="block text-[9px] font-extrabold text-[#946A7D]">Views Goal</label>
+                      <input id="csGoalViewsInp" type="number" min="0" placeholder="50000" class="w-full text-xs font-bold px-2 py-1 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[9px] font-extrabold text-[#946A7D]">Posts Goal</label>
+                      <input id="csGoalPostsInp" type="number" min="1" placeholder="12" class="w-full text-xs font-bold px-2 py-1 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-[9px] font-extrabold text-[#946A7D]">Followers Goal</label>
+                      <input id="csGoalFollInp" type="number" min="0" placeholder="10000" class="w-full text-xs font-bold px-2 py-1 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                    </div>
+                    <button type="button" id="btnCsSaveGoals" class="col-span-3 soft-btn mint py-1 text-[10.5px] font-extrabold">Save Monthly Targets ♡</button>
+                  </div>
+                  <div id="csGoalBars" class="space-y-1.5"></div>
+                </div>
+
+                <!-- Smart Pattern Insights & Weekly Suggestions -->
+                <div class="bg-[#F3EEFA]/80 rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-title text-xs text-[#5D4285]" data-i18n="csInsightsTitle">Smart Patterns &amp; Weekly Advice</div>
+                    <button type="button" id="btnCsScheduleBestSlot" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="csAutoPlanBtn">+ Plan at Golden Hour</button>
+                  </div>
+                  <div id="csInsightsList" class="space-y-1.5 text-[11px] font-semibold text-[#4E2A3A]"></div>
+                </div>
+
+                <!-- Tracked Posts Performance Table -->
+                <div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csPerfListTitle">Tracked Post Performance</div>
+                    <button type="button" id="btnCsClearAnalytics" class="text-[9.5px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer">Reset</button>
+                  </div>
+                  <div id="csAnalyticsPostsList" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
                 </div>
               </div>
 
-              <!-- Optional Collab / Brand Earnings Summary Strip (auto-hidden when no fees logged) -->
-              <div id="cntCollabBar" class="hidden bg-gradient-to-r from-[#FFF6DC]/90 to-[#EDF8F1]/85 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold text-[#4E2A3A]">
-                <span class="flex items-center gap-1.5"><span data-icon-slot="coin" data-icon-size="15"></span> Collab &amp; Work Tracker</span>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#2D5A3E]">Paid: <span id="cntFeePaid" class="pixel-font text-[9.5px]">Rp 0</span></span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#9A6E1C]">Pending: <span id="cntFeePending" class="pixel-font text-[9.5px]">Rp 0</span></span>
-                </div>
-              </div>
-
-              <!-- Platform & Stage Filter Chips -->
-              <div class="space-y-1.5">
-                <div id="cntPlatformBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                  <button type="button" data-cnt-plat="All" class="cnt-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Platforms</button>
-                  <button type="button" data-cnt-plat="Instagram" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
-                  <button type="button" data-cnt-plat="TikTok" class="cnt-plat-btn soft-btn bg-[#F3EEFA]/75 px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
-                  <button type="button" data-cnt-plat="YouTube" class="cnt-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
-                  <button type="button" data-cnt-plat="X / Threads" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X / Threads</button>
-                  <button type="button" data-cnt-plat="LinkedIn" class="cnt-plat-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">LinkedIn</button>
-                  <button type="button" data-cnt-plat="Other" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Other</button>
-                </div>
-                <div id="cntStageBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                  <button type="button" data-cnt-stage="All" class="cnt-stage-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Stages</button>
-                  <button type="button" data-cnt-stage="Idea" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Idea</button>
-                  <button type="button" data-cnt-stage="Scripting" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scripting</button>
-                  <button type="button" data-cnt-stage="Filming" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Filming</button>
-                  <button type="button" data-cnt-stage="Editing" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Editing</button>
-                  <button type="button" data-cnt-stage="Scheduled" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scheduled</button>
-                  <button type="button" data-cnt-stage="Posted" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Posted ✓</button>
-                </div>
-              </div>
-
-              <!-- Add / Edit Content Form -->
-              <form id="contentEntryForm" class="hidden bg-[#F3EEFA]/70 rounded-2xl p-3 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span id="cntFormHeading" class="font-title text-xs text-[#4E2A3A]">+ Plan New Content / Social Post</span>
-                  <button type="button" id="btnCancelContentForm" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
-                </div>
-                <input type="hidden" id="editContentId" />
-                <div class="grid grid-cols-2 gap-2">
-                  <input id="cntTitle" type="text" required placeholder="Title / Hook (e.g. Cozy Desk Setup Reel)..." class="col-span-2 text-xs font-bold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Platform</label>
-                    <select id="cntPlatform" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
-                      <option value="Instagram">Instagram</option>
+              <!-- ==================== MODULE 3: IDEA BANK & 75-DAY MOMENTS ==================== -->
+              <div id="csPaneIdeas" class="hidden space-y-3">
+                <!-- Quick Add Idea -->
+                <form id="csIdeaForm" class="bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2">
+                  <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csIdeaBankTitle">Idea Bank (Park Viral Hooks &amp; Concepts)</div>
+                  <div class="flex gap-1.5">
+                    <input id="csIdeaInput" type="text" required placeholder="e.g. POV berendam 20 menit + playlist cozy..." data-i18n-ph="csIdeaPh" class="flex-1 text-xs font-bold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <select id="csIdeaPlat" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
                       <option value="TikTok">TikTok</option>
+                      <option value="Instagram">Instagram</option>
                       <option value="YouTube">YouTube</option>
-                      <option value="X / Threads">X / Threads</option>
-                      <option value="LinkedIn">LinkedIn</option>
-                      <option value="Pinterest">Pinterest</option>
-                      <option value="Other">Other</option>
                     </select>
                   </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Format</label>
-                    <select id="cntFormat" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
-                      <option value="Reel / Short">Reel / Short</option>
-                      <option value="Carousel">Carousel</option>
-                      <option value="Feed Post">Feed Post</option>
-                      <option value="Story">Story</option>
-                      <option value="Long Video">Long Video</option>
-                      <option value="Live">Live</option>
-                      <option value="Thread / Blog">Thread / Blog</option>
-                    </select>
+                  <div class="flex items-center gap-1.5">
+                    <input id="csIdeaHook" type="text" placeholder="Opening 3-sec hook / angle (opt)..." class="flex-1 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <button type="submit" class="soft-btn pink px-3.5 py-1.5 text-xs font-extrabold shrink-0">+ Save Idea</button>
                   </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Stage</label>
-                    <select id="cntStage" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
-                      <option value="Idea">Idea</option>
-                      <option value="Scripting">Scripting</option>
-                      <option value="Filming">Filming</option>
-                      <option value="Editing">Editing</option>
-                      <option value="Scheduled">Scheduled</option>
-                      <option value="Posted">Posted ✓</option>
-                    </select>
+                </form>
+
+                <!-- Saved Ideas List -->
+                <div id="csIdeaList" class="space-y-1.5"></div>
+
+                <!-- 75-Day Indonesian Content Moments Calendar -->
+                <div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csMomentsTitle">Upcoming Content Moments (Next 75 Days)</div>
+                      <div class="text-[9.5px] font-bold text-[#946A7D]" data-i18n="csMomentsSub">Payday · Twin Dates · Indonesia Holidays · Seasonal hooks ♡</div>
+                    </div>
                   </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Target Post Date (opt)</label>
-                    <input id="cntDate" type="date" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    <button type="button" data-cs-mom="all" class="cs-mom-btn soft-btn active px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">All</button>
+                    <button type="button" data-cs-mom="payday" class="cs-mom-btn soft-btn bg-[#EDF8F1] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Gajian</button>
+                    <button type="button" data-cs-mom="shopping" class="cs-mom-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Twin Date / Promo</button>
+                    <button type="button" data-cs-mom="holiday" class="cs-mom-btn soft-btn bg-[#FFF6DC] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Hari Besar</button>
+                    <button type="button" data-cs-mom="seasonal" class="cs-mom-btn soft-btn bg-[#F3EEFA] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Musiman</button>
                   </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Post Time (opt)</label>
-                    <input id="cntTime" type="time" value="18:00" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Brand / Client (opt)</label>
-                    <input id="cntBrand" type="text" placeholder="Personal / Brand name..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Collab Fee / Rate (opt)</label>
-                    <input id="cntFee" type="number" min="0" placeholder="0" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  </div>
-                  <div class="flex items-end pb-1">
-                    <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer">
-                      <input id="cntPaid" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
-                      <span>Payment Received ✓</span>
+                  <div id="csMomentsList" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
+                </div>
+              </div>
+
+              <!-- ==================== MODULE 4: ENDORSEMENT, RATE CARD, TAX INVOICE & PROFILE ==================== -->
+              <div id="csPaneEndorse" class="hidden space-y-3">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-[#FFFDFB] rounded-xl p-1">
+                  <button type="button" data-cs-end="deals" class="cs-end-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csEndDeals">Brand Deals</button>
+                  <button type="button" data-cs-end="ratecard" class="cs-end-btn soft-btn bg-transparent px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csEndRate">Rate Card</button>
+                  <button type="button" data-cs-end="invoice" class="cs-end-btn soft-btn bg-transparent px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csEndInvoice">Invoice &amp; Tax</button>
+                  <button type="button" data-cs-end="billing" class="cs-end-btn soft-btn bg-transparent px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csEndBilling">Billing &amp; Sign</button>
+                </div>
+
+                <!-- ENDORSE SUB-1: BRAND DEALS & PARTNERS -->
+                <div id="csEndPaneDeals" class="space-y-2.5">
+                  <form id="csDealForm" class="bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csDealAddTitle">+ New Brand Deal / Endorsement</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input id="csDealBrand" type="text" required placeholder="Brand Name (e.g. Somethinc)..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <input id="csDealPic" type="text" placeholder="PIC / Agency / Bill To..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <select id="csDealPayType" class="text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                        <option value="Fee">Paid Fee</option>
+                        <option value="Fee + Product">Fee + Product</option>
+                        <option value="Barter">Barter / Product Only</option>
+                      </select>
+                      <input id="csDealFee" type="number" min="0" placeholder="Deal Value (Rp)" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <input id="csDealSow" type="text" required placeholder="SOW (e.g. 1x TikTok + 1x IG Story + Mirroring)" class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#946A7D]">DP %</label>
+                        <input id="csDealDpPct" type="number" min="0" max="100" value="50" class="w-full text-xs font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#946A7D]">Target Post Date</label>
+                        <input id="csDealDate" type="date" class="w-full text-xs font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                    </div>
+                    <label class="flex items-center gap-2 text-[10.5px] font-extrabold text-[#4E2A3A] cursor-pointer">
+                      <input id="csDealAutoTask" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
+                      <span data-i18n="csDealAutoTask">Auto-add Endorse task to Content Pipeline ♡</span>
                     </label>
-                  </div>
-                  <div class="col-span-2">
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Hook / Script Outline / Caption Draft</label>
-                    <textarea id="cntCaption" rows="3" placeholder="Opening hook, key bullet points, or full caption..." class="w-full text-xs font-semibold p-2.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
-                  </div>
-                  <input id="cntTags" type="text" placeholder="#hashtags / sound / audio note..." class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  <input id="cntRefUrl" type="url" placeholder="Inspo / Brief / Drive URL (opt)" class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                  <div class="col-span-2">
-                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Cover / Moodboard Reference (optional, IndexedDB)</label>
-                    <input id="cntPhotoInput" type="file" accept="image/*" class="w-full text-[10px] font-bold text-[#6B3F52]" />
+                    <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold">+ Save Brand Deal ♡</button>
+                  </form>
+                  <div id="csDealsList" class="space-y-2"></div>
+                  <div id="csPartnersBox" class="hidden bg-[#FFFDFB] rounded-2xl p-3 space-y-1.5">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csPartnersTitle">Brand Partners Summary</div>
+                    <div id="csPartnersList" class="space-y-1"></div>
                   </div>
                 </div>
-                <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Content Plan ♡</button>
-              </form>
 
-              <!-- Content Cards List -->
-              <div id="contentPostsList" class="space-y-3"></div>
+                <!-- ENDORSE SUB-2: RATE CARD CALCULATOR & PDF BUILDER -->
+                <div id="csEndPaneRatecard" class="hidden space-y-2.5">
+                  <div class="bg-[#EDF8F1]/85 rounded-2xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="font-title text-xs text-[#1F6644]" data-i18n="csRcCalcTitle">Auto Rate Card Calculator (IDR)</div>
+                        <div class="text-[9.5px] font-bold text-[#4E7A5F]" data-i18n="csRcCalcSub">Estimates fair Indonesia creator pricing from avg views &amp; engagement ♡</div>
+                      </div>
+                      <button type="button" id="btnCsAutoCalcRate" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold">✦ Auto-Fill Rates</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#2D5A3E]">Avg Views</label>
+                        <input id="csRcAvgViews" type="number" min="0" value="15000" class="w-full text-xs font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#2D5A3E]">Followers</label>
+                        <input id="csRcFollowers" type="number" min="0" value="10000" class="w-full text-xs font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#2D5A3E]">ER %</label>
+                        <input id="csRcEr" type="number" min="0" step="0.1" value="5.5" class="w-full text-xs font-bold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                    </div>
+                    <div id="csRcEstimateNote" class="text-[10px] font-extrabold text-[#1F6644]"></div>
+                  </div>
+
+                  <!-- Rate Card Items + Add Item -->
+                  <div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csRcItemsTitle">Your Rate Card Services &amp; Add-ons</div>
+                      <select id="csRcTheme" class="text-[10px] font-bold px-2 py-1 bg-[#FCEEF2] rounded-xl border-0 outline-none text-[#4E2A3A]">
+                        <option value="roselock">Theme: RoseLock Pastel</option>
+                        <option value="matcha">Theme: Matcha Cream</option>
+                        <option value="lavender">Theme: Lavender Bento</option>
+                        <option value="minimal">Theme: Minimal Editorial</option>
+                      </select>
+                    </div>
+                    <div id="csRcItemsList" class="space-y-1.5"></div>
+                    <form id="csRcAddItemForm" class="grid grid-cols-12 gap-1.5 pt-1">
+                      <input id="csRcItemName" type="text" required placeholder="Service (e.g. TikTok Mirroring)..." class="col-span-6 text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csRcItemPrice" type="number" min="0" required placeholder="Rp Price" class="col-span-4 text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <button type="submit" class="col-span-2 soft-btn mint text-xs font-extrabold">+</button>
+                    </form>
+                    <div>
+                      <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Terms &amp; Conditions (S&amp;K Rate Card)</label>
+                      <textarea id="csRcTerms" rows="2" class="w-full text-[11px] font-semibold p-2 bg-[#FCEEF2]/45 rounded-xl border-0 outline-none" placeholder="DP 50% sebelum produksi, maks 2x revisi minor, pelunasan H+7 setelah tayang..."></textarea>
+                    </div>
+                    <button type="button" id="btnCsExportRateCardPdf" class="w-full soft-btn pink py-2 text-xs font-extrabold" data-i18n="csExportRcBtn">✦ Preview &amp; Export Rate Card PDF ♡</button>
+                  </div>
+                </div>
+
+                <!-- ENDORSE SUB-3: INVOICE + INDONESIAN TAX CALCULATOR (PPh 21 / 23 / GROSS-UP) + KWITANSI PDF -->
+                <div id="csEndPaneInvoice" class="hidden space-y-2.5">
+                  <form id="csInvoiceForm" class="bg-[#F3EEFA]/80 rounded-2xl p-3 space-y-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csInvCreateTitle">+ Create Tax Invoice (PPh 21 / PPh 23 / Gross-Up)</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input id="csInvClient" type="text" required placeholder="Bill To (Brand / PT / Agency)..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <input id="csInvDesc" type="text" required placeholder="Deliverables / SOW (e.g. 1x IG Reels + Story)..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#5D4285]">Base Fee (Rp)</label>
+                        <input id="csInvAmount" type="number" min="0" required placeholder="2500000" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#5D4285]">Tax Mode (Pajak ID)</label>
+                        <select id="csInvTaxMode" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                          <option value="none">Tanpa Potongan Pajak</option>
+                          <option value="pph21">PPh 21 (2.5% dipotong)</option>
+                          <option value="pph23">PPh 23 (2% dipotong)</option>
+                          <option value="grossup21">Gross-Up PPh 21 (2.5%)</option>
+                          <option value="grossup23">Gross-Up PPh 23 (2%)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#5D4285]">Payment Term</label>
+                        <select id="csInvNetDays" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                          <option value="3">NET 3 Hari</option>
+                          <option value="7" selected>NET 7 Hari</option>
+                          <option value="14">NET 14 Hari</option>
+                          <option value="30">NET 30 Hari</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[9px] font-extrabold text-[#5D4285]">DP Amount (opt)</label>
+                        <input id="csInvDp" type="number" min="0" placeholder="0" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                      </div>
+                    </div>
+                    <!-- Live Tax Preview Box -->
+                    <div id="csInvTaxPreview" class="bg-[#FFFDFB] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold">
+                      <span class="text-[#5D4285]">Ditagih (Gross): <span id="csInvPrevGross" class="pixel-font text-[10px]">Rp 0</span></span>
+                      <span class="text-[#946A7D]">Pajak: <span id="csInvPrevTax" class="pixel-font text-[10px]">Rp 0</span></span>
+                      <span class="text-[#1F6644]">Kamu Terima: <span id="csInvPrevNet" class="pixel-font text-[10px]">Rp 0</span></span>
+                    </div>
+                    <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold">+ Create Invoice ♡</button>
+                  </form>
+
+                  <div id="csInvoicesList" class="space-y-2"></div>
+                </div>
+
+                <!-- ENDORSE SUB-4: BILLING PROFILE & DIGITAL SIGNATURE PAD -->
+                <div id="csEndPaneBilling" class="hidden space-y-2.5">
+                  <form id="csBillingForm" class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                    <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csBillTitle">Billing Profile (Used on All Invoices &amp; Kwitansi)</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input id="csBillCreatorName" type="text" placeholder="Creator / Stage Name..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csBillLegalName" type="text" placeholder="Full Legal Name (KTP)..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csBillNik" type="text" placeholder="NIK / NPWP (16 digit)..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csBillContact" type="text" placeholder="Email / WhatsApp..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                      <input id="csBillBank1" type="text" placeholder="Primary Bank (e.g. BCA 1234567890 a.n ...)" class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                      <input id="csBillBank2" type="text" placeholder="Secondary Bank / E-Wallet (opt)..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/60 rounded-xl border-0 outline-none" />
+                    </div>
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between">
+                        <label class="text-[10px] font-extrabold text-[#6B3F52]" data-i18n="csSignLabel">Digital Signature (Draw with Apple Pencil / Finger ♡)</label>
+                        <button type="button" id="btnCsClearSign" class="text-[9.5px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer">Clear</button>
+                      </div>
+                      <canvas id="csSignCanvas" width="480" height="140" class="w-full h-[105px] rounded-xl bg-[#FCEEF2]/45 touch-none cursor-crosshair" style="border:1.5px dashed #E7B8CA;"></canvas>
+                    </div>
+                    <button type="submit" class="w-full soft-btn pink py-2 text-xs font-extrabold">Save Billing Profile &amp; Signature ♡</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- ==================== MODULE 5: MEDIA KIT & CAMPAIGN REPORT PDF ==================== -->
+              <div id="csPaneMediaKit" class="hidden space-y-3">
+                <!-- Media Kit Builder -->
+                <div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">
+                  <div class="font-title text-xs text-[#4E2A3A]" data-i18n="csMkTitle">Creator Media Kit Builder (PDF Ready)</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <input id="csMkName" type="text" placeholder="Creator Name (e.g. Veve · Liliebe)" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                    <input id="csMkNiche" type="text" placeholder="Niche (e.g. Cozy Lifestyle, Beauty, ADHD)" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
+                    <input id="csMkTikTok" type="text" placeholder="@tiktok · e.g. 25K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#F3EEFA]/80 rounded-xl border-0 outline-none" />
+                    <input id="csMkIg" type="text" placeholder="@instagram · e.g. 18K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/80 rounded-xl border-0 outline-none" />
+                    <input id="csMkEmail" type="text" placeholder="Business Email / WhatsApp..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
+                    <textarea id="csMkBio" rows="2" placeholder="Short creator bio &amp; audience vibe (e.g. Gen-Z &amp; Millennial women in Indonesia who love cozy routines, self-care &amp; aesthetic finds)..." class="col-span-2 text-xs font-semibold p-2 bg-[#FCEEF2]/45 rounded-xl border-0 outline-none"></textarea>
+                    <input id="csMkDemo" type="text" placeholder="Audience Demographics (e.g. 82% Women · 18-34 · Jakarta, Bandung, Surabaya)" class="col-span-2 text-xs font-semibold px-2.5 py-1.5 bg-[#FFF6DC]/80 rounded-xl border-0 outline-none" />
+                  </div>
+                  <button type="button" id="btnCsExportMediaKitPdf" class="w-full soft-btn pink py-2 text-xs font-extrabold" data-i18n="csExportMkBtn">✦ Preview &amp; Export Media Kit PDF ♡</button>
+                </div>
+
+                <!-- Campaign Report Builder (with Auto CPV / Cost per 1,000 Views) -->
+                <div class="bg-[#EDF8F1]/80 rounded-2xl p-3 space-y-2">
+                  <div class="font-title text-xs text-[#1F6644]" data-i18n="csCampTitle">Brand Campaign Report (Auto CPV Calculator + PDF)</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <select id="csCampDealSel" class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                      <option value="">Select Brand Deal (or type below)...</option>
+                    </select>
+                    <input id="csCampBrand" type="text" placeholder="Brand / Campaign Name..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="csCampFee" type="number" min="0" placeholder="Campaign Value (Rp)" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="csCampViews" type="number" min="0" placeholder="Total Views" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="csCampLikes" type="number" min="0" placeholder="Total Likes + Comments + Shares" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <input id="csCampLink" type="url" placeholder="Live Post URL (opt)..." class="col-span-2 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                    <textarea id="csCampNotes" rows="2" placeholder="Key takeaways &amp; audience response notes for brand..." class="col-span-2 text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
+                  </div>
+                  <div id="csCampCpvBar" class="bg-[#FFFDFB] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold text-[#1F6644]">
+                    <span>ER: <span id="csCampErVal" class="pixel-font text-[10px]">0%</span></span>
+                    <span>CPV (per 1,000 views): <span id="csCampCpvVal" class="pixel-font text-[10px]">Rp 0</span></span>
+                  </div>
+                  <button type="button" id="btnCsExportCampPdf" class="w-full soft-btn mint py-2 text-xs font-extrabold" data-i18n="csExportCampBtn">✦ Preview &amp; Export Campaign Report PDF ♡</button>
+                </div>
+              </div>
             </div>
 
             <!-- Interactive Dog-Ear Corner Fold (flips to Next day on Today, or Next page tab on Week/Calendar/Diet/Meds/Events/Content!) -->
@@ -4952,6 +5382,32 @@
       </div>
     </div>
   </div>
+
+  <!-- CREATOR STUDIO LIVE DOCUMENT PREVIEW & PRINT-TO-PDF MODAL -->
+  <div id="winCreatorPrint" class="cozy-modal">
+    <div class="cozy-window" style="max-width: 680px;">
+      <div class="cozy-win-head">
+        <span class="flex items-center gap-2 min-w-0">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="shrink-0"><rect x="4" y="3" width="16" height="18" rx="3" fill="#FFF6DC" stroke="#6B3F52" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#6B3F52" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="csPrintModalTitle" class="truncate">Document Preview</span>
+        </span>
+        <button type="button" class="close-win soft-btn w-7 h-7 text-xs font-black shrink-0">✕</button>
+      </div>
+      <div class="cozy-win-body space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF6DC]/80 rounded-2xl px-3 py-2">
+          <span class="text-[10px] font-bold text-[#6B3F52]" data-i18n="csPrintHint">Tap Save / Print PDF (on iPad/iPhone: tap Print → Share icon → Save to Files) ♡</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btnCsDoPrintPdf" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold">✦ Save / Print PDF</button>
+            <button type="button" id="btnCsDownloadHtml" class="soft-btn mint px-2.5 py-1.5 text-[10.5px] font-extrabold">Download HTML</button>
+          </div>
+        </div>
+        <div id="csPrintPreviewSheet" class="bg-white rounded-2xl p-4 sm:p-6 text-[#3A2230] shadow-sm overflow-x-auto" style="border:1.5px solid #F0D4DE;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLEAN A4 PRINT ROOT (Only this element prints during window.print()!) -->
+  <div id="creatorPrintRoot"></div>
 
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-[126px] left-1/2 -translate-x-1/2 z-[10050] bg-[#381E32] text-[#FFE18D] rounded-full text-[11px] font-extrabold px-4 py-1.5 shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
@@ -20492,6 +20948,1738 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     renderHabits();
     // Auto-complete Spotify OAuth PKCE redirect callback (if returning from accounts.spotify.com)
     handleSpotifyOAuthCallback();
+
+
+    // =========================================================================
+    // 32. COZY CREATOR STUDIO (MODULAR 5-IN-1 CREATOR TOOLKIT)
+    //     1. Pipeline + Kanban + AI Storyline Prompt
+    //     2. Analytics + 3-Way Data Import (AI Screenshot Paste / CSV / Quick)
+    //     3. Idea Bank + 75-Day Indonesian Content Moments Calendar
+    //     4. Endorsement Studio: Deals, Rate Card Calculator, Tax Invoice (PPh 21/23/Gross-Up), Kwitansi PDF & Signature Pad
+    //     5. Media Kit PDF & Brand Campaign Report (Auto CPV)
+    // =========================================================================
+    (function initCozyCreatorStudio() {
+      const CS_LS_KEY = "liliebe_creator_studio_v1";
+      if (typeof LS_KEYS === "object" && LS_KEYS) LS_KEYS.creatorStudio = CS_LS_KEY;
+
+      // Register EN & ID translations cleanly into global I18N
+      const CS_I18N = {
+        id: {
+          csSubtitle: "pipeline · analitik · rate card · invoice pajak · media kit ♡",
+          csTabPipeline: "Pipeline", csTabAnalytics: "Analitik", csTabIdeas: "Ide & Momen",
+          csTabEndorse: "Endorse & Pajak", csTabMediaKit: "Media Kit PDF",
+          csSumIdeas: "Ide", csSumProd: "Proses", csSumSched: "Terjadwal", csSumPosted: "Tayang ✓",
+          csViewCards: "Kartu", csViewKanban: "Papan Kanban", csCopyStoryBtn: "✦ Salin Prompt AI",
+          csImportBtn: "+ Impor Data", csKpiViews: "Total Views", csKpiEr: "Rata-rata ER",
+          csKpiFollowers: "Followers", csKpiGolden: "Jam Emas",
+          csImportTitle: "Impor Analitik (100% Privat di Browser)",
+          csImpAiTab: "Tempel AI Screenshot", csImpCsvTab: "Upload CSV", csImpManualTab: "Input Cepat",
+          csImpAiSteps: "1. Screenshot Insights TikTok/IG · 2. Tap Salin Prompt AI lalu tempel bareng screenshot ke ChatGPT/Gemini gratis · 3. Paste tabel hasilnya di bawah & simpan ♡",
+          csCopyInsightBtn: "✦ Salin Prompt AI untuk Screenshot", csPasteBtn: "Tempel",
+          csSaveImportBtn: "Baca & Simpan ke Analitik ♡",
+          csImpCsvHint: "Upload file .csv dari TikTok Studio atau Meta Business Suite — otomatis baca Views, Likes, Komentar, Share & Tanggal ♡",
+          csGoalTitle: "Target Bulanan Kreator", csGoalEdit: "Atur Target",
+          csInsightsTitle: "Pola Performa & Saran Mingguan", csAutoPlanBtn: "+ Jadwalkan Jam Emas",
+          csPerfListTitle: "Daftar Performa Konten",
+          csIdeaBankTitle: "Bank Ide (Simpan Hook & Konsep Viral)", csIdeaPh: "mis. POV berendam 20 menit + playlist cozy...",
+          csMomentsTitle: "Kalender Momen Konten (75 Hari ke Depan)",
+          csMomentsSub: "Gajian · Twin Date · Hari Besar Indonesia · Musiman ♡",
+          csEndDeals: "Kerja Sama", csEndRate: "Rate Card", csEndInvoice: "Invoice & Pajak", csEndBilling: "Data Penagih",
+          csDealAddTitle: "+ Kerja Sama Brand / Endorsement Baru",
+          csDealAutoTask: "Otomatis tambah tugas Endorse ke Pipeline Konten ♡",
+          csPartnersTitle: "Ringkasan Brand Partner",
+          csRcCalcTitle: "Kalkulator Rate Card Otomatis (IDR)",
+          csRcCalcSub: "Estimasi harga wajar kreator Indonesia dari rata-rata views & ER ♡",
+          csRcItemsTitle: "Daftar Harga & Add-On Rate Card",
+          csExportRcBtn: "✦ Preview & Cetak Rate Card PDF ♡",
+          csInvCreateTitle: "+ Buat Invoice Pajak (PPh 21 / PPh 23 / Gross-Up)",
+          csBillTitle: "Data Penagih (Dipakai di Semua Invoice & Kwitansi)",
+          csSignLabel: "Tanda Tangan Digital (Tulis pakai Apple Pencil / Jari ♡)",
+          csMkTitle: "Pembuat Media Kit Kreator (Siap PDF)",
+          csExportMkBtn: "✦ Preview & Cetak Media Kit PDF ♡",
+          csCampTitle: "Laporan Kampanye Brand (Hitung CPV Otomatis + PDF)",
+          csExportCampBtn: "✦ Preview & Cetak Laporan Kampanye PDF ♡",
+          csPrintHint: "Tap Save / Print PDF (di iPad/iPhone: tap Print → ikon Share → Simpan ke File) ♡"
+        },
+        en: {
+          csSubtitle: "pipeline · analytics · rate card · tax invoice · media kit ♡",
+          csTabPipeline: "Pipeline", csTabAnalytics: "Analytics", csTabIdeas: "Ideas & Moments",
+          csTabEndorse: "Endorse & Tax", csTabMediaKit: "Media Kit PDF",
+          csSumIdeas: "Ideas", csSumProd: "In Progress", csSumSched: "Scheduled", csSumPosted: "Posted ✓",
+          csViewCards: "Cards", csViewKanban: "Kanban Board", csCopyStoryBtn: "✦ Copy AI Storyline",
+          csImportBtn: "+ Import Data", csKpiViews: "Total Views", csKpiEr: "Avg Engagement",
+          csKpiFollowers: "Followers", csKpiGolden: "Golden Hour",
+          csImportTitle: "Import Analytics (100% Private in Browser)",
+          csImpAiTab: "AI Screenshot Paste", csImpCsvTab: "CSV Upload", csImpManualTab: "Quick Entry",
+          csImpAiSteps: "1. Screenshot your TikTok/IG Insights · 2. Tap Copy AI Prompt & paste with screenshots into free ChatGPT/Gemini · 3. Paste the CSV output below & save ♡",
+          csCopyInsightBtn: "✦ Copy AI Prompt for Screenshots", csPasteBtn: "Paste",
+          csSaveImportBtn: "Parse & Save to Analytics ♡",
+          csImpCsvHint: "Upload .csv export from TikTok Studio or Meta Business Suite — auto-detects Views, Likes, Comments, Shares & Dates ♡",
+          csGoalTitle: "Monthly Creator Goals", csGoalEdit: "Set Targets",
+          csInsightsTitle: "Smart Patterns & Weekly Advice", csAutoPlanBtn: "+ Plan at Golden Hour",
+          csPerfListTitle: "Tracked Post Performance",
+          csIdeaBankTitle: "Idea Bank (Park Viral Hooks & Concepts)", csIdeaPh: "e.g. POV 20-min cozy soak + aesthetic playlist...",
+          csMomentsTitle: "Upcoming Content Moments (Next 75 Days)",
+          csMomentsSub: "Payday · Twin Dates · Indonesia Holidays · Seasonal hooks ♡",
+          csEndDeals: "Brand Deals", csEndRate: "Rate Card", csEndInvoice: "Invoice & Tax", csEndBilling: "Billing & Sign",
+          csDealAddTitle: "+ New Brand Deal / Endorsement",
+          csDealAutoTask: "Auto-add Endorse task to Content Pipeline ♡",
+          csPartnersTitle: "Brand Partners Summary",
+          csRcCalcTitle: "Auto Rate Card Calculator (IDR)",
+          csRcCalcSub: "Estimates fair Indonesia creator pricing from avg views & engagement ♡",
+          csRcItemsTitle: "Your Rate Card Services & Add-ons",
+          csExportRcBtn: "✦ Preview & Export Rate Card PDF ♡",
+          csInvCreateTitle: "+ Create Tax Invoice (PPh 21 / PPh 23 / Gross-Up)",
+          csBillTitle: "Billing Profile (Used on All Invoices & Kwitansi)",
+          csSignLabel: "Digital Signature (Draw with Apple Pencil / Finger ♡)",
+          csMkTitle: "Creator Media Kit Builder (PDF Ready)",
+          csExportMkBtn: "✦ Preview & Export Media Kit PDF ♡",
+          csCampTitle: "Brand Campaign Report (Auto CPV Calculator + PDF)",
+          csExportCampBtn: "✦ Preview & Export Campaign Report PDF ♡",
+          csPrintHint: "Tap Save / Print PDF (on iPad/iPhone: tap Print → Share icon → Save to Files) ♡"
+        }
+      };
+      if (typeof I18N === "object" && I18N) {
+        if (I18N.id) Object.assign(I18N.id, CS_I18N.id);
+        if (I18N.en) Object.assign(I18N.en, CS_I18N.en);
+        if (I18N.ja) Object.assign(I18N.ja, CS_I18N.en);
+        if (I18N.ko) Object.assign(I18N.ko, CS_I18N.en);
+      }
+
+      const loc = (idStr, enStr) => (state.lang === "id" ? idStr : enStr);
+      const fmtNum = (n) => {
+        const v = Math.round(Number(n) || 0);
+        if (v >= 1000000) return (v / 1000000).toFixed(1).replace(".0", "") + "M";
+        if (v >= 10000) return (v / 1000).toFixed(1).replace(".0", "") + "K";
+        return v.toLocaleString("id-ID");
+      };
+      const fmtIdr = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+
+      function makeDefaultCsData() {
+        return {
+          analytics: {
+            posts: [],
+            goals: { views: 50000, posts: 12, followers: 10000 }
+          },
+          ideas: [],
+          deals: [],
+          rateCard: {
+            avgViews: 15000,
+            followers: 10000,
+            er: 5.5,
+            theme: "roselock",
+            terms: "DP 50% sebelum produksi, maksimal 2x revisi minor, pelunasan H+7 setelah konten tayang. Mirroring / penggunaan iklan dikenakan biaya add-on.",
+            items: [
+              { id: "rc1", name: "TikTok Video (Dedicated 30-60s)", price: 1500000 },
+              { id: "rc2", name: "Instagram Reels (Dedicated)", price: 1500000 },
+              { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: 500000 },
+              { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: 500000 },
+              { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: 750000 },
+              { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 2x Story", price: 2900000 }
+            ]
+          },
+          invoices: [],
+          invoiceSeq: 1,
+          billing: {
+            creatorName: "",
+            legalName: "",
+            nik: "",
+            contact: "",
+            bank1: "",
+            bank2: "",
+            signatureDataUrl: ""
+          },
+          mediaKit: {
+            name: "",
+            niche: "Cozy Lifestyle · Self-Care · Daily Routine",
+            tiktok: "",
+            ig: "",
+            email: "",
+            bio: "",
+            demo: "80% Women · 18-34 · Jakarta, Bandung, Surabaya"
+          }
+        };
+      }
+
+      function loadCsData() {
+        const def = makeDefaultCsData();
+        let raw = null;
+        try { raw = JSON.parse(localStorage.getItem(CS_LS_KEY) || "null"); } catch {}
+        if (!raw || typeof raw !== "object") return def;
+        return {
+          analytics: {
+            posts: Array.isArray(raw.analytics?.posts) ? raw.analytics.posts : [],
+            goals: Object.assign({}, def.analytics.goals, raw.analytics?.goals || {})
+          },
+          ideas: Array.isArray(raw.ideas) ? raw.ideas : [],
+          deals: Array.isArray(raw.deals) ? raw.deals : [],
+          rateCard: Object.assign({}, def.rateCard, raw.rateCard || {}, {
+            items: Array.isArray(raw.rateCard?.items) && raw.rateCard.items.length ? raw.rateCard.items : def.rateCard.items
+          }),
+          invoices: Array.isArray(raw.invoices) ? raw.invoices : [],
+          invoiceSeq: Math.max(1, parseInt(raw.invoiceSeq, 10) || 1),
+          billing: Object.assign({}, def.billing, raw.billing || {}),
+          mediaKit: Object.assign({}, def.mediaKit, raw.mediaKit || {})
+        };
+      }
+
+      let csData = loadCsData();
+      function saveCsData() {
+        try { localStorage.setItem(CS_LS_KEY, JSON.stringify(csData)); } catch {}
+      }
+
+      let activeCsTab = "pipeline";
+      let activeCsView = "cards";
+      let activeCsAnPlat = "All";
+      let activeCsImpTab = "ai";
+      let activeCsMomFilter = "all";
+      let activeCsEndTab = "deals";
+      let lastPrintedHtml = "";
+      let lastPrintedTitle = "Creator Document";
+
+      async function copyTextSafe(txt, okMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          sfx.done();
+          showToast(okMsg);
+        } catch {
+          showToast(loc("Gagal menyalin — coba ulang ya", "Copy failed — please try again"));
+        }
+      }
+
+      function addDaysIso(baseIso, days) {
+        const d = baseIso ? new Date(baseIso + "T12:00:00") : new Date();
+        d.setDate(d.getDate() + (Number(days) || 0));
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      // =======================================================================
+      // A. SUB-TAB NAVIGATION & KANBAN + AI STORYLINE PROMPT
+      // =======================================================================
+      function switchCsTab(tab) {
+        activeCsTab = tab || "pipeline";
+        const panes = {
+          pipeline: "csPanePipeline",
+          analytics: "csPaneAnalytics",
+          ideas: "csPaneIdeas",
+          endorse: "csPaneEndorse",
+          mediakit: "csPaneMediaKit"
+        };
+        Object.keys(panes).forEach(k => {
+          document.getElementById(panes[k])?.classList.toggle("hidden", k !== activeCsTab);
+        });
+        document.querySelectorAll(".cs-tab-btn").forEach(b => {
+          const on = b.dataset.csTab === activeCsTab;
+          b.classList.toggle("active", on);
+          b.classList.toggle("bg-transparent", !on);
+        });
+        if (activeCsTab === "pipeline") renderCsKanban();
+        if (activeCsTab === "analytics") renderCsAnalytics();
+        if (activeCsTab === "ideas") { renderCsIdeas(); renderCsMoments(); }
+        if (activeCsTab === "endorse") { renderCsDeals(); renderCsRateCard(); renderCsInvoices(); syncCsBillingForm(); }
+        if (activeCsTab === "mediakit") { syncCsMediaKitForm(); syncCsCampaignDeals(); updateCsCampPreview(); }
+      }
+      window.switchCreatorStudioTab = switchCsTab;
+
+      document.getElementById("csStudioTabs")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-cs-tab]");
+        if (!btn) return;
+        sfx.click();
+        switchCsTab(btn.dataset.csTab);
+      });
+
+      function renderCsKanban() {
+        const board = document.getElementById("csKanbanBoard");
+        const listEl = document.getElementById("contentPostsList");
+        if (!board || !listEl) return;
+        const isKanban = activeCsView === "kanban";
+        listEl.classList.toggle("hidden", isKanban);
+        board.classList.toggle("hidden", !isKanban);
+        if (!isKanban) return;
+
+        const posts = Array.isArray(contentPosts) ? contentPosts : [];
+        const today = todayIso();
+        const tomorrow = addDaysIso(today, 1);
+
+        const cols = [
+          { key: "today", title: loc("Hari Ini & Telat", "Today & Overdue"), bg: "#FFD6E5", fg: "#B9325E", items: [] },
+          { key: "tomorrow", title: loc("Besok", "Tomorrow"), bg: "#FFF6DC", fg: "#7A5724", items: [] },
+          { key: "brand", title: loc("Follow-Up Brand / Endorse", "Brand Follow-Up"), bg: "#F3EEFA", fg: "#5D4285", items: [] },
+          { key: "later", title: loc("Nanti / Ide", "Later & Ideas"), bg: "#FCEEF2", fg: "#6B3F52", items: [] },
+          { key: "done", title: loc("Beres / Tayang ✓", "Posted ✓"), bg: "#EDF8F1", fg: "#1F6644", items: [] }
+        ];
+
+        posts.forEach(c => {
+          if (c.stage === "Posted") { cols[4].items.push(c); return; }
+          if (c.date && c.date <= today) { cols[0].items.push(c); return; }
+          if (c.date && c.date === tomorrow) { cols[1].items.push(c); return; }
+          if (c.brand && String(c.brand).trim()) { cols[2].items.push(c); return; }
+          cols[3].items.push(c);
+        });
+
+        board.innerHTML = cols.map(col => {
+          const cardsHtml = col.items.length
+            ? col.items.map(c => {
+                const stIdx = CONTENT_STAGES.indexOf(c.stage);
+                const nextStage = stIdx >= 0 && stIdx < CONTENT_STAGES.length - 1 ? CONTENT_STAGES[stIdx + 1] : null;
+                const isEndorse = !!(c.brand && String(c.brand).trim());
+                return '<div class="bg-[#FFFDFB] rounded-xl p-2.5 flex items-center justify-between gap-2">' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<div class="flex flex-wrap items-center gap-1">' +
+                      '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ' + (isEndorse ? "bg-[#FFF6DC] text-[#7A5724]" : "bg-[#FCEEF2] text-[#6B3F52]") + '">' + (isEndorse ? "Endorse" : "Organic") + '</span>' +
+                      '<span class="text-[9px] font-bold text-[#946A7D]">' + esc(c.platform || "") + ' · ' + esc(c.stage || "Idea") + '</span>' +
+                      (c.date ? '<span class="pixel-font text-[8px] text-[#946A7D]">' + esc(c.date.slice(5)) + '</span>' : '') +
+                    '</div>' +
+                    '<div class="text-xs font-extrabold text-[#4E2A3A] truncate mt-0.5">' + esc(c.title) + '</div>' +
+                    (c.brand ? '<div class="text-[9.5px] font-bold text-[#5D4285] truncate">Brand: ' + esc(c.brand) + (Number(c.fee) > 0 ? (" · " + fmtIdr(c.fee)) : "") + '</div>' : '') +
+                  '</div>' +
+                  '<div class="flex items-center gap-1 shrink-0">' +
+                    (nextStage ? '<button type="button" data-cs-kb-next="' + esc(c.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold">' + esc(nextStage) + ' →</button>' : '<span class="text-[9.5px] font-extrabold text-[#1F6644]">✓</span>') +
+                  '</div>' +
+                '</div>';
+              }).join("")
+            : '<div class="text-[10px] font-semibold text-[#946A7D] px-2 py-1">' + loc("Kosong ♡", "Empty ♡") + '</div>';
+
+          return '<div class="rounded-2xl p-2.5 space-y-1.5" style="background:' + col.bg + ';">' +
+            '<div class="flex items-center justify-between px-1">' +
+              '<span class="font-title text-xs" style="color:' + col.fg + ';">' + esc(col.title) + '</span>' +
+              '<span class="pixel-font text-[9px] px-2 py-0.5 rounded-full bg-[#FFFDFB]" style="color:' + col.fg + ';">' + col.items.length + '</span>' +
+            '</div>' +
+            '<div class="space-y-1.5">' + cardsHtml + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // Keep Kanban synced whenever existing renderContentPage runs!
+      const origRenderContentPage = window.renderContentPage;
+      window.renderContentPage = function() {
+        if (typeof origRenderContentPage === "function") origRenderContentPage();
+        renderCsKanban();
+      };
+
+      document.querySelectorAll(".cs-view-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click();
+        activeCsView = b.dataset.csView || "cards";
+        document.querySelectorAll(".cs-view-btn").forEach(x => {
+          const on = x.dataset.csView === activeCsView;
+          x.classList.toggle("active", on);
+          x.classList.toggle("bg-transparent", !on);
+        });
+        renderCsKanban();
+      }));
+
+      document.getElementById("csKanbanBoard")?.addEventListener("click", e => {
+        const nextId = e.target.closest("[data-cs-kb-next]")?.dataset.csKbNext;
+        if (!nextId) return;
+        const item = (contentPosts || []).find(x => x.id === nextId);
+        if (!item) return;
+        const idx = CONTENT_STAGES.indexOf(item.stage);
+        if (idx >= 0 && idx < CONTENT_STAGES.length - 1) {
+          item.stage = CONTENT_STAGES[idx + 1];
+          lsWrite(LS_KEYS.content, contentPosts);
+          sfx.done();
+          if (item.stage === "Posted") { awardXp(20, 12); showToast(loc("Konten tayang! +20 XP ♡", "Content posted! +20 XP ♡")); }
+          else showToast(loc("Pindah ke " + item.stage + " ♡", "Moved to " + item.stage + " ♡"));
+          window.renderContentPage();
+        }
+      });
+
+      function buildAiStorylinePrompt(title, platform, format, brand) {
+        const tone = document.getElementById("csAiToneSelect")?.value || "cozy";
+        const toneDesc = {
+          cozy: "hangat, aesthetic, jujur seperti cerita ke sahabat (cozy daily vlog style)",
+          viral: "hook 3 detik super kuat, ritme cepat, relatable untuk FYP TikTok/Reels",
+          softsell: "soft-selling natural tanpa terasa iklan kaku, fokus ke masalah → solusi nyata",
+          edu: "step-by-step singkat, rapi, mudah disimpan (saveable mini tutorial)"
+        }[tone] || "natural dan relatable";
+        const pastCaps = (contentPosts || []).filter(c => c.caption && c.caption.length > 25).slice(0, 2).map(c => "- " + c.caption.slice(0, 140)).join("\n");
+        return [
+          "Kamu adalah asisten scriptwriter konten kreator Indonesia.",
+          "Buatkan storyline & script siap rekam untuk:",
+          "- Judul/Ide: " + (title || "(isi topik konten di sini)"),
+          "- Platform: " + (platform || "TikTok / Instagram Reels"),
+          "- Format: " + (format || "Short Video 30-45 detik"),
+          brand ? ("- Brand / Endorse: " + brand) : "- Tipe: Konten organik (non-endorse)",
+          "- Gaya bahasa: " + toneDesc,
+          pastCaps ? ("\nContoh gaya bahasaku dari konten sebelumnya:\n" + pastCaps) : "",
+          "\nFormat output:",
+          "1. 3 pilihan Hook 3 detik pertama (visual + ucapan)",
+          "2. Shot list & voiceover detik demi detik (0-45 detik)",
+          "3. Caption singkat + CTA komentar + 5 hashtag relevan"
+        ].filter(Boolean).join("\n");
+      }
+
+      document.getElementById("btnCsCopyStoryPrompt")?.addEventListener("click", () => {
+        const latest = (contentPosts || []).find(c => c.stage !== "Posted") || (contentPosts || [])[0];
+        const prompt = buildAiStorylinePrompt(latest?.title, latest?.platform, latest?.format, latest?.brand);
+        copyTextSafe(prompt, loc("Prompt AI Storyline disalin! Tempel ke ChatGPT / Gemini ♡", "AI Storyline prompt copied! Paste into ChatGPT / Gemini ♡"));
+      });
+      document.getElementById("btnCsFormAiPrompt")?.addEventListener("click", () => {
+        const prompt = buildAiStorylinePrompt(
+          document.getElementById("cntTitle")?.value.trim(),
+          document.getElementById("cntPlatform")?.value,
+          document.getElementById("cntFormat")?.value,
+          document.getElementById("cntBrand")?.value.trim()
+        );
+        copyTextSafe(prompt, loc("Prompt AI Brief disalin! Tempel ke ChatGPT / Gemini ♡", "AI Brief prompt copied! Paste into ChatGPT / Gemini ♡"));
+      });
+
+      // =======================================================================
+      // B. MODULE 2: ANALYTICS, 3-WAY DATA IMPORT & SMART INSIGHTS
+      // =======================================================================
+      function computeAnalyticsSummary(platFilter) {
+        const all = csData.analytics.posts || [];
+        const list = (platFilter && platFilter !== "All") ? all.filter(p => p.platform === platFilter) : all;
+        const totalViews = list.reduce((a, p) => a + (Number(p.views) || 0), 0);
+        const totalLikes = list.reduce((a, p) => a + (Number(p.likes) || 0), 0);
+        const totalComments = list.reduce((a, p) => a + (Number(p.comments) || 0), 0);
+        const totalShares = list.reduce((a, p) => a + (Number(p.shares) || 0), 0);
+        const avgViews = list.length ? Math.round(totalViews / list.length) : 0;
+        const er = totalViews > 0 ? ((totalLikes + totalComments + totalShares) / totalViews) * 100 : 0;
+
+        // Latest followers & gain
+        const withFoll = list.filter(p => Number(p.followers) > 0).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        const latestFoll = withFoll.length ? Number(withFoll[withFoll.length - 1].followers) : 0;
+        const newFoll = withFoll.length >= 2 ? (Number(withFoll[withFoll.length - 1].followers) - Number(withFoll[0].followers)) : 0;
+
+        // Golden Posting Hour
+        const hourBuckets = {};
+        list.forEach(p => {
+          const h = parseInt(p.hour, 10);
+          if (!isNaN(h) && h >= 0 && h <= 23) {
+            if (!hourBuckets[h]) hourBuckets[h] = { sum: 0, cnt: 0 };
+            hourBuckets[h].sum += Number(p.views) || 0;
+            hourBuckets[h].cnt += 1;
+          }
+        });
+        let bestHour = 19, bestHourAvg = -1;
+        Object.keys(hourBuckets).forEach(hk => {
+          const avg = hourBuckets[hk].sum / hourBuckets[hk].cnt;
+          if (avg > bestHourAvg) { bestHourAvg = avg; bestHour = parseInt(hk, 10); }
+        });
+
+        // Median views & 2x median viral posts
+        const sortedV = list.map(p => Number(p.views) || 0).sort((a, b) => a - b);
+        const median = sortedV.length ? sortedV[Math.floor(sortedV.length / 2)] : 0;
+        const viralCnt = median > 0 ? list.filter(p => (Number(p.views) || 0) >= median * 2).length : 0;
+
+        return {
+          list, totalViews, totalLikes, totalComments, totalShares,
+          avgViews, er, latestFoll, newFoll, bestHour, median, viralCnt
+        };
+      }
+
+      function renderCsAnalytics() {
+        document.querySelectorAll(".cs-an-plat-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.csAnPlat === activeCsAnPlat);
+        });
+        const s = computeAnalyticsSummary(activeCsAnPlat);
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+        setT("csKpiViews", fmtNum(s.totalViews));
+        setT("csKpiAvgViews", loc("rata-rata ", "avg ") + fmtNum(s.avgViews) + " / post");
+        setT("csKpiEr", s.er.toFixed(1) + "%");
+        setT("csKpiLikes", fmtNum(s.totalLikes) + " likes");
+        setT("csKpiFollowers", fmtNum(s.latestFoll));
+        setT("csKpiNewFoll", (s.newFoll >= 0 ? "+" : "") + fmtNum(s.newFoll) + loc(" baru", " new"));
+        setT("csKpiGolden", String(s.bestHour).padStart(2, "0") + ":00");
+        setT("csKpiPostsCnt", s.list.length + loc(" konten tercatat", " tracked posts"));
+
+        // Monthly Goals
+        const g = csData.analytics.goals || { views: 50000, posts: 12, followers: 10000 };
+        const thisMonth = todayIso().slice(0, 7);
+        const monthPosts = s.list.filter(p => String(p.date || "").startsWith(thisMonth));
+        const curViews = monthPosts.length ? monthPosts.reduce((a, p) => a + (Number(p.views) || 0), 0) : s.totalViews;
+        const curPosts = monthPosts.length || s.list.length;
+        const rows = [
+          { lbl: loc("Target Views Bulan Ini", "Monthly Views Goal"), cur: curViews, tgt: Math.max(1, Number(g.views) || 50000), col: "#8BCFA6" },
+          { lbl: loc("Target Postingan", "Monthly Posts Goal"), cur: curPosts, tgt: Math.max(1, Number(g.posts) || 12), col: "#F48DA9" },
+          { lbl: loc("Target Followers", "Followers Goal"), cur: s.latestFoll, tgt: Math.max(1, Number(g.followers) || 10000), col: "#B29AEF" }
+        ];
+        const gWrap = document.getElementById("csGoalBars");
+        if (gWrap) {
+          gWrap.innerHTML = rows.map(r => {
+            const pct = Math.min(100, Math.round((r.cur / r.tgt) * 100));
+            return '<div class="space-y-0.5">' +
+              '<div class="flex items-center justify-between text-[10px] font-extrabold text-[#4E2A3A]">' +
+                '<span>' + esc(r.lbl) + '</span>' +
+                '<span class="pixel-font text-[8.5px] text-[#6B3F52]">' + fmtNum(r.cur) + ' / ' + fmtNum(r.tgt) + ' (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="w-full h-2 rounded-full bg-[#FCEEF2] overflow-hidden">' +
+                '<div class="h-full rounded-full transition-[width] duration-300" style="width:' + pct + '%;background:' + r.col + ';"></div>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+
+        // Smart Patterns & Weekly Advice
+        const insEl = document.getElementById("csInsightsList");
+        if (insEl) {
+          if (!s.list.length) {
+            insEl.innerHTML = '<div class="text-[10.5px] font-bold text-[#7A5E9E]">' +
+              loc("Belum ada data analitik — tap '+ Impor Data' di atas (bisa pakai Upload CSV atau Tempel AI Screenshot dari TikTok/IG Insights) untuk melihat jam emas & saran konten otomatis ♡",
+                  "No analytics yet — tap '+ Import Data' above (CSV Upload or AI Screenshot Paste from TikTok/IG Insights) to unlock golden hour & smart advice ♡") +
+            '</div>';
+          } else {
+            const topPost = [...s.list].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0))[0];
+            const tips = [
+              loc("✦ Jam Emas Posting: performa tertinggi kamu ada di sekitar jam " + String(s.bestHour).padStart(2, "0") + ":00 WIB.",
+                  "✦ Golden Posting Hour: your strongest views cluster around " + String(s.bestHour).padStart(2, "0") + ":00."),
+              loc("✦ Konten Terbaik: “" + (topPost?.title || "Top Post") + "” (" + fmtNum(topPost?.views) + " views) — coba bikin part 2 atau angle serupa minggu ini!",
+                  "✦ Top Performer: “" + (topPost?.title || "Top Post") + "” (" + fmtNum(topPost?.views) + " views) — try a Part 2 or spin-off hook this week!"),
+              loc("✦ Rasio Breakout (≥ 2× median " + fmtNum(s.median) + "): " + s.viralCnt + " dari " + s.list.length + " postingan tembus 2× rata-rata.",
+                  "✦ Breakout Rate (≥ 2× median " + fmtNum(s.median) + "): " + s.viralCnt + " of " + s.list.length + " posts beat 2× median."),
+              s.er >= 5
+                ? loc("✦ Engagement kamu kuat (" + s.er.toFixed(1) + "%) — cocok banget buat nego rate card naik di tab Endorse ♡",
+                      "✦ Strong engagement (" + s.er.toFixed(1) + "%) — great leverage to raise your Rate Card in Endorse ♡")
+                : loc("✦ Tips naikkan ER (" + s.er.toFixed(1) + "%): akhiri video pakai pertanyaan ringan 1 kalimat biar penonton komen ♡",
+                      "✦ ER Boost Tip (" + s.er.toFixed(1) + "%): end with 1 cozy question to spark comments ♡")
+            ];
+            insEl.innerHTML = tips.map(t => '<div class="bg-[#FFFDFB] rounded-xl px-2.5 py-1.5">' + esc(t) + '</div>').join("");
+          }
+        }
+
+        // Tracked Posts List
+        const pList = document.getElementById("csAnalyticsPostsList");
+        if (pList) {
+          if (!s.list.length) {
+            pList.innerHTML = '<div class="text-center text-[10.5px] font-bold text-[#946A7D] py-3">' + loc("Belum ada postingan diimpor ♡", "No imported posts yet ♡") + '</div>';
+          } else {
+            const sorted = [...s.list].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+            pList.innerHTML = sorted.map(p => {
+              const pEr = (Number(p.views) || 0) > 0 ? (((Number(p.likes) || 0) + (Number(p.comments) || 0) + (Number(p.shares) || 0)) / Number(p.views) * 100).toFixed(1) : "0.0";
+              return '<div class="bg-[#FCEEF2]/50 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-1">' +
+                    '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#5D4285]">' + esc(p.platform || "TikTok") + '</span>' +
+                    '<span class="pixel-font text-[8px] text-[#946A7D]">' + esc(p.date || "") + (p.hour !== undefined && p.hour !== "" ? (" · " + String(p.hour).padStart(2, "0") + ":00") : "") + '</span>' +
+                  '</div>' +
+                  '<div class="text-xs font-extrabold text-[#4E2A3A] truncate mt-0.5">' + esc(p.title || "Post") + '</div>' +
+                  '<div class="text-[9.5px] font-bold text-[#6B3F52]">Views ' + fmtNum(p.views) + ' · Likes ' + fmtNum(p.likes) + ' · ER ' + pEr + '%</div>' +
+                '</div>' +
+                '<button type="button" data-cs-del-an="' + esc(p.id) + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer px-1">✕</button>' +
+              '</div>';
+            }).join("");
+          }
+        }
+      }
+
+      // Robust CSV parser (supports quoted fields, comma or semicolon separators, TikTok/Meta headers, and AI table format)
+      function splitCsvLine(line, sep) {
+        const out = [];
+        let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === sep && !inQ) {
+            out.push(cur.trim()); cur = "";
+          } else cur += ch;
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function parseNumLoose(v) {
+        const s = String(v || "").trim().toLowerCase().replace(/,/g, "");
+        if (!s) return 0;
+        const m = s.match(/([0-9]+(?:\.[0-9]+)?)\s*([km])?/i);
+        if (!m) return parseInt(s.replace(/[^0-9]/g, ""), 10) || 0;
+        let num = parseFloat(m[1]) || 0;
+        if (m[2] === "k") num *= 1000;
+        if (m[2] === "m") num *= 1000000;
+        return Math.round(num);
+      }
+
+      function importCsvText(rawText, defaultPlat) {
+        const fence = String.fromCharCode(96, 96, 96);
+        const fenceRe = new RegExp(fence + "[a-z]*\\n?", "gi");
+        const cleaned = String(rawText || "")
+          .replace(fenceRe, "")
+          .split(fence).join("")
+          .trim();
+        const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return 0;
+        const sep = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
+        const headers = splitCsvLine(lines[0], sep).map(h => h.toLowerCase());
+        const findCol = (patterns) => headers.findIndex(h => patterns.some(p => h.includes(p)));
+
+        const iPlat = findCol(["platform", "kanal"]);
+        const iDate = findCol(["date", "tanggal", "time", "publish", "created"]);
+        const iHour = findCol(["hour", "jam"]);
+        const iTitle = findCol(["title", "judul", "caption", "video", "description", "post", "content"]);
+        const iViews = findCol(["views", "view", "plays", "reach", "impression", "tayangan"]);
+        const iLikes = findCol(["like", "suka"]);
+        const iComms = findCol(["comment", "komentar"]);
+        const iShares = findCol(["share", "bagikan"]);
+        const iFoll = findCol(["follower", "pengikut"]);
+
+        let added = 0;
+        for (let r = 1; r < lines.length; r++) {
+          const cols = splitCsvLine(lines[r], sep);
+          if (cols.length < 2) continue;
+          const views = iViews >= 0 ? parseNumLoose(cols[iViews]) : 0;
+          const likes = iLikes >= 0 ? parseNumLoose(cols[iLikes]) : 0;
+          const comments = iComms >= 0 ? parseNumLoose(cols[iComms]) : 0;
+          const shares = iShares >= 0 ? parseNumLoose(cols[iShares]) : 0;
+          const followers = iFoll >= 0 ? parseNumLoose(cols[iFoll]) : 0;
+          if (views === 0 && likes === 0 && followers === 0) continue;
+
+          const rawDate = iDate >= 0 ? cols[iDate] : todayIso();
+          const dateMatch = String(rawDate).match(/(\d{4}-\d{2}-\d{2})/);
+          const hourMatch = String(rawDate).match(/(\d{1,2}):\d{2}/);
+          const dateIso = dateMatch ? dateMatch[1] : todayIso();
+          const hourVal = iHour >= 0 && cols[iHour] !== ""
+            ? Math.max(0, Math.min(23, parseInt(cols[iHour], 10) || 19))
+            : (hourMatch ? Math.max(0, Math.min(23, parseInt(hourMatch[1], 10) || 19)) : 19);
+
+          const platRaw = (iPlat >= 0 && cols[iPlat]) ? cols[iPlat] : (defaultPlat || "TikTok");
+          const plat = /insta|ig/i.test(platRaw) ? "Instagram" : /you|yt/i.test(platRaw) ? "YouTube" : "TikTok";
+          const title = (iTitle >= 0 && cols[iTitle]) ? cols[iTitle].slice(0, 90) : (plat + " Post " + dateIso);
+
+          csData.analytics.posts.unshift({
+            id: "an_" + Date.now() + "_" + r,
+            platform: plat,
+            date: dateIso,
+            hour: hourVal,
+            title,
+            views,
+            likes,
+            comments,
+            shares,
+            followers
+          });
+          added++;
+        }
+        if (added > 0) {
+          saveCsData();
+          // Also sync Rate Card defaults with real imported averages!
+          const sum = computeAnalyticsSummary("All");
+          if (sum.avgViews > 0) csData.rateCard.avgViews = sum.avgViews;
+          if (sum.latestFoll > 0) csData.rateCard.followers = sum.latestFoll;
+          if (sum.er > 0) csData.rateCard.er = Number(sum.er.toFixed(1));
+          saveCsData();
+          renderCsAnalytics();
+        }
+        return added;
+      }
+
+      document.querySelectorAll(".cs-an-plat-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); activeCsAnPlat = b.dataset.csAnPlat || "All"; renderCsAnalytics();
+      }));
+      document.getElementById("btnCsToggleImport")?.addEventListener("click", () => {
+        sfx.click(); document.getElementById("csImportDrawer")?.classList.toggle("hidden");
+      });
+      document.getElementById("btnCsCloseImport")?.addEventListener("click", () => {
+        document.getElementById("csImportDrawer")?.classList.add("hidden");
+      });
+      document.querySelectorAll(".cs-imp-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click();
+        activeCsImpTab = b.dataset.csImp || "ai";
+        document.querySelectorAll(".cs-imp-btn").forEach(x => {
+          const on = x.dataset.csImp === activeCsImpTab;
+          x.classList.toggle("active", on);
+          x.classList.toggle("bg-transparent", !on);
+        });
+        document.getElementById("csImpPaneAi")?.classList.toggle("hidden", activeCsImpTab !== "ai");
+        document.getElementById("csImpPaneCsv")?.classList.toggle("hidden", activeCsImpTab !== "csv");
+        document.getElementById("csManualStatForm")?.classList.toggle("hidden", activeCsImpTab !== "manual");
+      }));
+
+      document.getElementById("btnCsCopyInsightPrompt")?.addEventListener("click", () => {
+        const prompt = [
+          "Tolong baca semua screenshot TikTok / Instagram Insights yang aku kirimkan dan ubah menjadi tabel CSV murni TANPA penjelasan tambahan.",
+          "Gunakan persis header berikut di baris pertama:",
+          "platform,date,hour,title,views,likes,comments,shares,followers",
+          "Aturan:",
+          "- platform: TikTok / Instagram / YouTube",
+          "- date: format YYYY-MM-DD (kalau tidak terlihat, pakai tanggal hari ini)",
+          "- hour: angka jam 0-23 (kalau tidak terlihat, isi 19)",
+          "- semua angka tanpa titik/koma (contoh 18400 bukan 18.4K)",
+          "- jika judul mengandung koma, apit dengan tanda kutip ganda"
+        ].join("\n");
+        copyTextSafe(prompt, loc("Prompt AI Screenshot disalin! Tempel bareng screenshot ke ChatGPT/Gemini ♡", "AI Screenshot prompt copied! Paste with screenshots into ChatGPT/Gemini ♡"));
+      });
+      document.getElementById("btnCsPasteClipboard")?.addEventListener("click", async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          const ta = document.getElementById("csAiCsvInput");
+          if (ta && txt) { ta.value = txt; sfx.click(); showToast(loc("Teks ditempel! Tap Baca & Simpan ♡", "Pasted! Tap Parse & Save ♡")); }
+        } catch {
+          showToast(loc("Tekan tahan kotak teks lalu pilih Paste ya ♡", "Long-press the text box and tap Paste ♡"));
+        }
+      });
+      document.getElementById("btnCsParseAiCsv")?.addEventListener("click", () => {
+        const txt = document.getElementById("csAiCsvInput")?.value || "";
+        const n = importCsvText(txt, "TikTok");
+        if (n > 0) {
+          sfx.done();
+          document.getElementById("csAiCsvInput").value = "";
+          document.getElementById("csImportDrawer")?.classList.add("hidden");
+          showToast(loc(n + " data konten berhasil disimpan ke Analitik! ♡", n + " posts imported into Analytics! ♡"));
+        } else {
+          showToast(loc("Format CSV belum terbaca — pastikan baris pertama ada header platform,date,... ♡", "Could not parse CSV — ensure header row starts with platform,date,... ♡"));
+        }
+      });
+      document.getElementById("csCsvFileInput")?.addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const plat = document.getElementById("csCsvPlatformHint")?.value || "TikTok";
+        const r = new FileReader();
+        r.onload = () => {
+          const n = importCsvText(String(r.result || ""), plat);
+          if (n > 0) {
+            sfx.done();
+            document.getElementById("csImportDrawer")?.classList.add("hidden");
+            showToast(loc(n + " baris dari CSV berhasil diimpor! ♡", n + " rows imported from CSV! ♡"));
+          } else {
+            showToast(loc("CSV kosong atau kolom Views belum terdeteksi ♡", "CSV empty or Views column not found ♡"));
+          }
+        };
+        r.readAsText(f);
+        e.target.value = "";
+      });
+      document.getElementById("csManualStatForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const item = {
+          id: "an_" + Date.now(),
+          platform: document.getElementById("csManPlat")?.value || "TikTok",
+          date: document.getElementById("csManDate")?.value || todayIso(),
+          hour: parseInt(document.getElementById("csManHour")?.value, 10) || 19,
+          title: (document.getElementById("csManTitle")?.value || "").trim() || "Post",
+          views: parseInt(document.getElementById("csManViews")?.value, 10) || 0,
+          likes: parseInt(document.getElementById("csManLikes")?.value, 10) || 0,
+          comments: parseInt(document.getElementById("csManComments")?.value, 10) || 0,
+          shares: parseInt(document.getElementById("csManShares")?.value, 10) || 0,
+          followers: parseInt(document.getElementById("csManFollowers")?.value, 10) || 0
+        };
+        csData.analytics.posts.unshift(item);
+        saveCsData();
+        e.target.reset();
+        sfx.done();
+        renderCsAnalytics();
+        showToast(loc("Metrik konten tersimpan ♡", "Post metric saved ♡"));
+      });
+      document.getElementById("btnCsEditGoals")?.addEventListener("click", () => {
+        sfx.click();
+        const f = document.getElementById("csGoalEditForm");
+        if (!f) return;
+        const g = csData.analytics.goals || {};
+        document.getElementById("csGoalViewsInp").value = g.views || 50000;
+        document.getElementById("csGoalPostsInp").value = g.posts || 12;
+        document.getElementById("csGoalFollInp").value = g.followers || 10000;
+        f.classList.toggle("hidden");
+      });
+      document.getElementById("btnCsSaveGoals")?.addEventListener("click", () => {
+        csData.analytics.goals = {
+          views: Math.max(100, parseInt(document.getElementById("csGoalViewsInp")?.value, 10) || 50000),
+          posts: Math.max(1, parseInt(document.getElementById("csGoalPostsInp")?.value, 10) || 12),
+          followers: Math.max(10, parseInt(document.getElementById("csGoalFollInp")?.value, 10) || 10000)
+        };
+        saveCsData();
+        document.getElementById("csGoalEditForm")?.classList.add("hidden");
+        sfx.done();
+        renderCsAnalytics();
+        showToast(loc("Target bulanan tersimpan ♡", "Monthly goals updated ♡"));
+      });
+      document.getElementById("btnCsScheduleBestSlot")?.addEventListener("click", () => {
+        const s = computeAnalyticsSummary(activeCsAnPlat);
+        sfx.click();
+        switchCsTab("pipeline");
+        const f = document.getElementById("contentEntryForm");
+        if (f) {
+          f.reset();
+          f.classList.remove("hidden");
+          document.getElementById("editContentId").value = "";
+          document.getElementById("cntPlatform").value = activeCsAnPlat === "All" ? "TikTok" : activeCsAnPlat;
+          document.getElementById("cntDate").value = addDaysIso(todayIso(), 1);
+          document.getElementById("cntTime").value = String(s.bestHour).padStart(2, "0") + ":00";
+          document.getElementById("cntTitle")?.focus();
+        }
+        showToast(loc("Form diisi jam emas " + String(s.bestHour).padStart(2, "0") + ":00 ♡", "Pre-filled for golden hour " + String(s.bestHour).padStart(2, "0") + ":00 ♡"));
+      });
+      document.getElementById("csAnalyticsPostsList")?.addEventListener("click", e => {
+        const id = e.target.closest("[data-cs-del-an]")?.dataset.csDelAn;
+        if (!id) return;
+        csData.analytics.posts = csData.analytics.posts.filter(p => p.id !== id);
+        saveCsData();
+        sfx.click();
+        renderCsAnalytics();
+      });
+      document.getElementById("btnCsClearAnalytics")?.addEventListener("click", () => {
+        if (!csData.analytics.posts.length) return;
+        csData.analytics.posts = [];
+        saveCsData();
+        sfx.click();
+        renderCsAnalytics();
+        showToast(loc("Data analitik direset", "Analytics cleared"));
+      });
+
+      // =======================================================================
+      // C. MODULE 3: IDEA BANK & 75-DAY INDONESIAN CONTENT MOMENTS
+      // =======================================================================
+      function renderCsIdeas() {
+        const el = document.getElementById("csIdeaList");
+        if (!el) return;
+        const list = [...(csData.ideas || [])].sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0));
+        if (!list.length) {
+          el.innerHTML = '<div class="text-center text-[10.5px] font-bold text-[#946A7D] bg-[#FCEEF2]/50 rounded-2xl py-4">' +
+            loc("Belum ada ide di Bank Ide — tulis ide cepat di atas atau ambil dari Kalender Momen di bawah ♡", "Idea Bank is empty — add an idea above or grab one from Moments below ♡") +
+          '</div>';
+          return;
+        }
+        el.innerHTML = list.map(it =>
+          '<div class="bg-[#FFFDFB] rounded-2xl p-2.5 flex items-center justify-between gap-2">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1">' +
+                '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + esc(it.platform || "TikTok") + '</span>' +
+                (it.star ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#FFF6DC] text-[#9A6E1C]">★ Priority</span>' : '') +
+              '</div>' +
+              '<div class="text-xs font-extrabold text-[#4E2A3A] mt-0.5">' + esc(it.title) + '</div>' +
+              (it.hook ? '<div class="text-[10px] font-semibold text-[#946A7D] mt-0.5">' + esc(it.hook) + '</div>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<button type="button" data-cs-idea-star="' + esc(it.id) + '" class="soft-btn w-7 h-7 text-xs ' + (it.star ? "butter" : "bg-[#FCEEF2]") + '">' + (it.star ? "★" : "☆") + '</button>' +
+              '<button type="button" data-cs-idea-sched="' + esc(it.id) + '" class="soft-btn mint px-2.5 py-1 text-[9.5px] font-extrabold">' + loc("Jadwalkan →", "Schedule →") + '</button>' +
+              '<button type="button" data-cs-idea-del="' + esc(it.id) + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer px-1">✕</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+
+      function generateUpcomingMoments75() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const end = new Date(start.getTime() + 75 * 86400000);
+        const moments = [];
+        const addM = (y, m, d, title, cat, angle) => {
+          const dt = new Date(y, m - 1, d);
+          if (dt < start || dt > end) return;
+          const iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+          const diff = Math.round((dt - start) / 86400000);
+          moments.push({ iso, diff, title, cat, angle });
+        };
+
+        const years = [start.getFullYear(), end.getFullYear()];
+        const uniqYears = [...new Set(years)];
+        uniqYears.forEach(y => {
+          for (let m = 1; m <= 12; m++) {
+            addM(y, m, m, "Twin Date " + m + "." + m + " Sale", "shopping", "Racun belanja / wishlist promo " + m + "." + m + " yang beneran kepake");
+            addM(y, m, 25, "Payday / Gajian " + String(m).padStart(2, "0"), "payday", "Self-reward / restock skincare & cozy essentials pas gajian");
+          }
+          addM(y, 1, 1, "Tahun Baru & Reset Resolusi", "holiday", "Glow-up routine & sistem hidup teratur di tahun baru");
+          addM(y, 2, 14, "Valentine / Galentine's Day", "seasonal", "Ide kado lucu, GRWM pink coquette, atau self-love spa night");
+          addM(y, 3, 8, "International Women's Day", "seasonal", "Apresiasi diri & cerita perjalanan kreator perempuan");
+          addM(y, 4, 21, "Hari Kartini", "holiday", "OOTD modern berkain / inspirasi perempuan mandiri");
+          addM(y, 6, 1, "Mid-Year Reset", "seasonal", "Evaluasi setengah tahun & declutter kamar 15 menit");
+          addM(y, 7, 14, "Back to School / Campus", "seasonal", "Desk setup aesthetic & planner untuk semester baru");
+          addM(y, 8, 17, "HUT RI 17 Agustus", "holiday", "Promo 17-an & dukung brand lokal favorit");
+          addM(y, 10, 28, "Sumpah Pemuda", "holiday", "Produk & karya lokal Indonesia favorit");
+          addM(y, 11, 11, "11.11 Biggest Sale", "shopping", "Top 5 barang wajib checkout 11.11 (anti nyesel)");
+          addM(y, 12, 12, "12.12 Harbolnas", "shopping", "Year-end haul & kado akhir tahun under 150K");
+          addM(y, 12, 22, "Hari Ibu", "holiday", "Kado manis buat mama / cerita hangat bareng ibu");
+          addM(y, 12, 25, "Natal & Libur Akhir Tahun", "holiday", "Cozy holiday vlog, baking, & unboxing kado");
+          addM(y, 12, 31, "New Year's Eve Recap", "seasonal", "Recap momen terbaik tahun ini + vision board tahun depan");
+        });
+        return moments.sort((a, b) => a.diff - b.diff);
+      }
+
+      function renderCsMoments() {
+        const el = document.getElementById("csMomentsList");
+        if (!el) return;
+        document.querySelectorAll(".cs-mom-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.csMom === activeCsMomFilter);
+        });
+        const all = generateUpcomingMoments75();
+        const filtered = activeCsMomFilter === "all" ? all : all.filter(m => m.cat === activeCsMomFilter);
+        const catColor = { payday: "bg-[#EDF8F1] text-[#1F6644]", shopping: "bg-[#FFD6E5] text-[#B9325E]", holiday: "bg-[#FFF6DC] text-[#7A5724]", seasonal: "bg-[#F3EEFA] text-[#5D4285]" };
+        el.innerHTML = filtered.map((m, idx) =>
+          '<div class="bg-[#FCEEF2]/45 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">' + (m.diff === 0 ? "TODAY" : ("H-" + m.diff)) + ' · ' + m.iso.slice(5) + '</span>' +
+                '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ' + (catColor[m.cat] || "bg-[#FFFDFB]") + '">' + esc(m.cat) + '</span>' +
+              '</div>' +
+              '<div class="text-xs font-extrabold text-[#4E2A3A] mt-0.5">' + esc(m.title) + '</div>' +
+              '<div class="text-[9.5px] font-semibold text-[#946A7D]">' + esc(m.angle) + '</div>' +
+            '</div>' +
+            '<button type="button" data-cs-mom-add="' + idx + '" data-cs-mom-title="' + esc(m.title) + '" data-cs-mom-angle="' + esc(m.angle) + '" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">+ Ide</button>' +
+          '</div>'
+        ).join("");
+      }
+
+      document.getElementById("csIdeaForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const title = (document.getElementById("csIdeaInput")?.value || "").trim();
+        if (!title) return;
+        csData.ideas.unshift({
+          id: "id_" + Date.now(),
+          title,
+          platform: document.getElementById("csIdeaPlat")?.value || "TikTok",
+          hook: (document.getElementById("csIdeaHook")?.value || "").trim(),
+          star: false
+        });
+        saveCsData();
+        e.target.reset();
+        sfx.done();
+        renderCsIdeas();
+        showToast(loc("Ide tersimpan di Bank Ide ♡", "Saved to Idea Bank ♡"));
+      });
+      document.getElementById("csIdeaList")?.addEventListener("click", e => {
+        const starId = e.target.closest("[data-cs-idea-star]")?.dataset.csIdeaStar;
+        if (starId) {
+          const it = csData.ideas.find(x => x.id === starId);
+          if (it) { it.star = !it.star; saveCsData(); sfx.click(); renderCsIdeas(); }
+          return;
+        }
+        const delId = e.target.closest("[data-cs-idea-del]")?.dataset.csIdeaDel;
+        if (delId) {
+          csData.ideas = csData.ideas.filter(x => x.id !== delId);
+          saveCsData(); sfx.click(); renderCsIdeas();
+          return;
+        }
+        const schedId = e.target.closest("[data-cs-idea-sched]")?.dataset.csIdeaSched;
+        if (schedId) {
+          const it = csData.ideas.find(x => x.id === schedId);
+          if (!it) return;
+          sfx.click();
+          switchCsTab("pipeline");
+          const f = document.getElementById("contentEntryForm");
+          if (f) {
+            f.reset();
+            f.classList.remove("hidden");
+            document.getElementById("editContentId").value = "";
+            document.getElementById("cntTitle").value = it.title;
+            document.getElementById("cntPlatform").value = it.platform || "TikTok";
+            document.getElementById("cntCaption").value = it.hook || "";
+            document.getElementById("cntDate").value = addDaysIso(todayIso(), 1);
+          }
+          showToast(loc("Ide dipindahkan ke form jadwal konten ♡", "Idea loaded into Content schedule form ♡"));
+        }
+      });
+      document.querySelectorAll(".cs-mom-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); activeCsMomFilter = b.dataset.csMom || "all"; renderCsMoments();
+      }));
+      document.getElementById("csMomentsList")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-cs-mom-add]");
+        if (!btn) return;
+        csData.ideas.unshift({
+          id: "id_" + Date.now(),
+          title: btn.dataset.csMomTitle || "Content Moment",
+          platform: "TikTok",
+          hook: btn.dataset.csMomAngle || "",
+          star: true
+        });
+        saveCsData();
+        sfx.done();
+        renderCsIdeas();
+        showToast(loc("Momen masuk ke Bank Ide! ♡", "Moment saved to Idea Bank! ♡"));
+      });
+
+      // =======================================================================
+      // D. MODULE 4: ENDORSEMENT STUDIO (DEALS, RATE CARD, TAX INVOICE, SIGNATURE)
+      // =======================================================================
+      function switchCsEndTab(sub) {
+        activeCsEndTab = sub || "deals";
+        document.querySelectorAll(".cs-end-btn").forEach(b => {
+          const on = b.dataset.csEnd === activeCsEndTab;
+          b.classList.toggle("active", on);
+          b.classList.toggle("bg-transparent", !on);
+        });
+        document.getElementById("csEndPaneDeals")?.classList.toggle("hidden", activeCsEndTab !== "deals");
+        document.getElementById("csEndPaneRatecard")?.classList.toggle("hidden", activeCsEndTab !== "ratecard");
+        document.getElementById("csEndPaneInvoice")?.classList.toggle("hidden", activeCsEndTab !== "invoice");
+        document.getElementById("csEndPaneBilling")?.classList.toggle("hidden", activeCsEndTab !== "billing");
+        if (activeCsEndTab === "billing") syncCsBillingForm();
+      }
+      document.querySelectorAll(".cs-end-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); switchCsEndTab(b.dataset.csEnd);
+      }));
+
+      // --- D1. BRAND DEALS & PARTNERS ---
+      function renderCsDeals() {
+        const el = document.getElementById("csDealsList");
+        const pBox = document.getElementById("csPartnersBox");
+        const pList = document.getElementById("csPartnersList");
+        if (!el) return;
+        const deals = csData.deals || [];
+        if (!deals.length) {
+          el.innerHTML = '<div class="text-center text-[10.5px] font-bold text-[#946A7D] bg-[#FCEEF2]/50 rounded-2xl py-4">' +
+            loc("Belum ada kerja sama brand — tambah di form atas untuk catat SOW, DP & langsung bikin Invoice ♡", "No brand deals yet — add one above to track SOW, DP & create Invoices ♡") +
+          '</div>';
+          pBox?.classList.add("hidden");
+          return;
+        }
+        el.innerHTML = deals.map(d => {
+          const dpAmt = Math.round((Number(d.fee) || 0) * ((Number(d.dpPct) || 0) / 100));
+          return '<div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-1.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-1">' +
+                  '<span class="font-title text-xs text-[#4E2A3A]">' + esc(d.brand) + '</span>' +
+                  '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + esc(d.payType || "Fee") + '</span>' +
+                  (d.date ? '<span class="pixel-font text-[8px] text-[#946A7D]">' + esc(d.date) + '</span>' : '') +
+                '</div>' +
+                '<div class="text-[11px] font-bold text-[#6B3F52] mt-0.5">' + esc(d.sow) + '</div>' +
+                '<div class="text-[10px] font-extrabold text-[#1F6644] mt-0.5">' +
+                  (Number(d.fee) > 0 ? (fmtIdr(d.fee) + (dpAmt > 0 ? (" · DP " + d.dpPct + "% (" + fmtIdr(dpAmt) + ")") : "")) : "Barter / Product") +
+                  (d.pic ? (" · PIC: " + esc(d.pic)) : "") +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-col items-end gap-1 shrink-0">' +
+                (Number(d.fee) > 0 ? '<button type="button" data-cs-deal-inv="' + esc(d.id) + '" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">+ Invoice</button>' : '') +
+                '<button type="button" data-cs-deal-del="' + esc(d.id) + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer">✕</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        // Brand Partners aggregation
+        const partnerMap = {};
+        deals.forEach(d => {
+          const k = (d.brand || "").trim().toLowerCase();
+          if (!k) return;
+          if (!partnerMap[k]) partnerMap[k] = { name: d.brand, count: 0, total: 0 };
+          partnerMap[k].count += 1;
+          partnerMap[k].total += Number(d.fee) || 0;
+        });
+        const partners = Object.values(partnerMap).sort((a, b) => b.total - a.total);
+        if (pBox && pList) {
+          pBox.classList.toggle("hidden", !partners.length);
+          pList.innerHTML = partners.map(p =>
+            '<div class="flex items-center justify-between text-[10.5px] font-bold bg-[#FCEEF2]/50 rounded-xl px-2.5 py-1.5">' +
+              '<span class="text-[#4E2A3A]">' + esc(p.name) + ' <span class="text-[#946A7D]">(' + p.count + 'x deal)</span></span>' +
+              '<span class="pixel-font text-[9px] text-[#1F6644]">' + fmtIdr(p.total) + '</span>' +
+            '</div>'
+          ).join("");
+        }
+      }
+
+      document.getElementById("csDealForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const brand = (document.getElementById("csDealBrand")?.value || "").trim();
+        const sow = (document.getElementById("csDealSow")?.value || "").trim();
+        if (!brand || !sow) return;
+        const fee = parseInt(document.getElementById("csDealFee")?.value, 10) || 0;
+        const dpPct = Math.max(0, Math.min(100, parseInt(document.getElementById("csDealDpPct")?.value, 10) || 0));
+        const date = document.getElementById("csDealDate")?.value || addDaysIso(todayIso(), 5);
+        const pic = (document.getElementById("csDealPic")?.value || "").trim();
+        const payType = document.getElementById("csDealPayType")?.value || "Fee";
+        const autoTask = !!document.getElementById("csDealAutoTask")?.checked;
+
+        const deal = { id: "dl_" + Date.now(), brand, pic, payType, fee, sow, dpPct, date };
+        csData.deals.unshift(deal);
+        saveCsData();
+
+        if (autoTask && Array.isArray(contentPosts)) {
+          contentPosts.unshift({
+            id: "cnt_" + Date.now(),
+            title: brand + " — " + sow,
+            platform: /ig|insta|reel|story/i.test(sow) ? "Instagram" : "TikTok",
+            format: /story/i.test(sow) ? "Story" : "Reel / Short",
+            stage: "Scripting",
+            date,
+            time: "19:00",
+            brand,
+            fee,
+            paid: false,
+            caption: "SOW: " + sow + (pic ? (" | PIC: " + pic) : ""),
+            tags: "",
+            refUrl: "",
+            hasPhoto: false,
+            steps: [
+              { id: "es0", text: "Terima brief & produk brand", done: false },
+              { id: "es1", text: "Kirim draft storyline / script ke brand", done: false },
+              { id: "es2", text: "Take & edit video + kirim preview", done: false },
+              { id: "es3", text: "Tayang sesuai jadwal + kirim insight", done: false },
+              { id: "es4", text: "Kirim invoice & konfirmasi pelunasan", done: false }
+            ]
+          });
+          lsWrite(LS_KEYS.content, contentPosts);
+          window.renderContentPage();
+        }
+        e.target.reset();
+        document.getElementById("csDealDpPct").value = "50";
+        document.getElementById("csDealAutoTask").checked = true;
+        sfx.done();
+        renderCsDeals();
+        syncCsCampaignDeals();
+        showToast(loc("Kerja sama tersimpan" + (autoTask ? " & tugas Endorse masuk Pipeline ♡" : " ♡"), "Brand deal saved" + (autoTask ? " & added to Pipeline ♡" : " ♡")));
+      });
+
+      document.getElementById("csDealsList")?.addEventListener("click", e => {
+        const delId = e.target.closest("[data-cs-deal-del]")?.dataset.csDealDel;
+        if (delId) {
+          csData.deals = csData.deals.filter(x => x.id !== delId);
+          saveCsData(); sfx.click(); renderCsDeals(); syncCsCampaignDeals();
+          return;
+        }
+        const invId = e.target.closest("[data-cs-deal-inv]")?.dataset.csDealInv;
+        if (invId) {
+          const d = csData.deals.find(x => x.id === invId);
+          if (!d) return;
+          sfx.click();
+          switchCsEndTab("invoice");
+          document.getElementById("csInvClient").value = d.pic ? (d.brand + " (" + d.pic + ")") : d.brand;
+          document.getElementById("csInvDesc").value = d.sow;
+          document.getElementById("csInvAmount").value = d.fee || 0;
+          document.getElementById("csInvDp").value = Math.round((Number(d.fee) || 0) * ((Number(d.dpPct) || 0) / 100));
+          updateCsInvTaxPreview();
+          showToast(loc("Data deal dimasukkan ke form Invoice ♡", "Deal loaded into Invoice form ♡"));
+        }
+      });
+
+      // --- D2. RATE CARD CALCULATOR & PDF ---
+      function calcSuggestedRates(avgViews, followers, er) {
+        const v = Math.max(500, Number(avgViews) || 10000);
+        const f = Math.max(500, Number(followers) || 10000);
+        const erMult = Math.max(0.85, Math.min(1.6, 0.8 + ((Number(er) || 4) / 10)));
+        // Fair Indonesia creator pricing benchmark: ~Rp 75-110 per avg view blended with follower base
+        const rawVideo = ((v * 85) + (f * 35)) * erMult;
+        const round50k = (x) => Math.max(250000, Math.round(x / 50000) * 50000);
+        const video = round50k(rawVideo);
+        const reels = round50k(rawVideo * 1.05);
+        const story = round50k(rawVideo * 0.35);
+        const mirror = round50k(rawVideo * 0.35);
+        const ads = round50k(rawVideo * 0.5);
+        const bundle = round50k((video + reels + story) * 0.85);
+        return [
+          { id: "rc1", name: "TikTok Video (Dedicated 30-60s)", price: video },
+          { id: "rc2", name: "Instagram Reels (Dedicated)", price: reels },
+          { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: story },
+          { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: mirror },
+          { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: ads },
+          { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 3x Story (-15%)", price: bundle }
+        ];
+      }
+
+      function renderCsRateCard() {
+        const rc = csData.rateCard;
+        const vInp = document.getElementById("csRcAvgViews");
+        const fInp = document.getElementById("csRcFollowers");
+        const eInp = document.getElementById("csRcEr");
+        const thSel = document.getElementById("csRcTheme");
+        const tInp = document.getElementById("csRcTerms");
+        if (vInp) vInp.value = rc.avgViews || 15000;
+        if (fInp) fInp.value = rc.followers || 10000;
+        if (eInp) eInp.value = rc.er || 5.5;
+        if (thSel) thSel.value = rc.theme || "roselock";
+        if (tInp) tInp.value = rc.terms || "";
+
+        const est = calcSuggestedRates(rc.avgViews, rc.followers, rc.er);
+        const noteEl = document.getElementById("csRcEstimateNote");
+        if (noteEl) noteEl.textContent = loc("Estimasi wajar video dedicated: " + fmtIdr(est[0].price) + " (berdasarkan views & ER kamu)", "Suggested dedicated video rate: " + fmtIdr(est[0].price) + " (from views & ER)");
+
+        const listEl = document.getElementById("csRcItemsList");
+        if (!listEl) return;
+        listEl.innerHTML = (rc.items || []).map(it =>
+          '<div class="flex items-center justify-between gap-2 bg-[#FCEEF2]/50 rounded-xl px-2.5 py-2">' +
+            '<span class="text-xs font-extrabold text-[#4E2A3A] flex-1 min-w-0 truncate">' + esc(it.name) + '</span>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<span class="pixel-font text-[9.5px] font-bold text-[#1F6644]">' + fmtIdr(it.price) + '</span>' +
+              '<button type="button" data-cs-rc-del="' + esc(it.id) + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer">✕</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+
+      document.getElementById("btnCsAutoCalcRate")?.addEventListener("click", () => {
+        csData.rateCard.avgViews = parseInt(document.getElementById("csRcAvgViews")?.value, 10) || 15000;
+        csData.rateCard.followers = parseInt(document.getElementById("csRcFollowers")?.value, 10) || 10000;
+        csData.rateCard.er = parseFloat(document.getElementById("csRcEr")?.value) || 5.5;
+        csData.rateCard.items = calcSuggestedRates(csData.rateCard.avgViews, csData.rateCard.followers, csData.rateCard.er);
+        saveCsData();
+        sfx.done();
+        renderCsRateCard();
+        showToast(loc("Rate Card terhitung otomatis! Kamu bebas ubah harga kapan aja ♡", "Rates auto-calculated! Feel free to customize ♡"));
+      });
+      document.getElementById("csRcTheme")?.addEventListener("change", e => {
+        csData.rateCard.theme = e.target.value; saveCsData();
+      });
+      document.getElementById("csRcTerms")?.addEventListener("input", e => {
+        csData.rateCard.terms = e.target.value; saveCsData();
+      });
+      document.getElementById("csRcAddItemForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = (document.getElementById("csRcItemName")?.value || "").trim();
+        const price = parseInt(document.getElementById("csRcItemPrice")?.value, 10) || 0;
+        if (!name) return;
+        csData.rateCard.items.push({ id: "rc_" + Date.now(), name, price });
+        saveCsData();
+        e.target.reset();
+        sfx.done();
+        renderCsRateCard();
+      });
+      document.getElementById("csRcItemsList")?.addEventListener("click", e => {
+        const id = e.target.closest("[data-cs-rc-del]")?.dataset.csRcDel;
+        if (!id) return;
+        csData.rateCard.items = csData.rateCard.items.filter(x => x.id !== id);
+        saveCsData(); sfx.click(); renderCsRateCard();
+      });
+
+      // --- D3. TAX INVOICE CALCULATOR (PPh 21 / PPh 23 / GROSS-UP) & KWITANSI PDF ---
+      function calcTaxBreakdown(baseAmt, mode) {
+        const base = Math.max(0, Math.round(Number(baseAmt) || 0));
+        if (mode === "pph21") {
+          const tax = Math.round(base * 0.025);
+          return { gross: base, tax, net: base - tax, label: "PPh 21 (2.5%)" };
+        }
+        if (mode === "pph23") {
+          const tax = Math.round(base * 0.02);
+          return { gross: base, tax, net: base - tax, label: "PPh 23 (2%)" };
+        }
+        if (mode === "grossup21") {
+          const gross = Math.round(base / 0.975);
+          return { gross, tax: gross - base, net: base, label: "Gross-Up PPh 21 (2.5%)" };
+        }
+        if (mode === "grossup23") {
+          const gross = Math.round(base / 0.98);
+          return { gross, tax: gross - base, net: base, label: "Gross-Up PPh 23 (2%)" };
+        }
+        return { gross: base, tax: 0, net: base, label: "Tanpa Pajak" };
+      }
+
+      function updateCsInvTaxPreview() {
+        const amt = document.getElementById("csInvAmount")?.value || 0;
+        const mode = document.getElementById("csInvTaxMode")?.value || "none";
+        const b = calcTaxBreakdown(amt, mode);
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT("csInvPrevGross", fmtIdr(b.gross));
+        setT("csInvPrevTax", fmtIdr(b.tax));
+        setT("csInvPrevNet", fmtIdr(b.net));
+      }
+      document.getElementById("csInvAmount")?.addEventListener("input", updateCsInvTaxPreview);
+      document.getElementById("csInvTaxMode")?.addEventListener("change", updateCsInvTaxPreview);
+
+      function renderCsInvoices() {
+        const el = document.getElementById("csInvoicesList");
+        if (!el) return;
+        const invs = csData.invoices || [];
+        if (!invs.length) {
+          el.innerHTML = '<div class="text-center text-[10.5px] font-bold text-[#946A7D] bg-[#FCEEF2]/50 rounded-2xl py-4">' +
+            loc("Belum ada invoice — buat invoice pajak pertama di atas (otomatis hitung PPh 21/23 & Kwitansi PDF) ♡", "No invoices yet — create your first tax invoice above ♡") +
+          '</div>';
+          return;
+        }
+        const stStyle = {
+          Draft: "bg-[#FCEEF2] text-[#6B3F52]",
+          Terkirim: "bg-[#FFF6DC] text-[#7A5724]",
+          "DP Masuk": "bg-[#F3EEFA] text-[#5D4285]",
+          Lunas: "bg-[#EDF8F1] text-[#1F6644]"
+        };
+        el.innerHTML = invs.map(inv => {
+          const isLate = inv.status !== "Lunas" && inv.dueDate && inv.dueDate < todayIso();
+          return '<div class="bg-[#FFFDFB] rounded-2xl p-3 space-y-2">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-1">' +
+                  '<span class="pixel-font text-[9px] text-[#5D4285]">' + esc(inv.number) + '</span>' +
+                  '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ' + (isLate ? "bg-[#FFD6E5] text-[#B9325E]" : (stStyle[inv.status] || "bg-[#FCEEF2]")) + '">' + esc(isLate ? "Telat!" : inv.status) + '</span>' +
+                  '<span class="text-[9px] font-bold text-[#946A7D]">Due: ' + esc(inv.dueDate) + '</span>' +
+                '</div>' +
+                '<div class="font-title text-xs text-[#4E2A3A] mt-0.5">' + esc(inv.client) + '</div>' +
+                '<div class="text-[10.5px] font-semibold text-[#6B3F52]">' + esc(inv.desc) + '</div>' +
+                '<div class="flex flex-wrap items-center gap-2 text-[10px] font-extrabold mt-1">' +
+                  '<span class="text-[#5D4285]">Ditagih: ' + fmtIdr(inv.gross) + '</span>' +
+                  (inv.tax > 0 ? '<span class="text-[#946A7D]">' + esc(inv.taxLabel) + ': ' + fmtIdr(inv.tax) + '</span>' : '') +
+                  '<span class="text-[#1F6644]">Bersih: ' + fmtIdr(inv.net) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-cs-inv-del="' + esc(inv.id) + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer">✕</button>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 pt-1" style="border-top:1px dashed #F0D4DE;">' +
+              '<button type="button" data-cs-inv-pdf="' + esc(inv.id) + '" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">Invoice PDF</button>' +
+              (inv.status === "Draft" ? '<button type="button" data-cs-inv-st="' + esc(inv.id) + '|Terkirim" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold">Tandai Terkirim</button>' : '') +
+              (inv.dp > 0 && inv.status !== "DP Masuk" && inv.status !== "Lunas" ? '<button type="button" data-cs-inv-kwi="' + esc(inv.id) + '|dp" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold">DP Masuk + Kwitansi</button>' : '') +
+              (inv.status !== "Lunas" ? '<button type="button" data-cs-inv-kwi="' + esc(inv.id) + '|full" class="soft-btn mint px-2.5 py-1 text-[9.5px] font-extrabold">Lunas + Kwitansi PDF</button>' : '<button type="button" data-cs-inv-kwi="' + esc(inv.id) + '|view" class="soft-btn mint px-2.5 py-1 text-[9.5px] font-extrabold">Lihat Kwitansi PDF</button>') +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      document.getElementById("csInvoiceForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const client = (document.getElementById("csInvClient")?.value || "").trim();
+        const desc = (document.getElementById("csInvDesc")?.value || "").trim();
+        const amt = parseInt(document.getElementById("csInvAmount")?.value, 10) || 0;
+        const taxMode = document.getElementById("csInvTaxMode")?.value || "none";
+        const netDays = parseInt(document.getElementById("csInvNetDays")?.value, 10) || 7;
+        const dp = parseInt(document.getElementById("csInvDp")?.value, 10) || 0;
+        if (!client || !desc || amt <= 0) return;
+
+        const b = calcTaxBreakdown(amt, taxMode);
+        const nowIso = todayIso();
+        const ym = nowIso.slice(0, 7).replace("-", "");
+        const seq = String(csData.invoiceSeq || 1).padStart(3, "0");
+        csData.invoiceSeq = (csData.invoiceSeq || 1) + 1;
+
+        const inv = {
+          id: "inv_" + Date.now(),
+          number: "INV-" + ym + "-" + seq,
+          issueDate: nowIso,
+          dueDate: addDaysIso(nowIso, netDays),
+          netDays,
+          client,
+          desc,
+          base: amt,
+          taxMode,
+          taxLabel: b.label,
+          gross: b.gross,
+          tax: b.tax,
+          net: b.net,
+          dp,
+          status: "Draft",
+          paidDate: ""
+        };
+        csData.invoices.unshift(inv);
+        saveCsData();
+        e.target.reset();
+        updateCsInvTaxPreview();
+        sfx.done();
+        renderCsInvoices();
+        showToast(loc("Invoice " + inv.number + " dibuat! ♡", "Invoice " + inv.number + " created! ♡"));
+      });
+
+      document.getElementById("csInvoicesList")?.addEventListener("click", e => {
+        const delId = e.target.closest("[data-cs-inv-del]")?.dataset.csInvDel;
+        if (delId) {
+          csData.invoices = csData.invoices.filter(x => x.id !== delId);
+          saveCsData(); sfx.click(); renderCsInvoices();
+          return;
+        }
+        const pdfId = e.target.closest("[data-cs-inv-pdf]")?.dataset.csInvPdf;
+        if (pdfId) {
+          const inv = csData.invoices.find(x => x.id === pdfId);
+          if (inv) openInvoicePdf(inv);
+          return;
+        }
+        const stSpec = e.target.closest("[data-cs-inv-st]")?.dataset.csInvSt;
+        if (stSpec) {
+          const [id, st] = stSpec.split("|");
+          const inv = csData.invoices.find(x => x.id === id);
+          if (inv) { inv.status = st; saveCsData(); sfx.click(); renderCsInvoices(); }
+          return;
+        }
+        const kwiSpec = e.target.closest("[data-cs-inv-kwi]")?.dataset.csInvKwi;
+        if (kwiSpec) {
+          const [id, mode] = kwiSpec.split("|");
+          const inv = csData.invoices.find(x => x.id === id);
+          if (!inv) return;
+          if (mode === "dp") { inv.status = "DP Masuk"; inv.paidDate = todayIso(); saveCsData(); renderCsInvoices(); }
+          else if (mode === "full") { inv.status = "Lunas"; inv.paidDate = todayIso(); saveCsData(); renderCsInvoices(); awardXp(25, 15); }
+          openKwitansiPdf(inv, mode === "dp");
+        }
+      });
+
+      // --- D4. BILLING PROFILE & DIGITAL SIGNATURE PAD (APPLE PENCIL / TOUCH / MOUSE) ---
+      let signDrawing = false;
+      function drawSavedSignatureOnCanvas() {
+        const cv = document.getElementById("csSignCanvas");
+        if (!cv) return;
+        const ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (csData.billing.signatureDataUrl) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          img.src = csData.billing.signatureDataUrl;
+        }
+      }
+      function syncCsBillingForm() {
+        const b = csData.billing;
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+        setV("csBillCreatorName", b.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : ""));
+        setV("csBillLegalName", b.legalName);
+        setV("csBillNik", b.nik);
+        setV("csBillContact", b.contact);
+        setV("csBillBank1", b.bank1);
+        setV("csBillBank2", b.bank2);
+        drawSavedSignatureOnCanvas();
+      }
+      (function wireSignatureCanvas() {
+        const cv = document.getElementById("csSignCanvas");
+        if (!cv) return;
+        const ctx = cv.getContext("2d");
+        const pt = (e) => {
+          const r = cv.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+        };
+        cv.addEventListener("pointerdown", e => {
+          signDrawing = true;
+          cv.setPointerCapture?.(e.pointerId);
+          const p = pt(e);
+          ctx.strokeStyle = "#4E2A3A";
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        });
+        cv.addEventListener("pointermove", e => {
+          if (!signDrawing) return;
+          const p = pt(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        });
+        const stopSign = () => {
+          if (!signDrawing) return;
+          signDrawing = false;
+          csData.billing.signatureDataUrl = cv.toDataURL("image/png");
+          saveCsData();
+        };
+        cv.addEventListener("pointerup", stopSign);
+        cv.addEventListener("pointercancel", stopSign);
+      })();
+      document.getElementById("btnCsClearSign")?.addEventListener("click", () => {
+        const cv = document.getElementById("csSignCanvas");
+        if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+        csData.billing.signatureDataUrl = "";
+        saveCsData();
+        sfx.click();
+      });
+      document.getElementById("csBillingForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        csData.billing.creatorName = (document.getElementById("csBillCreatorName")?.value || "").trim();
+        csData.billing.legalName = (document.getElementById("csBillLegalName")?.value || "").trim();
+        csData.billing.nik = (document.getElementById("csBillNik")?.value || "").trim();
+        csData.billing.contact = (document.getElementById("csBillContact")?.value || "").trim();
+        csData.billing.bank1 = (document.getElementById("csBillBank1")?.value || "").trim();
+        csData.billing.bank2 = (document.getElementById("csBillBank2")?.value || "").trim();
+        saveCsData();
+        sfx.done();
+        showToast(loc("Data penagih & tanda tangan tersimpan ♡", "Billing profile & signature saved ♡"));
+      });
+
+      // =======================================================================
+      // E. MODULE 5: MEDIA KIT & CAMPAIGN REPORT + UNIFIED PRINT-TO-PDF ENGINE
+      // =======================================================================
+      function syncCsMediaKitForm() {
+        const m = csData.mediaKit;
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+        setV("csMkName", m.name || csData.billing.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator"));
+        setV("csMkNiche", m.niche);
+        setV("csMkTikTok", m.tiktok);
+        setV("csMkIg", m.ig);
+        setV("csMkEmail", m.email || csData.billing.contact);
+        setV("csMkBio", m.bio);
+        setV("csMkDemo", m.demo);
+      }
+      ["csMkName", "csMkNiche", "csMkTikTok", "csMkIg", "csMkEmail", "csMkBio", "csMkDemo"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", () => {
+          csData.mediaKit = {
+            name: document.getElementById("csMkName")?.value || "",
+            niche: document.getElementById("csMkNiche")?.value || "",
+            tiktok: document.getElementById("csMkTikTok")?.value || "",
+            ig: document.getElementById("csMkIg")?.value || "",
+            email: document.getElementById("csMkEmail")?.value || "",
+            bio: document.getElementById("csMkBio")?.value || "",
+            demo: document.getElementById("csMkDemo")?.value || ""
+          };
+          saveCsData();
+        });
+      });
+
+      function syncCsCampaignDeals() {
+        const sel = document.getElementById("csCampDealSel");
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">' + loc("Pilih Kerja Sama Brand (atau ketik manual)...", "Select Brand Deal (or type below)...") + '</option>' +
+          (csData.deals || []).map(d => '<option value="' + esc(d.id) + '">' + esc(d.brand) + ' — ' + esc(d.sow) + '</option>').join("");
+        if (prev) sel.value = prev;
+      }
+      document.getElementById("csCampDealSel")?.addEventListener("change", e => {
+        const d = (csData.deals || []).find(x => x.id === e.target.value);
+        if (!d) return;
+        document.getElementById("csCampBrand").value = d.brand + " (" + d.sow + ")";
+        document.getElementById("csCampFee").value = d.fee || 0;
+        updateCsCampPreview();
+      });
+      function updateCsCampPreview() {
+        const fee = Number(document.getElementById("csCampFee")?.value) || 0;
+        const views = Number(document.getElementById("csCampViews")?.value) || 0;
+        const eng = Number(document.getElementById("csCampLikes")?.value) || 0;
+        const er = views > 0 ? ((eng / views) * 100).toFixed(2) : "0.00";
+        const cpv = views > 0 && fee > 0 ? Math.round(fee / (views / 1000)) : 0;
+        const erEl = document.getElementById("csCampErVal");
+        const cpvEl = document.getElementById("csCampCpvVal");
+        if (erEl) erEl.textContent = er + "%";
+        if (cpvEl) cpvEl.textContent = fmtIdr(cpv);
+      }
+      ["csCampFee", "csCampViews", "csCampLikes"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", updateCsCampPreview);
+      });
+
+      // --- LIVE DOCUMENT PREVIEW & PRINT-TO-PDF ENGINE ---
+      function openCreatorDocPreview(title, innerHtml) {
+        lastPrintedTitle = title;
+        lastPrintedHtml = innerHtml;
+        const tEl = document.getElementById("csPrintModalTitle");
+        const pv = document.getElementById("csPrintPreviewSheet");
+        const root = document.getElementById("creatorPrintRoot");
+        if (tEl) tEl.textContent = title;
+        if (pv) pv.innerHTML = innerHtml;
+        if (root) root.innerHTML = innerHtml;
+        sfx.click();
+        openWin("winCreatorPrint");
+      }
+
+      document.getElementById("btnCsDoPrintPdf")?.addEventListener("click", () => {
+        const root = document.getElementById("creatorPrintRoot");
+        if (root && lastPrintedHtml) root.innerHTML = lastPrintedHtml;
+        window.print();
+      });
+      document.getElementById("btnCsDownloadHtml")?.addEventListener("click", () => {
+        const fullDoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(lastPrintedTitle) + '</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:24px auto;padding:24px;color:#3A2230;background:#fff;}</style></head><body>' + lastPrintedHtml + '</body></html>';
+        const blob = new Blob([fullDoc], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = lastPrintedTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        sfx.done();
+        showToast(loc("File dokumen diunduh ♡", "Document downloaded ♡"));
+      });
+
+      function openRateCardPdf() {
+        const rc = csData.rateCard;
+        const b = csData.billing;
+        const m = csData.mediaKit;
+        const themes = {
+          roselock: { bg: "#FFF7FA", accent: "#E87FA8", card: "#FCEEF2", text: "#4E2A3A" },
+          matcha: { bg: "#F5FBF7", accent: "#5DAE7F", card: "#E6F8EE", text: "#1F4D34" },
+          lavender: { bg: "#F8F5FF", accent: "#9B7FE6", card: "#F0EAFF", text: "#3E2B66" },
+          minimal: { bg: "#FFFFFF", accent: "#3A2230", card: "#F7F5F6", text: "#2A1B23" }
+        };
+        const th = themes[rc.theme] || themes.roselock;
+        const creator = m.name || b.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator");
+        const html =
+          '<div style="background:' + th.bg + ';border-radius:20px;padding:26px;color:' + th.text + ';">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid ' + th.accent + ';padding-bottom:14px;margin-bottom:18px;">' +
+              '<div>' +
+                '<div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:' + th.accent + ';text-transform:uppercase;">OFFICIAL RATE CARD · ' + new Date().getFullYear() + '</div>' +
+                '<div style="font-size:24px;font-weight:800;margin-top:4px;">' + esc(creator) + '</div>' +
+                '<div style="font-size:12px;opacity:0.8;margin-top:2px;">' + esc(m.niche || "Content Creator") + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;font-size:11px;line-height:1.6;">' +
+                (m.tiktok ? '<div>TikTok: <b>' + esc(m.tiktok) + '</b></div>' : '') +
+                (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
+                (m.email || b.contact ? '<div>' + esc(m.email || b.contact) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;text-align:center;">' +
+              '<div style="background:' + th.card + ';border-radius:14px;padding:10px;"><div style="font-size:10px;opacity:0.75;">AVG VIEWS</div><div style="font-size:16px;font-weight:800;">' + fmtNum(rc.avgViews) + '</div></div>' +
+              '<div style="background:' + th.card + ';border-radius:14px;padding:10px;"><div style="font-size:10px;opacity:0.75;">FOLLOWERS</div><div style="font-size:16px;font-weight:800;">' + fmtNum(rc.followers) + '</div></div>' +
+              '<div style="background:' + th.card + ';border-radius:14px;padding:10px;"><div style="font-size:10px;opacity:0.75;">ENGAGEMENT</div><div style="font-size:16px;font-weight:800;">' + esc(rc.er) + '%</div></div>' +
+            '</div>' +
+            '<div style="font-size:12px;font-weight:800;margin-bottom:8px;color:' + th.accent + ';">SERVICES &amp; PACKAGES</div>' +
+            '<table style="width:100%;border-collapse:collapse;margin-bottom:18px;">' +
+              (rc.items || []).map(it =>
+                '<tr style="border-bottom:1px dashed rgba(107,63,82,0.2);">' +
+                  '<td style="padding:10px 4px;font-size:13px;font-weight:700;">' + esc(it.name) + '</td>' +
+                  '<td style="padding:10px 4px;font-size:13px;font-weight:800;text-align:right;white-space:nowrap;">' + fmtIdr(it.price) + '</td>' +
+                '</tr>'
+              ).join("") +
+            '</table>' +
+            (rc.terms ? '<div style="background:#fff;border-radius:12px;padding:12px;font-size:11px;line-height:1.55;"><b>Terms &amp; Conditions:</b><br/>' + esc(rc.terms) + '</div>' : '') +
+          '</div>';
+        openCreatorDocPreview("Rate Card — " + creator, html);
+      }
+
+      function openInvoicePdf(inv) {
+        const b = csData.billing;
+        const sender = b.legalName || b.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator");
+        const sigHtml = b.signatureDataUrl ? '<img src="' + b.signatureDataUrl + '" alt="Signature" style="max-height:68px;margin-top:6px;" />' : '<div style="height:48px;"></div>';
+        const html =
+          '<div style="padding:24px;color:#3A2230;background:#fff;border-radius:16px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #E87FA8;padding-bottom:14px;margin-bottom:18px;">' +
+              '<div>' +
+                '<div style="font-size:24px;font-weight:800;color:#4E2A3A;">INVOICE</div>' +
+                '<div style="font-size:12px;font-weight:700;color:#946A7D;">' + esc(inv.number) + ' · Status: ' + esc(inv.status) + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;font-size:11.5px;line-height:1.55;">' +
+                '<div style="font-weight:800;">' + esc(sender) + '</div>' +
+                (b.nik ? '<div>NIK / NPWP: ' + esc(b.nik) + '</div>' : '') +
+                (b.contact ? '<div>' + esc(b.contact) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:18px;font-size:12px;">' +
+              '<div><div style="font-size:10px;font-weight:800;color:#946A7D;">TAGIHAN KEPADA (BILL TO)</div><div style="font-size:14px;font-weight:800;margin-top:2px;">' + esc(inv.client) + '</div></div>' +
+              '<div style="text-align:right;"><div>Tanggal: <b>' + esc(inv.issueDate) + '</b></div><div>Jatuh Tempo: <b>' + esc(inv.dueDate) + '</b> (NET ' + inv.netDays + ')</div></div>' +
+            '</div>' +
+            '<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">' +
+              '<thead><tr style="background:#FCEEF2;text-align:left;font-size:11px;"><th style="padding:9px;border-radius:8px 0 0 8px;">Deskripsi Pekerjaan (SOW)</th><th style="padding:9px;text-align:right;border-radius:0 8px 8px 0;">Jumlah</th></tr></thead>' +
+              '<tbody><tr style="border-bottom:1px solid #F0D4DE;"><td style="padding:12px 9px;font-size:13px;font-weight:700;">' + esc(inv.desc) + '</td><td style="padding:12px 9px;font-size:13px;font-weight:800;text-align:right;">' + fmtIdr(inv.gross) + '</td></tr></tbody>' +
+            '</table>' +
+            '<div style="margin-left:auto;max-width:300px;background:#FFF7FA;border-radius:12px;padding:12px;font-size:12px;line-height:1.8;">' +
+              '<div style="display:flex;justify-content:space-between;"><span>Total Ditagih (Gross)</span><b>' + fmtIdr(inv.gross) + '</b></div>' +
+              (inv.tax > 0 ? '<div style="display:flex;justify-content:space-between;color:#946A7D;"><span>' + esc(inv.taxLabel) + '</span><span>- ' + fmtIdr(inv.tax) + '</span></div>' : '') +
+              '<div style="display:flex;justify-content:space-between;border-top:1.5px dashed #E87FA8;margin-top:6px;padding-top:6px;font-size:13.5px;color:#1F6644;"><b>Diterima Bersih (Net)</b><b>' + fmtIdr(inv.net) + '</b></div>' +
+              (inv.dp > 0 ? '<div style="display:flex;justify-content:space-between;font-size:11px;color:#5D4285;margin-top:4px;"><span>Termin DP</span><b>' + fmtIdr(inv.dp) + '</b></div>' : '') +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:14px;border-top:1px dashed #F0D4DE;font-size:11.5px;">' +
+              '<div style="line-height:1.6;">' +
+                '<div style="font-weight:800;color:#946A7D;font-size:10px;">PEMBAYARAN TRANSFER KE</div>' +
+                '<div><b>' + esc(b.bank1 || "(Isi nomor rekening di tab Data Penagih)") + '</b></div>' +
+                (b.bank2 ? '<div>' + esc(b.bank2) + '</div>' : '') +
+              '</div>' +
+              '<div style="text-align:center;min-width:140px;">' +
+                '<div style="font-size:10px;color:#946A7D;">Hormat saya,</div>' +
+                sigHtml +
+                '<div style="font-weight:800;border-top:1px solid #6B3F52;padding-top:4px;">' + esc(sender) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        openCreatorDocPreview("Invoice " + inv.number, html);
+      }
+
+      function openKwitansiPdf(inv, isDp) {
+        const b = csData.billing;
+        const sender = b.legalName || b.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator");
+        const paidAmt = isDp ? (inv.dp || inv.net) : inv.net;
+        const stampTxt = isDp ? "DP DITERIMA ✓" : "LUNAS ✓";
+        const sigHtml = b.signatureDataUrl ? '<img src="' + b.signatureDataUrl + '" alt="Signature" style="max-height:68px;margin-top:6px;" />' : '<div style="height:48px;"></div>';
+        const html =
+          '<div style="padding:24px;color:#3A2230;background:#FFFDFB;border:2px solid #8BCFA6;border-radius:18px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #8BCFA6;padding-bottom:12px;margin-bottom:16px;">' +
+              '<div>' +
+                '<div style="font-size:22px;font-weight:800;color:#1F6644;">KWITANSI PEMBAYARAN</div>' +
+                '<div style="font-size:11.5px;color:#4E7A5F;">Ref: ' + esc(inv.number) + ' · Tanggal: ' + esc(inv.paidDate || todayIso()) + '</div>' +
+              '</div>' +
+              '<div style="padding:6px 14px;border:2px solid #1F6644;border-radius:999px;font-size:12px;font-weight:800;color:#1F6644;background:#EDF8F1;">' + stampTxt + '</div>' +
+            '</div>' +
+            '<table style="width:100%;font-size:13px;line-height:1.8;margin-bottom:16px;">' +
+              '<tr><td style="width:170px;color:#6B3F52;font-weight:700;">Sudah Terima Dari</td><td>: <b>' + esc(inv.client) + '</b></td></tr>' +
+              '<tr><td style="color:#6B3F52;font-weight:700;">Uang Sejumlah</td><td>: <b style="font-size:16px;color:#1F6644;">' + fmtIdr(paidAmt) + '</b></td></tr>' +
+              '<tr><td style="color:#6B3F52;font-weight:700;">Untuk Pembayaran</td><td>: ' + (isDp ? "Down Payment (DP) — " : "Pelunasan — ") + esc(inv.desc) + '</td></tr>' +
+              (inv.tax > 0 ? '<tr><td style="color:#6B3F52;font-weight:700;">Catatan Pajak</td><td>: Gross ' + fmtIdr(inv.gross) + ' · ' + esc(inv.taxLabel) + ' ' + fmtIdr(inv.tax) + '</td></tr>' : '') +
+            '</table>' +
+            '<div style="display:flex;justify-content:flex-end;margin-top:20px;">' +
+              '<div style="text-align:center;min-width:160px;">' +
+                '<div style="font-size:11px;color:#6B3F52;">Penerima,</div>' +
+                sigHtml +
+                '<div style="font-weight:800;border-top:1px solid #1F6644;padding-top:4px;">' + esc(sender) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        openCreatorDocPreview("Kwitansi " + inv.number, html);
+      }
+
+      function openMediaKitPdf() {
+        const m = csData.mediaKit;
+        const rc = csData.rateCard;
+        const sum = computeAnalyticsSummary("All");
+        const creator = m.name || csData.billing.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator");
+        const partners = [...new Set((csData.deals || []).map(d => d.brand).filter(Boolean))];
+        const html =
+          '<div style="background:#FFF8FB;border-radius:20px;padding:26px;color:#4E2A3A;">' +
+            '<div style="border-bottom:2px solid #F48DA9;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+              '<div>' +
+                '<div style="font-size:10px;font-weight:800;letter-spacing:1.6px;color:#E87FA8;">CREATOR MEDIA KIT</div>' +
+                '<div style="font-size:26px;font-weight:800;margin-top:2px;">' + esc(creator) + '</div>' +
+                '<div style="font-size:12.5px;font-weight:700;color:#946A7D;">' + esc(m.niche) + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;font-size:11.5px;line-height:1.6;">' +
+                (m.tiktok ? '<div>TikTok: <b>' + esc(m.tiktok) + '</b></div>' : '') +
+                (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
+                (m.email ? '<div>' + esc(m.email) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            (m.bio ? '<div style="background:#fff;border-radius:14px;padding:13px;font-size:12.5px;line-height:1.6;margin-bottom:16px;">' + esc(m.bio) + '</div>' : '') +
+            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;text-align:center;">' +
+              '<div style="background:#FCEEF2;border-radius:14px;padding:10px;"><div style="font-size:9.5px;font-weight:800;color:#946A7D;">FOLLOWERS</div><div style="font-size:16px;font-weight:800;">' + fmtNum(sum.latestFoll || rc.followers) + '</div></div>' +
+              '<div style="background:#EDF8F1;border-radius:14px;padding:10px;"><div style="font-size:9.5px;font-weight:800;color:#2D5A3E;">AVG VIEWS</div><div style="font-size:16px;font-weight:800;">' + fmtNum(sum.avgViews || rc.avgViews) + '</div></div>' +
+              '<div style="background:#F3EEFA;border-radius:14px;padding:10px;"><div style="font-size:9.5px;font-weight:800;color:#5D4285;">ENGAGEMENT</div><div style="font-size:16px;font-weight:800;">' + (sum.er > 0 ? sum.er.toFixed(1) : rc.er) + '%</div></div>' +
+              '<div style="background:#FFF6DC;border-radius:14px;padding:10px;"><div style="font-size:9.5px;font-weight:800;color:#7A5724;">TOTAL VIEWS</div><div style="font-size:16px;font-weight:800;">' + fmtNum(sum.totalViews || (rc.avgViews * 10)) + '</div></div>' +
+            '</div>' +
+            (m.demo ? '<div style="background:#FFF6DC;border-radius:12px;padding:11px;font-size:12px;margin-bottom:16px;"><b>Audience Demographics:</b> ' + esc(m.demo) + '</div>' : '') +
+            (partners.length ? '<div style="margin-bottom:16px;"><div style="font-size:11px;font-weight:800;color:#E87FA8;margin-bottom:6px;">PREVIOUS BRAND PARTNERS</div><div style="display:flex;flex-wrap:wrap;gap:6px;">' + partners.map(p => '<span style="background:#fff;border:1px solid #F0D4DE;border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:700;">' + esc(p) + '</span>').join("") + '</div></div>' : '') +
+            '<div><div style="font-size:11px;font-weight:800;color:#E87FA8;margin-bottom:6px;">COLLABORATION HIGHLIGHTS</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">' +
+                (rc.items || []).slice(0, 4).map(it => '<div style="background:#fff;border-radius:10px;padding:9px;font-size:11.5px;display:flex;justify-content:space-between;gap:8px;"><span>' + esc(it.name) + '</span><b>' + fmtIdr(it.price) + '</b></div>').join("") +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        openCreatorDocPreview("Media Kit — " + creator, html);
+      }
+
+      function openCampaignReportPdf() {
+        const brand = (document.getElementById("csCampBrand")?.value || "").trim() || "Brand Campaign";
+        const fee = Number(document.getElementById("csCampFee")?.value) || 0;
+        const views = Number(document.getElementById("csCampViews")?.value) || 0;
+        const eng = Number(document.getElementById("csCampLikes")?.value) || 0;
+        const link = (document.getElementById("csCampLink")?.value || "").trim();
+        const notes = (document.getElementById("csCampNotes")?.value || "").trim();
+        const er = views > 0 ? ((eng / views) * 100).toFixed(2) : "0.00";
+        const cpv = views > 0 && fee > 0 ? Math.round(fee / (views / 1000)) : 0;
+        const creator = csData.mediaKit.name || csData.billing.creatorName || (typeof getActiveDisplayName === "function" ? getActiveDisplayName() : "Creator");
+        const html =
+          '<div style="background:#F7FCF9;border-radius:20px;padding:26px;color:#234432;">' +
+            '<div style="border-bottom:2px solid #75C496;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-start;">' +
+              '<div>' +
+                '<div style="font-size:10px;font-weight:800;letter-spacing:1.5px;color:#3F8F61;">CAMPAIGN PERFORMANCE REPORT</div>' +
+                '<div style="font-size:22px;font-weight:800;margin-top:3px;">' + esc(brand) + '</div>' +
+                '<div style="font-size:12px;color:#4E7A5F;">Creator: <b>' + esc(creator) + '</b> · Report Date: ' + todayIso() + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;text-align:center;">' +
+              '<div style="background:#fff;border-radius:14px;padding:12px;"><div style="font-size:9.5px;font-weight:800;color:#4E7A5F;">TOTAL VIEWS</div><div style="font-size:18px;font-weight:800;">' + fmtNum(views) + '</div></div>' +
+              '<div style="background:#fff;border-radius:14px;padding:12px;"><div style="font-size:9.5px;font-weight:800;color:#4E7A5F;">ENGAGEMENTS</div><div style="font-size:18px;font-weight:800;">' + fmtNum(eng) + '</div></div>' +
+              '<div style="background:#E6F8EE;border-radius:14px;padding:12px;"><div style="font-size:9.5px;font-weight:800;color:#1F6644;">ENGAGEMENT RATE</div><div style="font-size:18px;font-weight:800;">' + er + '%</div></div>' +
+              '<div style="background:#FFF6DC;border-radius:14px;padding:12px;"><div style="font-size:9.5px;font-weight:800;color:#7A5724;">COST / 1K VIEWS</div><div style="font-size:16px;font-weight:800;">' + (cpv > 0 ? fmtIdr(cpv) : "-") + '</div></div>' +
+            '</div>' +
+            (fee > 0 ? '<div style="font-size:12px;margin-bottom:10px;"><b>Campaign Investment:</b> ' + fmtIdr(fee) + '</div>' : '') +
+            (link ? '<div style="font-size:12px;margin-bottom:12px;word-break:break-all;"><b>Live Content Link:</b> ' + esc(link) + '</div>' : '') +
+            (notes ? '<div style="background:#fff;border-radius:12px;padding:13px;font-size:12.5px;line-height:1.6;"><b>Insights &amp; Audience Response:</b><br/>' + esc(notes) + '</div>' : '') +
+          '</div>';
+        openCreatorDocPreview("Campaign Report — " + brand, html);
+      }
+
+      document.getElementById("btnCsExportRateCardPdf")?.addEventListener("click", openRateCardPdf);
+      document.getElementById("btnCsExportMediaKitPdf")?.addEventListener("click", openMediaKitPdf);
+      document.getElementById("btnCsExportCampPdf")?.addEventListener("click", openCampaignReportPdf);
+
+      // Hook into backup/account-switch reload cleanly
+      const origReloadForCs = window.reloadAdhdFromStorage;
+      window.reloadAdhdFromStorage = function() {
+        if (typeof origReloadForCs === "function") origReloadForCs();
+        csData = loadCsData();
+        renderCsKanban();
+        renderCsAnalytics();
+        renderCsIdeas();
+        renderCsDeals();
+        renderCsRateCard();
+        renderCsInvoices();
+        syncCsBillingForm();
+        syncCsMediaKitForm();
+        syncCsCampaignDeals();
+      };
+
+      // Boot init
+      if (typeof applyTranslations === "function") applyTranslations();
+      renderCsKanban();
+      renderCsAnalytics();
+      renderCsIdeas();
+      renderCsMoments();
+      renderCsDeals();
+      renderCsRateCard();
+      renderCsInvoices();
+      syncCsBillingForm();
+      syncCsMediaKitForm();
+      syncCsCampaignDeals();
+      updateCsInvTaxPreview();
+      updateCsCampPreview();
+    })();
 
 
     // =========================================================================
