@@ -1623,6 +1623,10 @@
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.7"/></svg>
               <span id="chipHomeEventTxt">Event H-3</span>
             </button>
+            <button id="chipHomeContentAlert" class="hidden soft-btn lav px-2.5 py-1 text-[10px] font-extrabold shrink-0">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="#EAE0FF" stroke="#6B3F52" stroke-width="1.7"/><path d="M10 10.2l5 2.3-5 2.3Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              <span id="chipHomeContentTxt">Post Today</span>
+            </button>
             <button id="chipHomeStockAlert" class="hidden soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0">
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 4-8-4Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg>
               <span id="chipHomeStockTxt">Stock Alert</span>
@@ -1702,6 +1706,7 @@
           <button data-plan-sub="diet" class="plan-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="eat" data-icon-size="15"></span><span data-i18n="dockDiet">Diet</span></button>
           <button data-plan-sub="meds" class="plan-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)" fill="#F8BBD0" stroke="#6B3F52" stroke-width="1.8"/><line x1="9.5" y1="8.5" x2="14.5" y2="15.5" stroke="#6B3F52" stroke-width="1.6"/></svg><span data-i18n="dockMeds">Meds</span></button>
           <button data-plan-sub="events" class="plan-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.7"/></svg><span data-i18n="dockEvents">Events</span></button>
+          <button id="btnPlanSubContent" data-plan-sub="content" class="plan-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="#EAE0FF" stroke="#6B3F52" stroke-width="1.7"/><path d="M10 10.2l5 2.3-5 2.3Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="dockContent">Content</span></button>
         </div>
       </div>
 
@@ -2402,25 +2407,203 @@
               <div id="eventsTicketList" class="space-y-3"></div>
             </div>
 
-            <!-- Interactive Dog-Ear Corner Fold (flips to Next day on Today, or Next page tab on Week/Calendar/Diet/Meds/Events!) -->
+            <!-- PLAN SUB-TAB 7 (OPTIONAL / HIDEABLE): CONTENT & SOCIAL MEDIA PLANNER -->
+            <div id="planSubContent" class="hidden book-single-pane space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="shrink-0"><rect x="3" y="6" width="18" height="13" rx="3" fill="#EAE0FF" stroke="#6B3F52" stroke-width="1.7"/><path d="M10 10.2l5 2.3-5 2.3Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  <div class="min-w-0">
+                    <div class="font-title text-base sm:text-lg text-[#4E2A3A] leading-tight truncate" data-i18n="contentTitle">Content &amp; Social Planner</div>
+                    <div class="font-hand text-sm text-[#946A7D] leading-tight">creator studio · ideas, reels &amp; collabs ♡</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="btnToggleContentForm" class="soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="addContent">+ New Content</button>
+                  <button type="button" id="btnHideContentPage" class="soft-btn bg-[#FCEEF2]/80 px-2.5 py-1.5 text-[10px] font-extrabold text-[#946A7D]" title="Hide Content Planner (can re-enable anytime in Settings)">
+                    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.4 10.4 0 0 1 12 5c5.2 0 9.1 3.7 10 7-.4 1.3-1.2 2.7-2.4 3.9M6.2 6.2C4.2 7.6 2.8 9.7 2 12c.9 3.3 4.8 7 10 7 1.6 0 3.1-.4 4.5-1" fill="none" stroke="#6B3F52" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span data-i18n="hideContentPage">Hide</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4-Pill Pipeline Summary Strip -->
+              <div class="grid grid-cols-4 gap-1.5 text-center">
+                <div class="bg-[#FCEEF2]/80 rounded-2xl p-2">
+                  <div class="text-[9px] font-extrabold text-[#946A7D]">Ideas</div>
+                  <div id="cntSumIdea" class="pixel-font text-[11px] font-bold text-[#4E2A3A] mt-0.5">0</div>
+                </div>
+                <div class="bg-[#FFF6DC] rounded-2xl p-2">
+                  <div class="text-[9px] font-extrabold text-[#7A5724]">In Progress</div>
+                  <div id="cntSumProd" class="pixel-font text-[11px] font-bold text-[#9A6E1C] mt-0.5">0</div>
+                </div>
+                <div class="bg-[#F3EEFA] rounded-2xl p-2">
+                  <div class="text-[9px] font-extrabold text-[#5D4285]">Scheduled</div>
+                  <div id="cntSumSched" class="pixel-font text-[11px] font-bold text-[#5D4285] mt-0.5">0</div>
+                </div>
+                <div class="bg-[#EDF8F1] rounded-2xl p-2">
+                  <div class="text-[9px] font-extrabold text-[#2D5A3E]">Posted ✓</div>
+                  <div id="cntSumPosted" class="pixel-font text-[11px] font-bold text-[#2D5A3E] mt-0.5">0</div>
+                </div>
+              </div>
+
+              <!-- Optional Collab / Brand Earnings Summary Strip (auto-hidden when no fees logged) -->
+              <div id="cntCollabBar" class="hidden bg-gradient-to-r from-[#FFF6DC]/90 to-[#EDF8F1]/85 rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold text-[#4E2A3A]">
+                <span class="flex items-center gap-1.5"><span data-icon-slot="coin" data-icon-size="15"></span> Collab &amp; Work Tracker</span>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#2D5A3E]">Paid: <span id="cntFeePaid" class="pixel-font text-[9.5px]">Rp 0</span></span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#9A6E1C]">Pending: <span id="cntFeePending" class="pixel-font text-[9.5px]">Rp 0</span></span>
+                </div>
+              </div>
+
+              <!-- Platform & Stage Filter Chips -->
+              <div class="space-y-1.5">
+                <div id="cntPlatformBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                  <button type="button" data-cnt-plat="All" class="cnt-plat-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Platforms</button>
+                  <button type="button" data-cnt-plat="Instagram" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
+                  <button type="button" data-cnt-plat="TikTok" class="cnt-plat-btn soft-btn bg-[#F3EEFA]/75 px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
+                  <button type="button" data-cnt-plat="YouTube" class="cnt-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
+                  <button type="button" data-cnt-plat="X / Threads" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X / Threads</button>
+                  <button type="button" data-cnt-plat="LinkedIn" class="cnt-plat-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">LinkedIn</button>
+                  <button type="button" data-cnt-plat="Other" class="cnt-plat-btn soft-btn bg-[#FCEEF2]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">Other</button>
+                </div>
+                <div id="cntStageBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                  <button type="button" data-cnt-stage="All" class="cnt-stage-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All Stages</button>
+                  <button type="button" data-cnt-stage="Idea" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Idea</button>
+                  <button type="button" data-cnt-stage="Scripting" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scripting</button>
+                  <button type="button" data-cnt-stage="Filming" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Filming</button>
+                  <button type="button" data-cnt-stage="Editing" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Editing</button>
+                  <button type="button" data-cnt-stage="Scheduled" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Scheduled</button>
+                  <button type="button" data-cnt-stage="Posted" class="cnt-stage-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Posted ✓</button>
+                </div>
+              </div>
+
+              <!-- Add / Edit Content Form -->
+              <form id="contentEntryForm" class="hidden bg-[#F3EEFA]/70 rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span id="cntFormHeading" class="font-title text-xs text-[#4E2A3A]">+ Plan New Content / Social Post</span>
+                  <button type="button" id="btnCancelContentForm" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
+                </div>
+                <input type="hidden" id="editContentId" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="cntTitle" type="text" required placeholder="Title / Hook (e.g. Cozy Desk Setup Reel)..." class="col-span-2 text-xs font-bold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Platform</label>
+                    <select id="cntPlatform" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                      <option value="Instagram">Instagram</option>
+                      <option value="TikTok">TikTok</option>
+                      <option value="YouTube">YouTube</option>
+                      <option value="X / Threads">X / Threads</option>
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Pinterest">Pinterest</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Format</label>
+                    <select id="cntFormat" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                      <option value="Reel / Short">Reel / Short</option>
+                      <option value="Carousel">Carousel</option>
+                      <option value="Feed Post">Feed Post</option>
+                      <option value="Story">Story</option>
+                      <option value="Long Video">Long Video</option>
+                      <option value="Live">Live</option>
+                      <option value="Thread / Blog">Thread / Blog</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Stage</label>
+                    <select id="cntStage" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
+                      <option value="Idea">Idea</option>
+                      <option value="Scripting">Scripting</option>
+                      <option value="Filming">Filming</option>
+                      <option value="Editing">Editing</option>
+                      <option value="Scheduled">Scheduled</option>
+                      <option value="Posted">Posted ✓</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Target Post Date (opt)</label>
+                    <input id="cntDate" type="date" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Post Time (opt)</label>
+                    <input id="cntTime" type="time" value="18:00" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Brand / Client (opt)</label>
+                    <input id="cntBrand" type="text" placeholder="Personal / Brand name..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Collab Fee / Rate (opt)</label>
+                    <input id="cntFee" type="number" min="0" placeholder="0" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  </div>
+                  <div class="flex items-end pb-1">
+                    <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer">
+                      <input id="cntPaid" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
+                      <span>Payment Received ✓</span>
+                    </label>
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Hook / Script Outline / Caption Draft</label>
+                    <textarea id="cntCaption" rows="3" placeholder="Opening hook, key bullet points, or full caption..." class="w-full text-xs font-semibold p-2.5 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
+                  </div>
+                  <input id="cntTags" type="text" placeholder="#hashtags / sound / audio note..." class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  <input id="cntRefUrl" type="url" placeholder="Inspo / Brief / Drive URL (opt)" class="text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
+                  <div class="col-span-2">
+                    <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Cover / Moodboard Reference (optional, IndexedDB)</label>
+                    <input id="cntPhotoInput" type="file" accept="image/*" class="w-full text-[10px] font-bold text-[#6B3F52]" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Content Plan ♡</button>
+              </form>
+
+              <!-- Content Cards List -->
+              <div id="contentPostsList" class="space-y-3"></div>
+            </div>
+
+            <!-- Interactive Dog-Ear Corner Fold (flips to Next day on Today, or Next page tab on Week/Calendar/Diet/Meds/Events/Content!) -->
             <button id="btnDogEarNext" type="button" class="book-dog-ear border-0 p-0" title="Flip page"></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== TAB 3: PETS ===================== -->
+    <!-- ===================== TAB 3: PETS / ANABUL / OOTD CLOSET (CUSTOMIZABLE CORNER!) ===================== -->
     <section id="tabPanePets" class="hidden space-y-3">
-      <div class="cozy-card p-3.5 sm:p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+      <!-- PETS / ANABUL VIEW (Active when Room Corner = terrarium or anabul) -->
+      <div id="petsModeCard" class="cozy-card p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
           <div class="flex items-center gap-2">
-            <span data-icon-slot="terrarium" data-icon-size="24"></span>
+            <span id="petsHeaderIconSlot" data-icon-slot="terrarium" data-icon-size="24"></span>
             <div>
-              <h2 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="petTitle">Pet Care & Terrarium</h2>
-              <div class="text-[10px] font-bold text-[#946A7D]">Lily · Liebe · Lulu · Lala</div>
+              <h2 id="petsHeaderTitle" class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="petTitle">Pet Care & Terrarium</h2>
+              <div id="petsHeaderSub" class="text-[10px] font-bold text-[#946A7D]">Lily · Liebe · Lulu · Lala</div>
             </div>
           </div>
-          <span id="petsHungryPill" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">2 due</span>
+          <div class="flex items-center gap-1.5">
+            <span id="petsHungryPill" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">2 due</span>
+          </div>
+        </div>
+
+        <!-- Quick Room Corner Mode Switcher (Terrarium | Anabul | OOTD Closet) -->
+        <div class="bg-[#FCEEF2]/65 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold text-[#946A7D] px-1">Room Corner:</span>
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
+            <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
+            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">No Pet · OOTD Closet</button>
+          </div>
+        </div>
+
+        <!-- Anabul Quick-Add Banner (Shown only in Anabul mode so cat/dog/bunny/hamster owners can add easily!) -->
+        <div id="anabulQuickBar" class="hidden bg-[#FFF6DC]/85 rounded-2xl p-2.5 space-y-1.5">
+          <div class="text-[10.5px] font-extrabold text-[#7A5724]">Anabul Corner Active ♡ — Tambah anabul kamu cepat:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-anabul-quick="Mochi|cat|1|Wet food & kibble|Brush fur & refresh water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing / Cat</button>
+            <button type="button" data-anabul-quick="Boba|puppy|1|Dog kibble & treats|Walk & brush coat" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing / Dog</button>
+            <button type="button" data-anabul-quick="Snowy|bunny|1|Timothy hay & veggies|Check hay & water bottle" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kelinci / Bunny</button>
+            <button type="button" data-anabul-quick="Pudding|hamster|1|Seed mix & veggies|Refresh bedding & water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Hamster</button>
+          </div>
         </div>
 
         <div class="bg-[#EDF8F1]/80 rounded-2xl p-2.5 space-y-1.5">
@@ -2435,7 +2618,7 @@
 
         <button id="btnAddPet" class="w-full soft-btn mint py-2 text-xs font-extrabold">
           <span data-icon-slot="heart" data-icon-size="16"></span>
-          <span data-i18n="addPet">+ Add Pet (Synced to 3D Terrarium)</span>
+          <span data-i18n="addPet">+ Add Pet (Synced to 3D Room)</span>
         </button>
 
         <form id="petEditorForm" class="hidden bg-[#FFF6DC]/80 rounded-2xl p-3 space-y-2.5">
@@ -2450,7 +2633,7 @@
             <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Interval (days)</label><input id="editPetInterval" type="number" min="1" max="30" required class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
             <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Last Fed</label><input id="editPetLastFed" type="date" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
             <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Feeder</label><input id="editPetFood" type="text" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Care Notes</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, check warm hide..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+            <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Care Notes</label><input id="editPetNotes" type="text" placeholder="Mist terrarium, brush fur, refresh water..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
           </div>
           <label class="flex items-center gap-2 text-xs font-bold text-[#4E2A3A] cursor-pointer">
             <input id="editPetPremolt" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
@@ -2461,6 +2644,58 @@
             <button type="button" id="btnDeletePet" class="soft-btn pink px-4 py-2 text-xs font-extrabold">Delete</button>
           </div>
         </form>
+      </div>
+
+      <!-- NO-PETS OOTD BOUTIQUE CLOSET VIEW (Active when Room Corner = wardrobe) -->
+      <div id="closetModeCard" class="hidden cozy-card p-3.5 sm:p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+          <div class="flex items-center gap-2">
+            <span data-icon-slot="hanger" data-icon-size="24"></span>
+            <div>
+              <h2 class="font-title text-[15px] m-0 text-[#4E2A3A]" data-i18n="closetHubTitle">OOTD &amp; Boutique Closet ♡</h2>
+              <div class="text-[10px] font-bold text-[#946A7D]">No-Pet Room Mode · Lemari Baju &amp; Mirror aktif di 3D Room</div>
+            </div>
+          </div>
+          <span id="closetItemCountPill" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">0 items</span>
+        </div>
+
+        <div class="bg-[#FCEEF2]/65 rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold text-[#946A7D] px-1">Room Corner:</span>
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Terrarium</button>
+            <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">Anabul</button>
+            <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold">No Pet · OOTD Closet</button>
+          </div>
+        </div>
+
+        <div id="closetHubTodayBox" class="bg-gradient-to-r from-[#FCEEF2] via-[#FFFDFB] to-[#FFF6DC] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="font-title text-sm text-[#4E2A3A]">Today's OOTD Look ♡</div>
+            <div id="closetHubTodayStatus" class="text-[11px] font-bold text-[#946A7D]">Belum ada OOTD hari ini — tap Log OOTD untuk simpan look kamu!</div>
+          </div>
+          <button type="button" id="btnClosetOpenOotd" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Log OOTD</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="btnClosetOpenWardrobe" class="soft-btn bg-[#FCEEF2]/80 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+            <span data-icon-slot="hanger" data-icon-size="22"></span>
+            <span>Digital Wardrobe</span>
+          </button>
+          <button type="button" id="btnClosetOpenChibi" class="soft-btn bg-[#FFF6DC]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+            <span data-icon-slot="bow" data-icon-size="22"></span>
+            <span>2D Chibi Outfits</span>
+          </button>
+          <button type="button" id="btnClosetOpenPacking" class="soft-btn bg-[#EDF8F1]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+            <span data-icon-slot="checklist" data-icon-size="22"></span>
+            <span>Packing Lists</span>
+          </button>
+          <button type="button" id="btnClosetOpen3d" class="soft-btn bg-[#F3EEFA]/90 py-3 px-2.5 flex-col gap-1 text-[11px] font-extrabold">
+            <span data-icon-slot="home" data-icon-size="22"></span>
+            <span>3D Room Decor</span>
+          </button>
+        </div>
+
+        <div id="closetRecentLooks" class="space-y-2"></div>
       </div>
     </section>
 
@@ -2950,6 +3185,17 @@
 
         <!-- Dress Up Pane 1: 3D Room (All Existing 3D Themes, Decor & Colors Intact!) -->
         <div id="dressPane3d" class="hidden space-y-2.5">
+          <div class="bg-[#FCEEF2]/75 rounded-2xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-[11px] text-[#4E2A3A]">Right-Wall Corner (3D Room)</span>
+              <span class="text-[9.5px] font-bold text-[#946A7D]">Ganti spot terrarium</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active py-1.5 px-2 text-[10px] font-extrabold">Terrarium</button>
+              <button type="button" data-corner-pick="anabul" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-2 text-[10px] font-extrabold">Anabul Corner</button>
+              <button type="button" data-corner-pick="wardrobe" class="corner-pick-btn soft-btn bg-[#FFFDFB] py-1.5 px-2 text-[10px] font-extrabold">OOTD Closet</button>
+            </div>
+          </div>
           <div class="flex items-center gap-1.5 bg-[#FFF6DC]/80 p-1 rounded-full">
             <button data-studio-tab="themes" class="studio-tab soft-btn active flex-1 py-1 text-[10.5px] font-extrabold">3D Themes (6)</button>
             <button data-studio-tab="decor" class="studio-tab soft-btn bg-transparent flex-1 py-1 text-[10.5px] font-extrabold">3D Decor (5)</button>
@@ -3695,6 +3941,21 @@
               <span>Sick Mode Synergy (Rest pose, Water & Freeze Fit nags)</span>
               <input id="chkSickSynergy" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
             </label>
+            <label class="flex items-center justify-between gap-2 text-xs font-bold cursor-pointer pt-1" style="border-top: 1px dashed #EED2DD;">
+              <span><span data-i18n="contentToggleLabel">Show Content / Social Planner Page</span> <span class="block text-[10px] font-semibold text-[#946A7D]">Optional creator &amp; social work tab inside Plan (hide if unused)</span></span>
+              <input id="chkShowContentPlanner" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8] shrink-0" />
+            </label>
+            <div class="flex items-center justify-between gap-2 pt-1" style="border-top: 1px dashed #EED2DD;">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#4E2A3A]" data-i18n="roomCornerLabel">Room Right Corner</div>
+                <div class="text-[10px] font-semibold text-[#946A7D]">Terrarium / Kandang Anabul / Lemari OOTD (No Pet)</div>
+              </div>
+              <select id="selRoomCornerMode" aria-label="Room Right Corner" class="text-xs font-extrabold bg-[#FFFDFB] text-[#4E2A3A] rounded-full px-3 py-1.5 border border-[#6B3F52]/30 outline-none cursor-pointer shrink-0">
+                <option value="terrarium">Terrarium (Exotic)</option>
+                <option value="anabul">Anabul Corner</option>
+                <option value="wardrobe">OOTD Closet (No Pet)</option>
+              </select>
+            </div>
           </div>
 
           <!-- REMINDERS & PUSH NOTIFICATIONS (PWA Lock Screen + Local + Master .ICS!) -->
@@ -3904,6 +4165,13 @@
             <label class="flex items-center justify-between text-xs font-bold cursor-pointer">
               <span>Reduced Motion (Crossfade Page Turn)</span>
               <input id="chkReducedMotion" type="checkbox" class="w-4 h-4 accent-[#E87FA8]" />
+            </label>
+          </div>
+          <div class="bg-[#F3EEFA]/80 rounded-2xl p-3 space-y-2">
+            <div class="font-title text-xs text-[#4E2A3A]">Optional Planner Pages</div>
+            <label class="flex items-center justify-between gap-2 text-xs font-bold cursor-pointer">
+              <span><span data-i18n="contentToggleLabel">Show Content / Social Planner Page</span> <span class="block text-[10px] font-semibold text-[#946A7D]">Hide this page anytime if you don't need social media / creator planning</span></span>
+              <input id="chkShowContentPlannerBook" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8] shrink-0" />
             </label>
           </div>
         </div>
@@ -4411,10 +4679,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return new Promise((res, rej) => {
         const t = setTimeout(() => { idbOk = false; rej(); }, 1200);
         try {
-          const req = indexedDB.open("liliebe_cozy_3d_db", 4);
+          const req = indexedDB.open("liliebe_cozy_3d_db", 5);
           req.onupgradeneeded = () => {
             const db = req.result;
-            ["assets", "planner_drawings", "diet_photos", "event_photos", "wishlist_photos", "wardrobe_photos", "stock_photos", "med_photos"].forEach(st => {
+            ["assets", "planner_drawings", "diet_photos", "event_photos", "wishlist_photos", "wardrobe_photos", "stock_photos", "med_photos", "content_photos"].forEach(st => {
               if (!db.objectStoreNames.contains(st)) db.createObjectStore(st);
             });
           };
@@ -5407,6 +5675,140 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       tagInteractive(rackGroup, "terrarium", "Terrarium Rack — Lily, Liebe, Lulu & Lala");
       addShadows(rackGroup); root.add(rackGroup);
 
+      // ---- ALT CORNER 2: ANABUL COZY CORNER (Kandang / Playpen + Cat Tree + Plush Bed + Bowls + Clay Kitty!) ----
+      const anabulGroup = new THREE.Group(); anabulGroup.position.set(3.52, 0, 0.72);
+      const penWoodMat = clayMat("#FFF5EB");
+      const penTrimMat = clayMat("#F6BCD0");
+      const sisalMat = clayMat("#DFC19A");
+      const cushionMat = clayMat("#FFF6DC");
+      // Soft quilted floor mat
+      const penMatMesh = new THREE.Mesh(new RoundedBoxGeometry(1.14, 0.06, 1.98, 3, 0.02), clayMat("#FCEEF2"));
+      penMatMesh.position.set(0, 0.03, 0); anabulGroup.add(penMatMesh);
+      // Low pastel picket playpen / kandang frame (back + two sides + front corner rails with open entry)
+      const penBackTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.06, 1.92, 2, 0.015), penWoodMat); penBackTop.position.set(0.50, 0.72, 0); anabulGroup.add(penBackTop);
+      const penSideLTop = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.06, 0.06, 2, 0.015), penWoodMat); penSideLTop.position.set(0, 0.72, -0.94); anabulGroup.add(penSideLTop);
+      const penSideRTop = new THREE.Mesh(new RoundedBoxGeometry(1.02, 0.06, 0.06, 2, 0.015), penWoodMat); penSideRTop.position.set(0, 0.72, 0.94); anabulGroup.add(penSideRTop);
+      const penFrontLTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.06, 0.42, 2, 0.015), penTrimMat); penFrontLTop.position.set(-0.50, 0.72, -0.74); anabulGroup.add(penFrontLTop);
+      const penFrontRTop = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.06, 0.42, 2, 0.015), penTrimMat); penFrontRTop.position.set(-0.50, 0.72, 0.74); anabulGroup.add(penFrontRTop);
+      // Fence slats
+      for (let s = -0.88; s <= 0.89; s += 0.22) {
+        const bSlat = new THREE.Mesh(new RoundedBoxGeometry(0.045, 0.72, 0.045, 2, 0.01), penWoodMat);
+        bSlat.position.set(0.50, 0.38, s); anabulGroup.add(bSlat);
+      }
+      for (let x = -0.44; x <= 0.46; x += 0.22) {
+        const lSlat = new THREE.Mesh(new RoundedBoxGeometry(0.045, 0.72, 0.045, 2, 0.01), penWoodMat); lSlat.position.set(x, 0.38, -0.94); anabulGroup.add(lSlat);
+        const rSlat = new THREE.Mesh(new RoundedBoxGeometry(0.045, 0.72, 0.045, 2, 0.01), penWoodMat); rSlat.position.set(x, 0.38, 0.94); anabulGroup.add(rSlat);
+      }
+      [[-0.50, -0.94], [-0.50, -0.56], [-0.50, 0.56], [-0.50, 0.94]].forEach(([px, pz]) => {
+        const fPost = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.76, 0.06, 2, 0.015), penTrimMat);
+        fPost.position.set(px, 0.40, pz); anabulGroup.add(fPost);
+      });
+      const penPlate = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.13), clayMat("#FFFFFF", { map: createLabelTex("ANABUL") }));
+      penPlate.rotation.y = -Math.PI / 2; penPlate.position.set(-0.54, 0.54, -0.74); anabulGroup.add(penPlate);
+      // Plush donut pet bed + cute clay kitty/puppy curled inside
+      const bedRim = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.095, 12, 22), clayMat("#F8BBD0"));
+      bedRim.rotation.x = Math.PI / 2; bedRim.position.set(-0.02, 0.15, 0.34); anabulGroup.add(bedRim);
+      const bedPad = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.32, 0.09, 18), cushionMat);
+      bedPad.position.set(-0.02, 0.11, 0.34); anabulGroup.add(bedPad);
+      const anabulPet = new THREE.Group(); anabulPet.position.set(-0.02, 0.24, 0.34);
+      const furMat = clayMat("#F7D8B6"); const earInnerMat = clayMat("#F8A8C4"); const noseMat = clayMat("#5D3A4A");
+      const aBody = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), furMat); aBody.scale.set(1.05, 0.85, 1.2); anabulPet.add(aBody);
+      const aHead = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 14), furMat); aHead.position.set(-0.11, 0.13, 0.04); anabulPet.add(aHead);
+      const earL = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.10, 8), furMat); earL.position.set(-0.11, 0.26, -0.04); earL.rotation.x = -0.22; anabulPet.add(earL);
+      const earR = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.10, 8), furMat); earR.position.set(-0.11, 0.26, 0.12); earR.rotation.x = 0.22; anabulPet.add(earR);
+      const eInL = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.06, 6), earInnerMat); eInL.position.set(-0.125, 0.255, -0.04); anabulPet.add(eInL);
+      const eInR = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.06, 6), earInnerMat); eInR.position.set(-0.125, 0.255, 0.12); anabulPet.add(eInR);
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), noseMat); eyeL.position.set(-0.24, 0.15, -0.005); anabulPet.add(eyeL);
+      const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), noseMat); eyeR.position.set(-0.24, 0.15, 0.085); anabulPet.add(eyeR);
+      const aTail = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.18, 6, 10), furMat); aTail.position.set(0.16, 0.08, -0.08); aTail.rotation.z = -0.7; anabulPet.add(aTail);
+      anabulGroup.add(anabulPet);
+      // Twin ceramic food & water bowls
+      const foodBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.07, 16), clayMat("#FFE18D")); foodBowl.position.set(-0.24, 0.095, 0.76); anabulGroup.add(foodBowl);
+      const kibble = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 12), clayMat("#A67554")); kibble.position.set(-0.24, 0.125, 0.76); anabulGroup.add(kibble);
+      const waterBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.07, 16), clayMat("#C8F28B")); waterBowl.position.set(0.10, 0.095, 0.76); anabulGroup.add(waterBowl);
+      const waterTop = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.015, 12), clayMat("#9EDDF8", { roughness: 0.2 })); waterTop.position.set(0.10, 0.125, 0.76); anabulGroup.add(waterTop);
+      // Pastel Cat Tree / Toy Condo in the back-left corner of the pen
+      const ctBase = new THREE.Mesh(new RoundedBoxGeometry(0.66, 0.42, 0.64, 3, 0.04), clayMat("#FCE3EC")); ctBase.position.set(0.08, 0.27, -0.52); anabulGroup.add(ctBase);
+      const ctHole = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 14), clayMat("#6B3F52")); ctHole.rotation.z = Math.PI / 2; ctHole.position.set(-0.24, 0.25, -0.52); anabulGroup.add(ctHole);
+      const ctPost1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 1.02, 12), sisalMat); ctPost1.position.set(0.08, 0.98, -0.52); anabulGroup.add(ctPost1);
+      const ctMid = new THREE.Mesh(new RoundedBoxGeometry(0.60, 0.08, 0.56, 3, 0.03), cushionMat); ctMid.position.set(0.04, 1.50, -0.46); anabulGroup.add(ctMid);
+      const ctPost2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.76, 12), sisalMat); ctPost2.position.set(0.14, 1.90, -0.58); anabulGroup.add(ctPost2);
+      const ctTop = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.10, 18), clayMat("#F8BBD0")); ctTop.position.set(0.14, 2.30, -0.58); anabulGroup.add(ctTop);
+      const ctToyString = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.28, 6), penWoodMat); ctToyString.position.set(-0.08, 2.12, -0.44); anabulGroup.add(ctToyString);
+      const ctToyBall = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), clayMat("#FFE18D")); ctToyBall.position.set(-0.08, 1.96, -0.44); anabulGroup.add(ctToyBall);
+      tagInteractive(anabulGroup, "terrarium", "Anabul Corner — Tap to feed & care ♡");
+      addShadows(anabulGroup); anabulGroup.visible = false; root.add(anabulGroup);
+
+      // ---- ALT CORNER 3: NO-PET OOTD BOUTIQUE CLOSET (Lemari Baju + Hanging Outfits + Full-Length OOTD Mirror!) ----
+      const wardrobeGroup = new THREE.Group(); wardrobeGroup.position.set(3.52, 0, 0.72);
+      const wCreamMat = clayMat("#FFFBF5");
+      const wPinkMat = clayMat("#F6BCD0");
+      const wGoldMat = new THREE.MeshStandardMaterial({ color: "#E7C278", roughness: 0.32, metalness: 0.55 });
+      // Main open boutique armoire frame (z: -0.92..0.34, facing -X into the room)
+      const wBack = new THREE.Mesh(new RoundedBoxGeometry(0.08, 3.06, 1.24, 3, 0.02), clayMat("#FCEEF2")); wBack.position.set(0.46, 1.62, -0.28); wardrobeGroup.add(wBack);
+      const wSideL = new THREE.Mesh(new RoundedBoxGeometry(0.96, 3.06, 0.08, 3, 0.02), wCreamMat); wSideL.position.set(0.02, 1.62, -0.88); wardrobeGroup.add(wSideL);
+      const wSideR = new THREE.Mesh(new RoundedBoxGeometry(0.96, 3.06, 0.08, 3, 0.02), wCreamMat); wSideR.position.set(0.02, 1.62, 0.32); wardrobeGroup.add(wSideR);
+      const wTop = new THREE.Mesh(new RoundedBoxGeometry(1.06, 0.14, 1.34, 3, 0.03), wPinkMat); wTop.position.set(0.02, 3.16, -0.28); wardrobeGroup.add(wTop);
+      const wBase = new THREE.Mesh(new RoundedBoxGeometry(1.00, 0.12, 1.26, 3, 0.02), wCreamMat); wBase.position.set(0.02, 0.14, -0.28); wardrobeGroup.add(wBase);
+      // Mid shelf & upper hat shelf
+      const wShelfBot = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.07, 1.18, 2, 0.02), wCreamMat); wShelfBot.position.set(0.02, 1.18, -0.28); wardrobeGroup.add(wShelfBot);
+      const wShelfTop = new THREE.Mesh(new RoundedBoxGeometry(0.92, 0.07, 1.18, 2, 0.02), wCreamMat); wShelfTop.position.set(0.02, 2.60, -0.28); wardrobeGroup.add(wShelfTop);
+      // Lower 2 pink drawers w/ champagne-gold knobs + folded sweater stack on shelf
+      const drw1 = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.34, 1.12, 3, 0.02), wPinkMat); drw1.position.set(0.02, 0.38, -0.28); wardrobeGroup.add(drw1);
+      const drw2 = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.34, 1.12, 3, 0.02), clayMat("#FFD6E5")); drw2.position.set(0.02, 0.76, -0.28); wardrobeGroup.add(drw2);
+      [0.38, 0.76].forEach(dy => {
+        const knobL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), wGoldMat); knobL.position.set(-0.43, dy, -0.50); wardrobeGroup.add(knobL);
+        const knobR = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), wGoldMat); knobR.position.set(-0.43, dy, -0.06); wardrobeGroup.add(knobR);
+      });
+      // Folded pastel sweaters on the lower open shelf (y = 0.98..1.16)
+      const sw1 = new THREE.Mesh(new RoundedBoxGeometry(0.36, 0.09, 0.34, 2, 0.02), clayMat("#C8F28B")); sw1.position.set(-0.08, 1.00, -0.56); wardrobeGroup.add(sw1);
+      const sw2 = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.09, 0.32, 2, 0.02), clayMat("#FFF0A5")); sw2.position.set(-0.08, 1.09, -0.56); wardrobeGroup.add(sw2);
+      // Cute pink heels / sneakers pair beside sweaters
+      const shoeL = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.09, 0.11, 2, 0.03), clayMat("#F48DA9")); shoeL.position.set(-0.10, 1.00, -0.02); wardrobeGroup.add(shoeL);
+      const shoeR = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.09, 0.11, 2, 0.03), clayMat("#F48DA9")); shoeR.position.set(-0.10, 1.00, 0.12); wardrobeGroup.add(shoeR);
+      // Gold hanging rod + 5 pastel clay outfits on hangers!
+      const wHangRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.16, 10), wGoldMat);
+      wHangRod.rotation.x = Math.PI / 2; wHangRod.position.set(-0.02, 2.44, -0.28); wardrobeGroup.add(wHangRod);
+      const outfitColors = ["#F8BBD0", "#C8F28B", "#FFF0A5", "#DFCCFA", "#B8DFF8"];
+      outfitColors.forEach((col, i) => {
+        const oz = -0.70 + i * 0.21;
+        const hanger = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.009, 6, 10, Math.PI), wGoldMat);
+        hanger.position.set(-0.02, 2.42, oz); wardrobeGroup.add(hanger);
+        const garmentH = (i % 2 === 0) ? 0.96 : 0.72;
+        const garment = new THREE.Mesh(new RoundedBoxGeometry(0.46, garmentH, 0.09, 3, 0.025), clayMat(col));
+        garment.position.set(-0.02, 2.38 - garmentH / 2, oz); wardrobeGroup.add(garment);
+      });
+      // Top shelf: pink ribbon hatbox + cream tote bag
+      const hatbox = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.22, 16), clayMat("#FFD6E5")); hatbox.position.set(0.02, 2.75, -0.58); wardrobeGroup.add(hatbox);
+      const hatLid = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.05, 16), clayMat("#F48DA9")); hatLid.position.set(0.02, 2.87, -0.58); wardrobeGroup.add(hatLid);
+      const tote = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.28, 0.14, 3, 0.02), clayMat("#FFF0A5")); tote.position.set(0.0, 2.78, -0.02); wardrobeGroup.add(tote);
+      // Full-Length Arch OOTD Mirror right beside the closet (z = 0.68, angled gently toward room)
+      const mirGroup = new THREE.Group(); mirGroup.position.set(0.14, 0, 0.72); mirGroup.rotation.y = -0.26;
+      const mirFrame = new THREE.Mesh(new RoundedBoxGeometry(0.09, 2.24, 0.56, 3, 0.04), wPinkMat); mirFrame.position.set(0, 1.18, 0); mirGroup.add(mirFrame);
+      const mirGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 2.04), new THREE.MeshStandardMaterial({ color: "#EAF7FF", roughness: 0.08, metalness: 0.35 }));
+      mirGlass.rotation.y = -Math.PI / 2; mirGlass.position.set(-0.05, 1.18, 0); mirGroup.add(mirGlass);
+      const mirTopBow = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), wGoldMat); mirTopBow.position.set(-0.03, 2.32, 0); mirGroup.add(mirTopBow);
+      wardrobeGroup.add(mirGroup);
+      // Plush strawberry ottoman dressing stool
+      const stoolTop = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.16, 18), clayMat("#FFD6E5")); stoolTop.position.set(-0.42, 0.24, 0.56); wardrobeGroup.add(stoolTop);
+      [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.014, 0.16, 8), wGoldMat); leg.position.set(-0.42 + lx, 0.08, 0.56 + lz); wardrobeGroup.add(leg);
+      });
+      tagInteractive(wardrobeGroup, "wardrobe_corner", "OOTD Boutique Closet — Tap to open OOTD & Wardrobe ♡");
+      addShadows(wardrobeGroup); wardrobeGroup.visible = false; root.add(wardrobeGroup);
+
+      threeApp.refs.rackGroup = rackGroup;
+      threeApp.refs.anabulGroup = anabulGroup;
+      threeApp.refs.wardrobeGroup = wardrobeGroup;
+      threeApp.setRoomCornerMode = function(mode) {
+        const m = (mode === "anabul" || mode === "wardrobe") ? mode : "terrarium";
+        if (threeApp.refs.rackGroup) threeApp.refs.rackGroup.visible = (m === "terrarium");
+        if (threeApp.refs.anabulGroup) threeApp.refs.anabulGroup.visible = (m === "anabul");
+        if (threeApp.refs.wardrobeGroup) threeApp.refs.wardrobeGroup.visible = (m === "wardrobe");
+        if (typeof threeApp.renderOnce === "function") threeApp.renderOnce();
+      };
+      threeApp.setRoomCornerMode(typeof window.getRoomCornerMode === "function" ? window.getRoomCornerMode() : "terrarium");
+
       // 3D Chibi Figurine (secondary optional mode)
       const faceSys = createChibiFaceSystem(); threeApp.faceSys = faceSys;
       const chibi = new THREE.Group(), bodyPivot = new THREE.Group(); chibi.add(bodyPivot);
@@ -5521,7 +5923,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!hit) return;
         const id = hit.object.userData.interactId;
         if (id === "chibi") triggerChibiTap();
-        else if (id === "terrarium") { sfx.click(); switchMainTab("pets"); }
+        else if (id === "terrarium") { sfx.click(); switchMainTab("pets"); } else if (id === "wardrobe_corner") { sfx.click(); openWin("winDressUp"); if (typeof switchDressMainTab === "function") switchDressMainTab("ootd"); }
         else if (id === "desk") { sfx.click(); openWin("winPomodoro"); }
         else if (id === "bed") { sfx.click(); openWin("winSleep"); }
         else if (id === "calendar") { sfx.click(); switchMainTab("plan", "calendar"); }
@@ -5588,7 +5990,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           }
         }
 
-        const dueCnt3d = state.pets.filter(isPetDue).length;
+        const cornerMode3d = typeof window.getRoomCornerMode === "function" ? window.getRoomCornerMode() : "terrarium";
+        const dueCnt3d = cornerMode3d === "wardrobe" ? 0 : state.pets.filter(isPetDue).length;
         const alertEl = document.getElementById("pet3dAlert");
         alertEl.classList.toggle("hidden", dueCnt3d === 0);
         if (dueCnt3d > 0) {
@@ -5856,7 +6259,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const fbWrap = document.getElementById("webglFallback");
       fbWrap.querySelectorAll("[data-fb-act]").forEach(btn => btn.addEventListener("click", () => {
         const act = btn.dataset.fbAct; sfx.click();
-        if (act === "terrarium") switchMainTab("pets"); else if (act === "desk") openWin("winPomodoro");
+        if (act === "terrarium") { if (typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe") { openWin("winDressUp"); if (typeof switchDressMainTab === "function") switchDressMainTab("ootd"); } else switchMainTab("pets"); } else if (act === "desk") openWin("winPomodoro");
         else if (act === "bed") openWin("winSleep"); else if (act === "sewing_table") openWin("winDressUp");
         else if (act === "calendar") switchMainTab("plan", "calendar"); else if (act === "window") cycleLighting();
       }));
@@ -6392,6 +6795,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     function getPetsDueOnDate(targetDate, isTodayFlag) {
+      if (typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe") return [];
       const tStart = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()).getTime();
       return state.pets.filter(pet => {
         if (pet.premolt) return false;
@@ -6428,12 +6832,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     function renderPets() {
-      const dueCount = state.pets.filter(isPetDue).length;
-      document.getElementById("dockPetDot").classList.toggle("hidden", dueCount === 0);
+      const cMode = typeof window.getRoomCornerMode === "function" ? window.getRoomCornerMode() : "terrarium";
+      const dueCount = cMode === "wardrobe" ? 0 : state.pets.filter(isPetDue).length;
+      document.getElementById("dockPetDot")?.classList.toggle("hidden", dueCount === 0);
       const ub = document.getElementById("utilPetBadge");
       if (ub) { ub.classList.toggle("hidden", dueCount === 0); ub.textContent = String(dueCount); }
       const ct = document.getElementById("chipTerrariumTxt");
-      if (ct) ct.textContent = dueCount > 0 ? ("Terrarium (" + dueCount + ")") : "Terrarium";
+      if (ct) {
+        if (cMode === "wardrobe") ct.textContent = "OOTD Closet";
+        else if (cMode === "anabul") ct.textContent = dueCount > 0 ? ("Anabul (" + dueCount + ")") : "Anabul";
+        else ct.textContent = dueCount > 0 ? ("Terrarium (" + dueCount + ")") : "Terrarium";
+      }
       const hp = document.getElementById("petsHungryPill");
       if (hp) { hp.classList.toggle("hidden", dueCount === 0); hp.textContent = dueCount + " due"; }
 
@@ -6766,6 +7175,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const iso = calYear + "-" + String(calMonth+1).padStart(2,"0") + "-" + String(d).padStart(2,"0");
         const evs = state.calEvents.filter(e => e.date === iso), petsDue = getPetsDueOnDate(dt, iso === tStr);
         const specialEvs = typeof getSpecialEventsOnDate === "function" ? getSpecialEventsOnDate(iso) : [];
+        const contentDue = typeof getContentPostsOnDate === "function" ? getContentPostsOnDate(iso) : [];
         const hasNote = !!(state.dailyNotes[iso] && state.dailyNotes[iso].trim());
         const hasDraw = !!state.drawingDates[iso];
         const cell = document.createElement("button"); cell.type = "button";
@@ -6781,7 +7191,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           (hasDraw ? '<span class="w-1.5 h-1.5 rounded-full bg-[#CFC0F5]" title="Drawing"></span>' : '') +
           (petsDue.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#9BD9B4]" title="Pet Feed"></span>' : '') +
           (evs.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FFE18D]" title="Event"></span>' : '') +
-          (specialEvs.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#E85D88]" title="Concert / Special Event"></span>' : '');
+          (specialEvs.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#E85D88]" title="Concert / Special Event"></span>' : '') +
+          (contentDue.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#9B7FE6]" title="Content Post"></span>' : '');
         cell.innerHTML = '<div class="flex items-center justify-between">' + todayRing + '<span class="flex items-center">' + petsDue.slice(0,1).map(p=>uiIconHtml(getSpecies(p.species).uiIcon||"terrarium",11)).join("") + '</span></div>' +
           '<div class="flex items-center gap-0.5 pt-1">' + dots + '</div>';
         cell.addEventListener("click", () => { calSelectedDate = iso; renderCalendar(); });
@@ -6791,6 +7202,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const list = document.getElementById("calDayEvents"); list.innerHTML = "";
       const selPets = getPetsDueOnDate(new Date(calSelectedDate+"T00:00:00"), calSelectedDate === tStr), dayEvs = state.calEvents.filter(e => e.date === calSelectedDate);
       const selSpecial = typeof getSpecialEventsOnDate === "function" ? getSpecialEventsOnDate(calSelectedDate) : [];
+      const selContent = typeof getContentPostsOnDate === "function" ? getContentPostsOnDate(calSelectedDate) : [];
       if (state.dailyNotes[calSelectedDate]?.trim()) {
         const nd = document.createElement("div"); nd.className = "text-[10.5px] px-2.5 py-1.5 rounded-xl bg-[#FFFDFB] font-hand text-sm text-[#4E2A3A] truncate";
         nd.textContent = "✎ " + state.dailyNotes[calSelectedDate].trim();
@@ -6802,6 +7214,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         d.className = "w-full flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-extrabold bg-[#FFD6E5] text-[#4E2A3A] border-0 cursor-pointer text-left";
         d.innerHTML = '<span class="truncate">✦ ' + esc(ev.title) + (ev.venue ? ' · ' + esc(ev.venue) : '') + '</span><span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#FFFDFB] shrink-0">' + esc(ev.category || "Event") + '</span>';
         d.addEventListener("click", () => switchPlanSub("events", true));
+        list.appendChild(d);
+      });
+      selContent.forEach(cp => {
+        const d = document.createElement("button"); d.type = "button";
+        d.className = "w-full flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-extrabold bg-[#F3EEFA] text-[#4E2A3A] border-0 cursor-pointer text-left";
+        d.innerHTML = '<span class="truncate">▶ ' + esc(cp.title) + (cp.brand ? ' · ' + esc(cp.brand) : '') + '</span><span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#5D4285] shrink-0">' + esc(cp.platform || "Social") + '</span>';
+        d.addEventListener("click", () => switchPlanSub("content", true));
         list.appendChild(d);
       });
       dayEvs.forEach(ev => { const d = document.createElement("div"); d.className = "flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-bold"; d.style.background = ev.color; d.innerHTML = '<span class="truncate">' + esc(ev.title) + '</span><button data-del-ev="' + ev.id + '" class="text-[10px] bg-transparent border-0 text-[#946A7D] cursor-pointer">✕</button>'; list.appendChild(d); });
@@ -6937,13 +7356,23 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("tabPaneJournal").classList.toggle("hidden", tab !== "journal");
       document.querySelectorAll("[data-main-tab]").forEach(b => b.classList.toggle("active", b.dataset.mainTab === tab));
       if (tab === "plan") switchPlanSub(sub || activePlanSub, false);
-      if (tab === "pets") renderPets();
+      if (tab === "pets") {
+        renderPets();
+        if (typeof renderRoomCornerUI === "function") renderRoomCornerUI();
+      }
       if (tab === "journal") switchJournalSub(sub || activeJournalSub);
       if (tab === "home") { renderHabits(); renderQuestPill(); if (typeof renderHomeLifestyleAlerts === "function") renderHomeLifestyleAlerts(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    const PLAN_SUB_ORDER = ["today", "week", "calendar", "diet", "meds", "events"];
+    const PLAN_SUB_ORDER = ["today", "week", "calendar", "diet", "meds", "events", "content"];
+    function getVisiblePlanSubs() {
+      const showContent = typeof window.isContentPlannerEnabled === "function" ? window.isContentPlannerEnabled() : true;
+      return showContent ? PLAN_SUB_ORDER : PLAN_SUB_ORDER.filter(k => k !== "content");
+    }
     function switchPlanSub(sub, animateFlip = true) {
+      if (sub === "content" && typeof window.isContentPlannerEnabled === "function" && !window.isContentPlannerEnabled()) {
+        sub = "today";
+      }
       const prevSub = activePlanSub;
       activePlanSub = sub;
       const paneMap = {
@@ -6952,7 +7381,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         calendar: document.getElementById("planSubCalendar"),
         diet: document.getElementById("planSubDiet"),
         meds: document.getElementById("planSubMeds"),
-        events: document.getElementById("planSubEvents")
+        events: document.getElementById("planSubEvents"),
+        content: document.getElementById("planSubContent")
       };
       Object.entries(paneMap).forEach(([k, el]) => { if (el) el.classList.toggle("hidden", k !== sub); });
       document.getElementById("planBookShell")?.classList.toggle("plan-mode-today", sub === "today");
@@ -6969,7 +7399,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
 
       if (animateFlip && prevSub && prevSub !== sub && typeof triggerBookFlipAnim === "function") {
-        const dir = PLAN_SUB_ORDER.indexOf(sub) >= PLAN_SUB_ORDER.indexOf(prevSub) ? "next" : "prev";
+        const subs = getVisiblePlanSubs();
+        const dir = subs.indexOf(sub) >= subs.indexOf(prevSub) ? "next" : "prev";
         triggerBookFlipAnim(dir, paneMap[sub]);
       }
 
@@ -6983,6 +7414,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (sub === "diet") renderDietPage();
       if (sub === "meds" && typeof renderMedsPage === "function") renderMedsPage();
       if (sub === "events" && typeof renderEventsPage === "function") renderEventsPage();
+      if (sub === "content" && typeof renderContentPage === "function") renderContentPage();
     }
     const JOURNAL_SUB_ORDER = ["habits", "savings", "stock", "vision", "stats", "receipt"];
     function switchJournalSub(sub, animateFlip = true) {
@@ -8702,6 +9134,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     function renderBookPetStrip() {
       const box = document.getElementById("bookPetStrip");
       if (!box) return;
+      const isNoPet = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
+      if (box.parentElement) box.parentElement.classList.toggle("hidden", isNoPet);
+      if (isNoPet) return;
       const [y, m, d] = bookCurrentDateIso.split("-").map(Number);
       const dt = new Date(y, (m || 1) - 1, d || 1);
       const isToday = bookCurrentDateIso === todayIso();
@@ -9086,8 +9521,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (activePlanSub === "today") {
         loadBookPage(shiftIsoDate(bookCurrentDateIso, 1), "next");
       } else {
-        const idx = PLAN_SUB_ORDER.indexOf(activePlanSub);
-        const nextSub = PLAN_SUB_ORDER[(idx + 1) % PLAN_SUB_ORDER.length];
+        const subs = typeof getVisiblePlanSubs === "function" ? getVisiblePlanSubs() : PLAN_SUB_ORDER;
+        const idx = Math.max(0, subs.indexOf(activePlanSub));
+        const nextSub = subs[(idx + 1) % subs.length];
         switchPlanSub(nextSub, true);
       }
     });
@@ -11482,51 +11918,75 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     const I18N_LIFESTYLE = {
       id: {
-        dockMeds:"Obat", dockEvents:"Event", dockSavings:"Tabungan", dockStock:"Stok",
+        dockMeds:"Obat", dockEvents:"Event", dockContent:"Konten", dockSavings:"Tabungan", dockStock:"Stok",
         medsTitle:"Obat & Vitamin", dailyMode:"Harian", sickMode:"Mode Sakit", backHealthy:"Kembali Sehat",
         addMed:"+ Tambah Obat", eventsTitle:"Konser & Event Spesial", addEvent:"+ Event Baru",
+        contentTitle:"Planner Konten & Sosmed", addContent:"+ Konten Baru", hideContentPage:"Sembunyikan",
+        contentToggleLabel:"Tampilkan Halaman Content Planner", roomCornerLabel:"Sudut Kanan Kamar (3D)",
+        closetHubTitle:"OOTD & Lemari Baju ♡",
         addGoal:"+ Celengan Baru", addStock:"+ Tambah", dressUpHubTitle:"Dress Up · OOTD & Lemari"
       },
       en: {
-        dockMeds:"Meds", dockEvents:"Events", dockSavings:"Savings", dockStock:"Stock",
+        dockMeds:"Meds", dockEvents:"Events", dockContent:"Content", dockSavings:"Savings", dockStock:"Stock",
         medsTitle:"Meds & Vitamins", dailyMode:"Daily", sickMode:"Sick Mode", backHealthy:"Back to Healthy Mode",
         addMed:"+ Add Med", eventsTitle:"Concerts & Special Events", addEvent:"+ New Event",
+        contentTitle:"Content & Social Planner", addContent:"+ New Content", hideContentPage:"Hide",
+        contentToggleLabel:"Show Content / Social Planner Page", roomCornerLabel:"Room Right Corner (3D)",
+        closetHubTitle:"OOTD & Boutique Closet ♡",
         addGoal:"+ New Jar", addStock:"+ Add", dressUpHubTitle:"Dress Up · OOTD & Closet"
       },
       ja: {
-        dockMeds:"お薬", dockEvents:"イベント", dockSavings:"貯金", dockStock:"在庫",
+        dockMeds:"お薬", dockEvents:"イベント", dockContent:"投稿企画", dockSavings:"貯金", dockStock:"在庫",
         medsTitle:"お薬・ビタミン", dailyMode:"毎日", sickMode:"お休みモード", backHealthy:"元気モードへ",
         addMed:"+ お薬を追加", eventsTitle:"ライブ・特別イベント", addEvent:"+ 新しいイベント",
+        contentTitle:"SNS・コンテンツ企画", addContent:"+ 新規企画", hideContentPage:"非表示",
+        contentToggleLabel:"SNS企画ページを表示", roomCornerLabel:"部屋の右側コーナー",
+        closetHubTitle:"コーデ＆クローゼット ♡",
         addGoal:"+ 貯金ビン", addStock:"+ 追加", dressUpHubTitle:"着せ替え・コーデ＆クローゼット"
       },
       ko: {
-        dockMeds:"약/비타민", dockEvents:"이벤트", dockSavings:"저축", dockStock:"재고",
+        dockMeds:"약/비타민", dockEvents:"이벤트", dockContent:"콘텐츠", dockSavings:"저축", dockStock:"재고",
         medsTitle:"약 & 비타민", dailyMode:"데일리", sickMode:"회복 모드", backHealthy:"건강 모드로",
         addMed:"+ 약 추가", eventsTitle:"콘서트 & 스페셜 이벤트", addEvent:"+ 새 이벤트",
+        contentTitle:"SNS & 콘텐츠 플래너", addContent:"+ 새 콘텐츠", hideContentPage:"숨기기",
+        contentToggleLabel:"콘텐츠 플래너 페이지 표시", roomCornerLabel:"방 오른쪽 코너",
+        closetHubTitle:"OOTD & 부티크 옷장 ♡",
         addGoal:"+ 저금통", addStock:"+ 추가", dressUpHubTitle:"드레스업 · OOTD & 옷장"
       },
       zh: {
-        dockMeds:"用药", dockEvents:"活动", dockSavings:"攒钱", dockStock:"库存",
+        dockMeds:"用药", dockEvents:"活动", dockContent:"内容", dockSavings:"攒钱", dockStock:"库存",
         medsTitle:"维生素与用药", dailyMode:"日常", sickMode:"生病模式", backHealthy:"恢复健康模式",
         addMed:"+ 添加用药", eventsTitle:"演唱会与特别活动", addEvent:"+ 新活动",
+        contentTitle:"社媒内容规划", addContent:"+ 新内容", hideContentPage:"隐藏",
+        contentToggleLabel:"显示社媒内容规划页", roomCornerLabel:"房间右侧角落",
+        closetHubTitle:"OOTD 与衣橱 ♡",
         addGoal:"+ 新存钱罐", addStock:"+ 添加", dressUpHubTitle:"换装 · 穿搭与衣橱"
       },
       es: {
-        dockMeds:"Salud", dockEvents:"Eventos", dockSavings:"Ahorro", dockStock:"Stock",
+        dockMeds:"Salud", dockEvents:"Eventos", dockContent:"Contenido", dockSavings:"Ahorro", dockStock:"Stock",
         medsTitle:"Vitaminas y Meds", dailyMode:"Diario", sickMode:"Modo Reposo", backHealthy:"Volver a Sano",
         addMed:"+ Añadir", eventsTitle:"Conciertos y Eventos", addEvent:"+ Nuevo Evento",
+        contentTitle:"Planificador Social", addContent:"+ Nuevo Post", hideContentPage:"Ocultar",
+        contentToggleLabel:"Mostrar página de Contenido Social", roomCornerLabel:"Rincón Derecho (3D)",
+        closetHubTitle:"OOTD y Armario ♡",
         addGoal:"+ Nuevo Frasco", addStock:"+ Añadir", dressUpHubTitle:"Estilo · OOTD y Armario"
       },
       fr: {
-        dockMeds:"Santé", dockEvents:"Événements", dockSavings:"Épargne", dockStock:"Stock",
+        dockMeds:"Santé", dockEvents:"Événements", dockContent:"Contenu", dockSavings:"Épargne", dockStock:"Stock",
         medsTitle:"Vitamines & Soins", dailyMode:"Quotidien", sickMode:"Mode Repos", backHealthy:"Mode Forme",
         addMed:"+ Ajouter", eventsTitle:"Concerts & Événements", addEvent:"+ Événement",
+        contentTitle:"Planning Contenu & Réseaux", addContent:"+ Nouveau Post", hideContentPage:"Masquer",
+        contentToggleLabel:"Afficher le Planning Contenu", roomCornerLabel:"Coin Droit (3D)",
+        closetHubTitle:"OOTD & Dressing ♡",
         addGoal:"+ Nouveau Bocal", addStock:"+ Ajouter", dressUpHubTitle:"Style · OOTD & Dressing"
       },
       th: {
-        dockMeds:"ยา/วิตามิน", dockEvents:"อีเวนต์", dockSavings:"ออมเงิน", dockStock:"สต็อก",
+        dockMeds:"ยา/วิตามิน", dockEvents:"อีเวนต์", dockContent:"คอนเทนต์", dockSavings:"ออมเงิน", dockStock:"สต็อก",
         medsTitle:"ยาและวิตามิน", dailyMode:"ประจำวัน", sickMode:"โหมดพักฟื้น", backHealthy:"กลับสู่โหมดปกติ",
         addMed:"+ เพิ่มยา", eventsTitle:"คอนเสิร์ตและอีเวนต์", addEvent:"+ อีเวนต์ใหม่",
+        contentTitle:"วางแผนคอนเทนต์และโซเชียล", addContent:"+ เพิ่มคอนเทนต์", hideContentPage:"ซ่อน",
+        contentToggleLabel:"แสดงหน้าวางแผนคอนเทนต์", roomCornerLabel:"มุมขวาของห้อง (3D)",
+        closetHubTitle:"OOTD และตู้เสื้อผ้า ♡",
         addGoal:"+ กระปุกใหม่", addStock:"+ เพิ่ม", dressUpHubTitle:"แต่งตัว · OOTD & ตู้เสื้อผ้า"
       }
     };
@@ -11535,21 +11995,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     // =========================================================================
-    // 27. LIFESTYLE STORAGE KEYS & INDEXEDDB v4 COMPRESSED PHOTO HELPERS
+    // 27. LIFESTYLE STORAGE KEYS & INDEXEDDB v5 COMPRESSED PHOTO HELPERS
     // =========================================================================
     const LS_KEYS_LIFE = {
-      events:       "liliebe_events",
-      savingsGoals: "liliebe_savings_goals",
-      savingsLogs:  "liliebe_savings_logs",
-      currency:     "liliebe_currency",
-      wardrobe:     "liliebe_wardrobe",
-      ootdLogs:     "liliebe_ootd_logs",
-      packingLists: "liliebe_packing_lists",
-      homeStock:    "liliebe_home_stock",
-      wellnessMode: "liliebe_wellness_mode",
-      medsList:     "liliebe_meds_list",
-      medLogs:      "liliebe_med_logs",
-      sickEpisodes: "liliebe_sick_episodes"
+      events:         "liliebe_events",
+      savingsGoals:   "liliebe_savings_goals",
+      savingsLogs:    "liliebe_savings_logs",
+      currency:       "liliebe_currency",
+      wardrobe:       "liliebe_wardrobe",
+      ootdLogs:       "liliebe_ootd_logs",
+      packingLists:   "liliebe_packing_lists",
+      homeStock:      "liliebe_home_stock",
+      wellnessMode:   "liliebe_wellness_mode",
+      medsList:       "liliebe_meds_list",
+      medLogs:        "liliebe_med_logs",
+      sickEpisodes:   "liliebe_sick_episodes",
+      contentPosts:   "liliebe_content_posts",
+      creatorEnabled: "liliebe_creator_enabled",
+      roomCornerMode: "liliebe_room_corner_mode"
     };
     Object.assign(LS_KEYS, LS_KEYS_LIFE);
 
@@ -11678,12 +12141,23 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     if (!medLogs || typeof medLogs !== "object" || Array.isArray(medLogs)) medLogs = {};
     let sickEpisodes = lsRead(LS_KEYS.sickEpisodes, []);
     if (!Array.isArray(sickEpisodes)) sickEpisodes = [];
+    let contentPosts = lsRead(LS_KEYS.contentPosts, []);
+    if (!Array.isArray(contentPosts)) contentPosts = [];
+    let creatorEnabled = (() => {
+      try { return localStorage.getItem(LS_KEYS.creatorEnabled) !== "false"; } catch { return true; }
+    })();
+    let roomCornerMode = (() => {
+      try {
+        const v = localStorage.getItem(LS_KEYS.roomCornerMode);
+        return (v === "anabul" || v === "wardrobe") ? v : "terrarium";
+      } catch { return "terrarium"; }
+    })();
 
     function saveEventsData() { lsWrite(LS_KEYS.events, specialEvents); renderHomeLifestyleAlerts(); renderCalendar(); }
     function saveSavingsData() { lsWrite(LS_KEYS.savingsGoals, savingsGoals); lsWrite(LS_KEYS.savingsLogs, savingsLogs); }
     function saveCurrency() { try { localStorage.setItem(LS_KEYS.currency, activeCurrency); } catch {} }
-    function saveWardrobeData() { lsWrite(LS_KEYS.wardrobe, wardrobeItems); }
-    function saveOotdData() { lsWrite(LS_KEYS.ootdLogs, ootdLogs); }
+    function saveWardrobeData() { lsWrite(LS_KEYS.wardrobe, wardrobeItems); if (typeof renderClosetTabHub === "function") renderClosetTabHub(); }
+    function saveOotdData() { lsWrite(LS_KEYS.ootdLogs, ootdLogs); if (typeof renderClosetTabHub === "function") renderClosetTabHub(); }
     function savePackingData() { lsWrite(LS_KEYS.packingLists, packingTemplates); }
     function saveStockData() { lsWrite(LS_KEYS.homeStock, homeStock); renderHomeLifestyleAlerts(); }
     function saveMedsData() {
@@ -11692,6 +12166,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       lsWrite(LS_KEYS.medLogs, medLogs);
       lsWrite(LS_KEYS.sickEpisodes, sickEpisodes);
       renderHomeLifestyleAlerts();
+    }
+    function saveContentData() {
+      lsWrite(LS_KEYS.contentPosts, contentPosts);
+      renderHomeLifestyleAlerts();
+      renderCalendar();
+    }
+    function saveCreatorEnabled() {
+      try { localStorage.setItem(LS_KEYS.creatorEnabled, creatorEnabled ? "true" : "false"); } catch {}
+    }
+    function saveRoomCornerMode() {
+      try { localStorage.setItem(LS_KEYS.roomCornerMode, roomCornerMode); } catch {}
     }
 
     const CURRENCY_CFG = {
@@ -11716,16 +12201,26 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return Math.round((t1 - t0) / DAY_MS);
     }
 
-    // Expose helpers globally for Calendar & Sick Mode Synergy
+    // Expose helpers globally for Calendar, 3D Room, Book Strip & Sick Mode Synergy
     window.getSpecialEventsOnDate = function(iso) {
       return specialEvents.filter(e => e.date === iso);
+    };
+    window.isContentPlannerEnabled = function() {
+      return !!creatorEnabled;
+    };
+    window.getContentPostsOnDate = function(iso) {
+      if (!creatorEnabled) return [];
+      return contentPosts.filter(c => c.date === iso);
+    };
+    window.getRoomCornerMode = function() {
+      return roomCornerMode;
     };
     window.isSickModeFreezeActive = function() {
       return wellnessMode === "sick" && state.sickSynergy !== false;
     };
 
     // =========================================================================
-    // 29. HOME NON-BLOCKING ALERTS (WELLNESS MODE, UPCOMING EVENT <=7D, STOCK)
+    // 29. HOME NON-BLOCKING ALERTS (WELLNESS MODE, EVENT <=7D, CONTENT <=3D, STOCK)
     // =========================================================================
     function renderHomeLifestyleAlerts() {
       // Wellness Mode Pill on Home
@@ -11759,6 +12254,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
       }
 
+      // Upcoming Content Post <= 3 days chip on Home (Hidden automatically if Content Planner is OFF!)
+      const cntChip = document.getElementById("chipHomeContentAlert");
+      const cntTxt = document.getElementById("chipHomeContentTxt");
+      if (cntChip && cntTxt) {
+        const soonPost = creatorEnabled
+          ? contentPosts
+              .filter(c => c.stage !== "Posted" && c.date)
+              .map(c => ({ c, d: daysUntilIso(c.date) }))
+              .filter(x => x.d !== null && x.d >= 0 && x.d <= 3)
+              .sort((a, b) => a.d - b.d)[0]
+          : null;
+        cntChip.classList.toggle("hidden", !soonPost);
+        if (soonPost) {
+          const tag = soonPost.d === 0 ? "TODAY!" : ("H-" + soonPost.d);
+          cntTxt.textContent = (soonPost.c.platform || "Post") + " · " + tag;
+        }
+      }
+
       // Out-of-stock or Expiring Soon chip on Home
       const stChip = document.getElementById("chipHomeStockAlert");
       const stTxt = document.getElementById("chipHomeStockTxt");
@@ -11777,6 +12290,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     document.getElementById("chipHomeEventAlert")?.addEventListener("click", () => {
       sfx.click(); switchMainTab("plan", "events");
+    });
+    document.getElementById("chipHomeContentAlert")?.addEventListener("click", () => {
+      sfx.click(); switchMainTab("plan", "content");
     });
     document.getElementById("chipHomeStockAlert")?.addEventListener("click", () => {
       sfx.click(); switchMainTab("journal", "stock");
@@ -13409,8 +13925,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         });
       }
 
-      // 3. Pet Feeding Schedule (Lily, Liebe every 2d; Lulu, Lala every 7d!)
-      if (pushPrefs.petsEnabled !== false && Array.isArray(state.pets)) {
+      // 3. Pet Feeding Schedule (Skipped automatically when Room Corner = No-Pet OOTD Closet!)
+      if (roomCornerMode !== "wardrobe" && pushPrefs.petsEnabled !== false && Array.isArray(state.pets)) {
         const pTime = (pushPrefs.petTime || "10:00").replace(":", "") + "00";
         state.pets.filter(p => !p.premolt).forEach(p => {
           const iv = Math.max(1, Number(p.intervalDays) || 2);
@@ -13444,6 +13960,23 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             "END:VEVENT"
           );
         }
+      }
+
+      // 5. Optional Content & Social Media Scheduled Posts (Only when Content Planner is enabled!)
+      if (creatorEnabled && Array.isArray(contentPosts)) {
+        contentPosts.filter(c => c.date && c.stage !== "Posted").forEach(c => {
+          const cDate = c.date.replace(/-/g, "");
+          const cTime = (c.time || "18:00").replace(":", "") + "00";
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:content_" + c.id + "@roselock.liliebeworld.my.id",
+            "DTSTART:" + cDate + "T" + cTime,
+            "SUMMARY:" + escIcs("RoseLock Post · [" + (c.platform || "Social") + "] " + c.title),
+            "DESCRIPTION:" + escIcs((c.format || "") + (c.brand ? (" · " + c.brand) : "") + (c.caption ? (" — " + c.caption.slice(0, 120)) : "")),
+            "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:Siap posting konten " + escIcs(c.title), "END:VALARM",
+            "END:VEVENT"
+          );
+        });
       }
 
       lines.push("END:VCALENDAR");
@@ -13537,14 +14070,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return {
         enabled: state.remindersEnabled !== false,
         medsEnabled: pushPrefs.medsEnabled !== false,
-        petsEnabled: pushPrefs.petsEnabled !== false,
+        petsEnabled: roomCornerMode !== "wardrobe" && pushPrefs.petsEnabled !== false,
         eventsEnabled: pushPrefs.eventsEnabled !== false,
         waterIntervalHrs: parseInt(pushPrefs.waterIntervalHrs, 10) || 0,
         petTime: pushPrefs.petTime || "10:00",
         quietStart: pushPrefs.quietStart || "22:30",
         quietEnd: pushPrefs.quietEnd || "07:00",
         meds: activeMeds,
-        pets: petsPayload,
+        pets: roomCornerMode === "wardrobe" ? [] : petsPayload,
         events: eventsPayload
       };
     }
@@ -13653,8 +14186,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
       }
 
-      // 3. Pet feeding at petTime
-      if (pushPrefs.petsEnabled !== false) {
+      // 3. Pet feeding at petTime (Skipped in No-Pet OOTD Closet mode!)
+      if (roomCornerMode !== "wardrobe" && pushPrefs.petsEnabled !== false) {
         const pt = toM(pushPrefs.petTime || "10:00");
         const tag = "pets:" + iso;
         if (!localSentToday.tags.has(tag) && pt >= 0 && mins >= pt && mins <= pt + 3) {
@@ -13765,6 +14298,541 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       });
     }
 
+    // =========================================================================
+    // 36. OPTIONAL CONTENT & SOCIAL MEDIA PLANNER (HIDEABLE IN SETTINGS OR 1-TAP!)
+    // =========================================================================
+    const CONTENT_STAGES = ["Idea", "Scripting", "Filming", "Editing", "Scheduled", "Posted"];
+    const CONTENT_PLAT_STYLE = {
+      "Instagram":   { bg: "#FCEEF2", fg: "#C64576" },
+      "TikTok":      { bg: "#F3EEFA", fg: "#5D4285" },
+      "YouTube":     { bg: "#FFD6E5", fg: "#B9325E" },
+      "X / Threads": { bg: "#FFF6DC", fg: "#7A5724" },
+      "LinkedIn":    { bg: "#E3F5FD", fg: "#235C7A" },
+      "Pinterest":   { bg: "#FFE4D9", fg: "#A64B2A" },
+      "Other":       { bg: "#EDF8F1", fg: "#2D5A3E" }
+    };
+    const CONTENT_STAGE_STYLE = {
+      "Idea":      { bg: "#FCEEF2", fg: "#946A7D" },
+      "Scripting": { bg: "#FFF6DC", fg: "#8B621D" },
+      "Filming":   { bg: "#FFE4D9", fg: "#A64B2A" },
+      "Editing":   { bg: "#E3F5FD", fg: "#235C7A" },
+      "Scheduled": { bg: "#F3EEFA", fg: "#5D4285" },
+      "Posted":    { bg: "#EDF8F1", fg: "#2D5A3E" }
+    };
+    const DEFAULT_CONTENT_STEPS = [
+      "Hook & Script",
+      "Shoot / Record",
+      "Edit & Cover",
+      "Caption & Hashtags",
+      "Upload / Schedule"
+    ];
+    let activeContentPlatform = "All";
+    let activeContentStage = "All";
+
+    function applyContentPlannerVisibility() {
+      const tabBtn = document.getElementById("btnPlanSubContent");
+      if (tabBtn) tabBtn.classList.toggle("hidden", !creatorEnabled);
+      const chk1 = document.getElementById("chkShowContentPlanner");
+      const chk2 = document.getElementById("chkShowContentPlannerBook");
+      if (chk1) chk1.checked = !!creatorEnabled;
+      if (chk2) chk2.checked = !!creatorEnabled;
+      if (!creatorEnabled && activePlanSub === "content") {
+        switchPlanSub("today", false);
+      }
+      renderHomeLifestyleAlerts();
+      renderCalendar();
+    }
+
+    function setContentPlannerEnabled(enabled, showMsg = true) {
+      creatorEnabled = !!enabled;
+      saveCreatorEnabled();
+      applyContentPlannerVisibility();
+      if (showMsg) {
+        showToast(creatorEnabled
+          ? "Content Planner aktif di Plan → Content ♡"
+          : "Content Planner disembunyikan — bisa aktifkan lagi di Settings ♡");
+      }
+    }
+
+    document.getElementById("chkShowContentPlanner")?.addEventListener("change", e => {
+      sfx.click();
+      setContentPlannerEnabled(e.target.checked, true);
+    });
+    document.getElementById("chkShowContentPlannerBook")?.addEventListener("change", e => {
+      sfx.click();
+      setContentPlannerEnabled(e.target.checked, true);
+    });
+    document.getElementById("btnHideContentPage")?.addEventListener("click", () => {
+      sfx.click();
+      setContentPlannerEnabled(false, true);
+    });
+
+    function renderContentPage() {
+      const listEl = document.getElementById("contentPostsList");
+      if (!listEl) return;
+
+      const ideaCnt = contentPosts.filter(c => c.stage === "Idea").length;
+      const prodCnt = contentPosts.filter(c => c.stage === "Scripting" || c.stage === "Filming" || c.stage === "Editing").length;
+      const schedCnt = contentPosts.filter(c => c.stage === "Scheduled").length;
+      const postedCnt = contentPosts.filter(c => c.stage === "Posted").length;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+      setTxt("cntSumIdea", ideaCnt);
+      setTxt("cntSumProd", prodCnt);
+      setTxt("cntSumSched", schedCnt);
+      setTxt("cntSumPosted", postedCnt);
+
+      // Collab / Paid work earnings bar (shows cleanly only if user entered fees!)
+      const paidTot = contentPosts.filter(c => Number(c.fee) > 0 && c.paid).reduce((a, b) => a + Number(b.fee || 0), 0);
+      const pendTot = contentPosts.filter(c => Number(c.fee) > 0 && !c.paid).reduce((a, b) => a + Number(b.fee || 0), 0);
+      const collabBar = document.getElementById("cntCollabBar");
+      if (collabBar) {
+        collabBar.classList.toggle("hidden", (paidTot + pendTot) <= 0);
+        setTxt("cntFeePaid", fmtMoney(paidTot));
+        setTxt("cntFeePending", fmtMoney(pendTot));
+      }
+
+      document.querySelectorAll(".cnt-plat-btn").forEach(b => {
+        const on = b.dataset.cntPlat === activeContentPlatform;
+        b.classList.toggle("active", on);
+      });
+      document.querySelectorAll(".cnt-stage-btn").forEach(b => {
+        const on = b.dataset.cntStage === activeContentStage;
+        b.classList.toggle("active", on);
+      });
+
+      const filtered = contentPosts
+        .filter(c => activeContentPlatform === "All" || c.platform === activeContentPlatform)
+        .filter(c => activeContentStage === "All" || c.stage === activeContentStage)
+        .sort((a, b) => {
+          if (a.stage === "Posted" && b.stage !== "Posted") return 1;
+          if (a.stage !== "Posted" && b.stage === "Posted") return -1;
+          return (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31");
+        });
+
+      if (!filtered.length) {
+        listEl.innerHTML =
+          '<div class="bg-[#FCEEF2]/60 rounded-2xl p-5 text-center space-y-2">' +
+            '<div class="font-title text-sm text-[#4E2A3A]">Belum ada rencana konten di sini ♡</div>' +
+            '<div class="text-[11px] font-semibold text-[#946A7D]">Tap <b>+ New Content</b> untuk catat ide Reels, TikTok, YouTube, atau jadwal kerjaan brand/collab!</div>' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const pSt = CONTENT_PLAT_STYLE[c.platform] || CONTENT_PLAT_STYLE.Other;
+        const sSt = CONTENT_STAGE_STYLE[c.stage] || CONTENT_STAGE_STYLE.Idea;
+        const stIdx = CONTENT_STAGES.indexOf(c.stage);
+        const nextStage = stIdx >= 0 && stIdx < CONTENT_STAGES.length - 1 ? CONTENT_STAGES[stIdx + 1] : null;
+        const dLeft = daysUntilIso(c.date);
+        let dateBadge = "";
+        if (c.date) {
+          if (c.stage === "Posted") dateBadge = '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E]">' + esc(c.date) + '</span>';
+          else if (dLeft === 0) dateBadge = '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#C63869]">TODAY!</span>';
+          else if (dLeft > 0) dateBadge = '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#7A5724]">H-' + dLeft + ' · ' + esc(c.date.slice(5)) + '</span>';
+          else if (dLeft !== null) dateBadge = '<span class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#C63869]">Late · ' + esc(c.date.slice(5)) + '</span>';
+        }
+        const steps = Array.isArray(c.steps) && c.steps.length ? c.steps : DEFAULT_CONTENT_STEPS.map((t, i) => ({ id: "cs" + i, text: t, done: false }));
+        const doneSteps = steps.filter(s => s.done).length;
+        const feeVal = Number(c.fee) || 0;
+
+        return '<div class="rounded-2xl p-3 space-y-2.5 bg-[#FFFDFB]" style="border:1.5px solid #F0D4DE;box-shadow:0 3px 10px rgba(107,63,82,0.06);">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-1">' +
+                '<span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:' + pSt.bg + ';color:' + pSt.fg + ';">' + esc(c.platform || "Social") + '</span>' +
+                '<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#FCEEF2]/65 text-[#6B3F52]">' + esc(c.format || "Post") + '</span>' +
+                '<span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:' + sSt.bg + ';color:' + sSt.fg + ';">' + esc(c.stage || "Idea") + (c.stage === "Posted" ? " ✓" : "") + '</span>' +
+                dateBadge +
+              '</div>' +
+              '<div class="font-title text-sm text-[#4E2A3A] leading-snug">' + esc(c.title) + '</div>' +
+              ((c.brand || feeVal > 0 || c.time) ? (
+                '<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-[#946A7D]">' +
+                  (c.brand ? '<span class="px-2 py-0.5 rounded-full bg-[#FFF6DC]/90 text-[#7A5724]">Brand: ' + esc(c.brand) + '</span>' : '') +
+                  (feeVal > 0 ? '<button type="button" data-cnt-paid="' + c.id + '" class="px-2 py-0.5 rounded-full border-0 cursor-pointer font-extrabold text-[10px] ' + (c.paid ? 'bg-[#EDF8F1] text-[#2D5A3E]' : 'bg-[#FFD6E5]/85 text-[#B9325E]') + '">' + fmtMoney(feeVal) + (c.paid ? ' · Paid ✓' : ' · Pending') + '</button>' : '') +
+                  (c.time && c.date ? '<span>' + esc(c.time) + '</span>' : '') +
+                '</div>'
+              ) : '') +
+            '</div>' +
+            '<div class="flex flex-col items-end gap-1 shrink-0">' +
+              (nextStage
+                ? '<button type="button" data-cnt-next="' + c.id + '" class="soft-btn ' + (nextStage === "Posted" ? "mint" : "pink") + ' px-2.5 py-1 text-[10px] font-extrabold">' + esc(nextStage) + ' →</button>'
+                : '<span class="pixel-font text-[9px] px-2 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E]">DONE ✓</span>') +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" data-cnt-edit="' + c.id + '" class="text-[10px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer px-1">Edit</button>' +
+                '<button type="button" data-cnt-del="' + c.id + '" class="text-[10px] font-extrabold text-[#D95B86] bg-transparent border-0 cursor-pointer px-1">✕</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          (c.hasPhoto ? '<img data-idb-photo="content_photos|' + c.id + '" alt="" class="hidden w-full max-h-44 object-cover rounded-xl" />' : '') +
+
+          (c.caption ? (
+            '<div class="bg-[#FCEEF2]/50 rounded-xl p-2.5 space-y-1.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[9.5px] font-extrabold text-[#946A7D]">Hook / Script / Caption</span>' +
+                '<button type="button" data-cnt-copy="' + c.id + '" class="soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Copy Caption</button>' +
+              '</div>' +
+              '<div class="text-[11px] font-semibold text-[#4E2A3A] whitespace-pre-line leading-relaxed">' + esc(c.caption) + '</div>' +
+              (c.tags ? '<div class="text-[10px] font-bold text-[#9B7FE6] pt-0.5">' + esc(c.tags) + '</div>' : '') +
+            '</div>'
+          ) : (c.tags ? '<div class="text-[10px] font-bold text-[#9B7FE6]">' + esc(c.tags) + '</div>' : '')) +
+
+          (c.refUrl ? '<a href="' + esc(c.refUrl) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-[#5D4285] bg-[#F3EEFA] px-2.5 py-1 rounded-full no-underline">Open Brief / Inspo ↗</a>' : '') +
+
+          // Inline Production Checklist
+          '<details class="pt-1" style="border-top:1px dashed #EED2DD;">' +
+            '<summary class="text-[10.5px] font-extrabold text-[#6B3F52] cursor-pointer list-none flex items-center justify-between">' +
+              '<span>Production Checklist</span>' +
+              '<span class="pixel-font text-[9px] text-[#946A7D]">' + doneSteps + '/' + steps.length + '</span>' +
+            '</summary>' +
+            '<div class="mt-2 space-y-1">' +
+              steps.map((s, si) =>
+                '<label class="flex items-center gap-2 text-[11px] font-bold cursor-pointer ' + (s.done ? 'line-through text-[#946A7D]' : 'text-[#4E2A3A]') + '">' +
+                  '<input type="checkbox" data-cnt-step="' + c.id + '|' + si + '" ' + (s.done ? 'checked' : '') + ' class="w-4 h-4 accent-[#E87FA8]" />' +
+                  '<span>' + esc(s.text) + '</span>' +
+                '</label>'
+              ).join("") +
+            '</div>' +
+          '</details>' +
+        '</div>';
+      }).join("");
+      hydrateDeferredPhotos(listEl);
+    }
+    window.renderContentPage = renderContentPage;
+
+    document.getElementById("cntPlatformBar")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cnt-plat]");
+      if (!btn) return;
+      sfx.click();
+      activeContentPlatform = btn.dataset.cntPlat;
+      renderContentPage();
+    });
+    document.getElementById("cntStageBar")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cnt-stage]");
+      if (!btn) return;
+      sfx.click();
+      activeContentStage = btn.dataset.cntStage;
+      renderContentPage();
+    });
+    document.getElementById("btnToggleContentForm")?.addEventListener("click", () => {
+      sfx.click();
+      const f = document.getElementById("contentEntryForm");
+      if (!f) return;
+      f.reset();
+      document.getElementById("editContentId").value = "";
+      document.getElementById("cntFormHeading").textContent = "+ Plan New Content / Social Post";
+      f.classList.toggle("hidden");
+    });
+    document.getElementById("btnCancelContentForm")?.addEventListener("click", () => {
+      document.getElementById("contentEntryForm")?.classList.add("hidden");
+    });
+    document.getElementById("contentEntryForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const editId = document.getElementById("editContentId").value;
+      const title = document.getElementById("cntTitle").value.trim();
+      if (!title) return;
+      const existing = editId ? contentPosts.find(x => x.id === editId) : null;
+      const id = existing ? existing.id : ("cnt_" + Date.now());
+      const file = document.getElementById("cntPhotoInput")?.files?.[0];
+      let hasPhoto = existing ? !!existing.hasPhoto : false;
+      if (file) {
+        try {
+          const comp = await compressImageFile(file, 840, 0.78);
+          await idbPhotoPut("content_photos", id, comp);
+          hasPhoto = true;
+        } catch {}
+      }
+      const rec = {
+        id,
+        title,
+        platform: document.getElementById("cntPlatform").value || "Instagram",
+        format: document.getElementById("cntFormat").value || "Reel / Short",
+        stage: document.getElementById("cntStage").value || "Idea",
+        date: document.getElementById("cntDate").value || "",
+        time: document.getElementById("cntTime").value || "18:00",
+        brand: document.getElementById("cntBrand").value.trim(),
+        fee: Number(document.getElementById("cntFee").value) || 0,
+        paid: !!document.getElementById("cntPaid").checked,
+        caption: document.getElementById("cntCaption").value.trim(),
+        tags: document.getElementById("cntTags").value.trim(),
+        refUrl: document.getElementById("cntRefUrl").value.trim(),
+        hasPhoto,
+        steps: existing && Array.isArray(existing.steps) ? existing.steps : DEFAULT_CONTENT_STEPS.map((t, i) => ({ id: "cs" + i, text: t, done: false }))
+      };
+      if (existing) Object.assign(existing, rec);
+      else contentPosts.unshift(rec);
+      sfx.done();
+      document.getElementById("contentEntryForm").classList.add("hidden");
+      document.getElementById("contentEntryForm").reset();
+      saveContentData();
+      renderContentPage();
+      showToast("Content plan saved ♡");
+    });
+
+    document.getElementById("contentPostsList")?.addEventListener("click", async e => {
+      const nextBtn = e.target.closest("[data-cnt-next]");
+      if (nextBtn) {
+        const item = contentPosts.find(x => x.id === nextBtn.dataset.cntNext);
+        if (!item) return;
+        const idx = CONTENT_STAGES.indexOf(item.stage);
+        if (idx >= 0 && idx < CONTENT_STAGES.length - 1) {
+          item.stage = CONTENT_STAGES[idx + 1];
+          if (item.stage === "Posted") {
+            awardXpAndCoins(20, 8);
+            sfx.done();
+            showToast("Content Posted! +20 XP ♡");
+          } else {
+            sfx.click();
+            showToast("Moved to " + item.stage + " ♡");
+          }
+          saveContentData();
+          renderContentPage();
+        }
+        return;
+      }
+      const paidBtn = e.target.closest("[data-cnt-paid]");
+      if (paidBtn) {
+        const item = contentPosts.find(x => x.id === paidBtn.dataset.cntPaid);
+        if (!item) return;
+        item.paid = !item.paid;
+        if (item.paid) playCoinClinkSfx(); else sfx.click();
+        saveContentData();
+        renderContentPage();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-cnt-copy]");
+      if (copyBtn) {
+        const item = contentPosts.find(x => x.id === copyBtn.dataset.cntCopy);
+        if (!item) return;
+        const fullText = [item.caption || "", item.tags || ""].filter(Boolean).join("\n\n");
+        try { await navigator.clipboard.writeText(fullText); showToast("Caption copied ♡"); }
+        catch { showToast("Copy failed — select text manually"); }
+        sfx.click();
+        return;
+      }
+      const editBtn = e.target.closest("[data-cnt-edit]");
+      if (editBtn) {
+        const item = contentPosts.find(x => x.id === editBtn.dataset.cntEdit);
+        if (!item) return;
+        sfx.click();
+        const f = document.getElementById("contentEntryForm");
+        f.classList.remove("hidden");
+        document.getElementById("cntFormHeading").textContent = "Edit Content Plan";
+        document.getElementById("editContentId").value = item.id;
+        document.getElementById("cntTitle").value = item.title || "";
+        document.getElementById("cntPlatform").value = item.platform || "Instagram";
+        document.getElementById("cntFormat").value = item.format || "Reel / Short";
+        document.getElementById("cntStage").value = item.stage || "Idea";
+        document.getElementById("cntDate").value = item.date || "";
+        document.getElementById("cntTime").value = item.time || "18:00";
+        document.getElementById("cntBrand").value = item.brand || "";
+        document.getElementById("cntFee").value = item.fee || "";
+        document.getElementById("cntPaid").checked = !!item.paid;
+        document.getElementById("cntCaption").value = item.caption || "";
+        document.getElementById("cntTags").value = item.tags || "";
+        document.getElementById("cntRefUrl").value = item.refUrl || "";
+        f.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      const delBtn = e.target.closest("[data-cnt-del]");
+      if (delBtn) {
+        const id = delBtn.dataset.cntDel;
+        contentPosts = contentPosts.filter(x => x.id !== id);
+        await idbPhotoDel("content_photos", id);
+        sfx.click();
+        saveContentData();
+        renderContentPage();
+      }
+    });
+    document.getElementById("contentPostsList")?.addEventListener("change", e => {
+      const stepCb = e.target.closest("[data-cnt-step]");
+      if (!stepCb) return;
+      const [id, siStr] = stepCb.dataset.cntStep.split("|");
+      const item = contentPosts.find(x => x.id === id);
+      const si = parseInt(siStr, 10);
+      if (item && Array.isArray(item.steps) && item.steps[si]) {
+        item.steps[si].done = stepCb.checked;
+        sfx.click();
+        saveContentData();
+        renderContentPage();
+      }
+    });
+
+    // =========================================================================
+    // 37. CUSTOMIZABLE 3-MODE ROOM CORNER (TERRARIUM | ANABUL | NO-PET OOTD CLOSET)
+    // =========================================================================
+    function renderClosetTabHub() {
+      const cntPill = document.getElementById("closetItemCountPill");
+      if (cntPill) cntPill.textContent = wardrobeItems.length + " items";
+
+      const todayKey = todayIso();
+      const todayOotd = ootdLogs[todayKey];
+      const statusEl = document.getElementById("closetHubTodayStatus");
+      if (statusEl) {
+        if (todayOotd && (todayOotd.occasion || todayOotd.notes || (todayOotd.itemIds && todayOotd.itemIds.length) || todayOotd.hasPhoto)) {
+          const cnt = (todayOotd.itemIds || []).length;
+          statusEl.textContent = (todayOotd.occasion || "Daily") + (cnt ? (" · " + cnt + " items worn") : "") + (todayOotd.notes ? (" — " + todayOotd.notes) : "");
+        } else {
+          statusEl.textContent = "Belum ada OOTD hari ini — tap + Log OOTD untuk simpan look kamu ♡";
+        }
+      }
+
+      const recentBox = document.getElementById("closetRecentLooks");
+      if (recentBox) {
+        const keys = Object.keys(ootdLogs).sort().reverse().slice(0, 4);
+        if (!keys.length) {
+          recentBox.innerHTML = '<div class="text-center text-[11px] font-semibold text-[#946A7D] py-2">Lemari bajumu sudah aktif di sudut kanan 3D Room — tap lemari di kamar kapan aja buat buka OOTD ♡</div>';
+        } else {
+          recentBox.innerHTML =
+            '<div class="text-[10.5px] font-extrabold text-[#946A7D]">Recent OOTD Log</div>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              keys.map(k => {
+                const entry = ootdLogs[k] || {};
+                return '<button type="button" data-closet-ootd-date="' + esc(k) + '" class="bg-[#FCEEF2]/65 rounded-2xl p-2.5 text-left border-0 cursor-pointer space-y-0.5">' +
+                  '<div class="pixel-font text-[9px] text-[#D95B86]">' + esc(k) + '</div>' +
+                  '<div class="font-title text-xs text-[#4E2A3A] truncate">' + esc(entry.occasion || "Daily Look") + '</div>' +
+                  '<div class="text-[10px] font-semibold text-[#946A7D] truncate">' + esc(entry.notes || ((entry.itemIds || []).length + " wardrobe pieces")) + '</div>' +
+                '</button>';
+              }).join("") +
+            '</div>';
+        }
+      }
+    }
+    window.renderClosetTabHub = renderClosetTabHub;
+
+    function renderRoomCornerUI() {
+      const mode = roomCornerMode;
+      const isCloset = mode === "wardrobe";
+      const isAnabul = mode === "anabul";
+
+      // 1. Live 3D Room Corner swap
+      if (typeof threeApp !== "undefined" && threeApp && typeof threeApp.setRoomCornerMode === "function") {
+        threeApp.setRoomCornerMode(mode);
+      }
+
+      // 2. Sync Settings dropdown + all corner switcher buttons
+      const sel = document.getElementById("selRoomCornerMode");
+      if (sel) sel.value = mode;
+      document.querySelectorAll("[data-corner-pick]").forEach(b => {
+        const on = b.dataset.cornerPick === mode;
+        b.classList.toggle("active", on);
+        b.classList.toggle("bg-[#FFFDFB]", !on);
+      });
+
+      // 3. Toggle Tab 3 card (Pets/Anabul vs No-Pet OOTD Boutique Closet)
+      document.getElementById("petsModeCard")?.classList.toggle("hidden", isCloset);
+      document.getElementById("closetModeCard")?.classList.toggle("hidden", !isCloset);
+      document.getElementById("anabulQuickBar")?.classList.toggle("hidden", !isAnabul);
+
+      // Update Pet Care header for Terrarium vs Anabul
+      const pTitle = document.getElementById("petsHeaderTitle");
+      const pSub = document.getElementById("petsHeaderSub");
+      if (pTitle) pTitle.textContent = isAnabul ? "Anabul Cozy Corner ♡" : tr("petTitle");
+      if (pSub) pSub.textContent = (state.pets || []).map(p => p.name).join(" · ") || (isAnabul ? "Kucing · Anjing · Kelinci · Hamster" : "Lily · Liebe · Lulu · Lala");
+
+      // 4. Adapt Bottom Dock Tab 3, Header Button, Hero Button, Home Chip & Pose Bar!
+      const dockTab3 = document.querySelector('[data-main-tab="pets"]');
+      if (dockTab3) {
+        const iconSlot = dockTab3.querySelector("[data-icon-slot]");
+        const lbl = dockTab3.querySelector(".dock-label");
+        const wantedIcon = isCloset ? "hanger" : (isAnabul ? "pet" : "terrarium");
+        if (iconSlot && iconSlot.dataset.iconSlot !== wantedIcon) {
+          iconSlot.dataset.iconSlot = wantedIcon;
+          if (typeof hydrateIconSlots === "function") hydrateIconSlots(dockTab3);
+        }
+        if (lbl) lbl.textContent = isCloset ? "Closet" : (isAnabul ? "Anabul" : tr("navPets"));
+      }
+      const topPetsBadge = document.getElementById("topPetsBadge");
+      if (topPetsBadge && isCloset) topPetsBadge.classList.add("hidden");
+      const heroPetBtn = document.getElementById("btnHeroPetFeed");
+      if (heroPetBtn) {
+        const sp = heroPetBtn.querySelector("span:last-child");
+        if (sp) sp.textContent = isCloset ? "OOTD" : (isAnabul ? "Anabul" : tr("petFeedBtn"));
+      }
+      const chipTerrTxt = document.getElementById("chipTerrariumTxt");
+      if (chipTerrTxt) chipTerrTxt.textContent = isCloset ? "OOTD Closet" : (isAnabul ? "Anabul" : "Terrarium");
+      const petPoseBtn = document.querySelector('#poseSwitcher [data-pose="pet_care"]');
+      if (petPoseBtn) petPoseBtn.classList.toggle("hidden", isCloset);
+      const pet3dAlert = document.getElementById("pet3dAlert");
+      if (pet3dAlert && isCloset) pet3dAlert.classList.add("hidden");
+
+      if (isCloset) renderClosetTabHub();
+    }
+    window.renderRoomCornerUI = renderRoomCornerUI;
+
+    function setRoomCornerMode(mode, showMsg = true) {
+      roomCornerMode = (mode === "anabul" || mode === "wardrobe") ? mode : "terrarium";
+      saveRoomCornerMode();
+      renderRoomCornerUI();
+      renderPets();
+      renderCalendar();
+      renderWeek();
+      if (typeof renderBookPetStrip === "function") renderBookPetStrip();
+      if (showMsg) {
+        const msg = roomCornerMode === "wardrobe"
+          ? "Sudut kamar diganti jadi Lemari OOTD (No Pet Mode) ♡"
+          : (roomCornerMode === "anabul" ? "Sudut kamar diganti jadi Kandang & Kasur Anabul ♡" : "Sudut kamar kembali ke Terrarium Rack ♡");
+        showToast(msg);
+      }
+    }
+
+    document.getElementById("selRoomCornerMode")?.addEventListener("change", e => {
+      sfx.click();
+      setRoomCornerMode(e.target.value, true);
+    });
+    document.addEventListener("click", e => {
+      const pick = e.target.closest("[data-corner-pick]");
+      if (pick) {
+        sfx.click();
+        setRoomCornerMode(pick.dataset.cornerPick, true);
+        return;
+      }
+      const ana = e.target.closest("[data-anabul-quick]");
+      if (ana) {
+        const [name, species, ivStr, food, notes] = ana.dataset.anabulQuick.split("|");
+        const exists = (state.pets || []).some(p => p.name.toLowerCase() === name.toLowerCase());
+        const finalName = exists ? (name + " " + ((state.pets || []).length + 1)) : name;
+        state.pets.push({
+          id: "pet_" + Date.now(),
+          name: finalName,
+          species: species || "cat",
+          intervalDays: parseInt(ivStr, 10) || 1,
+          food: food || "Wet food & kibble",
+          notes: notes || "",
+          premolt: false,
+          lastFedAt: Date.now() - DAY_MS
+        });
+        sfx.done();
+        saveState();
+        sync3DTerrariumPets();
+        renderPets();
+        renderRoomCornerUI();
+        renderCalendar();
+        showToast(finalName + " ditambahkan ke Anabul Corner ♡");
+        return;
+      }
+      const ootdBtn = e.target.closest("[data-closet-ootd-date]");
+      if (ootdBtn) {
+        sfx.click();
+        openWin("winDressUp");
+        if (typeof switchDressMainTab === "function") switchDressMainTab("ootd");
+        const inp = document.getElementById("ootdDateInput");
+        if (inp) { inp.value = ootdBtn.dataset.closetOotdDate; inp.dispatchEvent(new Event("change")); }
+      }
+    });
+
+    // Closet Hub quick buttons (Tab 3 in No-Pet Mode)
+    const openDressAt = (tab) => {
+      sfx.click();
+      openWin("winDressUp");
+      if (typeof switchDressMainTab === "function") switchDressMainTab(tab);
+    };
+    document.getElementById("btnClosetOpenOotd")?.addEventListener("click", () => openDressAt("ootd"));
+    document.getElementById("btnClosetOpenWardrobe")?.addEventListener("click", () => openDressAt("wardrobe"));
+    document.getElementById("btnClosetOpenChibi")?.addEventListener("click", () => openDressAt("chibi2d"));
+    document.getElementById("btnClosetOpenPacking")?.addEventListener("click", () => openDressAt("packing"));
+    document.getElementById("btnClosetOpen3d")?.addEventListener("click", () => openDressAt("3d"));
+
     function reloadLifestyleFromStorage() {
       specialEvents = lsRead(LS_KEYS.events, []);
       savingsGoals = lsRead(LS_KEYS.savingsGoals, []);
@@ -13778,9 +14846,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       medsList = lsRead(LS_KEYS.medsList, []);
       medLogs = lsRead(LS_KEYS.medLogs, {});
       sickEpisodes = lsRead(LS_KEYS.sickEpisodes, []);
+      contentPosts = lsRead(LS_KEYS.contentPosts, []);
+      creatorEnabled = (() => { try { return localStorage.getItem(LS_KEYS.creatorEnabled) !== "false"; } catch { return true; } })();
+      roomCornerMode = (() => { try { const v = localStorage.getItem(LS_KEYS.roomCornerMode); return (v === "anabul" || v === "wardrobe") ? v : "terrarium"; } catch { return "terrarium"; } })();
       pushPrefs = lsRead(LS_KEYS.pushPrefs, pushPrefs);
+      applyContentPlannerVisibility();
+      renderRoomCornerUI();
       renderHomeLifestyleAlerts();
       renderEventsPage();
+      renderContentPage();
       renderSavingsPage();
       renderStockPage();
       renderMedsPage();
@@ -13791,9 +14865,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     window.reloadLifestyleFromStorage = reloadLifestyleFromStorage;
 
     function initLifestyleModules() {
+      applyContentPlannerVisibility();
+      renderRoomCornerUI();
       renderHomeLifestyleAlerts();
       populateOotdAndPackEventSelects();
       renderEventsPage();
+      renderContentPage();
       renderSavingsPage();
       renderStockPage();
       renderMedsPage();
