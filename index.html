@@ -1268,6 +1268,316 @@
     }
     .med-photo-blur { filter: blur(12px); transform: scale(1.06); transition: filter 0.25s ease, transform 0.25s ease; }
     .med-photo-clear { filter: none; transform: scale(1); transition: filter 0.25s ease, transform 0.25s ease; }
+    /* ===== Y2K PASTEL MINI CD / TURNTABLE AUDIO STUDIO (#winAudioStudio ONLY) ===== */
+    #winAudioStudio .sp-audio-window {
+      max-width: 520px;
+      border: 2px solid #6B3F52;
+      border-radius: 24px;
+      background: #FFFDFB;
+      box-shadow: 0 5px 0 rgba(107, 63, 82, 0.22), 0 18px 38px rgba(56, 30, 50, 0.22);
+    }
+    @media (min-width: 700px) {
+      #winAudioStudio .sp-audio-window { max-width: min(92vw, 760px); }
+    }
+    #winAudioStudio .sp-win-head {
+      background: linear-gradient(180deg, #FFF8FB 0%, #FCEEF2 100%);
+      border-bottom: 1.5px dashed #E5C6D2;
+      padding: 10px 14px;
+      gap: 8px;
+    }
+    #winAudioStudio .sp-seg-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #FFF1F5;
+    }
+    #winAudioStudio .sp-seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 8px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: #6B3F52;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #winAudioStudio .sp-seg-btn.active {
+      background: #F48DA9;
+      color: #FFFDFB;
+      box-shadow: 0 2px 0 rgba(164, 72, 102, 0.35);
+    }
+    #winAudioStudio .sp-studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      #winAudioStudio .sp-studio-grid {
+        grid-template-columns: 44% minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+      }
+    }
+    #winAudioStudio input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #winAudioStudio select,
+    #winAudioStudio textarea {
+      font-size: max(16px, 1rem);
+    }
+    #winAudioStudio .sp-hero-deck {
+      background: linear-gradient(160deg, #FFF3F7 0%, #FFFDFB 56%, #FFF9EB 100%);
+      border-radius: 22px;
+      padding: 15px 14px 13px;
+      box-shadow: 0 6px 18px rgba(154, 92, 118, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    @keyframes spCdSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #winAudioStudio .sp-cd-stage {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 4px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #winAudioStudio .sp-cd-tray {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDFB 55%, #FCE4EC 100%);
+      box-shadow: 0 6px 16px rgba(182, 112, 140, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    #winAudioStudio .sp-cd-disc {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FCEEF2 0%, #EAF7EE 50%, #F3EEFA 100%);
+      box-shadow: 0 3px 10px rgba(107, 63, 82, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #winAudioStudio .sp-cd-disc.is-spinning {
+      animation: spCdSpin 15s linear infinite;
+    }
+    #winAudioStudio .sp-cd-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(
+        from 20deg,
+        rgba(255, 255, 255, 0.28) 0deg,
+        rgba(244, 141, 169, 0.16) 55deg,
+        rgba(255, 246, 220, 0.26) 115deg,
+        rgba(178, 228, 200, 0.18) 180deg,
+        rgba(214, 196, 255, 0.2) 245deg,
+        rgba(255, 255, 255, 0.28) 360deg
+      );
+      mix-blend-mode: screen;
+    }
+    #winAudioStudio .sp-cd-ring {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 253, 251, 0.65);
+      backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(107, 63, 82, 0.24);
+      pointer-events: none;
+    }
+    #winAudioStudio .sp-cd-spindle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFDFB;
+      border: 1.6px solid #6B3F52;
+      box-shadow: inset 0 1px 2px rgba(107, 63, 82, 0.2);
+      pointer-events: none;
+    }
+    @keyframes spEqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    #winAudioStudio .sp-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      opacity: 0.35;
+    }
+    #winAudioStudio .sp-eq span {
+      width: 3px;
+      height: 100%;
+      border-radius: 999px;
+      background: #F48DA9;
+      transform-origin: bottom;
+      transform: scaleY(0.38);
+    }
+    #winAudioStudio .sp-eq.is-active { opacity: 1; }
+    #winAudioStudio .sp-eq.is-active span:nth-child(1) { animation: spEqBounce 0.72s ease-in-out infinite; }
+    #winAudioStudio .sp-eq.is-active span:nth-child(2) { animation: spEqBounce 0.56s ease-in-out 0.14s infinite; background: #9BD9B4; }
+    #winAudioStudio .sp-eq.is-active span:nth-child(3) { animation: spEqBounce 0.8s ease-in-out 0.25s infinite; background: #C2A8F5; }
+    @media (prefers-reduced-motion: reduce) {
+      #winAudioStudio .sp-cd-disc.is-spinning,
+      #winAudioStudio .sp-eq.is-active span { animation: none !important; }
+    }
+    #winAudioStudio .sp-scrub-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #F8DCE6;
+    }
+    #winAudioStudio .sp-scrub-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F48DA9, #F6A4BA);
+      transition: width 0.3s linear;
+    }
+    #winAudioStudio .sp-scrub-thumb {
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: #FFFDFB;
+      border: 2px solid #F48DA9;
+      box-shadow: 0 1px 4px rgba(107, 63, 82, 0.22);
+    }
+    #winAudioStudio .sp-ctrl-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #6B3F52;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+    }
+    #winAudioStudio .sp-ctrl-icon:hover { background: #FCEEF2; }
+    #winAudioStudio .sp-ctrl-icon:active { transform: scale(0.92); }
+    #winAudioStudio .sp-ctrl-icon.is-on { background: #FCEEF2; color: #D85582; }
+    #winAudioStudio .sp-play-main {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: #F48DA9;
+      color: #FFFDFB;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #C86082, 0 6px 14px rgba(244, 141, 169, 0.36);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+    #winAudioStudio .sp-play-main:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #C86082;
+    }
+    #winAudioStudio .sp-filt-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 63, 82, 0.13);
+      background: #FFF6F9;
+      color: #6B3F52;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #winAudioStudio .sp-filt-chip.active {
+      background: #F48DA9;
+      color: #FFFDFB;
+      border-color: #F48DA9;
+      box-shadow: 0 2px 0 rgba(182, 86, 118, 0.3);
+    }
+    #winAudioStudio .sp-pl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 16px;
+      background: #FFFDFB;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    #winAudioStudio .sp-pl-row:hover { background: #FFF5F8; }
+    #winAudioStudio .sp-pl-row.is-current {
+      background: #FFF1F5;
+      box-shadow: inset 0 0 0 1.5px rgba(244, 141, 169, 0.45);
+    }
+    #winAudioStudio .sp-pl-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #FCEEF2;
+      box-shadow: 0 3px 8px rgba(107, 63, 82, 0.12);
+    }
+    #winAudioStudio .sp-row-star {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    #winAudioStudio .sp-row-star:hover { background: #FFF6DC; }
+    #winAudioStudio .sp-row-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 0;
+      background: #FFF1F5;
+      color: #6B3F52;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    #winAudioStudio .sp-row-timer:hover { background: #FADCE6; }
+    #winAudioStudio .sp-pl-row.is-current .sp-row-timer { background: #FFFDFB; }
+    #winAudioStudio .sp-pl-row.is-current .sp-row-timer:hover { background: #FADCE6; }
+    #winAudioStudio .sp-lib-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+    @media (min-width: 700px) {
+      #winAudioStudio .sp-lib-scroll { max-height: 375px; }
+    }
     #creatorPrintRoot { display: none; }
     @media print {
       @page { size: A4; margin: 12mm; }
@@ -5165,213 +5475,295 @@
     </div>
   </div>
 
-  <!-- ================= COZY AUDIO STUDIO: SPOTIFY PLAYLISTS (+ BATH/ACTIVITY TIMER) & FOCUS NOISE ================= -->
+  <!-- ================= COZY AUDIO STUDIO: Y2K PASTEL MINI CD PLAYER & FOCUS NOISE ================= -->
   <div id="winAudioStudio" class="cozy-modal">
-    <div class="cozy-window" style="max-width: 520px;">
-      <div class="cozy-win-head">
-        <span class="flex items-center gap-1.5"><span data-icon-slot="speaker" data-icon-size="18"></span> <span data-i18n="adhdAudioTitle">Spotify &amp; Cozy Audio</span></span>
-        <button class="close-win soft-btn w-7 h-7 text-xs font-black">✕</button>
-      </div>
-      <div class="cozy-win-body space-y-3">
-        <!-- 2 Clean Inner Pill Sub-Tabs: Spotify Playlists | Focus Noise -->
-        <div class="flex items-center gap-1 bg-[#FCEEF2] p-1 rounded-full">
-          <button type="button" data-audio-tab="spotify" class="audio-tab-btn soft-btn active flex-1 py-1.5 text-[11px] font-extrabold">
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span data-i18n="tabSpotify">Spotify &amp; Soak</span>
+    <div class="cozy-window sp-audio-window">
+      <!-- Clean Header + Subtle Compact Account Pill -->
+      <div class="cozy-win-head sp-win-head">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="shrink-0">
+            <circle cx="12" cy="12" r="9.5" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.7"/>
+            <circle cx="12" cy="12" r="3.1" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.5"/>
+            <path d="M12 2.5A9.5 9.5 0 0 1 20.6 8" fill="none" stroke="#FFFDFB" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="truncate text-[#4E2A3A]" data-i18n="adhdAudioTitle">Spotify &amp; Cozy Audio</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Disconnected Compact Connect Pill -->
+          <button type="button" id="btnSpConnectAcct" class="px-2.5 py-1 rounded-full bg-[#F4FBF6] text-[#2A6848] text-[10px] font-extrabold border-0 cursor-pointer hover:bg-[#E4F6EA] transition-colors flex items-center gap-1">
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.7"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.3 13.1c2.4-.7 5.2-.6 7.5.5" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span data-i18n="spConnectBtn">Connect Spotify</span>
           </button>
-          <button type="button" data-audio-tab="noise" class="audio-tab-btn soft-btn bg-transparent flex-1 py-1.5 text-[11px] font-extrabold">
-            <span data-icon-slot="speaker" data-icon-size="14"></span>
+
+          <!-- Connected Subtle Profile Pill (Avatar + Name + Mint Dot + Tiny Sync + Quiet Text Sign Out) -->
+          <div id="spHeaderProfilePill" class="hidden flex items-center gap-1.5 bg-[#FFFDFB]/95 rounded-full pl-1 pr-2 py-0.5" style="box-shadow:0 1px 4px rgba(107,63,82,0.09);">
+            <div class="relative shrink-0">
+              <div id="spUserAvatarWrap" class="w-6 h-6 rounded-full bg-[#FCEEF2] flex items-center justify-center overflow-hidden">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/></svg>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#68C894] ring-2 ring-[#FFFDFB]" title="Connected"></span>
+            </div>
+            <span id="spAccountTitle" class="text-[10.5px] font-extrabold text-[#4E2A3A] max-w-[76px] truncate">Spotify</span>
+            <button type="button" id="btnSpRefreshMine" class="w-5 h-5 rounded-full border-0 bg-transparent text-[#6B3F52] hover:bg-[#FCEEF2] flex items-center justify-center cursor-pointer transition-colors" title="Sync playlists">
+              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="w-px h-3 bg-[#E5C6D2]"></span>
+            <button type="button" id="btnSpDisconnectAcct" class="border-0 bg-transparent text-[9.5px] font-bold text-[#946A7D] hover:text-[#C63869] px-0.5 cursor-pointer transition-colors" data-i18n="spDisconnectBtn">Sign Out</button>
+          </div>
+
+          <button type="button" class="close-win soft-btn w-7 h-7 text-xs font-black shrink-0" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="cozy-win-body space-y-3">
+        <!-- Sleek Segmented Mode Toggle -->
+        <div class="sp-seg-track">
+          <button type="button" data-audio-tab="spotify" class="audio-tab-btn sp-seg-btn active">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" opacity="0.22"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 10.2c2.9-.9 6.3-.8 8.9.6M8.3 13.1c2.3-.7 5-.6 7.3.5M9.1 15.8c1.8-.5 3.9-.4 5.5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-i18n="tabSpotify">Spotify Player</span>
+          </button>
+          <button type="button" data-audio-tab="noise" class="audio-tab-btn sp-seg-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="tabFocusNoise">Focus Noise &amp; SFX</span>
           </button>
         </div>
 
-        <!-- AUDIO TAB 1: SPOTIFY PLAYLIST LIBRARY + MY SPOTIFY ACCOUNT (PKCE OAUTH) + ACTIVITY/BATH TIMER -->
-        <div id="audioPaneSpotify" class="space-y-3">
-          <!-- Connect Own Spotify Account (Browser PKCE OAuth — Loads User's Own Playlists!) -->
-          <div id="spAccountCard" class="rounded-2xl bg-[#E6F8EE]/85 p-3 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
-                <div id="spUserAvatarWrap" class="w-8 h-8 rounded-full bg-[#FFFDFB] flex items-center justify-center overflow-hidden shrink-0">
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div id="spAccountTitle" class="font-title text-xs text-[#1F6644] truncate" data-i18n="spAcctTitle">Connect Your Spotify Account</div>
-                  <div id="spAccountSub" class="text-[9.5px] font-bold text-[#4E7A5F] truncate" data-i18n="spAcctSub">Sign in to load your own Spotify playlists automatically ♡</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" id="btnSpRefreshMine" class="hidden soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">↻ Sync</button>
-                <button type="button" id="btnSpConnectAcct" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold" data-i18n="spConnectBtn">Connect Spotify</button>
-                <button type="button" id="btnSpDisconnectAcct" class="hidden soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="spDisconnectBtn">Sign Out</button>
-              </div>
+        <!-- AUDIO TAB 1: Y2K MINI CD DECK (LEFT) + AIRY PLAYLIST LIBRARY (RIGHT) -->
+        <div id="audioPaneSpotify" class="space-y-2.5">
+          <!-- Optional 1-Tap Re-Approve Banner (only shown if connected with old scope) -->
+          <div id="spUpgradeRemoteBanner" class="hidden bg-[#FFF9E8] rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="font-title text-[11px] text-[#4E2A3A]" data-i18n="spUpgradeTitle">Unlock Full Play (Spotify Premium) ♡</div>
+              <div class="text-[9.5px] font-bold text-[#946A7D] leading-snug" data-i18n="spUpgradeSub">Tap once to approve playback control — no need to paste Client ID again!</div>
             </div>
-            <!-- 1-Tap Re-Approve Banner for existing connected users to unlock Full Play Remote Control -->
-            <div id="spUpgradeRemoteBanner" class="hidden bg-[#FFF6DC] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div class="font-title text-[11px] text-[#4E2A3A]" data-i18n="spUpgradeTitle">Unlock Full Play (Spotify Premium) ♡</div>
-                <div class="text-[9.5px] font-bold text-[#946A7D] leading-snug" data-i18n="spUpgradeSub">Tap once to approve playback control — no need to paste Client ID again!</div>
-              </div>
-              <button type="button" id="btnSpEnableRemote" class="soft-btn pink px-3 py-1.5 text-[10px] font-extrabold shrink-0" data-i18n="spUpgradeBtn">✦ Enable Full Play ♡</button>
+            <button type="button" id="btnSpEnableRemote" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spUpgradeBtn">✦ Enable Full Play ♡</button>
+          </div>
+
+          <!-- Optional 1-Time Client ID Setup Drawer (Hidden until Connect tapped) -->
+          <div id="spClientSetupBox" class="hidden bg-[#FFF9E8] rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[10.5px] font-extrabold text-[#4E2A3A]" data-i18n="spClientSetupTitle">1-Time Spotify App Setup (Free &amp; Private in Your Browser)</div>
+              <button type="button" id="btnCloseSpSetup" class="border-0 bg-transparent text-xs font-extrabold text-[#946A7D] cursor-pointer">✕</button>
             </div>
-            <!-- 1-Time Client ID Setup Drawer (Zero Backend Secret Needed — Pure PKCE!) -->
-            <div id="spClientSetupBox" class="hidden bg-[#FFFDFB] rounded-xl p-2.5 space-y-1.5">
-              <div class="text-[10px] font-extrabold text-[#4E2A3A]" data-i18n="spClientSetupTitle">1-Time Spotify App Setup (Free &amp; Private in Your Browser)</div>
-              <div class="text-[9.5px] font-semibold text-[#946A7D] leading-snug" data-i18n="spClientSetupSteps">1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here &amp; tap Connect!</div>
-              <div class="flex items-center gap-1.5">
-                <input id="spRedirectUriDisplay" type="text" readonly class="flex-1 text-[10px] font-bold px-2.5 py-1 bg-[#FCEEF2]/65 rounded-lg border-0 outline-none text-[#6B3F52]" />
-                <button type="button" id="btnCopySpRedirect" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Copy URI</button>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <input id="spClientIdInput" type="text" placeholder="Paste Spotify Client ID..." data-i18n-ph="spClientIdPh" class="flex-1 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none text-[#4E2A3A]" />
-                <button type="button" id="btnSaveSpClientId" class="soft-btn pink px-3 py-1.5 text-[10px] font-extrabold shrink-0" data-i18n="spLoginNow">Login ♡</button>
-              </div>
+            <div class="text-[9.5px] font-semibold text-[#6B3F52] leading-snug" data-i18n="spClientSetupSteps">1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here &amp; tap Login ♡</div>
+            <div class="flex items-center gap-1.5">
+              <input id="spRedirectUriDisplay" type="text" readonly class="flex-1 px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#6B3F52] font-bold" />
+              <button type="button" id="btnCopySpRedirect" class="soft-btn butter px-2.5 py-1.5 text-[10px] font-extrabold shrink-0">Copy URI</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="spClientIdInput" type="text" placeholder="Paste Spotify Client ID..." data-i18n-ph="spClientIdPh" class="flex-1 font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+              <button type="button" id="btnSaveSpClientId" class="soft-btn pink px-3.5 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="spLoginNow">Login ♡</button>
             </div>
           </div>
 
-          <!-- Spotify Premium Live Remote Control (Full-Track Playback via Spotify Connect API) -->
-          <div id="spRemoteCard" class="hidden bg-[#FFFDFB] rounded-2xl p-3 space-y-2.5" style="box-shadow:0 3px 0 rgba(182,126,151,0.16);">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                <div id="spRemoteArtWrap" class="w-11 h-11 rounded-xl bg-[#E6F8EE] flex items-center justify-center overflow-hidden shrink-0">
-                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5">
-                    <span id="spRemoteStatusBadge" class="px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0">FULL PLAY</span>
-                    <span id="spRemoteDeviceLabel" class="text-[9px] font-bold text-[#946A7D] truncate">Spotify Connect</span>
+          <!-- 2-COLUMN RESPONSIVE STUDIO GRID (Tablet/iPad: 44% Deck | 56% Library; Phone: 1 Col) -->
+          <div class="sp-studio-grid">
+            <!-- LEFT COLUMN: HERO MINI CD DECK + INTEGRATED DEVICE BAR + ACTIVITY TIMER -->
+            <div class="sp-deck-col space-y-2.5 min-w-0">
+              <div id="spRemoteCard" class="sp-hero-deck space-y-2.5">
+                <!-- Micro Deck Status Row -->
+                <div class="flex items-center justify-between gap-2">
+                  <span id="spRemoteStatusBadge" class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52] text-[8.5px] font-extrabold tracking-wide" style="box-shadow:0 1px 3px rgba(107,63,82,0.08);">MINI CD</span>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span id="spRemoteDeviceLabel" class="text-[9.5px] font-bold text-[#946A7D] truncate max-w-[130px]">Spotify Connect</span>
+                    <div id="spEqBars" class="sp-eq" aria-hidden="true"><span></span><span></span><span></span></div>
                   </div>
-                  <div id="spRemoteTrack" class="font-title text-xs text-[#4E2A3A] truncate mt-0.5" data-i18n="spRemoteIdle">Tap any playlist to play full tracks ♡</div>
-                  <div id="spRemoteArtist" class="text-[10px] font-bold text-[#946A7D] truncate">Spotify Premium Remote</div>
+                </div>
+
+                <!-- Large Spinning Y2K Pastel CD / Vinyl Disc -->
+                <div class="sp-cd-stage">
+                  <div class="sp-cd-tray" aria-hidden="true"></div>
+                  <div id="spCdDisc" class="sp-cd-disc">
+                    <div id="spRemoteArtWrap" class="w-full h-full flex items-center justify-center">
+                      <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" fill="#FADCE6"/>
+                        <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFDFB" stroke-width="1.4" opacity="0.7"/>
+                        <path d="M27 38V23l14-3v15" fill="none" stroke="#6B3F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="24" cy="39" r="3.4" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.8"/>
+                        <circle cx="38" cy="36" r="3.4" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <div class="sp-cd-sheen" aria-hidden="true"></div>
+                    <div class="sp-cd-ring" aria-hidden="true"></div>
+                    <div class="sp-cd-spindle" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <!-- Track Title & Subtitle -->
+                <div class="text-center px-1 space-y-0.5">
+                  <div id="spRemoteTrack" class="font-title text-[14px] text-[#4E2A3A] leading-snug truncate" data-i18n="spRemoteIdle">Tap any playlist to play full tracks ♡</div>
+                  <div id="spRemoteArtist" class="text-[10.5px] font-bold text-[#946A7D] truncate">Spotify Premium Remote</div>
+                </div>
+
+                <!-- Tactile Pastel Scrubber -->
+                <div class="space-y-1 pt-0.5">
+                  <div class="sp-scrub-track">
+                    <div id="spRemoteBarFill" class="sp-scrub-fill" style="width:0%;"><span class="sp-scrub-thumb"></span></div>
+                  </div>
+                  <div class="flex items-center justify-between pixel-font text-[8px] text-[#946A7D] tabular-nums">
+                    <span id="spRemoteTimeCur">0:00</span>
+                    <span id="spRemoteTimeTot">0:00</span>
+                  </div>
+                </div>
+
+                <!-- Centered Y2K Transport Controls (Inline Plum SVGs + Strawberry-Pink Main Play) -->
+                <div class="flex items-center justify-center gap-2 pt-0.5">
+                  <button type="button" id="btnSpRemoteShuffle" class="sp-ctrl-icon" title="Shuffle" aria-label="Shuffle">
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" id="btnSpRemotePrev" class="sp-ctrl-icon" title="Previous" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 6v12M18 6l-9 6 9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                  </button>
+                  <button type="button" id="btnSpRemotePlayPause" class="sp-play-main" title="Play / Pause" aria-label="Play or Pause">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" id="btnSpRemoteNext" class="sp-ctrl-icon" title="Next" aria-label="Next">
+                    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                  </button>
+                  <button type="button" id="btnSpRemoteRepeat" class="sp-ctrl-icon" title="Repeat" aria-label="Repeat">
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+
+                <!-- Slim Integrated Device Selector & Calm Wake Pill -->
+                <div id="spDeviceStrip" class="pt-2 space-y-1.5" style="border-top:1px dashed #E5C6D2;">
+                  <div class="flex items-center gap-1.5 bg-[#FFFDFB]/95 rounded-2xl px-2.5 py-1">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" class="shrink-0 text-[#946A7D]"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>
+                    <select id="spDeviceSelect" class="flex-1 min-w-0 bg-transparent border-0 outline-none font-bold text-[#4E2A3A] py-0.5 truncate">
+                      <option value="">No active device</option>
+                    </select>
+                    <button type="button" id="btnSpRefreshDevices" class="w-7 h-7 rounded-full border-0 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] flex items-center justify-center shrink-0 cursor-pointer transition-colors" title="Refresh Devices" aria-label="Refresh Devices">
+                      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Slim Calm Butter-Cream Wake Pill (Shown only when Spotify is asleep) -->
+                  <div id="spNoDeviceHint" class="hidden bg-[#FFF9E8] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="shrink-0 text-[#B47D2C]"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                      <span class="text-[9.5px] font-bold text-[#6B3F52] leading-snug" data-i18n="spWakeHint">Spotify asleep — tap Wake, play 1s, then ↻</span>
+                    </div>
+                    <a id="spWakeAppLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#FFE69B] hover:bg-[#FFDC75] text-[9.5px] font-extrabold no-underline text-[#4E2A3A] shrink-0 transition-colors" data-i18n="spWakeBtn">Wake ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Playlist Activity Timer + Song Picker + Collapsible Embed -->
+              <div id="spPlayerCard" class="hidden bg-[#F4FBF6] rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div id="spPlayerTitle" class="font-title text-xs text-[#2D5A3E] truncate">Spotify Playlist</div>
+                    <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52] truncate">20 min</div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" id="btnSpToggleEmbed" class="hidden px-2 py-0.5 rounded-full border-0 bg-[#FFFDFB] text-[9px] font-extrabold text-[#6B3F52] cursor-pointer">Embed</button>
+                    <button type="button" id="btnSpToggleSize" class="px-2 py-0.5 rounded-full border-0 bg-[#FFFDFB] text-[9px] font-extrabold text-[#6B3F52] cursor-pointer">Full List</button>
+                    <button type="button" id="btnCloseSpPlayer" class="w-6 h-6 rounded-full border-0 bg-[#FFFDFB] text-[10px] font-black text-[#6B3F52] cursor-pointer">✕</button>
+                  </div>
+                </div>
+
+                <!-- Activity Timer Bar -->
+                <div class="bg-[#FFFDFB] rounded-xl px-2.5 py-2 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="spTimerLiveDigits" class="pixel-font text-sm font-bold text-[#4E2A3A] tabular-nums">20:00</span>
+                    <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Start 20m</button>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-sp-min="15" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">15m</button>
+                    <button type="button" data-sp-min="20" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFE69B] text-[#4E2A3A] text-[9.5px] font-extrabold cursor-pointer">20m</button>
+                    <button type="button" data-sp-min="30" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">30m</button>
+                    <button type="button" data-sp-min="45" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">45m</button>
+                  </div>
+                </div>
+
+                <!-- Interactive Full-Track Song List -->
+                <div id="spTrackListWrap" class="hidden bg-[#FFFDFB] rounded-xl p-2 space-y-1">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-[9.5px] font-extrabold text-[#2D5A3E]" data-i18n="spTrackListHint">Tap any song to play FULL track ♡</span>
+                    <span id="spTrackListCount" class="text-[9px] font-bold text-[#946A7D]"></span>
+                  </div>
+                  <div id="spTrackListItems" class="space-y-1 max-h-40 overflow-y-auto"></div>
+                </div>
+
+                <!-- Official Spotify Embed Iframe (Fallback / Collapsible) -->
+                <div id="spEmbedWrap" class="w-full rounded-xl overflow-hidden bg-[#2A1926]">
+                  <iframe id="spPlayerIframe" class="w-full border-0 transition-[height] duration-200" style="height:152px;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" id="btnSpPlayFullNow" class="hidden px-2.5 py-1 rounded-full border-0 bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer" data-i18n="spPlayFullBtn">▶ Play Full</button>
+                    <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#FFFDFB] text-[10px] font-extrabold no-underline text-[#2D5A3E]" data-i18n="spOpenApp">Open in Spotify ↗</a>
+                  </div>
+                  <button type="button" id="btnSpMarkDone" class="px-3 py-1 rounded-full border-0 bg-[#D9F2DF] text-[#1F6644] text-[10px] font-extrabold cursor-pointer" data-i18n="spMarkDone">✓ Done (+15 XP)</button>
                 </div>
               </div>
             </div>
 
-            <!-- Live Progress Bar -->
-            <div class="space-y-1">
-              <div class="w-full h-1.5 rounded-full bg-[#FCEEF2] overflow-hidden">
-                <div id="spRemoteBarFill" class="h-full rounded-full bg-[#8BCFA6] transition-[width] duration-300" style="width:0%;"></div>
-              </div>
-              <div class="flex items-center justify-between pixel-font text-[8px] text-[#946A7D]">
-                <span id="spRemoteTimeCur">0:00</span>
-                <span id="spRemoteTimeTot">0:00</span>
-              </div>
-            </div>
-
-            <!-- Transport Controls + Device Picker -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="btnSpRemoteShuffle" class="soft-btn bg-[#FCEEF2] w-8 h-8 text-[11px] font-extrabold" title="Shuffle">⇄</button>
-                <button type="button" id="btnSpRemotePrev" class="soft-btn bg-[#FFFDFB] w-8 h-8 text-xs font-extrabold" title="Previous">⏮</button>
-                <button type="button" id="btnSpRemotePlayPause" class="soft-btn mint px-3.5 h-8 text-xs font-extrabold">▶</button>
-                <button type="button" id="btnSpRemoteNext" class="soft-btn bg-[#FFFDFB] w-8 h-8 text-xs font-extrabold" title="Next">⏭</button>
-              </div>
-              <div class="flex items-center gap-1 min-w-0 flex-1 justify-end">
-                <select id="spDeviceSelect" class="max-w-[155px] text-[10px] font-bold px-2 py-1.5 bg-[#EDF8F1] rounded-xl border-0 outline-none text-[#1F6644] truncate">
-                  <option value="">Finding device...</option>
-                </select>
-                <button type="button" id="btnSpRefreshDevices" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-[11px] font-extrabold shrink-0" title="Refresh Devices">↻</button>
-              </div>
-            </div>
-
-            <!-- Friendly Wake-Device Hint when iOS/iPad Spotify app is asleep -->
-            <div id="spNoDeviceHint" class="hidden bg-[#FFF6DC]/90 rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[9.5px] font-bold text-[#6B3F52] leading-snug flex-1 min-w-[160px]" data-i18n="spWakeHint">Spotify app is asleep — tap Wake Spotify, press play 1 sec, then come back &amp; tap ↻ ♡</div>
-              <a id="spWakeAppLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold no-underline text-[#4E2A3A] shrink-0" data-i18n="spWakeBtn">Wake Spotify ↗</a>
-            </div>
-          </div>
-
-          <!-- Active Playlist + Activity/Bath Timer + Tracklist + Fallback Embed (Hidden until Play tapped) -->
-          <div id="spPlayerCard" class="hidden bg-[#EDF8F1]/85 rounded-2xl p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div id="spPlayerTitle" class="font-title text-xs text-[#2D5A3E] truncate">Spotify Playlist</div>
-                <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52]">Bath Soak · 20 min</div>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" id="btnSpToggleEmbed" class="hidden soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Embed</button>
-                <button type="button" id="btnSpToggleSize" class="soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Full List</button>
-                <button type="button" id="btnCloseSpPlayer" class="soft-btn w-6 h-6 text-[10px] font-black">✕</button>
-              </div>
-            </div>
-
-            <!-- Cozy Bath / Activity Timer Bar right above Spotify Player -->
-            <div class="bg-[#FFFDFB] rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span id="spTimerLiveDigits" class="pixel-font text-sm font-bold text-[#4E2A3A]">20:00</span>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-sp-min="15" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">15m</button>
-                  <button type="button" data-sp-min="20" class="sp-min-preset soft-btn butter px-2 py-0.5 text-[9.5px] font-extrabold">20m</button>
-                  <button type="button" data-sp-min="30" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">30m</button>
-                  <button type="button" data-sp-min="45" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">45m</button>
+            <!-- RIGHT COLUMN: LIBRARY HEADER + COLLAPSIBLE ADD LINK + UNIFIED FILTERS + AIRY ROWS -->
+            <div class="sp-lib-col space-y-2.5 min-w-0">
+              <!-- Compact Library Header + Collapsible + Add Link Trigger -->
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <div class="min-w-0">
+                  <div id="spAccountSub" class="text-[11px] font-extrabold text-[#4E2A3A] truncate" data-i18n="spAcctSub">Your Spotify Library ♡</div>
                 </div>
+                <button type="button" id="btnSpToggleAddForm" class="px-2.5 py-1 rounded-full border-0 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer shrink-0 flex items-center gap-1 transition-colors">
+                  <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                  <span data-i18n="spAddLinkBtn">Add Link</span>
+                </button>
               </div>
-              <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Start Timer</button>
-            </div>
 
-            <!-- Interactive Full-Track Playlist Song List (Spotify Premium) -->
-            <div id="spTrackListWrap" class="hidden bg-[#FFFDFB] rounded-xl p-2 space-y-1">
-              <div class="flex items-center justify-between px-1">
-                <span class="text-[9.5px] font-extrabold text-[#1F6644]" data-i18n="spTrackListHint">Tap any song to play FULL track ♡</span>
-                <span id="spTrackListCount" class="text-[9px] font-bold text-[#946A7D]"></span>
+              <!-- Collapsible Manual Spotify Link Drawer (Hidden by Default!) -->
+              <form id="spAddForm" class="hidden bg-[#FFF9E8] rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-[11.5px] text-[#4E2A3A]" data-i18n="spAddTitle">Save Spotify Link</span>
+                  <button type="button" id="btnSpCloseAddForm" class="border-0 bg-transparent text-xs font-extrabold text-[#946A7D] cursor-pointer">✕</button>
+                </div>
+                <input id="spUrlInput" type="text" required placeholder="Paste Spotify link..." data-i18n-ph="spUrlPh" class="w-full font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                <input id="spTitleInput" type="text" placeholder="Title (e.g. Cozy Playlist)" data-i18n-ph="spTitlePh" class="w-full font-bold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                <div class="grid grid-cols-12 gap-1.5">
+                  <select id="spCatInput" class="col-span-8 font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
+                    <option value="Berendam" data-i18n="spCatBath">Bath Soak</option>
+                    <option value="Fokus" data-i18n="spCatFocus">Focus</option>
+                    <option value="Bersih Kamar" data-i18n="spCatClean">Room Reset</option>
+                    <option value="Workout">Workout</option>
+                    <option value="Santai" data-i18n="spCatChill">Chill</option>
+                    <option value="Tidur" data-i18n="spCatSleep">Sleep</option>
+                  </select>
+                  <input id="spDurInput" type="number" min="5" max="180" value="20" title="Duration (min)" class="col-span-4 font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
+                </div>
+                <button type="submit" class="w-full py-2 rounded-full border-0 bg-[#F48DA9] text-white text-xs font-extrabold cursor-pointer" style="box-shadow:0 2px 0 #C86082;" data-i18n="spSaveBtn">Save to Library</button>
+              </form>
+
+              <!-- Calm Unified Category Filter Chips -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" data-sp-filter="all" class="sp-filt-btn sp-filt-chip active" data-i18n="zoneAll">All</button>
+                <button type="button" id="spFiltMyAccount" data-sp-filter="account" class="hidden sp-filt-btn sp-filt-chip">My Spotify</button>
+                <button type="button" data-sp-filter="fav" class="sp-filt-btn sp-filt-chip" data-i18n="spFavTab">Favorites</button>
+                <button type="button" data-sp-filter="Berendam" class="sp-filt-btn sp-filt-chip" data-i18n="spCatBath">Bath Soak</button>
+                <button type="button" data-sp-filter="Fokus" class="sp-filt-btn sp-filt-chip" data-i18n="spCatFocus">Focus</button>
+                <button type="button" data-sp-filter="Bersih Kamar" class="sp-filt-btn sp-filt-chip" data-i18n="spCatClean">Room Reset</button>
+                <button type="button" data-sp-filter="Workout" class="sp-filt-btn sp-filt-chip">Workout</button>
+                <button type="button" data-sp-filter="Santai" class="sp-filt-btn sp-filt-chip" data-i18n="spCatChill">Chill</button>
+                <button type="button" data-sp-filter="Tidur" class="sp-filt-btn sp-filt-chip" data-i18n="spCatSleep">Sleep</button>
               </div>
-              <div id="spTrackListItems" class="space-y-1 max-h-44 overflow-y-auto"></div>
-            </div>
 
-            <!-- Official Spotify Embed Iframe (Fallback / Collapsible when Premium Remote is active) -->
-            <div id="spEmbedWrap" class="w-full rounded-xl overflow-hidden bg-[#2A1926]">
-              <iframe id="spPlayerIframe" class="w-full border-0 transition-[height] duration-200" style="height:152px;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
+              <!-- Airy Scrollable Playlist Rows -->
+              <div id="spLibraryList" class="sp-lib-scroll space-y-1.5 pr-0.5"></div>
 
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" id="btnSpPlayFullNow" class="hidden soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="spPlayFullBtn">▶ Play Full Track</button>
-                <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]" data-i18n="spOpenApp">Open in Spotify ↗</a>
+              <!-- Quiet Footer Hint -->
+              <div class="flex items-center justify-center gap-1 text-[9.5px] font-semibold text-[#946A7D]/85 text-center pt-1">
+                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span data-i18n="spSafariTip">Keep Spotify open once on your device to play full tracks while timers run ♡</span>
               </div>
-              <button type="button" id="btnSpMarkDone" class="soft-btn lime px-3.5 py-1.5 text-[10.5px] font-extrabold" data-i18n="spMarkDone">✓ Done (+15 XP)</button>
             </div>
-          </div>
-
-          <!-- Add Spotify Playlist / Track Form -->
-          <form id="spAddForm" class="bg-[#FFF6DC]/75 rounded-2xl p-3 space-y-2">
-            <div class="font-title text-xs text-[#4E2A3A]" data-i18n="spAddTitle">+ Save Spotify Link (Bath · Focus · Cleaning · Chill)</div>
-            <input id="spUrlInput" type="text" required placeholder="Paste Spotify URL (open.spotify.com/playlist/... / album / track)" data-i18n-ph="spUrlPh" class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
-            <div class="grid grid-cols-12 gap-1.5">
-              <input id="spTitleInput" type="text" placeholder="Title (e.g. Cozy Bath Soak ♡)" data-i18n-ph="spTitlePh" class="col-span-6 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
-              <select id="spCatInput" class="col-span-4 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
-                <option value="Berendam" data-i18n="spCatBath">Bath Soak</option>
-                <option value="Fokus" data-i18n="spCatFocus">Focus</option>
-                <option value="Bersih Kamar" data-i18n="spCatClean">Room Reset</option>
-                <option value="Workout">Workout</option>
-                <option value="Santai" data-i18n="spCatChill">Chill</option>
-                <option value="Tidur" data-i18n="spCatSleep">Sleep</option>
-              </select>
-              <input id="spDurInput" type="number" min="5" max="180" value="20" title="Duration (min)" class="col-span-2 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
-            </div>
-            <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold" data-i18n="spSaveBtn">+ Save to Spotify Library</button>
-          </form>
-
-          <!-- Category Filter Row -->
-          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            <button type="button" data-sp-filter="all" class="sp-filt-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneAll">All</button>
-            <button type="button" id="spFiltMyAccount" data-sp-filter="account" class="hidden sp-filt-btn soft-btn mint px-2.5 py-1 text-[10px] font-extrabold shrink-0">My Spotify</button>
-            <button type="button" data-sp-filter="fav" class="sp-filt-btn soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0">★ Favorites</button>
-            <button type="button" data-sp-filter="Berendam" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatBath">Bath Soak</button>
-            <button type="button" data-sp-filter="Fokus" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatFocus">Focus</button>
-            <button type="button" data-sp-filter="Bersih Kamar" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatClean">Room Reset</button>
-            <button type="button" data-sp-filter="Workout" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Workout</button>
-            <button type="button" data-sp-filter="Santai" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatChill">Chill</button>
-            <button type="button" data-sp-filter="Tidur" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatSleep">Sleep</button>
-          </div>
-
-          <div id="spLibraryList" class="space-y-2 max-h-60 overflow-y-auto"></div>
-          <div class="text-[9.5px] font-semibold text-[#946A7D] text-center" data-i18n="spSafariTip">
-            Tip: Sign in to open.spotify.com in Safari for full tracks here, or tap Open in Spotify ↗ while your timer keeps running ♡
           </div>
         </div>
 
         <!-- AUDIO TAB 2: OFFLINE FOCUS SOUNDSCAPES & UI SFX -->
         <div id="audioPaneNoise" class="hidden space-y-3">
-          <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="bg-[#FFF9E8] rounded-2xl p-3 flex items-center justify-between gap-2">
             <div>
               <div class="font-title text-xs text-[#4E2A3A]" data-i18n="sfxTitle">UI Sound Effects (Clicks, Chimes, Chest)</div>
               <div class="text-[10px] font-semibold text-[#946A7D]" data-i18n="sfxSub">Soft button &amp; chime feedback</div>
@@ -18179,26 +18571,27 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         dumpSketchSaved:"Coretan otomatis tersimpan di iPad / HP kamu ♡",
         dopaNeedBoost:"Butuh boost tanpa doomscrolling?", dopaPickedForYou:"REKOMENDASI BUATMU SEKARANG:",
         dopaDoNow:"Lakuin Sekarang (+5 XP) ♡", dopaAddPh:"Tambah menu dopamin sehatmu...", dopaCatQuick:"1–3m Cepat",
-        spAcctTitle:"Sambungkan Akun Spotify Kamu", spAcctSub:"Login pakai akun Spotify kamu untuk muat semua playlist milikmu otomatis ♡",
-        spConnectBtn:"Login Spotify", spDisconnectBtn:"Keluar",
-        spClientSetupTitle:"Setup 1x Spotify App (Gratis & Privat di Browser Kamu)",
+        spAcctTitle:"Sambungkan Spotify", spAcctSub:"Koleksi Spotify Kamu ♡",
+        spConnectBtn:"Connect Spotify", spDisconnectBtn:"Keluar",
+        spClientSetupTitle:"Setup 1x Spotify App (Gratis & Privat di Browser)",
         spClientSetupSteps:"1. Buka developer.spotify.com/dashboard → Create App · 2. Masukkan Redirect URI di bawah · 3. Paste Client ID lalu tap Login ♡",
         spClientIdPh:"Paste Spotify Client ID...", spLoginNow:"Login ♡",
         spOpenApp:"Buka di Spotify ↗", spMarkDone:"✓ Selesai (+15 XP)",
-        spAddTitle:"+ Simpan Link Spotify Manual (Berendam · Fokus · Bersih Kamar)",
-        spUrlPh:"Paste link Spotify (open.spotify.com/playlist/... / album / track)",
-        spTitlePh:"Judul (mis. Berendam Santai ♡)",
+        spAddLinkBtn:"Tambah Link", spFavTab:"Favorit",
+        spAddTitle:"Simpan Link Spotify",
+        spUrlPh:"Paste link Spotify...",
+        spTitlePh:"Judul (mis. Playlist Cozy)",
         spCatBath:"Berendam", spCatFocus:"Fokus", spCatClean:"Bersih Kamar", spCatChill:"Santai", spCatSleep:"Tidur",
-        spSaveBtn:"+ Simpan ke Library Spotify",
+        spSaveBtn:"Simpan ke Library",
         spUpgradeTitle:"Aktifkan Full Play (Spotify Premium) ♡",
         spUpgradeSub:"Tap 1x untuk izin kontrol putar lagu — nggak perlu paste Client ID lagi!",
         spUpgradeBtn:"✦ Aktifin Full Play ♡",
         spRemoteIdle:"Tap playlist mana aja untuk putar lagu FULL ♡",
-        spWakeHint:"App Spotify lagi tidur — tap Buka Spotify, play 1 detik, lalu balik & tap ↻ ♡",
-        spWakeBtn:"Buka Spotify ↗",
+        spWakeHint:"Spotify tidur — tap Wake, play 1 detik, lalu ↻",
+        spWakeBtn:"Wake ↗",
         spTrackListHint:"Tap lagu mana aja untuk putar FULL di Spotify ♡",
-        spPlayFullBtn:"▶ Putar Full di Spotify",
-        spSafariTip:"Tips Premium: Pastikan app Spotify sempat kebuka di iPad/HP, lalu tap Play Full dari RoseLock sambil timer tetap jalan ♡",
+        spPlayFullBtn:"▶ Putar Full",
+        spSafariTip:"Buka Spotify sekali di perangkatmu biar lagu muter penuh sambil timer jalan ♡",
         sfxTitle:"Efek Suara UI (Klik, Chime, Chest)", sfxSub:"Suara tombol & notifikasi halus",
         noiseSub:"Brown noise bikin otak yang ramai lebih tenang ♡",
         noiseBrownSub:"Hangat & dalam", noisePinkSub:"Air terjun lembut", noiseRainSub:"Hujan rintik cozy", noiseHumSub:"Kamar tenang",
@@ -18245,26 +18638,27 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         dumpSketchSaved:"Sketches auto-save locally on your iPad / phone ♡",
         dopaNeedBoost:"Need a boost without doomscrolling?", dopaPickedForYou:"PICKED FOR YOU RIGHT NOW:",
         dopaDoNow:"Do It Now (+5 XP) ♡", dopaAddPh:"Add your healthy dopamine boost...", dopaCatQuick:"1–3m Quick",
-        spAcctTitle:"Connect Your Spotify Account", spAcctSub:"Sign in to load your own Spotify playlists automatically ♡",
+        spAcctTitle:"Connect Spotify", spAcctSub:"Your Spotify Library ♡",
         spConnectBtn:"Connect Spotify", spDisconnectBtn:"Sign Out",
         spClientSetupTitle:"1-Time Spotify App Setup (Free & Private in Your Browser)",
         spClientSetupSteps:"1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here & tap Login ♡",
         spClientIdPh:"Paste Spotify Client ID...", spLoginNow:"Login ♡",
         spOpenApp:"Open in Spotify ↗", spMarkDone:"✓ Done (+15 XP)",
-        spAddTitle:"+ Save Spotify Link Manually (Bath · Focus · Cleaning)",
-        spUrlPh:"Paste Spotify URL (open.spotify.com/playlist/... / album / track)",
-        spTitlePh:"Title (e.g. Cozy Bath Soak ♡)",
+        spAddLinkBtn:"Add Link", spFavTab:"Favorites",
+        spAddTitle:"Save Spotify Link",
+        spUrlPh:"Paste Spotify link...",
+        spTitlePh:"Title (e.g. Cozy Playlist)",
         spCatBath:"Bath Soak", spCatFocus:"Focus", spCatClean:"Room Reset", spCatChill:"Chill", spCatSleep:"Sleep",
-        spSaveBtn:"+ Save to Spotify Library", accountTitle:"Cozy Account (Name + PIN)",
+        spSaveBtn:"Save to Library", accountTitle:"Cozy Account (Name + PIN)",
         spUpgradeTitle:"Unlock Full Play (Spotify Premium) ♡",
         spUpgradeSub:"Tap once to approve playback control — no need to paste Client ID again!",
         spUpgradeBtn:"✦ Enable Full Play ♡",
         spRemoteIdle:"Tap any playlist to play full tracks ♡",
-        spWakeHint:"Spotify app is asleep — tap Wake Spotify, press play 1 sec, then come back & tap ↻ ♡",
-        spWakeBtn:"Wake Spotify ↗",
+        spWakeHint:"Spotify asleep — tap Wake, play 1s, then ↻",
+        spWakeBtn:"Wake ↗",
         spTrackListHint:"Tap any song to play FULL track ♡",
-        spPlayFullBtn:"▶ Play Full Track",
-        spSafariTip:"Premium Tip: Keep Spotify open once on your iPad/phone, then tap Play Full right here while your timer runs ♡",
+        spPlayFullBtn:"▶ Play Full",
+        spSafariTip:"Keep Spotify open once on your device to play full tracks while timers run ♡",
         sfxTitle:"UI Sound Effects (Clicks, Chimes, Chest)", sfxSub:"Soft button & chime feedback",
         noiseSub:"Brown noise calms a busy mind ♡",
         noiseBrownSub:"Warm & deep", noisePinkSub:"Soft waterfall", noiseRainSub:"Cozy drizzle", noiseHumSub:"Quiet room",
@@ -19786,14 +20180,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // 10. SPOTIFY ACCOUNT (PKCE OAUTH) + PLAYLIST LIBRARY + BATH / ACTIVITY TIMER
     // =========================================================================
     const I18N_SPOTIFY = {
-      id: { bathSpotifyChip:"Berendam · Spotify", tabSpotify:"Spotify & Berendam", tabFocusNoise:"Focus Noise & SFX" },
-      en: { bathSpotifyChip:"Bath · Spotify", tabSpotify:"Spotify & Soak", tabFocusNoise:"Focus Noise & SFX" },
-      ja: { bathSpotifyChip:"お風呂・Spotify", tabSpotify:"Spotify＆入浴タイマー", tabFocusNoise:"集中ノイズ＆効果音" },
-      ko: { bathSpotifyChip:"반신욕 · Spotify", tabSpotify:"Spotify & 타이머", tabFocusNoise:"집중 사운드 & 효과음" },
-      zh: { bathSpotifyChip:"泡澡 · Spotify", tabSpotify:"Spotify 歌单与计时", tabFocusNoise:"专注白噪音与音效" },
-      es: { bathSpotifyChip:"Baño · Spotify", tabSpotify:"Spotify y Relajación", tabFocusNoise:"Ruido de Enfoque" },
-      fr: { bathSpotifyChip:"Bain · Spotify", tabSpotify:"Spotify & Bain", tabFocusNoise:"Bruits de Focus" },
-      th: { bathSpotifyChip:"แช่น้ำ · Spotify", tabSpotify:"Spotify และจับเวลา", tabFocusNoise:"เสียงโฟกัสและเอฟเฟกต์" }
+      id: { bathSpotifyChip:"Berendam · Spotify", tabSpotify:"Pemutar Spotify", tabFocusNoise:"Focus Noise & SFX", spAddLinkBtn:"Tambah Link", spFavTab:"Favorit" },
+      en: { bathSpotifyChip:"Bath · Spotify", tabSpotify:"Spotify Player", tabFocusNoise:"Focus Noise & SFX", spAddLinkBtn:"Add Link", spFavTab:"Favorites" },
+      ja: { bathSpotifyChip:"お風呂・Spotify", tabSpotify:"Spotifyプレイヤー", tabFocusNoise:"集中ノイズ＆効果音", spAddLinkBtn:"リンク追加", spFavTab:"お気に入り" },
+      ko: { bathSpotifyChip:"반신욕 · Spotify", tabSpotify:"Spotify 플레이어", tabFocusNoise:"집중 사운드 & 효과음", spAddLinkBtn:"링크 추가", spFavTab:"즐겨찾기" },
+      zh: { bathSpotifyChip:"泡澡 · Spotify", tabSpotify:"Spotify 播放器", tabFocusNoise:"专注白噪音与音效", spAddLinkBtn:"添加链接", spFavTab:"收藏" },
+      es: { bathSpotifyChip:"Baño · Spotify", tabSpotify:"Reproductor Spotify", tabFocusNoise:"Ruido de Enfoque", spAddLinkBtn:"Añadir enlace", spFavTab:"Favoritos" },
+      fr: { bathSpotifyChip:"Bain · Spotify", tabSpotify:"Lecteur Spotify", tabFocusNoise:"Bruits de Focus", spAddLinkBtn:"Ajouter lien", spFavTab:"Favoris" },
+      th: { bathSpotifyChip:"แช่น้ำ · Spotify", tabSpotify:"เครื่องเล่น Spotify", tabFocusNoise:"เสียงโฟกัสและเอฟเฟกต์", spAddLinkBtn:"เพิ่มลิงก์", spFavTab:"รายการโปรด" }
     };
     Object.keys(I18N_SPOTIFY).forEach(c => { if (I18N[c]) Object.assign(I18N[c], I18N_SPOTIFY[c]); });
 
@@ -19958,6 +20352,27 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     }
 
+    const SP_SVG_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
+    const SP_SVG_PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/></svg>';
+    const SP_SVG_CD_IDLE = '<svg viewBox="0 0 120 120" width="120" height="120" class="w-full h-full" aria-hidden="true"><defs><linearGradient id="spCdBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FADCE6"/><stop offset="52%" stop-color="#FFF6E5"/><stop offset="100%" stop-color="#DDF4E6"/></linearGradient></defs><circle cx="60" cy="60" r="60" fill="url(#spCdBg)"/><circle cx="60" cy="60" r="50" fill="none" stroke="#FFFDFB" stroke-width="1.3" opacity="0.85"/><circle cx="60" cy="60" r="41" fill="none" stroke="#E5B7C8" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.8"/><circle cx="60" cy="60" r="27" fill="#FFF1F5" stroke="#E5B7C8" stroke-width="1.2"/><path d="M29 44V31l11-2.6V41" fill="none" stroke="#6B3F52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.5" cy="45" r="2.7" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.4"/><circle cx="37.5" cy="42" r="2.7" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.4"/><path d="M88 73l1.6 3.8 3.9 1.6-3.9 1.6L88 84l-1.6-4-3.9-1.6 3.9-1.6L88 73Z" fill="#F48DA9" opacity="0.85"/></svg>';
+    const SP_SVG_AVATAR_FALLBACK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.3 13.1c2.4-.7 5.2-.6 7.5.5" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    function isSpMotionReduced() {
+      try {
+        if (state && state.book && state.book.reducedMotion) return true;
+        if (state && state.shadows512) return true;
+        if (typeof window.isLowBatteryToday === "function" && window.isLowBatteryToday()) return true;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+      } catch {}
+      return false;
+    }
+
+    function fmtTrackCount(n) {
+      const c = Number(n) || 0;
+      if (state.lang === "id") return c + " lagu";
+      return c === 1 ? "1 track" : (c + " tracks");
+    }
+
     function renderSpotifyAccountUI() {
       const redirEl = document.getElementById("spRedirectUriDisplay");
       if (redirEl) redirEl.value = spRedirectUri();
@@ -19970,51 +20385,55 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const subEl = document.getElementById("spAccountSub");
       const avWrap = document.getElementById("spUserAvatarWrap");
       const btnConn = document.getElementById("btnSpConnectAcct");
-      const btnRef = document.getElementById("btnSpRefreshMine");
-      const btnDisc = document.getElementById("btnSpDisconnectAcct");
+      const profilePill = document.getElementById("spHeaderProfilePill");
       const filtAcct = document.getElementById("spFiltMyAccount");
       const setupBox = document.getElementById("spClientSetupBox");
       const upgBanner = document.getElementById("spUpgradeRemoteBanner");
-      const remoteCard = document.getElementById("spRemoteCard");
+      const deviceStrip = document.getElementById("spDeviceStrip");
       const btnPlayFull = document.getElementById("btnSpPlayFullNow");
 
       if (isConn) {
         const cnt = (spOAuth.myPlaylists || []).length;
-        const isPrem = spOAuth.user.product === "premium";
-        if (titleEl) titleEl.textContent = (spOAuth.user.name || "Spotify") + (isPrem ? " · Premium ✓" : " · Connected ✓");
-        if (subEl) subEl.textContent = cnt + loc(" playlist dari akun Spotify kamu dimuat ♡", " playlists loaded from your Spotify account ♡");
+        if (titleEl) titleEl.textContent = spOAuth.user.name || "Spotify";
+        if (subEl) {
+          subEl.textContent = cnt === 1
+            ? loc("1 playlist dimuat ♡", "1 playlist loaded ♡")
+            : (cnt + loc(" playlist dimuat ♡", " playlists loaded ♡"));
+        }
         if (avWrap) {
           if (spOAuth.user.avatar) {
             avWrap.innerHTML = '<img src="' + esc(spOAuth.user.avatar) + '" alt="" class="w-full h-full object-cover" />';
           } else {
-            avWrap.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+            avWrap.innerHTML = SP_SVG_AVATAR_FALLBACK;
           }
         }
         btnConn?.classList.add("hidden");
-        btnRef?.classList.remove("hidden");
-        btnDisc?.classList.remove("hidden");
+        profilePill?.classList.remove("hidden");
         setupBox?.classList.add("hidden");
         upgBanner?.classList.toggle("hidden", canRemote);
-        remoteCard?.classList.toggle("hidden", !canRemote);
+        deviceStrip?.classList.toggle("hidden", !canRemote);
         btnPlayFull?.classList.toggle("hidden", !isConn);
         if (filtAcct) {
           filtAcct.classList.toggle("hidden", cnt === 0);
           filtAcct.textContent = loc("Akun Spotify", "My Spotify") + " (" + cnt + ")";
         }
       } else {
-        if (titleEl) titleEl.textContent = loc("Hubungkan Akun Spotify Kamu", "Connect Your Spotify Account");
-        if (subEl) subEl.textContent = loc("Login untuk langsung muat semua playlist akun kamu ♡", "Sign in to load your own Spotify playlists automatically ♡");
-        if (avWrap) {
-          avWrap.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+        const manualCnt = spotifyPlaylists.length;
+        if (titleEl) titleEl.textContent = "Spotify";
+        if (subEl) {
+          subEl.textContent = manualCnt > 0
+            ? (manualCnt === 1 ? loc("1 playlist tersimpan ♡", "1 saved playlist ♡") : (manualCnt + loc(" playlist tersimpan ♡", " saved playlists ♡")))
+            : loc("Koleksi Spotify Kamu ♡", "Your Spotify Library ♡");
         }
+        if (avWrap) avWrap.innerHTML = SP_SVG_AVATAR_FALLBACK;
         btnConn?.classList.remove("hidden");
-        btnRef?.classList.add("hidden");
-        btnDisc?.classList.add("hidden");
+        profilePill?.classList.add("hidden");
         upgBanner?.classList.add("hidden");
-        remoteCard?.classList.add("hidden");
+        deviceStrip?.classList.add("hidden");
         btnPlayFull?.classList.add("hidden");
         filtAcct?.classList.add("hidden");
       }
+      renderSpRemoteUI();
     }
 
     function renderSpDevicesUI() {
@@ -20048,7 +20467,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         renderSpDevicesUI();
         if (!quiet) {
           if (spDevices.length) showToast(loc(spDevices.length + " device Spotify siap: " + spDevices[0].name + " ♡", spDevices.length + " Spotify device ready: " + spDevices[0].name + " ♡"));
-          else showToast(loc("Belum ada device Spotify yang kebuka — tap Buka Spotify dulu ya ♡", "No awake Spotify device yet — tap Wake Spotify first ♡"));
+          else showToast(loc("Belum ada device Spotify yang kebuka — tap Wake dulu ya ♡", "No awake Spotify device yet — tap Wake first ♡"));
         }
       }
       return spDevices;
@@ -20071,48 +20490,67 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const trkEl = document.getElementById("spRemoteTrack");
       const artEl = document.getElementById("spRemoteArtist");
       const imgWrap = document.getElementById("spRemoteArtWrap");
+      const cdDisc = document.getElementById("spCdDisc");
+      const eqBars = document.getElementById("spEqBars");
       const ppBtn = document.getElementById("btnSpRemotePlayPause");
       const shufBtn = document.getElementById("btnSpRemoteShuffle");
+      const repBtn = document.getElementById("btnSpRemoteRepeat");
 
       if (!spPlaybackState || !spPlaybackState.item) {
-        if (badge) { badge.textContent = "FULL PLAY"; badge.className = "px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0"; }
-        if (devLbl) devLbl.textContent = spDevices.length ? spDevices[0].name : "Spotify Connect";
-        if (trkEl) trkEl.textContent = loc("Tap playlist mana aja untuk putar lagu FULL ♡", "Tap any playlist to play full tracks ♡");
-        if (artEl) artEl.textContent = "Spotify Premium Remote";
-        if (ppBtn) { ppBtn.textContent = "▶"; ppBtn.classList.add("mint"); ppBtn.classList.remove("butter"); }
+        cdDisc?.classList.remove("is-spinning");
+        eqBars?.classList.remove("is-active");
+        if (badge) {
+          badge.textContent = hasSpPlaybackScope() ? "FULL PLAY" : "MINI CD";
+          badge.className = "px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52] text-[8.5px] font-extrabold tracking-wide shrink-0";
+        }
+        if (devLbl) devLbl.textContent = spDevices.length ? spDevices[0].name : (hasSpPlaybackScope() ? "Spotify Connect" : loc("Mini CD Deck", "Mini CD Deck"));
+        if (currentSpItem) {
+          if (trkEl) trkEl.textContent = currentSpItem.title || "Spotify";
+          if (artEl) artEl.textContent = displaySpCat(currentSpItem.cat) + (currentSpItem.tracks ? (" · " + fmtTrackCount(currentSpItem.tracks)) : (" · " + (currentSpItem.dur || 20) + "m"));
+          if (imgWrap) {
+            imgWrap.innerHTML = currentSpItem.cover
+              ? ('<img src="' + esc(currentSpItem.cover) + '" alt="" class="w-full h-full object-cover" />')
+              : SP_SVG_CD_IDLE;
+          }
+        } else {
+          if (trkEl) trkEl.textContent = loc("Tap playlist mana aja untuk putar lagu FULL ♡", "Tap any playlist to play full tracks ♡");
+          if (artEl) artEl.textContent = "Spotify Premium Remote";
+          if (imgWrap) imgWrap.innerHTML = SP_SVG_CD_IDLE;
+        }
+        if (ppBtn) ppBtn.innerHTML = SP_SVG_PLAY;
+        shufBtn?.classList.remove("is-on");
+        repBtn?.classList.remove("is-on");
         updateSpRemoteProgressUI();
         return;
       }
 
       const item = spPlaybackState.item;
       const playing = !!spPlaybackState.is_playing;
+      const spinOk = playing && !isSpMotionReduced();
       const artists = Array.isArray(item.artists) ? item.artists.map(a => a.name).join(", ") : ((item.show && item.show.name) || "");
       const imgUrl = (item.album && item.album.images && item.album.images[0] && item.album.images[0].url)
         || (item.images && item.images[0] && item.images[0].url) || "";
+      cdDisc?.classList.toggle("is-spinning", spinOk);
+      eqBars?.classList.toggle("is-active", spinOk);
       if (badge) {
-        badge.textContent = playing ? loc("FULL · PUTAR", "FULL · PLAYING") : loc("DIJEDA", "PAUSED");
+        badge.textContent = playing ? "FULL PLAY" : loc("DIJEDA", "PAUSED");
         badge.className = playing
-          ? "px-1.5 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold shrink-0"
-          : "px-1.5 py-0.5 rounded-full bg-[#FFF6DC] text-[#8A5A2B] text-[8.5px] font-extrabold shrink-0";
+          ? "px-2 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold tracking-wide shrink-0"
+          : "px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8A5A2B] text-[8.5px] font-extrabold tracking-wide shrink-0";
       }
       if (devLbl) devLbl.textContent = (spPlaybackState.device && spPlaybackState.device.name) ? spPlaybackState.device.name : "Spotify Connect";
       if (trkEl) trkEl.textContent = item.name || "Spotify";
       if (artEl) artEl.textContent = artists || "Spotify Premium";
       if (imgWrap) {
-        if (imgUrl) imgWrap.innerHTML = '<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />';
-        else imgWrap.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+        imgWrap.innerHTML = imgUrl
+          ? ('<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />')
+          : SP_SVG_CD_IDLE;
       }
-      if (ppBtn) {
-        ppBtn.textContent = playing ? "⏸" : "▶";
-        ppBtn.classList.toggle("butter", playing);
-        ppBtn.classList.toggle("mint", !playing);
-      }
-      if (shufBtn) {
-        const shOn = !!spPlaybackState.shuffle_state;
-        shufBtn.classList.toggle("mint", shOn);
-        shufBtn.classList.toggle("bg-[#FCEEF2]", !shOn);
-      }
+      if (ppBtn) ppBtn.innerHTML = playing ? SP_SVG_PAUSE : SP_SVG_PLAY;
+      shufBtn?.classList.toggle("is-on", !!spPlaybackState.shuffle_state);
+      repBtn?.classList.toggle("is-on", !!(spPlaybackState.repeat_state && spPlaybackState.repeat_state !== "off"));
       updateSpRemoteProgressUI();
+      document.querySelectorAll("#spLibraryList .sp-row-eq").forEach(el => el.classList.toggle("is-active", spinOk));
       if (spCurrentTracks.length) renderSpTrackList();
     }
 
@@ -20246,7 +20684,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     async function sendSpTransportCmd(action) {
-      if (!hasSpPlaybackScope()) return;
+      if (!hasSpPlaybackScope()) {
+        if (action === "toggle" && currentSpItem) {
+          showToast(loc("Sambungkan Spotify Premium untuk kontrol full play langsung, atau play lewat embed di bawah ♡", "Connect Spotify Premium for direct full play, or use the player card below ♡"));
+        } else if (action === "toggle") {
+          showToast(loc("Sambungkan akun Spotify Premium dulu ya ♡", "Connect your Spotify Premium account first ♡"));
+        }
+        return;
+      }
       if (!spDevices.length) await fetchSpDevices(true);
       const devId = getPreferredSpDeviceId();
       const qs = devId ? ("?device_id=" + encodeURIComponent(devId)) : "";
@@ -20269,6 +20714,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const nextState = !(spPlaybackState && spPlaybackState.shuffle_state);
         const sep = qs ? (qs + "&state=" + nextState) : ("?state=" + nextState);
         res = await spApiFetch("/me/player/shuffle" + sep, { method: "PUT" });
+      } else if (action === "repeat") {
+        const curRep = (spPlaybackState && spPlaybackState.repeat_state) || "off";
+        const nextRep = curRep === "off" ? "context" : (curRep === "context" ? "track" : "off");
+        const sep = qs ? (qs + "&state=" + nextRep) : ("?state=" + nextRep);
+        res = await spApiFetch("/me/player/repeat" + sep, { method: "PUT" });
       }
       if (res && res.ok) {
         sfx.click();
@@ -20289,7 +20739,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return;
       }
       wrap.classList.remove("hidden");
-      if (cntEl) cntEl.textContent = spCurrentTracks.length + loc(" lagu", " tracks");
+      if (cntEl) cntEl.textContent = fmtTrackCount(spCurrentTracks.length);
       const playingId = (spPlaybackState && spPlaybackState.item && spPlaybackState.item.id) || "";
       listEl.innerHTML = spCurrentTracks.map((t, idx) => {
         const isNow = playingId && t.id === playingId;
@@ -20388,7 +20838,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return false;
       }
       const btnRef = document.getElementById("btnSpRefreshMine");
-      if (btnRef) btnRef.textContent = "...";
+      const refSvg = btnRef ? btnRef.querySelector("svg") : null;
+      if (btnRef) btnRef.style.opacity = "0.45";
+      if (refSvg) refSvg.classList.add("animate-spin");
       try {
         const hdrs = { Authorization: "Bearer " + spOAuth.accessToken };
         const meRes = await fetch("https://api.spotify.com/v1/me", { headers: hdrs });
@@ -20455,7 +20907,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         renderSpotifyAccountUI();
         return false;
       } finally {
-        if (btnRef) btnRef.textContent = "↻ Sync";
+        if (btnRef) btnRef.style.opacity = "";
+        if (refSvg) refSvg.classList.remove("animate-spin");
       }
     }
 
@@ -20542,7 +20995,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.querySelectorAll(".audio-tab-btn").forEach(b => {
         const on = b.dataset.audioTab === t;
         b.classList.toggle("active", on);
-        b.classList.toggle("bg-transparent", !on);
       });
       if (t === "spotify") {
         renderSpotifyAccountUI();
@@ -20602,8 +21054,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       spEmbedVisible = false;
       document.querySelectorAll(".sp-min-preset").forEach(b => {
         const on = parseInt(b.dataset.spMin, 10) === spTimerMin;
-        b.classList.toggle("butter", on);
-        b.classList.toggle("bg-[#FCEEF2]", !on);
+        b.classList.toggle("bg-[#FFE69B]", on);
+        b.classList.toggle("text-[#4E2A3A]", on);
+        b.classList.toggle("bg-[#FFF1F5]", !on);
+        b.classList.toggle("text-[#6B3F52]", !on);
       });
       const card = document.getElementById("spPlayerCard");
       const titleEl = document.getElementById("spPlayerTitle");
@@ -20612,12 +21066,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const ext = document.getElementById("spOpenExtLink");
       const wakeLink = document.getElementById("spWakeAppLink");
       if (titleEl) titleEl.textContent = item.title;
-      if (metaEl) metaEl.textContent = displaySpCat(item.cat) + " · " + spTimerMin + loc(" menit", " min") + (item.tracks ? (" · " + item.tracks + " tracks") : (" (" + parsed.kind + ")"));
+      if (metaEl) metaEl.textContent = displaySpCat(item.cat) + " · " + spTimerMin + loc(" menit", " min") + (item.tracks ? (" · " + fmtTrackCount(item.tracks)) : (" (" + parsed.kind + ")"));
       if (iframe && iframe.src !== parsed.embedUrl) iframe.src = parsed.embedUrl;
       if (ext) ext.href = parsed.extUrl;
       if (wakeLink) wakeLink.href = parsed.extUrl;
       card?.classList.remove("hidden");
       syncSpTimerDigits();
+      renderSpRemoteUI();
       loadSpotifyPlaylistTracks(parsed);
       if (autoStartTimer) {
         const pose = (item.cat === "Workout") ? "workout" : (item.cat === "Berendam" || item.cat === "Santai" || item.cat === "Tidur") ? "sleeping" : "working";
@@ -20660,8 +21115,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const pool = activeSpotifyFilter === "all" ? allItems
         : activeSpotifyFilter === "account" ? (spOAuth.myPlaylists || [])
         : allItems.filter(p => p.cat === activeSpotifyFilter);
-      if (pool.length && !currentSpItem) openSpotifyPlayerItem(pool[0], false, false);
+      if (pool.length && !currentSpItem) {
+        openSpotifyPlayerItem(pool[0], false, false);
+        renderSpotifyLibrary();
+      }
     };
+
+    const SP_SVG_STAR_ON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9L12 3.5Z" fill="#F4B942" stroke="#B87A14" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    const SP_SVG_STAR_OFF = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9L12 3.5Z" fill="none" stroke="#946A7D" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    const SP_SVG_CLOCK = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5v3.5l2.5 1.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const SP_SVG_VINYL_THUMB = '<div class="sp-pl-thumb flex items-center justify-center"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.4"/></svg></div>';
 
     function renderSpotifyLibrary() {
       renderSpotifyAccountUI();
@@ -20680,43 +21143,64 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return p.cat === activeSpotifyFilter;
       });
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="text-center py-5 rounded-2xl bg-[#FCEEF2]/50 space-y-1 px-3">' +
-          '<div class="text-xs font-extrabold text-[#6B3F52]">' + loc("Belum ada playlist Spotify di sini ♡", "No Spotify playlists here yet ♡") + '</div>' +
-          '<div class="text-[10px] font-bold text-[#946A7D]">' + loc("Hubungkan akun Spotify kamu di atas atau paste link playlist di kotak kuning ♡", "Connect your Spotify account above or paste a playlist link in the box above ♡") + '</div>' +
+        listEl.innerHTML = '<div class="text-center py-7 rounded-2xl bg-[#FFF6F9] space-y-1.5 px-4">' +
+          '<div class="text-xs font-extrabold text-[#4E2A3A]">' + loc("Belum ada playlist Spotify di sini ♡", "No Spotify playlists here yet ♡") + '</div>' +
+          '<div class="text-[10.5px] font-semibold text-[#946A7D] leading-snug">' + loc("Sambungkan akun Spotify di pojok kanan atas atau tap + Tambah Link ♡", "Connect Spotify in the header or tap + Add Link to save a playlist ♡") + '</div>' +
         '</div>';
         return;
       }
-      const playLbl = hasSpPlaybackScope() ? "▶ Full" : "▶ Play";
+      const spinNow = !!(spPlaybackState && spPlaybackState.is_playing && !isSpMotionReduced());
       listEl.innerHTML = filtered.map(p => {
-        const isPlaying = currentSpItem && currentSpItem.id === p.id;
+        const isPlaying = !!(currentSpItem && currentSpItem.id === p.id);
         const thumbHtml = p.cover
-          ? '<img src="' + esc(p.cover) + '" alt="" class="w-9 h-9 rounded-xl object-cover shrink-0 bg-[#E6F8EE]" loading="lazy" />'
-          : '<div class="w-9 h-9 rounded-xl bg-[#E6F8EE] flex items-center justify-center shrink-0">' +
-              '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '</div>';
-        return '<div class="rounded-2xl p-2.5 flex items-center justify-between gap-2 ' + (isPlaying ? "bg-[#EDF8F1]" : "bg-[#FCEEF2]/55") + '">' +
-          '<div class="flex items-center gap-2 min-w-0 flex-1">' +
+          ? '<img src="' + esc(p.cover) + '" alt="" class="sp-pl-thumb" loading="lazy" />'
+          : SP_SVG_VINYL_THUMB;
+        const metaTxt = p.tracks ? fmtTrackCount(p.tracks) : ((p.dur || 20) + "m");
+        const eqHtml = isPlaying
+          ? '<span class="sp-eq sp-row-eq shrink-0' + (spinNow ? ' is-active' : '') + '" aria-hidden="true"><span></span><span></span><span></span></span>'
+          : '';
+        return '<div data-sp-play-row="' + esc(p.id) + '" class="sp-pl-row' + (isPlaying ? ' is-current' : '') + '">' +
+          '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
             thumbHtml +
             '<div class="min-w-0 flex-1">' +
-              '<div class="text-xs font-extrabold text-[#4E2A3A] truncate">' + esc(p.title) + '</div>' +
-              '<div class="flex items-center gap-1 mt-0.5 flex-wrap">' +
-                '<span class="px-2 py-0.2 rounded-full ' + (p.fromAccount ? "bg-[#E6F8EE] text-[#1F6644]" : "bg-[#FFFDFB] text-[#2D5A3E]") + ' text-[9px] font-extrabold">' + esc(displaySpCat(p.cat)) + '</span>' +
-                (p.tracks ? ('<span class="text-[9px] font-bold text-[#946A7D]">' + p.tracks + ' tracks</span>') : ('<span class="pixel-font text-[8.5px] text-[#946A7D]">' + (p.dur || 20) + 'm</span>')) +
+              '<div class="flex items-center gap-1.5 min-w-0">' +
+                '<span class="text-[12px] font-extrabold text-[#4E2A3A] truncate">' + esc(p.title) + '</span>' +
+                eqHtml +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 mt-0.5 flex-wrap">' +
+                '<span class="px-2 py-0.5 rounded-full ' + (p.fromAccount ? "bg-[#F4FBF6] text-[#2A6848]" : "bg-[#FFF6F9] text-[#6B3F52]") + ' text-[9px] font-extrabold">' + esc(displaySpCat(p.cat)) + '</span>' +
+                '<span class="text-[10px] font-bold text-[#946A7D]">' + esc(metaTxt) + '</span>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
-            '<button type="button" data-sp-fav="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-xs ' + (p.fav ? "butter" : "bg-[#FFFDFB]") + '" title="Favorite">' + (p.fav ? "★" : "☆") + '</button>' +
-            '<button type="button" data-sp-play="' + esc(p.id) + '" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold">' + playLbl + '</button>' +
-            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold" title="' + loc("Putar + nyalakan timer " + (p.dur || 20) + " menit", "Play + start " + (p.dur || 20) + "m timer") + '">+ Timer</button>' +
-            (p.fromAccount ? '' : '<button type="button" data-sp-del="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>') +
+            '<button type="button" data-sp-fav="' + esc(p.id) + '" class="sp-row-star" title="' + loc("Favorit", "Favorite") + '" aria-label="Favorite">' + (p.fav ? SP_SVG_STAR_ON : SP_SVG_STAR_OFF) + '</button>' +
+            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="sp-row-timer" title="' + loc("Putar + nyalakan timer " + (p.dur || 20) + " menit", "Play + start " + (p.dur || 20) + "m timer") + '">' + SP_SVG_CLOCK + '<span>+ Timer</span></button>' +
+            (p.fromAccount ? '' : '<button type="button" data-sp-del="' + esc(p.id) + '" class="w-6 h-6 rounded-full border-0 bg-transparent text-[#946A7D] hover:bg-[#FCEEF2] hover:text-[#C63869] text-[10px] font-extrabold cursor-pointer flex items-center justify-center" title="' + loc("Hapus", "Remove") + '" aria-label="Remove">✕</button>') +
           '</div>' +
         '</div>';
       }).join("");
     }
     window.renderSpotifyLibrary = renderSpotifyLibrary;
 
-    // Spotify OAuth Account + Premium Remote Controls
+    // Spotify OAuth Account + Premium Remote Controls + Collapsible Add Link Drawer
+    document.getElementById("btnSpToggleAddForm")?.addEventListener("click", () => {
+      sfx.click();
+      const f = document.getElementById("spAddForm");
+      if (!f) return;
+      f.classList.toggle("hidden");
+      if (!f.classList.contains("hidden")) {
+        setTimeout(() => document.getElementById("spUrlInput")?.focus(), 70);
+      }
+    });
+    document.getElementById("btnSpCloseAddForm")?.addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("spAddForm")?.classList.add("hidden");
+    });
+    document.getElementById("btnCloseSpSetup")?.addEventListener("click", () => {
+      sfx.click();
+      document.getElementById("spClientSetupBox")?.classList.add("hidden");
+    });
     document.getElementById("btnSpEnableRemote")?.addEventListener("click", () => {
       sfx.click();
       if (spOAuth.clientId) startSpotifyPkceLogin(spOAuth.clientId);
@@ -20782,6 +21266,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("btnSpRemotePrev")?.addEventListener("click", () => sendSpTransportCmd("prev"));
     document.getElementById("btnSpRemoteNext")?.addEventListener("click", () => sendSpTransportCmd("next"));
     document.getElementById("btnSpRemoteShuffle")?.addEventListener("click", () => sendSpTransportCmd("shuffle"));
+    document.getElementById("btnSpRemoteRepeat")?.addEventListener("click", () => sendSpTransportCmd("repeat"));
     document.getElementById("btnSpRefreshDevices")?.addEventListener("click", () => {
       sfx.click();
       fetchSpDevices(false);
@@ -20868,10 +21353,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists);
       urlInp.value = "";
       document.getElementById("spTitleInput").value = "";
+      document.getElementById("spAddForm")?.classList.add("hidden");
       activeSpotifyFilter = "all";
       sfx.done();
-      renderSpotifyLibrary();
       openSpotifyPlayerItem(item, false, false);
+      renderSpotifyLibrary();
       showToast(loc("Playlist Spotify tersimpan! ♡", "Spotify playlist saved! ♡"));
     });
 
@@ -20881,18 +21367,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     document.getElementById("spLibraryList")?.addEventListener("click", e => {
       const allItems = getAllSpotifyItems();
-      const playId = e.target.closest("[data-sp-play]")?.dataset.spPlay;
-      if (playId) {
-        const it = allItems.find(x => x.id === playId);
-        if (it) { sfx.click(); openSpotifyPlayerItem(it, false, true); renderSpotifyLibrary(); }
-        return;
-      }
-      const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
-      if (playTimerId) {
-        const it = allItems.find(x => x.id === playTimerId);
-        if (it) { sfx.done(); openSpotifyPlayerItem(it, true, true); renderSpotifyLibrary(); }
-        return;
-      }
       const favId = e.target.closest("[data-sp-fav]")?.dataset.spFav;
       if (favId) {
         const acctIt = (spOAuth.myPlaylists || []).find(x => x.id === favId);
@@ -20906,6 +21380,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (it) { it.fav = !it.fav; adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists); sfx.click(); renderSpotifyLibrary(); }
         return;
       }
+      const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
+      if (playTimerId) {
+        const it = allItems.find(x => x.id === playTimerId);
+        if (it) { sfx.done(); openSpotifyPlayerItem(it, true, true); renderSpotifyLibrary(); }
+        return;
+      }
       const delId = e.target.closest("[data-sp-del]")?.dataset.spDel;
       if (delId) {
         spotifyPlaylists = spotifyPlaylists.filter(x => x.id !== delId);
@@ -20915,6 +21395,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           document.getElementById("spPlayerCard")?.classList.add("hidden");
         }
         sfx.click(); renderSpotifyLibrary();
+        return;
+      }
+      const rowId = e.target.closest("[data-sp-play-row]")?.dataset.spPlayRow
+        || e.target.closest("[data-sp-play]")?.dataset.spPlay;
+      if (rowId) {
+        const it = allItems.find(x => x.id === rowId);
+        if (it) { sfx.click(); openSpotifyPlayerItem(it, false, true); renderSpotifyLibrary(); }
       }
     });
 
@@ -20923,8 +21410,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       spTimerMin = parseInt(b.dataset.spMin, 10) || 20;
       document.querySelectorAll(".sp-min-preset").forEach(x => {
         const on = x === b;
-        x.classList.toggle("butter", on);
-        x.classList.toggle("bg-[#FCEEF2]", !on);
+        x.classList.toggle("bg-[#FFE69B]", on);
+        x.classList.toggle("text-[#4E2A3A]", on);
+        x.classList.toggle("bg-[#FFF1F5]", !on);
+        x.classList.toggle("text-[#6B3F52]", !on);
       });
       syncSpTimerDigits();
     }));
@@ -20936,7 +21425,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         saveState(); renderQuestPill(); syncSpTimerDigits();
         return;
       }
-      const label = currentSpItem ? currentSpItem.title : loc("Berendam Santai ♡", "Cozy Bath Soak ♡");
+      const label = currentSpItem ? currentSpItem.title : loc("Sesi Cozy ♡", "Cozy Session ♡");
       const pose = currentSpItem && currentSpItem.cat === "Workout" ? "workout"
         : (currentSpItem && (currentSpItem.cat === "Fokus" || currentSpItem.cat === "Bersih Kamar")) ? "working"
         : "sleeping";
@@ -20962,6 +21451,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (ifr) ifr.src = "about:blank";
       currentSpItem = null;
       spCurrentTracks = [];
+      renderSpRemoteUI();
       renderSpotifyLibrary();
     });
     document.getElementById("btnSpMarkDone")?.addEventListener("click", () => {
@@ -20970,7 +21460,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (state.quest && state.quest.active) {
         state.quest.active = false; state.quest.running = false; saveState(); renderQuestPill();
       }
-      const label = currentSpItem ? currentSpItem.title : loc("Berendam Santai", "Cozy Bath Soak");
+      const label = currentSpItem ? currentSpItem.title : loc("Sesi Cozy", "Cozy Session");
       if (typeof triggerChibiTap === "function") triggerChibiTap(loc("Selesai: ", "Done: ") + label + " +15 XP ♡");
       showToast(loc("Selesai! +15 XP · Badan & pikiran makin fresh ♡", "Done! +15 XP · Feeling refreshed & cozy ♡"));
       syncSpTimerDigits();
