@@ -1268,19 +1268,27 @@
     }
     .med-photo-blur { filter: blur(12px); transform: scale(1.06); transition: filter 0.25s ease, transform 0.25s ease; }
     .med-photo-clear { filter: none; transform: scale(1); transition: filter 0.25s ease, transform 0.25s ease; }
-    /* ===== Y2K PASTEL MINI CD / TURNTABLE AUDIO STUDIO (#winAudioStudio ONLY) ===== */
+    /* ===== SOFTENED Y2K PIXEL ART CD PLAYER (#winAudioStudio) + FLOATING MINI PLAYER ===== */
+    #winAudioStudio, #winAudioStudio *, #rlMiniPlayer, #rlMiniPlayer *, #rlTimerPopover, #rlTimerPopover *, #winGachapon, #winGachapon * {
+      box-sizing: border-box;
+    }
     #winAudioStudio .sp-audio-window {
-      max-width: 520px;
+      width: min(94vw, 520px);
+      max-width: min(94vw, 520px);
       border: 2px solid #6B3F52;
-      border-radius: 24px;
+      border-radius: 22px;
       background: #FFFDFB;
-      box-shadow: 0 5px 0 rgba(107, 63, 82, 0.22), 0 18px 38px rgba(56, 30, 50, 0.22);
+      box-shadow: 0 5px 0 rgba(107, 63, 82, 0.24), 0 18px 36px rgba(56, 30, 50, 0.22);
+      overflow: hidden;
     }
     @media (min-width: 700px) {
-      #winAudioStudio .sp-audio-window { max-width: min(92vw, 760px); }
+      #winAudioStudio .sp-audio-window {
+        width: min(94vw, 780px);
+        max-width: min(94vw, 780px);
+      }
     }
     #winAudioStudio .sp-win-head {
-      background: linear-gradient(180deg, #FFF8FB 0%, #FCEEF2 100%);
+      background: linear-gradient(180deg, #FFF7FA 0%, #FCEEF2 100%);
       border-bottom: 1.5px dashed #E5C6D2;
       padding: 10px 14px;
       gap: 8px;
@@ -1292,6 +1300,7 @@
       padding: 4px;
       border-radius: 999px;
       background: #FFF1F5;
+      border: 1.5px solid rgba(107, 63, 82, 0.16);
     }
     #winAudioStudio .sp-seg-btn {
       display: inline-flex;
@@ -1307,35 +1316,61 @@
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
     #winAudioStudio .sp-seg-btn.active {
       background: #F48DA9;
       color: #FFFDFB;
-      box-shadow: 0 2px 0 rgba(164, 72, 102, 0.35);
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.34);
     }
     #winAudioStudio .sp-studio-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      width: 100%;
+      overflow: hidden;
     }
     @media (min-width: 700px) {
       #winAudioStudio .sp-studio-grid {
-        grid-template-columns: 44% minmax(0, 1fr);
+        grid-template-columns: minmax(0, 44%) minmax(0, 56%);
         align-items: start;
         gap: 16px;
       }
     }
     #winAudioStudio input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     #winAudioStudio select,
-    #winAudioStudio textarea {
+    #winAudioStudio textarea,
+    #rlTimerPopover input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #rlTimerPopover select,
+    #winGachapon input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #winGachapon select,
+    #journalSubScrapbook input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #journalSubScrapbook select,
+    #journalSubReceipt input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #journalSubReceipt textarea {
       font-size: max(16px, 1rem);
     }
+    /* Pixel Handheld CD Deck Card */
     #winAudioStudio .sp-hero-deck {
-      background: linear-gradient(160deg, #FFF3F7 0%, #FFFDFB 56%, #FFF9EB 100%);
-      border-radius: 22px;
-      padding: 15px 14px 13px;
-      box-shadow: 0 6px 18px rgba(154, 92, 118, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, #FFF5F8 0%, #FFFDFB 58%, #FFF9EE 100%);
+      border: 1.5px solid #6B3F52;
+      border-radius: 20px;
+      padding: 12px 12px 11px;
+      box-shadow: 0 3px 0 rgba(107, 63, 82, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+    }
+    #winAudioStudio .sp-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: #FFF1F5;
+      border: 1px solid rgba(107, 63, 82, 0.16);
     }
     @keyframes spCdSpin {
       from { transform: rotate(0deg); }
@@ -1343,9 +1378,9 @@
     }
     #winAudioStudio .sp-cd-stage {
       position: relative;
-      width: 126px;
-      height: 126px;
-      margin: 4px auto 8px;
+      width: 132px;
+      height: 132px;
+      margin: 6px auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1354,8 +1389,17 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      background: radial-gradient(circle, #FFFDFB 55%, #FCE4EC 100%);
-      box-shadow: 0 6px 16px rgba(182, 112, 140, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      background: conic-gradient(
+        from 30deg,
+        #FADCE6 0deg,
+        #FFF6DC 70deg,
+        #DDF4E6 140deg,
+        #E9E2FA 215deg,
+        #FADCE6 300deg,
+        #FFF1F5 360deg
+      );
+      border: 1.5px solid #6B3F52;
+      box-shadow: 0 4px 0 rgba(107, 63, 82, 0.14);
     }
     #winAudioStudio .sp-cd-disc {
       position: relative;
@@ -1364,27 +1408,29 @@
       border-radius: 50%;
       overflow: hidden;
       background: linear-gradient(135deg, #FCEEF2 0%, #EAF7EE 50%, #F3EEFA 100%);
-      box-shadow: 0 3px 10px rgba(107, 63, 82, 0.16);
+      border: 1.5px solid #6B3F52;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #winAudioStudio .sp-cd-disc.is-spinning {
+    #winAudioStudio .sp-cd-disc.is-spinning,
+    #rlMiniPlayer .rl-mp-disc.is-spinning {
       animation: spCdSpin 15s linear infinite;
     }
-    #winAudioStudio .sp-cd-sheen {
+    #winAudioStudio .sp-cd-sheen,
+    #rlMiniPlayer .rl-mp-sheen {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       pointer-events: none;
       background: conic-gradient(
         from 20deg,
-        rgba(255, 255, 255, 0.28) 0deg,
-        rgba(244, 141, 169, 0.16) 55deg,
-        rgba(255, 246, 220, 0.26) 115deg,
-        rgba(178, 228, 200, 0.18) 180deg,
-        rgba(214, 196, 255, 0.2) 245deg,
-        rgba(255, 255, 255, 0.28) 360deg
+        rgba(255, 255, 255, 0.32) 0deg,
+        rgba(244, 141, 169, 0.22) 55deg,
+        rgba(255, 246, 220, 0.3) 115deg,
+        rgba(126, 214, 167, 0.22) 180deg,
+        rgba(206, 188, 255, 0.24) 245deg,
+        rgba(255, 255, 255, 0.32) 360deg
       );
       mix-blend-mode: screen;
     }
@@ -1393,9 +1439,8 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 253, 251, 0.65);
-      backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(107, 63, 82, 0.24);
+      background: rgba(255, 253, 251, 0.72);
+      border: 1.5px solid rgba(107, 63, 82, 0.34);
       pointer-events: none;
     }
     #winAudioStudio .sp-cd-spindle {
@@ -1405,8 +1450,18 @@
       border-radius: 50%;
       background: #FFFDFB;
       border: 1.6px solid #6B3F52;
-      box-shadow: inset 0 1px 2px rgba(107, 63, 82, 0.2);
       pointer-events: none;
+    }
+    /* Faceted Pink Heart-Gem Charm nestled at bottom-right rim */
+    #winAudioStudio .sp-cd-gem {
+      position: absolute;
+      right: -2px;
+      bottom: 2px;
+      width: 28px;
+      height: 28px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(107, 63, 82, 0.26));
     }
     @keyframes spEqBounce {
       0%, 100% { transform: scaleY(0.32); }
@@ -1417,131 +1472,153 @@
       align-items: flex-end;
       gap: 2px;
       height: 12px;
-      opacity: 0.35;
+      opacity: 0.38;
     }
     #winAudioStudio .sp-eq span {
       width: 3px;
       height: 100%;
-      border-radius: 999px;
+      border-radius: 2px;
       background: #F48DA9;
       transform-origin: bottom;
       transform: scaleY(0.38);
     }
     #winAudioStudio .sp-eq.is-active { opacity: 1; }
     #winAudioStudio .sp-eq.is-active span:nth-child(1) { animation: spEqBounce 0.72s ease-in-out infinite; }
-    #winAudioStudio .sp-eq.is-active span:nth-child(2) { animation: spEqBounce 0.56s ease-in-out 0.14s infinite; background: #9BD9B4; }
+    #winAudioStudio .sp-eq.is-active span:nth-child(2) { animation: spEqBounce 0.56s ease-in-out 0.14s infinite; background: #7ED6A7; }
     #winAudioStudio .sp-eq.is-active span:nth-child(3) { animation: spEqBounce 0.8s ease-in-out 0.25s infinite; background: #C2A8F5; }
     @media (prefers-reduced-motion: reduce) {
       #winAudioStudio .sp-cd-disc.is-spinning,
-      #winAudioStudio .sp-eq.is-active span { animation: none !important; }
+      #winAudioStudio .sp-eq.is-active span,
+      #rlMiniPlayer .rl-mp-disc.is-spinning,
+      #rlMiniPlayer .rl-mp-marquee.is-scrolling { animation: none !important; }
     }
+    /* Segmented Pixel-Block Progress Bar + Glossy Pink Heart Thumb */
     #winAudioStudio .sp-scrub-track {
       position: relative;
       width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: #F8DCE6;
+      height: 10px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(90deg, #FADCE6 0 7px, #FFFDFB 7px 9px);
+      border: 1.5px solid #6B3F52;
+      padding: 1px;
     }
     #winAudioStudio .sp-scrub-fill {
       position: relative;
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #F48DA9, #F6A4BA);
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg, #F48DA9 0 7px, #F8B7CB 7px 9px);
       transition: width 0.3s linear;
     }
     #winAudioStudio .sp-scrub-thumb {
       position: absolute;
-      right: -5px;
+      right: -8px;
       top: 50%;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+      width: 16px;
+      height: 16px;
       transform: translateY(-50%);
-      background: #FFFDFB;
-      border: 2px solid #F48DA9;
-      box-shadow: 0 1px 4px rgba(107, 63, 82, 0.22);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    /* Chunky Tactile Pixel-Bevel Transport Controls */
     #winAudioStudio .sp-ctrl-icon {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      border: 0;
-      background: transparent;
+      border-radius: 11px;
+      border: 1.5px solid rgba(107, 63, 82, 0.28);
+      background: #FFFDFB;
       color: #6B3F52;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.2);
+      transition: background 0.14s ease, transform 0.1s ease, box-shadow 0.1s ease, color 0.14s ease;
     }
-    #winAudioStudio .sp-ctrl-icon:hover { background: #FCEEF2; }
-    #winAudioStudio .sp-ctrl-icon:active { transform: scale(0.92); }
-    #winAudioStudio .sp-ctrl-icon.is-on { background: #FCEEF2; color: #D85582; }
+    #winAudioStudio .sp-ctrl-icon.sp-ctrl-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border-color: rgba(107, 63, 82, 0.16);
+      box-shadow: none;
+      background: #FFF1F5;
+    }
+    #winAudioStudio .sp-ctrl-icon:hover { background: #FFF1F5; }
+    #winAudioStudio .sp-ctrl-icon:active { transform: translateY(1.5px); box-shadow: 0 0 0 rgba(107, 63, 82, 0.2); }
+    #winAudioStudio .sp-ctrl-icon.is-on { background: #FADCE6; color: #B83463; border-color: #6B3F52; }
     #winAudioStudio .sp-play-main {
       width: 46px;
       height: 46px;
-      border-radius: 50%;
-      border: 0;
+      border-radius: 15px;
+      border: 2px solid #6B3F52;
       background: #F48DA9;
       color: #FFFDFB;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 0 #C86082, 0 6px 14px rgba(244, 141, 169, 0.36);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 3px 0 #6B3F52, inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     #winAudioStudio .sp-play-main:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #C86082;
+      box-shadow: 0 1px 0 #6B3F52;
     }
     #winAudioStudio .sp-filt-chip {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(107, 63, 82, 0.13);
-      background: #FFF6F9;
+      border: 1.5px solid rgba(107, 63, 82, 0.18);
+      background: #FFFDFB;
       color: #6B3F52;
       font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     #winAudioStudio .sp-filt-chip.active {
       background: #F48DA9;
       color: #FFFDFB;
-      border-color: #F48DA9;
-      box-shadow: 0 2px 0 rgba(182, 86, 118, 0.3);
+      border-color: #6B3F52;
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.28);
     }
     #winAudioStudio .sp-pl-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 7px 9px;
-      border-radius: 16px;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 15px;
       background: #FFFDFB;
+      border: 1px solid rgba(107, 63, 82, 0.1);
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      touch-action: manipulation;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      max-width: 100%;
+      overflow: hidden;
     }
     #winAudioStudio .sp-pl-row:hover { background: #FFF5F8; }
     #winAudioStudio .sp-pl-row.is-current {
       background: #FFF1F5;
-      box-shadow: inset 0 0 0 1.5px rgba(244, 141, 169, 0.45);
+      border-color: #F48DA9;
     }
     #winAudioStudio .sp-pl-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       object-fit: cover;
       flex-shrink: 0;
       background: #FCEEF2;
-      box-shadow: 0 3px 8px rgba(107, 63, 82, 0.12);
+      border: 1px solid rgba(107, 63, 82, 0.16);
     }
     #winAudioStudio .sp-row-star {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 0;
       background: transparent;
@@ -1549,23 +1626,29 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.14s ease, transform 0.12s ease;
+      touch-action: manipulation;
+      flex-shrink: 0;
     }
     #winAudioStudio .sp-row-star:hover { background: #FFF6DC; }
     #winAudioStudio .sp-row-timer {
+      min-width: 36px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
-      border: 0;
+      border: 1.5px solid rgba(107, 63, 82, 0.22);
       background: #FFF1F5;
       color: #6B3F52;
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       white-space: nowrap;
-      transition: background 0.15s ease;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
     }
     #winAudioStudio .sp-row-timer:hover { background: #FADCE6; }
     #winAudioStudio .sp-pl-row.is-current .sp-row-timer { background: #FFFDFB; }
@@ -1573,10 +1656,244 @@
     #winAudioStudio .sp-lib-scroll {
       max-height: 290px;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior-y: contain;
     }
     @media (min-width: 700px) {
-      #winAudioStudio .sp-lib-scroll { max-height: 375px; }
+      #winAudioStudio .sp-lib-scroll { max-height: 390px; }
+    }
+
+    /* ===== FLOATING MINI PLAYER (MUSIC-FIRST + WHISPER-SMALL TIMER) ===== */
+    #rlMiniPlayer {
+      position: fixed;
+      z-index: 9000;
+      left: 12px;
+      top: 124px;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #rlMiniPlayer.is-dragging { transition: none !important; }
+    #rlMiniPlayer .rl-mp-expanded {
+      position: relative;
+      width: min(88vw, 296px);
+      max-width: min(88vw, 296px);
+      background: #FFFDFB;
+      border: 2px solid #6B3F52;
+      border-radius: 22px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: visible;
+      box-shadow: 0 4px 0 rgba(107, 63, 82, 0.24), 0 10px 22px rgba(78, 42, 58, 0.16);
+    }
+    #rlMiniPlayer .rl-mp-corner-badge {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      background: #FFF1F5;
+      border: 1.5px solid #6B3F52;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.2);
+      z-index: 5;
+      overflow: hidden;
+    }
+    #rlMiniPlayer .rl-mp-corner-btn {
+      min-width: 26px;
+      min-height: 22px;
+      border: 0;
+      background: transparent;
+      color: #6B3F52;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 0 4px;
+    }
+    #rlMiniPlayer .rl-mp-corner-btn:hover { background: #FADCE6; }
+    #rlMiniPlayer .rl-mp-disc-drag {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+    #rlMiniPlayer .rl-mp-disc-drag:active { cursor: grabbing; }
+    #rlMiniPlayer .rl-mp-disc {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #6B3F52;
+      background: linear-gradient(135deg, #FADCE6 0%, #FFF6DC 50%, #DDF4E6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #rlMiniPlayer .rl-mp-spindle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FFFDFB;
+      border: 1.4px solid #6B3F52;
+      pointer-events: none;
+    }
+    @keyframes rlMarquee {
+      0%, 15% { transform: translateX(0); }
+      85%, 100% { transform: translateX(calc(-100% + 120px)); }
+    }
+    #rlMiniPlayer .rl-mp-title-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #rlMiniPlayer .rl-mp-marquee {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    #rlMiniPlayer .rl-mp-marquee.is-scrolling {
+      animation: rlMarquee 9s linear infinite alternate;
+    }
+    #rlMiniPlayer .rl-mp-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1.5px solid #6B3F52;
+      background: #F48DA9;
+      color: #FFFDFB;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      box-shadow: 0 2px 0 #6B3F52;
+    }
+    #rlMiniPlayer .rl-mp-play:active { transform: translateY(1.5px); box-shadow: 0 0 0 #6B3F52; }
+    #rlMiniPlayer .rl-mp-next,
+    #rlMiniPlayer .rl-mp-watch {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: #6B3F52;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    #rlMiniPlayer .rl-mp-next:hover,
+    #rlMiniPlayer .rl-mp-watch:hover { background: #FFF1F5; }
+    #rlMiniPlayer .rl-mp-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: #FADCE6;
+      color: #6B3F52;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      line-height: 1.25;
+      border: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    #rlMiniPlayer .rl-mp-collapsed {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFDFB;
+      border: 2px solid #6B3F52;
+      box-shadow: 0 3px 0 rgba(107, 63, 82, 0.25), 0 8px 18px rgba(78, 42, 58, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    #rlMiniPlayer .rl-mp-collapsed:active { cursor: grabbing; }
+    #rlMiniPlayer.hidden,
+    #rlMiniPlayer .rl-mp-expanded.hidden,
+    #rlMiniPlayer .rl-mp-collapsed.hidden,
+    #rlTimerPopover.hidden { display: none !important; }
+    #rlTimerPopover {
+      position: fixed;
+      z-index: 9050;
+      width: 244px;
+      background: #FFFDFB;
+      border: 2px solid #6B3F52;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 4px 0 rgba(107, 63, 82, 0.22), 0 14px 28px rgba(56, 30, 50, 0.22);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* ===== SCRAPBOOK & DOODLE PAD + WRAPPED THERMAL RECEIPT ===== */
+    .scrap-canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 460px;
+      border: 2px solid #6B3F52;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFDFB;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .scrap-paper-cream { background: #FFFDFB; }
+    .scrap-paper-dot {
+      background-color: #FFFDFB;
+      background-image: radial-gradient(rgba(107, 63, 82, 0.22) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+    }
+    .scrap-paper-gingham {
+      background-color: #FFFDFB;
+      background-image:
+        linear-gradient(90deg, rgba(250, 220, 230, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(250, 220, 230, 0.45) 50%, transparent 50%);
+      background-size: 24px 24px;
+    }
+    .scrap-paper-lined {
+      background-color: #FFFDFB;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(229, 198, 210, 0.65) 25px 26.5px);
+    }
+    .scrap-layer-item {
+      position: absolute;
+      transform-origin: center center;
+      cursor: move;
+      touch-action: none;
+      border: 1.5px dashed transparent;
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .scrap-layer-item.is-selected {
+      border-color: #F48DA9;
+      background: rgba(255, 241, 245, 0.28);
+    }
+    .wrapped-receipt-shell {
+      position: relative;
+      background: #FFFDFB;
+      border-left: 2px solid #6B3F52;
+      border-right: 2px solid #6B3F52;
+      padding: 14px 16px;
+      color: #4E2A3A;
+      box-shadow: 0 10px 24px rgba(107, 63, 82, 0.12);
     }
     #creatorPrintRoot { display: none; }
     @media print {
@@ -3816,6 +4133,7 @@
           <button data-journal-sub="habits" class="journal-sub-btn soft-btn active px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="sprout" data-icon-size="14"></span><span data-i18n="dockHabits">Habits</span></button>
           <button data-journal-sub="savings" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="coin" data-icon-size="14"></span><span data-i18n="dockSavings">Savings</span></button>
           <button data-journal-sub="stock" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 4-8-4Z" fill="#FFD6E5" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-i18n="dockStock">Stock</span></button>
+          <button data-journal-sub="scrapbook" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.7"/><path d="M9 15.5 15.5 9a1.4 1.4 0 0 1 2 2L11 17.5 8 18.5 9 15.5Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.5" stroke-linejoin="round"/></svg><span data-i18n="dockScrapbook">Scrapbook</span></button>
           <button data-journal-sub="vision" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="star" data-icon-size="14"></span><span data-i18n="dockVision">Vision</span></button>
           <button data-journal-sub="stats" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="hourglass" data-icon-size="14"></span><span data-i18n="dockStats">Stats</span></button>
           <button data-journal-sub="receipt" class="journal-sub-btn soft-btn bg-transparent px-3 py-1.5 text-[11px] font-extrabold shrink-0"><span data-icon-slot="receipt" data-icon-size="14"></span><span data-i18n="dockReceipt">Receipt</span></button>
@@ -4078,6 +4396,109 @@
         </div>
 
         <!-- JOURNAL SUB-TAB 4: VISION BOARD -->
+        <!-- JOURNAL SUB-TAB 4: SCRAPBOOK & DOODLE PAD (iPAD + APPLE PENCIL READY) -->
+        <div id="journalSubScrapbook" class="hidden book-single-pane space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+            <div class="flex items-center gap-2">
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="3" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.7"/>
+                <path d="M9 15.5 15.5 9a1.4 1.4 0 0 1 2 2L11 17.5 8 18.5 9 15.5Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockScrapbook">Scrapbook</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="btnScrapPrevDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer">‹</button>
+              <input id="scrapDateInput" type="date" class="px-2.5 py-1 rounded-full bg-[#FFF1F5] border border-[#6B3F52]/20 text-[#4E2A3A] font-bold outline-none" />
+              <button type="button" id="btnScrapNextDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer">›</button>
+              <button type="button" id="btnScrapSavePng" class="px-3 py-1.5 rounded-full border-2 border-[#6B3F52] bg-[#F48DA9] text-white text-[10.5px] font-extrabold cursor-pointer flex items-center gap-1" style="box-shadow:0 2px 0 #6B3F52;">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="scrapSavePng">Save Page PNG</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Apple Pencil Mode + Paper Style + Photo Import Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF1F5]/85 rounded-2xl px-3 py-2 border border-[#6B3F52]/15">
+            <label class="inline-flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer select-none">
+              <input id="chkScrapPencilOnly" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" />
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5L17 3Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span data-i18n="scrapPencilOnly">Pencil Only Draw</span>
+            </label>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button type="button" data-scrap-paper="cream" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/25 bg-[#F48DA9] text-white text-[9.5px] font-extrabold cursor-pointer">Cream</button>
+              <button type="button" data-scrap-paper="dot" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Dot Grid</button>
+              <button type="button" data-scrap-paper="gingham" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Gingham</button>
+              <button type="button" data-scrap-paper="lined" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Lined</button>
+            </div>
+          </div>
+
+          <!-- Compact Drawing Toolbar -->
+          <div class="bg-[#FFFDFB] rounded-2xl p-2.5 space-y-2 border border-[#6B3F52]/18">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1 flex-wrap">
+                <button type="button" data-scrap-tool="pen" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">Pen</button>
+                <button type="button" data-scrap-tool="highlighter" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Highlighter</button>
+                <button type="button" data-scrap-tool="marker" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Marker</button>
+                <button type="button" data-scrap-tool="eraser" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Eraser</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" id="btnScrapUndo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Undo">↶ Undo</button>
+                <button type="button" id="btnScrapRedo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Redo">↷ Redo</button>
+                <button type="button" id="btnScrapClear" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFF9E8] text-[#7A5724] text-[10px] font-extrabold cursor-pointer" title="Clear page">Clear</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="scrapSwatches" class="flex items-center gap-1.5 flex-wrap"></div>
+              <div class="flex items-center gap-2">
+                <input id="scrapColorPicker" type="color" value="#6B3F52" title="Custom color" class="w-7 h-7 rounded-full border border-[#6B3F52]/30 cursor-pointer bg-transparent p-0" />
+                <span class="pixel-font text-[8.5px] text-[#946A7D]" id="scrapSizeLbl">4px</span>
+                <input id="scrapSizeSlider" type="range" min="1" max="28" value="4" class="w-24 accent-[#F48DA9] cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- High-DPI Canvas Box (touch-action: none strictly here!) + Interactive Layer Stage -->
+          <div id="scrapCanvasBox" class="scrap-canvas-box scrap-paper-cream">
+            <canvas id="scrapCanvas" class="w-full h-full block"></canvas>
+            <div id="scrapOverlayStage" class="absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <!-- Active Placed Photo / Sticker Transform Controls (shown when an item is selected) -->
+          <div id="scrapItemControls" class="hidden bg-[#FFF9E8] rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 border border-[#6B3F52]/20">
+            <span class="text-[10px] font-extrabold text-[#7A5724]">Drag item on page · Resize / Rotate:</span>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button type="button" id="btnScrapItemScaleDown" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">− Size</button>
+              <button type="button" id="btnScrapItemScaleUp" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">+ Size</button>
+              <button type="button" id="btnScrapItemRotL" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">↺</button>
+              <button type="button" id="btnScrapItemRotR" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">↻</button>
+              <button type="button" id="btnScrapItemStamp" class="px-2.5 py-1 rounded-lg border border-[#6B3F52] bg-[#7ED6A7] text-[#1E4B35] text-[10px] font-extrabold cursor-pointer">✓ Stamp</button>
+              <button type="button" id="btnScrapItemDel" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#C63869] text-[10px] font-extrabold cursor-pointer">✕</button>
+            </div>
+          </div>
+
+          <!-- Photos & All Unlocked Y2K Pastel / Pixel SVG Stickers Tray -->
+          <div class="bg-[#FFF1F5]/75 rounded-2xl p-2.5 space-y-2 border border-[#6B3F52]/15">
+            <div class="flex items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]">PHOTOS &amp; Y2K STICKERS</span>
+              <label class="px-2.5 py-1 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="scrapImportPhoto">+ Photo / Strip</span>
+                <input id="scrapPhotoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="scrapStickerTray" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <!-- Mini Recent Saved Scrapbook Pages Strip (Stored in IndexedDB) -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="pixel-font text-[8.5px] text-[#946A7D]">RECENT PAGES</span>
+              <span id="scrapSaveState" class="text-[9.5px] font-bold text-[#7ED6A7]">Saved in IndexedDB ♡</span>
+            </div>
+            <div id="scrapRecentStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+        </div>
+
         <div id="journalSubVision" class="hidden book-single-pane space-y-3">
           <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
             <div class="flex items-center gap-2">
@@ -4119,27 +4540,52 @@
           </div>
         </div>
 
-        <!-- JOURNAL SUB-TAB 6: DAILY RECEIPT -->
+        <!-- JOURNAL SUB-TAB 7: TODAY / WEEKLY / MONTHLY WRAPPED RECEIPT -->
         <div id="journalSubReceipt" class="hidden book-single-pane space-y-4">
-          <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
             <div class="flex items-center gap-2">
               <span data-icon-slot="receipt" data-icon-size="22"></span>
               <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockReceipt">Receipt</span>
             </div>
-            <span class="font-hand text-base text-[#946A7D]">daily keepsake ♡</span>
+            <!-- Today | Weekly | Monthly Segmented Toggle -->
+            <div class="inline-flex items-center gap-1 bg-[#FFF1F5] p-1 rounded-full border border-[#6B3F52]/20">
+              <button type="button" data-rec-period="today" class="rec-period-btn px-3 py-1 rounded-full border-0 text-[10.5px] font-extrabold cursor-pointer bg-[#F48DA9] text-white" data-i18n="recToday">Today</button>
+              <button type="button" data-rec-period="weekly" class="rec-period-btn px-3 py-1 rounded-full border-0 text-[10.5px] font-extrabold cursor-pointer bg-transparent text-[#6B3F52]" data-i18n="recWeekly">Weekly</button>
+              <button type="button" data-rec-period="monthly" class="rec-period-btn px-3 py-1 rounded-full border-0 text-[10.5px] font-extrabold cursor-pointer bg-transparent text-[#6B3F52]" data-i18n="recMonthly">Monthly</button>
+            </div>
           </div>
-          <div class="max-w-md mx-auto space-y-4">
-            <div class="bg-[#FCEEF2]/65 rounded-2xl p-3 grid grid-cols-2 gap-2 text-[11px]">
+
+          <div class="max-w-md mx-auto space-y-3.5">
+            <!-- Daily Form Inputs (visible on Today tab) -->
+            <div id="recDailyInputsBox" class="bg-[#FFF1F5]/85 rounded-2xl p-3 grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 text-[11px] border border-[#6B3F52]/15">
               <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Wake up</label><input id="recWake" type="time" value="07:30" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
               <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Sleep duration</label><input id="recSleep" type="text" value="8h 15m" class="w-full px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold" /></div>
-              <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Today's mood</label><div id="moodPicker" class="flex flex-wrap gap-1.5"></div></div>
-              <div class="col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Today's notes</label><textarea id="recNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea></div>
+              <div class="min-[420px]:col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Today's mood</label><div id="moodPicker" class="flex flex-wrap gap-1.5"></div></div>
+              <div class="min-[420px]:col-span-2"><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Today's notes</label><textarea id="recNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea></div>
             </div>
-            <div class="py-2">
-              <div id="receiptPreview" class="receipt-thermal text-[11px] space-y-2"></div>
+
+            <!-- Editable Short Footer Note (Weekly & Monthly Wrapped) -->
+            <div id="recWrappedNoteBox" class="hidden bg-[#FFF1F5]/85 rounded-2xl p-3 space-y-1.5 border border-[#6B3F52]/15">
+              <label class="block text-[10px] font-extrabold text-[#946A7D]" data-i18n="recFooterLbl">Short Receipt Note (editable)</label>
+              <input id="recFooterNote" type="text" maxlength="68" placeholder="Thank you for showing up softly ♡" class="w-full px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none font-bold text-[#4E2A3A]" />
             </div>
-            <button id="btnSaveReceiptImg" class="w-full soft-btn butter py-2.5 text-xs font-extrabold">
-              <span data-icon-slot="receipt" data-icon-size="16"></span> Save Receipt as PNG
+
+            <!-- Retro Thermal Receipt Card with SVG Zigzag Top & Bottom Edges -->
+            <div class="py-1">
+              <svg viewBox="0 0 360 12" width="100%" height="12" preserveAspectRatio="none" aria-hidden="true" class="block">
+                <path d="M0 12 L0 6 L12 1 L24 6 L36 1 L48 6 L60 1 L72 6 L84 1 L96 6 L108 1 L120 6 L132 1 L144 6 L156 1 L168 6 L180 1 L192 6 L204 1 L216 6 L228 1 L240 6 L252 1 L264 6 L276 1 L288 6 L300 1 L312 6 L324 1 L336 6 L348 1 L360 6 L360 12 Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="2" y="10" width="356" height="3" fill="#FFFDFB"/>
+              </svg>
+              <div id="receiptPreview" class="wrapped-receipt-shell text-[11px] space-y-2"></div>
+              <svg viewBox="0 0 360 12" width="100%" height="12" preserveAspectRatio="none" aria-hidden="true" class="block">
+                <path d="M0 0 L0 6 L12 11 L24 6 L36 11 L48 6 L60 11 L72 6 L84 11 L96 6 L108 11 L120 6 L132 11 L144 6 L156 11 L168 6 L180 11 L192 6 L204 11 L216 6 L228 11 L240 6 L252 11 L264 6 L276 11 L288 6 L300 11 L312 6 L324 11 L336 6 L348 11 L360 6 L360 0 Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="2" y="-1" width="356" height="3" fill="#FFFDFB"/>
+              </svg>
+            </div>
+
+            <button id="btnSaveReceiptImg" type="button" class="w-full soft-btn butter py-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="recSavePng">Save Receipt PNG</span>
             </button>
           </div>
         </div>
@@ -5555,7 +6001,7 @@
     </div>
   </div>
 
-  <!-- ================= COZY AUDIO STUDIO: Y2K PASTEL MINI CD PLAYER & FOCUS NOISE ================= -->
+  <!-- ================= COZY AUDIO STUDIO: SOFTENED Y2K PIXEL ART CD PLAYER & FOCUS NOISE ================= -->
   <div id="winAudioStudio" class="cozy-modal">
     <div class="cozy-window sp-audio-window">
       <!-- Clean Header + Subtle Compact Account Pill -->
@@ -5572,31 +6018,31 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <!-- Disconnected Compact Connect Pill -->
           <button type="button" id="btnSpConnectAcct" class="px-2.5 py-1 rounded-full bg-[#F4FBF6] text-[#2A6848] text-[10px] font-extrabold border-0 cursor-pointer hover:bg-[#E4F6EA] transition-colors flex items-center gap-1">
-            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.7"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.3 13.1c2.4-.7 5.2-.6 7.5.5" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#7ED6A7" stroke="#6B3F52" stroke-width="1.7"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.3 13.1c2.4-.7 5.2-.6 7.5.5" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
             <span data-i18n="spConnectBtn">Connect Spotify</span>
           </button>
 
           <!-- Connected Subtle Profile Pill (Avatar + Name + Mint Dot + Tiny Sync + Quiet Text Sign Out) -->
-          <div id="spHeaderProfilePill" class="hidden flex items-center gap-1.5 bg-[#FFFDFB]/95 rounded-full pl-1 pr-2 py-0.5" style="box-shadow:0 1px 4px rgba(107,63,82,0.09);">
+          <div id="spHeaderProfilePill" class="hidden flex items-center gap-1.5 bg-[#FFFDFB]/95 rounded-full pl-1 pr-2 py-0.5 max-w-full" style="box-shadow:0 1px 4px rgba(107,63,82,0.09); border: 1px solid rgba(107,63,82,0.14);">
             <div class="relative shrink-0">
               <div id="spUserAvatarWrap" class="w-6 h-6 rounded-full bg-[#FCEEF2] flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#7ED6A7" stroke="#6B3F52" stroke-width="1.6"/></svg>
               </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#68C894] ring-2 ring-[#FFFDFB]" title="Connected"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#7ED6A7] ring-2 ring-[#FFFDFB]" title="Connected"></span>
             </div>
-            <span id="spAccountTitle" class="text-[10.5px] font-extrabold text-[#4E2A3A] max-w-[76px] truncate">Spotify</span>
-            <button type="button" id="btnSpRefreshMine" class="w-5 h-5 rounded-full border-0 bg-transparent text-[#6B3F52] hover:bg-[#FCEEF2] flex items-center justify-center cursor-pointer transition-colors" title="Sync playlists">
+            <span id="spAccountTitle" class="text-[10.5px] font-extrabold text-[#4E2A3A] max-w-[68px] truncate">Spotify</span>
+            <button type="button" id="btnSpRefreshMine" class="w-5 h-5 rounded-full border-0 bg-transparent text-[#6B3F52] hover:bg-[#FCEEF2] flex items-center justify-center cursor-pointer transition-colors shrink-0" title="Sync playlists">
               <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <span class="w-px h-3 bg-[#E5C6D2]"></span>
-            <button type="button" id="btnSpDisconnectAcct" class="border-0 bg-transparent text-[9.5px] font-bold text-[#946A7D] hover:text-[#C63869] px-0.5 cursor-pointer transition-colors" data-i18n="spDisconnectBtn">Sign Out</button>
+            <span class="w-px h-3 bg-[#E5C6D2] shrink-0"></span>
+            <button type="button" id="btnSpDisconnectAcct" class="border-0 bg-transparent text-[9.5px] font-bold text-[#946A7D] hover:text-[#C63869] px-0.5 cursor-pointer transition-colors whitespace-nowrap shrink-0" data-i18n="spDisconnectBtn">Sign Out</button>
           </div>
 
           <button type="button" class="close-win soft-btn w-7 h-7 text-xs font-black shrink-0" aria-label="Close">✕</button>
         </div>
       </div>
 
-      <div class="cozy-win-body space-y-3">
+      <div class="cozy-win-body space-y-3 overflow-x-hidden">
         <!-- Sleek Segmented Mode Toggle -->
         <div class="sp-seg-track">
           <button type="button" data-audio-tab="spotify" class="audio-tab-btn sp-seg-btn active">
@@ -5609,9 +6055,9 @@
           </button>
         </div>
 
-        <!-- AUDIO TAB 1: Y2K MINI CD DECK (LEFT) + AIRY PLAYLIST LIBRARY (RIGHT) -->
+        <!-- AUDIO TAB 1: Y2K PIXEL ART CD DECK (LEFT 44%) + PLAYLIST LIBRARY (RIGHT 56%) -->
         <div id="audioPaneSpotify" class="space-y-2.5">
-          <!-- Optional 1-Tap Re-Approve Banner (only shown if connected with old scope) -->
+          <!-- Optional 1-Tap Re-Approve Banner -->
           <div id="spUpgradeRemoteBanner" class="hidden bg-[#FFF9E8] rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="font-title text-[11px] text-[#4E2A3A]" data-i18n="spUpgradeTitle">Unlock Full Play (Spotify Premium) ♡</div>
@@ -5620,7 +6066,7 @@
             <button type="button" id="btnSpEnableRemote" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spUpgradeBtn">✦ Enable Full Play ♡</button>
           </div>
 
-          <!-- Optional 1-Time Client ID Setup Drawer (Hidden until Connect tapped) -->
+          <!-- Optional 1-Time Client ID Setup Drawer -->
           <div id="spClientSetupBox" class="hidden bg-[#FFF9E8] rounded-2xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="text-[10.5px] font-extrabold text-[#4E2A3A]" data-i18n="spClientSetupTitle">1-Time Spotify App Setup (Free &amp; Private in Your Browser)</div>
@@ -5628,132 +6074,175 @@
             </div>
             <div class="text-[9.5px] font-semibold text-[#6B3F52] leading-snug" data-i18n="spClientSetupSteps">1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here &amp; tap Login ♡</div>
             <div class="flex items-center gap-1.5">
-              <input id="spRedirectUriDisplay" type="text" readonly class="flex-1 px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#6B3F52] font-bold" />
+              <input id="spRedirectUriDisplay" type="text" readonly class="flex-1 min-w-0 px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#6B3F52] font-bold" />
               <button type="button" id="btnCopySpRedirect" class="soft-btn butter px-2.5 py-1.5 text-[10px] font-extrabold shrink-0">Copy URI</button>
             </div>
             <div class="flex items-center gap-1.5">
-              <input id="spClientIdInput" type="text" placeholder="Paste Spotify Client ID..." data-i18n-ph="spClientIdPh" class="flex-1 font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+              <input id="spClientIdInput" type="text" placeholder="Paste Spotify Client ID..." data-i18n-ph="spClientIdPh" class="flex-1 min-w-0 font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
               <button type="button" id="btnSaveSpClientId" class="soft-btn pink px-3.5 py-1.5 text-[10.5px] font-extrabold shrink-0" data-i18n="spLoginNow">Login ♡</button>
             </div>
           </div>
 
-          <!-- 2-COLUMN RESPONSIVE STUDIO GRID (Tablet/iPad: 44% Deck | 56% Library; Phone: 1 Col) -->
+          <!-- 2-COLUMN RESPONSIVE STUDIO GRID (iPad/Tablet: 44% Deck | 56% Library; Phone: 1 Col) -->
           <div class="sp-studio-grid">
-            <!-- LEFT COLUMN: HERO MINI CD DECK + INTEGRATED DEVICE BAR + ACTIVITY TIMER -->
+            <!-- LEFT COLUMN: SOFTENED Y2K PIXEL HANDHELD CD DECK -->
             <div class="sp-deck-col space-y-2.5 min-w-0">
-              <div id="spRemoteCard" class="sp-hero-deck space-y-2.5">
-                <!-- Micro Deck Status Row -->
-                <div class="flex items-center justify-between gap-2">
-                  <span id="spRemoteStatusBadge" class="px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52] text-[8.5px] font-extrabold tracking-wide" style="box-shadow:0 1px 3px rgba(107,63,82,0.08);">MINI CD</span>
+              <div id="spRemoteCard" class="sp-hero-deck space-y-2">
+                <!-- Decorative Pixel Handheld Status Strip + NOW PLAYING + Mini Waveform -->
+                <div class="sp-status-strip">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span id="spRemoteDeviceLabel" class="text-[9.5px] font-bold text-[#946A7D] truncate max-w-[130px]">Spotify Connect</span>
-                    <div id="spEqBars" class="sp-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <!-- Pixel Signal Bars SVG -->
+                    <svg viewBox="0 0 16 12" width="14" height="10" aria-hidden="true" class="shrink-0">
+                      <rect x="1" y="8" width="2.5" height="3" fill="#6B3F52"/>
+                      <rect x="5" y="5.5" width="2.5" height="5.5" fill="#6B3F52"/>
+                      <rect x="9" y="3" width="2.5" height="8" fill="#F48DA9"/>
+                      <rect x="13" y="1" width="2.5" height="10" fill="#7ED6A7"/>
+                    </svg>
+                    <span class="pixel-font text-[8.5px] text-[#6B3F52] tracking-wider truncate">NOW PLAYING</span>
+                    <!-- Subtle Pink Mini Waveform SVG -->
+                    <svg viewBox="0 0 28 10" width="24" height="9" aria-hidden="true" class="shrink-0 opacity-80">
+                      <path d="M1 5h3l2-3.5 3 7 2.5-5.5 2.5 4 2.5-6 3 7.5 2.5-4.5 2 2.5h3" fill="none" stroke="#F48DA9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span id="spRemoteStatusBadge" class="pixel-font px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#6B3F52] text-[7.5px] border border-[#6B3F52]/20">MINI CD</span>
+                    <!-- Pixel Mini Heart SVG -->
+                    <svg viewBox="0 0 12 11" width="10" height="9" aria-hidden="true" class="shrink-0">
+                      <path d="M2 1h3v1h2V1h3v1h1v3h-1v2H9v1H7v2H5V8H3V7H2V5H1V2h1V1Z" fill="#F48DA9"/>
+                    </svg>
+                    <!-- Pixel Battery SVG -->
+                    <svg viewBox="0 0 16 10" width="14" height="9" aria-hidden="true" class="shrink-0">
+                      <rect x="1" y="1.5" width="12" height="7" rx="1.5" fill="#FFFDFB" stroke="#6B3F52" stroke-width="1.2"/>
+                      <rect x="13.5" y="3.5" width="1.8" height="3" rx="0.6" fill="#6B3F52"/>
+                      <rect x="2.6" y="3" width="3.5" height="4" rx="0.5" fill="#7ED6A7"/>
+                      <rect x="6.8" y="3" width="3.5" height="4" rx="0.5" fill="#7ED6A7"/>
+                    </svg>
                   </div>
                 </div>
 
-                <!-- Large Spinning Y2K Pastel CD / Vinyl Disc -->
+                <!-- Holographic CD Disc + Faceted Pink Heart-Gem Charm -->
                 <div class="sp-cd-stage">
                   <div class="sp-cd-tray" aria-hidden="true"></div>
                   <div id="spCdDisc" class="sp-cd-disc">
                     <div id="spRemoteArtWrap" class="w-full h-full flex items-center justify-center">
-                      <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
-                        <circle cx="32" cy="32" r="28" fill="#FADCE6"/>
-                        <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFDFB" stroke-width="1.4" opacity="0.7"/>
-                        <path d="M27 38V23l14-3v15" fill="none" stroke="#6B3F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="24" cy="39" r="3.4" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.8"/>
-                        <circle cx="38" cy="36" r="3.4" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.8"/>
+                      <svg viewBox="0 0 120 120" width="120" height="120" class="w-full h-full" aria-hidden="true">
+                        <defs><linearGradient id="spCdInitBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FADCE6"/><stop offset="52%" stop-color="#FFF6E5"/><stop offset="100%" stop-color="#DDF4E6"/></linearGradient></defs>
+                        <circle cx="60" cy="60" r="60" fill="url(#spCdInitBg)"/>
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="#FFFDFB" stroke-width="1.4" opacity="0.85"/>
+                        <circle cx="60" cy="60" r="39" fill="none" stroke="#E5B7C8" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.8"/>
+                        <circle cx="60" cy="60" r="25" fill="#FFF1F5" stroke="#E5B7C8" stroke-width="1.2"/>
                       </svg>
                     </div>
                     <div class="sp-cd-sheen" aria-hidden="true"></div>
                     <div class="sp-cd-ring" aria-hidden="true"></div>
                     <div class="sp-cd-spindle" aria-hidden="true"></div>
                   </div>
+                  <!-- Faceted Pink Heart-Gem Charm at bottom-right rim -->
+                  <svg class="sp-cd-gem" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 28.5 C9 23.5 4.5 18.5 4.5 12.6 A6.2 6.2 0 0 1 16 9.3 A6.2 6.2 0 0 1 27.5 12.6 C27.5 18.5 23 23.5 16 28.5 Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M16 11 L22 14 L16 24 L10 14 Z" fill="#FADCE6" opacity="0.72"/>
+                    <path d="M9.5 11.5 L13.5 11.5 L11 14.5 Z" fill="#FFFDFB" opacity="0.9"/>
+                  </svg>
                 </div>
 
-                <!-- Track Title & Subtitle -->
+                <!-- Track Title & Artist (Fredoka / Nunito for crisp long/CJK titles) + Equalizer -->
                 <div class="text-center px-1 space-y-0.5">
-                  <div id="spRemoteTrack" class="font-title text-[14px] text-[#4E2A3A] leading-snug truncate" data-i18n="spRemoteIdle">Tap any playlist to play full tracks ♡</div>
+                  <div class="flex items-center justify-center gap-1.5 min-w-0">
+                    <div id="spRemoteTrack" class="font-title text-[14px] text-[#4E2A3A] leading-snug truncate" data-i18n="spRemoteIdle">Tap any playlist to play full tracks ♡</div>
+                    <div id="spEqBars" class="sp-eq shrink-0" aria-hidden="true"><span></span><span></span><span></span></div>
+                  </div>
                   <div id="spRemoteArtist" class="text-[10.5px] font-bold text-[#946A7D] truncate">Spotify Premium Remote</div>
                 </div>
 
-                <!-- Tactile Pastel Scrubber -->
+                <!-- Segmented Pixel-Block Progress Bar + Glossy Pink Heart Thumb + Silkscreen Time -->
                 <div class="space-y-1 pt-0.5">
                   <div class="sp-scrub-track">
-                    <div id="spRemoteBarFill" class="sp-scrub-fill" style="width:0%;"><span class="sp-scrub-thumb"></span></div>
+                    <div id="spRemoteBarFill" class="sp-scrub-fill" style="width:0%;">
+                      <span class="sp-scrub-thumb">
+                        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                          <path d="M8 14.2C4.2 11.4 2 8.9 2 6.1A3.2 3.2 0 0 1 8 4.4 3.2 3.2 0 0 1 14 6.1c0 2.8-2.2 5.3-6 8.1Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.4"/>
+                          <circle cx="5.6" cy="5.7" r="1.1" fill="#FFFDFB" opacity="0.9"/>
+                        </svg>
+                      </span>
+                    </div>
                   </div>
-                  <div class="flex items-center justify-between pixel-font text-[8px] text-[#946A7D] tabular-nums">
+                  <div class="flex items-center justify-between pixel-font text-[8px] text-[#6B3F52]/80 tabular-nums">
                     <span id="spRemoteTimeCur">0:00</span>
+                    <span id="spRemoteDeviceLabel" class="truncate max-w-[110px] font-sans text-[9px] font-bold text-[#946A7D]">Spotify Connect</span>
                     <span id="spRemoteTimeTot">0:00</span>
                   </div>
                 </div>
 
-                <!-- Centered Y2K Transport Controls (Inline Plum SVGs + Strawberry-Pink Main Play) -->
+                <!-- Chunky Tactile Pixel-Bevel Transport Controls -->
                 <div class="flex items-center justify-center gap-2 pt-0.5">
-                  <button type="button" id="btnSpRemoteShuffle" class="sp-ctrl-icon" title="Shuffle" aria-label="Shuffle">
-                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <button type="button" id="btnSpRemoteShuffle" class="sp-ctrl-icon sp-ctrl-mini" title="Shuffle" aria-label="Shuffle">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                   <button type="button" id="btnSpRemotePrev" class="sp-ctrl-icon" title="Previous" aria-label="Previous">
-                    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 6v12M18 6l-9 6 9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6v12M18 6l-9 6 9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
                   </button>
                   <button type="button" id="btnSpRemotePlayPause" class="sp-play-main" title="Play / Pause" aria-label="Play or Pause">
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
                   </button>
                   <button type="button" id="btnSpRemoteNext" class="sp-ctrl-icon" title="Next" aria-label="Next">
-                    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
                   </button>
-                  <button type="button" id="btnSpRemoteRepeat" class="sp-ctrl-icon" title="Repeat" aria-label="Repeat">
-                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <button type="button" id="btnSpRemoteRepeat" class="sp-ctrl-icon sp-ctrl-mini" title="Repeat" aria-label="Repeat">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                 </div>
 
-                <!-- Slim Integrated Device Selector & Calm Wake Pill -->
-                <div id="spDeviceStrip" class="pt-2 space-y-1.5" style="border-top:1px dashed #E5C6D2;">
-                  <div class="flex items-center gap-1.5 bg-[#FFFDFB]/95 rounded-2xl px-2.5 py-1">
-                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" class="shrink-0 text-[#946A7D]"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>
+                <!-- Slim Device Selector (#7ED6A7 CSS Mint Dot — zero black bullets!) & Calm Wake Pill -->
+                <div id="spDeviceStrip" class="pt-2 space-y-1.5" style="border-top:1.5px dashed #E5C6D2;">
+                  <div class="flex items-center gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1 border border-[#6B3F52]/15">
+                    <span id="spDeviceDot" class="w-2.5 h-2.5 rounded-full bg-[#D7C3CC] shrink-0 transition-colors" aria-hidden="true"></span>
                     <select id="spDeviceSelect" class="flex-1 min-w-0 bg-transparent border-0 outline-none font-bold text-[#4E2A3A] py-0.5 truncate">
                       <option value="">No active device</option>
                     </select>
-                    <button type="button" id="btnSpRefreshDevices" class="w-7 h-7 rounded-full border-0 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] flex items-center justify-center shrink-0 cursor-pointer transition-colors" title="Refresh Devices" aria-label="Refresh Devices">
+                    <button type="button" id="btnSpRefreshDevices" class="w-7 h-7 rounded-lg border-0 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] flex items-center justify-center shrink-0 cursor-pointer transition-colors" title="Refresh Devices" aria-label="Refresh Devices">
                       <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
                   </div>
 
-                  <!-- Slim Calm Butter-Cream Wake Pill (Shown only when Spotify is asleep) -->
+                  <!-- Slim Calm Butter-Cream Wake Pill -->
                   <div id="spNoDeviceHint" class="hidden bg-[#FFF9E8] rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 min-w-0 flex-1">
-                      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="shrink-0 text-[#B47D2C]"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="shrink-0"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="1.6" stroke-linejoin="round"/></svg>
                       <span class="text-[9.5px] font-bold text-[#6B3F52] leading-snug" data-i18n="spWakeHint">Spotify asleep — tap Wake, play 1s, then ↻</span>
                     </div>
                     <a id="spWakeAppLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#FFE69B] hover:bg-[#FFDC75] text-[9.5px] font-extrabold no-underline text-[#4E2A3A] shrink-0 transition-colors" data-i18n="spWakeBtn">Wake ↗</a>
                   </div>
                 </div>
+
+                <!-- Compact Shared Stop Timer Strip (Tucked Cleanly Beneath Device Bar) -->
+                <div id="spDeckStopTimerBar" class="pt-2" style="border-top:1.5px dashed #E5C6D2;">
+                  <div class="flex items-center justify-between gap-2 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 border border-[#6B3F52]/15">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" class="shrink-0 text-[#6B3F52]"><circle cx="12" cy="13" r="7.5" fill="#FFF1F5" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.5v3.5l2.5 1.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                      <div class="min-w-0">
+                        <div class="pixel-font text-[8px] text-[#6B3F52] leading-tight">STOP TIMER</div>
+                        <div id="spDeckTimerStatus" class="text-[10px] font-bold text-[#946A7D] truncate">Off · Tap Set</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <span id="spDeckTimerDigits" class="hidden pixel-font text-[10px] px-1.5 py-0.5 rounded-md bg-[#FADCE6] text-[#6B3F52] tabular-nums">00:00</span>
+                      <button type="button" id="btnSpDeckTimerOpen" class="px-2.5 py-1 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer transition-colors">Set</button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- Active Playlist Activity Timer + Song Picker + Collapsible Embed -->
-              <div id="spPlayerCard" class="hidden bg-[#F4FBF6] rounded-2xl p-3 space-y-2">
+              <!-- Active Playlist Song Picker + Collapsible Embed (Compact) -->
+              <div id="spPlayerCard" class="hidden bg-[#F4FBF6] rounded-2xl p-3 space-y-2 border border-[#6B3F52]/15">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0 flex-1">
                     <div id="spPlayerTitle" class="font-title text-xs text-[#2D5A3E] truncate">Spotify Playlist</div>
-                    <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52] truncate">20 min</div>
+                    <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52] truncate">Spotify</div>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     <button type="button" id="btnSpToggleEmbed" class="hidden px-2 py-0.5 rounded-full border-0 bg-[#FFFDFB] text-[9px] font-extrabold text-[#6B3F52] cursor-pointer">Embed</button>
                     <button type="button" id="btnSpToggleSize" class="px-2 py-0.5 rounded-full border-0 bg-[#FFFDFB] text-[9px] font-extrabold text-[#6B3F52] cursor-pointer">Full List</button>
                     <button type="button" id="btnCloseSpPlayer" class="w-6 h-6 rounded-full border-0 bg-[#FFFDFB] text-[10px] font-black text-[#6B3F52] cursor-pointer">✕</button>
-                  </div>
-                </div>
-
-                <!-- Activity Timer Bar -->
-                <div class="bg-[#FFFDFB] rounded-xl px-2.5 py-2 space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span id="spTimerLiveDigits" class="pixel-font text-sm font-bold text-[#4E2A3A] tabular-nums">20:00</span>
-                    <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Start 20m</button>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <button type="button" data-sp-min="15" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">15m</button>
-                    <button type="button" data-sp-min="20" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFE69B] text-[#4E2A3A] text-[9.5px] font-extrabold cursor-pointer">20m</button>
-                    <button type="button" data-sp-min="30" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">30m</button>
-                    <button type="button" data-sp-min="45" class="sp-min-preset flex-1 py-0.5 rounded-full border-0 bg-[#FFF1F5] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">45m</button>
                   </div>
                 </div>
 
@@ -5781,21 +6270,22 @@
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: LIBRARY HEADER + COLLAPSIBLE ADD LINK + UNIFIED FILTERS + AIRY ROWS -->
+            <!-- RIGHT COLUMN: PLAYLIST HEADER + COLLAPSIBLE ADD LINK + UNIFIED FILTERS + AIRY ROWS -->
             <div class="sp-lib-col space-y-2.5 min-w-0">
               <!-- Compact Library Header + Collapsible + Add Link Trigger -->
               <div class="flex items-center justify-between gap-2 px-0.5">
-                <div class="min-w-0">
+                <div class="min-w-0 flex items-center gap-1.5">
+                  <span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-md bg-[#FFF1F5] text-[#6B3F52] border border-[#6B3F52]/20 shrink-0">PLAYLIST</span>
                   <div id="spAccountSub" class="text-[11px] font-extrabold text-[#4E2A3A] truncate" data-i18n="spAcctSub">Your Spotify Library ♡</div>
                 </div>
-                <button type="button" id="btnSpToggleAddForm" class="px-2.5 py-1 rounded-full border-0 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer shrink-0 flex items-center gap-1 transition-colors">
+                <button type="button" id="btnSpToggleAddForm" class="px-2.5 py-1 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer shrink-0 flex items-center gap-1 transition-colors whitespace-nowrap">
                   <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
                   <span data-i18n="spAddLinkBtn">Add Link</span>
                 </button>
               </div>
 
               <!-- Collapsible Manual Spotify Link Drawer (Hidden by Default!) -->
-              <form id="spAddForm" class="hidden bg-[#FFF9E8] rounded-2xl p-3 space-y-2">
+              <form id="spAddForm" class="hidden bg-[#FFF9E8] rounded-2xl p-3 space-y-2 border border-[#6B3F52]/15">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-title text-[11.5px] text-[#4E2A3A]" data-i18n="spAddTitle">Save Spotify Link</span>
                   <button type="button" id="btnSpCloseAddForm" class="border-0 bg-transparent text-xs font-extrabold text-[#946A7D] cursor-pointer">✕</button>
@@ -5811,13 +6301,13 @@
                     <option value="Santai" data-i18n="spCatChill">Chill</option>
                     <option value="Tidur" data-i18n="spCatSleep">Sleep</option>
                   </select>
-                  <input id="spDurInput" type="number" min="5" max="180" value="20" title="Duration (min)" class="col-span-4 font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
+                  <input id="spDurInput" type="number" min="1" max="480" value="20" title="Duration (min)" class="col-span-4 font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
                 </div>
-                <button type="submit" class="w-full py-2 rounded-full border-0 bg-[#F48DA9] text-white text-xs font-extrabold cursor-pointer" style="box-shadow:0 2px 0 #C86082;" data-i18n="spSaveBtn">Save to Library</button>
+                <button type="submit" class="w-full py-2 rounded-full border-0 bg-[#F48DA9] text-white text-xs font-extrabold cursor-pointer" style="box-shadow:0 2px 0 #6B3F52;" data-i18n="spSaveBtn">Save to Library</button>
               </form>
 
               <!-- Calm Unified Category Filter Chips -->
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 max-w-full">
                 <button type="button" data-sp-filter="all" class="sp-filt-btn sp-filt-chip active" data-i18n="zoneAll">All</button>
                 <button type="button" id="spFiltMyAccount" data-sp-filter="account" class="hidden sp-filt-btn sp-filt-chip">My Spotify</button>
                 <button type="button" data-sp-filter="fav" class="sp-filt-btn sp-filt-chip" data-i18n="spFavTab">Favorites</button>
@@ -5833,7 +6323,7 @@
               <div id="spLibraryList" class="sp-lib-scroll space-y-1.5 pr-0.5"></div>
 
               <!-- Quiet Footer Hint -->
-              <div class="flex items-center justify-center gap-1 text-[9.5px] font-semibold text-[#946A7D]/85 text-center pt-1">
+              <div class="flex items-center justify-center gap-1 text-[9.5px] font-semibold text-[#946A7D]/85 text-center pt-0.5">
                 <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" class="shrink-0"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 <span data-i18n="spSafariTip">Keep Spotify open once on your device to play full tracks while timers run ♡</span>
               </div>
@@ -5910,6 +6400,132 @@
           </div>
         </div>
         <div id="csPrintPreviewSheet" class="bg-white rounded-2xl p-4 sm:p-6 text-[#3A2230] shadow-sm overflow-x-auto" style="border:1.5px solid #F0D4DE;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING MINI PLAYER (MUSIC-FIRST + WHISPER-SMALL TIMER · SHARED AUDIO/TIMER STATE) -->
+  <div id="rlMiniPlayer" class="hidden" aria-label="Floating Cozy Audio Player">
+    <!-- Expanded Pill -->
+    <div id="rlMpExpanded" class="rl-mp-expanded">
+      <!-- Top-Right Protruding Corner-Badge (Collapse — & Hide ×) -->
+      <div class="rl-mp-corner-badge">
+        <button type="button" id="btnRlMpCollapse" class="rl-mp-corner-btn" title="Collapse" aria-label="Collapse Mini Player">—</button>
+        <span class="w-px h-3 bg-[#E5C6D2]"></span>
+        <button type="button" id="btnRlMpHide" class="rl-mp-corner-btn" title="Hide for session" aria-label="Hide Mini Player">×</button>
+      </div>
+
+      <!-- Dominant Left: 42px Mini Holographic CD Disc (Draggable Handle) -->
+      <div id="rlMpDragHandle" class="rl-mp-disc-drag" title="Drag to move">
+        <div id="rlMpDisc" class="rl-mp-disc">
+          <div id="rlMpArtWrap" class="w-full h-full flex items-center justify-center"></div>
+          <div class="rl-mp-sheen" aria-hidden="true"></div>
+          <div id="rlMpSpindle" class="rl-mp-spindle" aria-hidden="true"></div>
+        </div>
+        <!-- Tiny Heart-Gem Rim Glint -->
+        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true" class="absolute -right-0.5 -bottom-0.5 pointer-events-none">
+          <path d="M7 12.5C3.8 10.2 2 8 2 5.6A2.7 2.7 0 0 1 7 4.2 2.7 2.7 0 0 1 12 5.6c0 2.4-1.8 4.6-5 6.9Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <!-- Dominant Center: Clipped Title + Artist + Whisper-Small Inline Timer Pill -->
+      <div id="rlMpOpenModalZone" class="flex-1 min-w-0 cursor-pointer pr-0.5">
+        <div class="rl-mp-title-wrap">
+          <span id="rlMpTitle" class="rl-mp-marquee font-title text-[12px] text-[#4E2A3A] leading-tight">Cozy Audio</span>
+        </div>
+        <div class="flex items-center gap-1 min-w-0 mt-0.5">
+          <span id="rlMpArtist" class="text-[10px] font-bold text-[#946A7D] truncate min-w-0">Spotify</span>
+          <button type="button" id="rlMpTimerBadge" class="hidden rl-mp-timer-pill" title="Stop Timer">00:00</button>
+        </div>
+      </div>
+
+      <!-- Dominant Right: Chunky 34px Play/Pause + Next + Faint Stopwatch (Idle) -->
+      <div class="flex items-center gap-0.5 shrink-0">
+        <button type="button" id="btnRlMpPlayPause" class="rl-mp-play" title="Play / Pause" aria-label="Play or Pause">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" id="btnRlMpNext" class="rl-mp-next" title="Next track" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="btnRlMpStopwatch" class="rl-mp-watch opacity-60 hover:opacity-100" title="Set Stop Timer" aria-label="Set Stop Timer">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.5v3.5l2.3 1.4M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsed 48x48 Bubble (Unobstructed CD Disc + Hair-Thin 2px Pink Timer Ring) -->
+    <div id="rlMpCollapsed" class="hidden rl-mp-collapsed" title="Expand Mini Player">
+      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" class="absolute inset-0 pointer-events-none -rotate-90">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="#FADCE6" stroke-width="2" opacity="0.6"/>
+        <circle id="rlMpRingProg" cx="24" cy="24" r="22" fill="none" stroke="#F48DA9" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="138.23"/>
+      </svg>
+      <div id="rlMpBubbleDisc" class="rl-mp-disc" style="width:38px;height:38px;">
+        <div id="rlMpBubbleArt" class="w-full h-full flex items-center justify-center"></div>
+        <div class="rl-mp-sheen" aria-hidden="true"></div>
+        <div class="rl-mp-spindle" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARED STOP TIMER POPOVER (USER-SET ONLY — NO HARDCODED PRESETS) -->
+  <div id="rlTimerPopover" class="hidden" role="dialog" aria-label="Audio Stop Timer">
+    <div class="flex items-center justify-between gap-2 pb-1.5 mb-2" style="border-bottom:1.5px dashed #E5C6D2;">
+      <span class="pixel-font text-[9px] text-[#6B3F52]">STOP TIMER</span>
+      <button type="button" id="btnRlTpClose" class="border-0 bg-transparent text-xs font-black text-[#946A7D] cursor-pointer px-1">✕</button>
+    </div>
+
+    <!-- IDLE VIEW -->
+    <div id="rlTpIdleView" class="space-y-2">
+      <!-- Duration | Stop At Toggle -->
+      <div class="grid grid-cols-2 gap-1 bg-[#FFF1F5] p-1 rounded-full">
+        <button type="button" data-tp-mode="duration" class="rl-tp-mode-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer bg-[#F48DA9] text-white">Duration</button>
+        <button type="button" data-tp-mode="stop_at" class="rl-tp-mode-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer bg-transparent text-[#6B3F52]">Stop At</button>
+      </div>
+
+      <!-- Duration Controls (User-Set: -/+ & Editable 1-480 min + Additive Chips) -->
+      <div id="rlTpDurPane" class="space-y-1.5">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btnRlTpMinus" class="w-9 h-9 rounded-xl border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-base cursor-pointer shrink-0">−</button>
+          <input id="rlTpMinInput" type="number" min="1" max="480" value="20" class="flex-1 min-w-0 text-center font-bold bg-[#FFF1F5]/70 text-[#4E2A3A] rounded-xl border border-[#6B3F52]/20 py-1 outline-none" />
+          <button type="button" id="btnRlTpPlus" class="w-9 h-9 rounded-xl border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-base cursor-pointer shrink-0">+</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1">
+          <button type="button" data-tp-add="5" class="rl-tp-add-chip py-1 rounded-lg border border-[#6B3F52]/18 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[10px] font-extrabold text-[#6B3F52] cursor-pointer">+5</button>
+          <button type="button" data-tp-add="15" class="rl-tp-add-chip py-1 rounded-lg border border-[#6B3F52]/18 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[10px] font-extrabold text-[#6B3F52] cursor-pointer">+15</button>
+          <button type="button" data-tp-add="30" class="rl-tp-add-chip py-1 rounded-lg border border-[#6B3F52]/18 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[10px] font-extrabold text-[#6B3F52] cursor-pointer">+30</button>
+          <button type="button" id="btnRlTpClear" class="py-1 rounded-lg border border-[#6B3F52]/18 bg-[#FFF9E8] text-[10px] font-extrabold text-[#7A5724] cursor-pointer">Clear</button>
+        </div>
+      </div>
+
+      <!-- Stop At Controls -->
+      <div id="rlTpStopAtPane" class="hidden space-y-1">
+        <label class="block text-[9.5px] font-bold text-[#946A7D]">Pause audio at (next occurrence):</label>
+        <input id="rlTpTimeInput" type="time" value="22:30" class="w-full px-2.5 py-1.5 rounded-xl bg-[#FFF1F5]/70 border border-[#6B3F52]/20 font-bold text-[#4E2A3A] outline-none" />
+      </div>
+
+      <!-- Chime | Silent Fade Toggle -->
+      <div class="grid grid-cols-2 gap-1 bg-[#FFF1F5] p-1 rounded-full">
+        <button type="button" data-tp-end="chime" class="rl-tp-end-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer bg-[#FFFDFB] text-[#4E2A3A]">Chime</button>
+        <button type="button" data-tp-end="fade" class="rl-tp-end-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer bg-transparent text-[#6B3F52]">Silent Fade</button>
+      </div>
+
+      <!-- Optional Label -->
+      <input id="rlTpLabelInput" type="text" maxlength="28" placeholder="Label (optional)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#FFF1F5]/60 border border-[#6B3F52]/15 font-bold text-[#4E2A3A] outline-none" />
+
+      <button type="button" id="btnRlTpStart" class="w-full py-2 rounded-full border-2 border-[#6B3F52] bg-[#F48DA9] text-white text-xs font-extrabold cursor-pointer" style="box-shadow:0 2px 0 #6B3F52;">Start Timer</button>
+    </div>
+
+    <!-- RUNNING VIEW -->
+    <div id="rlTpRunView" class="hidden space-y-2 text-center">
+      <div id="rlTpRunLabel" class="text-[10.5px] font-extrabold text-[#946A7D] truncate">Listening Session</div>
+      <div id="rlTpRunDigits" class="pixel-font text-xl text-[#4E2A3A] tabular-nums">15:00</div>
+      <div class="w-full h-2.5 rounded-md border border-[#6B3F52] p-0.5" style="background:repeating-linear-gradient(90deg,#FADCE6 0 6px,#FFFDFB 6px 8px);">
+        <div id="rlTpRunBar" class="h-full rounded-sm transition-all duration-300" style="width:100%;background:repeating-linear-gradient(90deg,#F48DA9 0 6px,#F8B7CB 6px 8px);"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-1 pt-0.5">
+        <button type="button" id="btnRlTpAdd5" class="py-1.5 rounded-xl border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">+5m</button>
+        <button type="button" id="btnRlTpPauseResume" class="py-1.5 rounded-xl border border-[#6B3F52]/20 bg-[#FFF9E8] text-[#7A5724] text-[10px] font-extrabold cursor-pointer">Pause</button>
+        <button type="button" id="btnRlTpCancel" class="py-1.5 rounded-xl border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#C63869] text-[10px] font-extrabold cursor-pointer">Cancel</button>
       </div>
     </div>
   </div>
@@ -6385,10 +7001,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return new Promise((res, rej) => {
         const t = setTimeout(() => { idbOk = false; rej(); }, 1200);
         try {
-          const req = indexedDB.open("liliebe_cozy_3d_db", 5);
+          const req = indexedDB.open("liliebe_cozy_3d_db", 6);
           req.onupgradeneeded = () => {
             const db = req.result;
-            ["assets", "planner_drawings", "diet_photos", "event_photos", "wishlist_photos", "wardrobe_photos", "stock_photos", "med_photos", "content_photos"].forEach(st => {
+            ["assets", "planner_drawings", "diet_photos", "event_photos", "wishlist_photos", "wardrobe_photos", "stock_photos", "med_photos", "content_photos", "scrapbook_pages"].forEach(st => {
               if (!db.objectStoreNames.contains(st)) db.createObjectStore(st);
             });
           };
@@ -6397,6 +7013,42 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         } catch { clearTimeout(t); idbOk = false; rej(); }
       });
     }
+    async function idbSetScrapbook(dateIso, rec) {
+      try {
+        const db = await openDB();
+        const store = db.objectStoreNames.contains("scrapbook_pages") ? "scrapbook_pages" : "assets";
+        const key = store === "scrapbook_pages" ? dateIso : ("scrap_" + dateIso);
+        await new Promise((res, rej) => { const tx = db.transaction(store, "readwrite"); tx.objectStore(store).put(rec, key); tx.oncomplete = res; tx.onerror = rej; });
+        return true;
+      } catch { return false; }
+    }
+    async function idbGetScrapbook(dateIso) {
+      try {
+        const db = await openDB();
+        const store = db.objectStoreNames.contains("scrapbook_pages") ? "scrapbook_pages" : "assets";
+        const key = store === "scrapbook_pages" ? dateIso : ("scrap_" + dateIso);
+        return await new Promise((res, rej) => { const tx = db.transaction(store, "readonly"); const r = tx.objectStore(store).get(key); r.onsuccess = () => res(r.result || null); r.onerror = rej; });
+      } catch { return null; }
+    }
+    async function idbListScrapbookDates() {
+      try {
+        const db = await openDB();
+        if (!db.objectStoreNames.contains("scrapbook_pages")) return [];
+        return await new Promise((res, rej) => { const tx = db.transaction("scrapbook_pages", "readonly"); const r = tx.objectStore("scrapbook_pages").getAllKeys(); r.onsuccess = () => res((r.result || []).map(String)); r.onerror = rej; });
+      } catch { return []; }
+    }
+    async function idbDelScrapbook(dateIso) {
+      try {
+        const db = await openDB();
+        if (db.objectStoreNames.contains("scrapbook_pages")) {
+          await new Promise((res, rej) => { const tx = db.transaction("scrapbook_pages", "readwrite"); tx.objectStore("scrapbook_pages").delete(dateIso); tx.oncomplete = res; tx.onerror = rej; });
+        }
+      } catch {}
+    }
+    window.idbSetScrapbook = idbSetScrapbook;
+    window.idbGetScrapbook = idbGetScrapbook;
+    window.idbListScrapbookDates = idbListScrapbookDates;
+    window.idbDelScrapbook = idbDelScrapbook;
     async function idbSet(k, v) {
       try {
         const db = await openDB();
@@ -9723,7 +10375,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (sub === "events" && typeof renderEventsPage === "function") renderEventsPage();
       if (sub === "content" && typeof renderContentPage === "function") renderContentPage();
     }
-    const JOURNAL_SUB_ORDER = ["habits", "savings", "stock", "vision", "stats", "receipt"];
+    const JOURNAL_SUB_ORDER = ["habits", "savings", "stock", "scrapbook", "vision", "stats", "receipt"];
     function switchJournalSub(sub, animateFlip = true) {
       const prevSub = activeJournalSub;
       activeJournalSub = sub;
@@ -9731,6 +10383,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         habits: document.getElementById("journalSubHabits"),
         savings: document.getElementById("journalSubSavings"),
         stock: document.getElementById("journalSubStock"),
+        scrapbook: document.getElementById("journalSubScrapbook"),
         vision: document.getElementById("journalSubVision"),
         stats: document.getElementById("journalSubStats"),
         receipt: document.getElementById("journalSubReceipt")
@@ -9747,9 +10400,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (sub === "habits") renderHabits();
       if (sub === "savings" && typeof renderSavingsPage === "function") renderSavingsPage();
       if (sub === "stock" && typeof renderStockPage === "function") renderStockPage();
+      if (sub === "scrapbook" && typeof window.openScrapbookPage === "function") window.openScrapbookPage();
       if (sub === "vision") renderVisionBoard();
       if (sub === "stats") renderStats();
-      if (sub === "receipt") renderReceipt();
+      if (sub === "receipt") {
+        if (typeof window.renderReceipt === "function") window.renderReceipt();
+        else renderReceipt();
+      }
     }
 
     document.querySelectorAll("[data-main-tab]").forEach(b => b.addEventListener("click", () => { sfx.click(); closeAllWins(); switchMainTab(b.dataset.mainTab); }));
@@ -19009,6 +19666,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const volLb = document.getElementById("noiseVolLbl");
       if (volSl) volSl.value = String(adhdPrefs.noiseVol || 35);
       if (volLb) volLb.textContent = (adhdPrefs.noiseVol || 35) + "%";
+      if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
     }
     window.syncFocusNoiseUI = syncFocusNoiseUI;
 
@@ -20534,23 +21192,26 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     function renderSpDevicesUI() {
       const sel = document.getElementById("spDeviceSelect");
+      const dot = document.getElementById("spDeviceDot");
       const hint = document.getElementById("spNoDeviceHint");
       const wakeLink = document.getElementById("spWakeAppLink");
       if (wakeLink && currentSpItem && currentSpItem.url) wakeLink.href = currentSpItem.url;
       if (!sel) return;
       if (!spDevices.length) {
         sel.innerHTML = '<option value="">' + loc("Belum ada device aktif", "No active device") + '</option>';
+        if (dot) dot.style.background = "#D7C3CC";
         hint?.classList.remove("hidden");
         return;
       }
       hint?.classList.add("hidden");
       const activeDev = spDevices.find(d => d.is_active);
+      if (dot) dot.style.background = activeDev ? "#7ED6A7" : "#FFE18D";
       const chosenId = (spOAuth.selectedDeviceId && spDevices.some(d => d.id === spOAuth.selectedDeviceId))
         ? spOAuth.selectedDeviceId
         : (activeDev ? activeDev.id : spDevices[0].id);
       spOAuth.selectedDeviceId = chosenId;
       sel.innerHTML = spDevices.map(d =>
-        '<option value="' + esc(d.id) + '">' + esc(d.name) + (d.is_active ? " ●" : "") + '</option>'
+        '<option value="' + esc(d.id) + '">' + esc(d.name) + '</option>'
       ).join("");
       sel.value = chosenId;
     }
@@ -20597,12 +21258,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         eqBars?.classList.remove("is-active");
         if (badge) {
           badge.textContent = hasSpPlaybackScope() ? "FULL PLAY" : "MINI CD";
-          badge.className = "px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          badge.className = "pixel-font px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#6B3F52] text-[7.5px] border border-[#6B3F52]/20 shrink-0";
         }
         if (devLbl) devLbl.textContent = spDevices.length ? spDevices[0].name : (hasSpPlaybackScope() ? "Spotify Connect" : loc("Mini CD Deck", "Mini CD Deck"));
         if (currentSpItem) {
           if (trkEl) trkEl.textContent = currentSpItem.title || "Spotify";
-          if (artEl) artEl.textContent = displaySpCat(currentSpItem.cat) + (currentSpItem.tracks ? (" · " + fmtTrackCount(currentSpItem.tracks)) : (" · " + (currentSpItem.dur || 20) + "m"));
+          if (artEl) artEl.textContent = displaySpCat(currentSpItem.cat) + (currentSpItem.tracks ? (" · " + fmtTrackCount(currentSpItem.tracks)) : "");
           if (imgWrap) {
             imgWrap.innerHTML = currentSpItem.cover
               ? ('<img src="' + esc(currentSpItem.cover) + '" alt="" class="w-full h-full object-cover" />')
@@ -20617,6 +21278,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         shufBtn?.classList.remove("is-on");
         repBtn?.classList.remove("is-on");
         updateSpRemoteProgressUI();
+        if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
         return;
       }
 
@@ -20631,8 +21293,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (badge) {
         badge.textContent = playing ? "FULL PLAY" : loc("DIJEDA", "PAUSED");
         badge.className = playing
-          ? "px-2 py-0.5 rounded-full bg-[#E6F8EE] text-[#1F6644] text-[8.5px] font-extrabold tracking-wide shrink-0"
-          : "px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8A5A2B] text-[8.5px] font-extrabold tracking-wide shrink-0";
+          ? "pixel-font px-1.5 py-0.5 rounded-md bg-[#E6F8EE] text-[#1F6644] text-[7.5px] border border-[#7ED6A7] shrink-0"
+          : "pixel-font px-1.5 py-0.5 rounded-md bg-[#FFF6DC] text-[#8A5A2B] text-[7.5px] border border-[#6B3F52]/20 shrink-0";
       }
       if (devLbl) devLbl.textContent = (spPlaybackState.device && spPlaybackState.device.name) ? spPlaybackState.device.name : "Spotify Connect";
       if (trkEl) trkEl.textContent = item.name || "Spotify";
@@ -20648,6 +21310,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       updateSpRemoteProgressUI();
       document.querySelectorAll("#spLibraryList .sp-row-eq").forEach(el => el.classList.toggle("is-active", spinOk));
       if (spCurrentTracks.length) renderSpTrackList();
+      if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
     }
 
     async function fetchSpPlaybackState() {
@@ -21271,7 +21934,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
             '<button type="button" data-sp-fav="' + esc(p.id) + '" class="sp-row-star" title="' + loc("Favorit", "Favorite") + '" aria-label="Favorite">' + (p.fav ? SP_SVG_STAR_ON : SP_SVG_STAR_OFF) + '</button>' +
-            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="sp-row-timer" title="' + loc("Putar + nyalakan timer " + (p.dur || 20) + " menit", "Play + start " + (p.dur || 20) + "m timer") + '">' + SP_SVG_CLOCK + '<span>+ Timer</span></button>' +
+            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="sp-row-timer" title="' + loc("Putar + mulai Stop Timer sesuai durasimu", "Play + start your Stop Timer") + '">' + SP_SVG_CLOCK + '<span>Timer</span></button>' +
             (p.fromAccount ? '' : '<button type="button" data-sp-del="' + esc(p.id) + '" class="w-6 h-6 rounded-full border-0 bg-transparent text-[#946A7D] hover:bg-[#FCEEF2] hover:text-[#C63869] text-[10px] font-extrabold cursor-pointer flex items-center justify-center" title="' + loc("Hapus", "Remove") + '" aria-label="Remove">✕</button>') +
           '</div>' +
         '</div>';
@@ -21479,7 +22142,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
       if (playTimerId) {
         const it = allItems.find(x => x.id === playTimerId);
-        if (it) { sfx.done(); openSpotifyPlayerItem(it, true, true); renderSpotifyLibrary(); }
+        if (it) {
+          sfx.done();
+          openSpotifyPlayerItem(it, false, true);
+          if (typeof window.startSharedAudioStopTimer === "function") {
+            window.startSharedAudioStopTimer({ label: it.title });
+          }
+          renderSpotifyLibrary();
+        }
         return;
       }
       const delId = e.target.closest("[data-sp-del]")?.dataset.spDel;
@@ -21499,37 +22169,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const it = allItems.find(x => x.id === rowId);
         if (it) { sfx.click(); openSpotifyPlayerItem(it, false, true); renderSpotifyLibrary(); }
       }
-    });
-
-    document.querySelectorAll(".sp-min-preset").forEach(b => b.addEventListener("click", () => {
-      sfx.click();
-      spTimerMin = parseInt(b.dataset.spMin, 10) || 20;
-      document.querySelectorAll(".sp-min-preset").forEach(x => {
-        const on = x === b;
-        x.classList.toggle("bg-[#FFE69B]", on);
-        x.classList.toggle("text-[#4E2A3A]", on);
-        x.classList.toggle("bg-[#FFF1F5]", !on);
-        x.classList.toggle("text-[#6B3F52]", !on);
-      });
-      syncSpTimerDigits();
-    }));
-
-    document.getElementById("btnSpStartTimer")?.addEventListener("click", () => {
-      sfx.click();
-      if (state.quest && state.quest.active) {
-        state.quest.running = !state.quest.running;
-        saveState(); renderQuestPill(); syncSpTimerDigits();
-        return;
-      }
-      const label = currentSpItem ? currentSpItem.title : loc("Sesi Cozy ♡", "Cozy Session ♡");
-      const pose = currentSpItem && currentSpItem.cat === "Workout" ? "workout"
-        : (currentSpItem && (currentSpItem.cat === "Fokus" || currentSpItem.cat === "Bersih Kamar")) ? "working"
-        : "sleeping";
-      startQuest(label, spTimerMin, pose);
-      openWin("winAudioStudio");
-      switchAudioStudioTab("spotify");
-      syncSpTimerDigits();
-      showToast(loc("Timer " + spTimerMin + "m dimulai! Selesai bakal ada bunyi halus ♡", spTimerMin + "m timer started! Gentle chime when done ♡"));
     });
 
     document.getElementById("btnSpToggleSize")?.addEventListener("click", () => {
@@ -21562,6 +22201,597 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       syncSpTimerDigits();
     });
 
+    // =========================================================================
+    // 11. SHARED AUDIO STOP TIMER + FLOATING MINI PLAYER (SINGLE ENGINE)
+    // =========================================================================
+    const TIMER_PREFS_LS = "roselock_audio_timer_prefs";
+    const MINI_POS_LS = "roselock_mini_player_pos";
+    const TIMER_LOG_LS = "roselock_audio_timer_log";
+    if (typeof LS_KEYS === "object") {
+      LS_KEYS.audioTimerPrefs = TIMER_PREFS_LS;
+      LS_KEYS.miniPlayerPos = MINI_POS_LS;
+      LS_KEYS.audioTimerLog = TIMER_LOG_LS;
+    }
+
+    let audioTimerPrefs = Object.assign({
+      mode: "duration",
+      minutes: 20,
+      stopAt: "22:30",
+      endAction: "chime",
+      label: ""
+    }, adhdRead(TIMER_PREFS_LS, {}));
+
+    let miniPlayerPos = Object.assign({
+      side: "right",
+      top: null,
+      collapsed: false
+    }, adhdRead(MINI_POS_LS, {}));
+
+    function saveAudioTimerPrefs() { adhdWrite(TIMER_PREFS_LS, audioTimerPrefs); }
+    function saveMiniPlayerPos() { adhdWrite(MINI_POS_LS, miniPlayerPos); }
+
+    function logAudioTimerMinutes(mins) {
+      const m = Math.max(1, Math.round(Number(mins) || 0));
+      if (!m) return;
+      const bag = adhdRead(TIMER_LOG_LS, {}) || {};
+      const day = typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10);
+      bag[day] = (Number(bag[day]) || 0) + m;
+      adhdWrite(TIMER_LOG_LS, bag);
+    }
+
+    const audioTimer = {
+      active: false,
+      running: false,
+      endAt: 0,
+      totalMs: 0,
+      remainingMs: 0,
+      label: "",
+      endAction: "chime",
+      fadeStarted: false,
+      tickId: null
+    };
+    let mpHiddenForSession = false;
+    let mpPopoverAnchor = null;
+
+    const MP_SVG_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>';
+    const MP_SVG_PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.4" fill="currentColor"/></svg>';
+    const MP_SVG_WAVE = '<svg viewBox="0 0 42 42" width="42" height="42" class="w-full h-full" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#E6F8EE"/><path d="M7 21h4l3-7 4 14 4-11 4 8 3-4h6" fill="none" stroke="#2A6848" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const MP_SVG_CD_SMALL = '<svg viewBox="0 0 42 42" width="42" height="42" class="w-full h-full" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#FADCE6"/><circle cx="21" cy="21" r="15" fill="none" stroke="#FFFDFB" stroke-width="1.2"/><circle cx="21" cy="21" r="9" fill="#FFF1F5" stroke="#E5B7C8" stroke-width="1"/></svg>';
+
+    function fmtCountdownMmSs(ms) {
+      const totalSec = Math.max(0, Math.ceil((Number(ms) || 0) / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function computeNextStopAtMs(hhmm) {
+      const parts = String(hhmm || "22:30").split(":");
+      const hh = Math.max(0, Math.min(23, parseInt(parts[0], 10) || 22));
+      const mm = Math.max(0, Math.min(59, parseInt(parts[1], 10) || 30));
+      const now = new Date();
+      const tgt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+      if (tgt.getTime() <= now.getTime() + 15000) tgt.setDate(tgt.getDate() + 1);
+      return Math.max(60000, tgt.getTime() - now.getTime());
+    }
+
+    function stopSharedTimerInterval() {
+      if (audioTimer.tickId) { clearInterval(audioTimer.tickId); audioTimer.tickId = null; }
+    }
+
+    async function gracefulSpotifyFadeAndPause(doFade) {
+      if (focusAudio && focusAudio.mode && focusAudio.mode !== "off") {
+        if (doFade && focusAudio.gain && focusAudio.ctx) {
+          try { focusAudio.gain.gain.linearRampToValueAtTime(0.001, focusAudio.ctx.currentTime + 1.5); } catch {}
+          setTimeout(() => stopFocusNoise(true), 1550);
+        } else {
+          stopFocusNoise(true);
+        }
+      }
+      if (hasSpPlaybackScope()) {
+        const devId = getPreferredSpDeviceId();
+        const qs = devId ? ("?device_id=" + encodeURIComponent(devId)) : "";
+        try { await spApiFetch("/me/player/pause" + qs, { method: "PUT" }); } catch {}
+        setTimeout(() => fetchSpPlaybackState(), 600);
+      }
+    }
+
+    async function triggerSilentFadeStep(remainMs) {
+      // 10-second gentle fade when Silent Fade is selected
+      if (focusAudio && focusAudio.gain && focusAudio.ctx && focusAudio.mode !== "off") {
+        const baseVol = Math.max(0.02, (adhdPrefs.noiseVol || 35) / 100) * 0.36;
+        const factor = Math.max(0.02, Math.min(1, remainMs / 10000));
+        try { focusAudio.gain.gain.setTargetAtTime(baseVol * factor, focusAudio.ctx.currentTime, 0.25); } catch {}
+      }
+      if (!audioTimer.fadeStarted && hasSpPlaybackScope() && spPlaybackState && spPlaybackState.is_playing) {
+        audioTimer.fadeStarted = true;
+        // Skip volume call gracefully if Spotify device rejects volume control
+        try {
+          const curVol = (spPlaybackState.device && typeof spPlaybackState.device.volume_percent === "number")
+            ? spPlaybackState.device.volume_percent : null;
+          if (curVol !== null && curVol > 15) {
+            const devId = getPreferredSpDeviceId();
+            const qs = devId ? ("&device_id=" + encodeURIComponent(devId)) : "";
+            const stepVol = Math.max(10, Math.round(curVol * 0.45));
+            await spApiFetch("/me/player/volume?volume_percent=" + stepVol + qs, { method: "PUT" });
+          }
+        } catch {}
+      }
+    }
+
+    async function onAudioTimerFinished() {
+      stopSharedTimerInterval();
+      const finishedMins = Math.max(1, Math.round(audioTimer.totalMs / 60000));
+      const endAction = audioTimer.endAction;
+      const lbl = audioTimer.label;
+      audioTimer.active = false;
+      audioTimer.running = false;
+      audioTimer.remainingMs = 0;
+      audioTimer.fadeStarted = false;
+      logAudioTimerMinutes(finishedMins);
+      await gracefulSpotifyFadeAndPause(endAction === "fade");
+      if (endAction === "chime") {
+        if (typeof sfx === "object" && sfx.done) sfx.done();
+        showToast(loc("Stop Timer selesai (" + finishedMins + "m) · Audio dijeda ♡", "Stop Timer done (" + finishedMins + "m) · Audio paused ♡") + (lbl ? (" · " + lbl) : ""));
+      }
+      syncAllTimerAndMiniPlayerUI();
+    }
+
+    function tickSharedAudioTimer() {
+      if (!audioTimer.active || !audioTimer.running) return;
+      const rem = audioTimer.endAt - Date.now();
+      audioTimer.remainingMs = Math.max(0, rem);
+      if (audioTimer.endAction === "fade" && rem > 0 && rem <= 10500) {
+        triggerSilentFadeStep(rem);
+      }
+      if (rem <= 0) {
+        onAudioTimerFinished();
+        return;
+      }
+      syncAllTimerAndMiniPlayerUI();
+    }
+
+    function startSharedAudioStopTimer(opts = {}) {
+      let durMs = 0;
+      if (opts.mode === "stop_at" || (!opts.minutes && audioTimerPrefs.mode === "stop_at")) {
+        const hhmm = opts.stopAt || audioTimerPrefs.stopAt || "22:30";
+        durMs = computeNextStopAtMs(hhmm);
+      } else {
+        const mins = Math.max(1, Math.min(480, parseInt(opts.minutes != null ? opts.minutes : audioTimerPrefs.minutes, 10) || 20));
+        audioTimerPrefs.minutes = mins;
+        durMs = mins * 60000;
+      }
+      audioTimer.active = true;
+      audioTimer.running = true;
+      audioTimer.totalMs = durMs;
+      audioTimer.remainingMs = durMs;
+      audioTimer.endAt = Date.now() + durMs;
+      audioTimer.label = String(opts.label !== undefined ? opts.label : (audioTimerPrefs.label || "")).trim().slice(0, 28);
+      audioTimer.endAction = opts.endAction || audioTimerPrefs.endAction || "chime";
+      audioTimer.fadeStarted = false;
+      mpHiddenForSession = false;
+      saveAudioTimerPrefs();
+      stopSharedTimerInterval();
+      audioTimer.tickId = setInterval(tickSharedAudioTimer, 1000);
+      syncAllTimerAndMiniPlayerUI();
+      showToast(loc("Stop Timer aktif: " + fmtCountdownMmSs(durMs) + " ♡", "Stop Timer started: " + fmtCountdownMmSs(durMs) + " ♡"));
+    }
+    window.startSharedAudioStopTimer = startSharedAudioStopTimer;
+
+    function pauseOrResumeSharedTimer() {
+      if (!audioTimer.active) return;
+      if (audioTimer.running) {
+        audioTimer.remainingMs = Math.max(0, audioTimer.endAt - Date.now());
+        audioTimer.running = false;
+        stopSharedTimerInterval();
+      } else {
+        audioTimer.endAt = Date.now() + audioTimer.remainingMs;
+        audioTimer.running = true;
+        stopSharedTimerInterval();
+        audioTimer.tickId = setInterval(tickSharedAudioTimer, 1000);
+      }
+      syncAllTimerAndMiniPlayerUI();
+    }
+
+    function cancelSharedTimer() {
+      stopSharedTimerInterval();
+      const elapsedMs = Math.max(0, audioTimer.totalMs - audioTimer.remainingMs);
+      if (elapsedMs >= 60000) logAudioTimerMinutes(Math.floor(elapsedMs / 60000));
+      audioTimer.active = false;
+      audioTimer.running = false;
+      audioTimer.remainingMs = 0;
+      audioTimer.fadeStarted = false;
+      syncAllTimerAndMiniPlayerUI();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && audioTimer.active && audioTimer.running) {
+        tickSharedAudioTimer();
+      }
+    });
+
+    function getMiniPlayerTopBounds(elHeight) {
+      const hdr = document.querySelector("header, .starry-header-band");
+      const hdrBottom = hdr ? hdr.getBoundingClientRect().bottom : 96;
+      const minTop = Math.max(22, Math.round(hdrBottom) + 18);
+      const vv = window.visualViewport;
+      const viewH = vv ? vv.height : window.innerHeight;
+      const dock = document.querySelector(".bottom-dock, nav.fixed");
+      const dockH = dock ? dock.getBoundingClientRect().height : 84;
+      const maxTop = Math.max(minTop, Math.round(viewH - dockH - (elHeight || 58) - 18));
+      return { minTop, maxTop, viewW: vv ? vv.width : window.innerWidth, viewH };
+    }
+
+    function applyMiniPlayerPosition() {
+      const mp = document.getElementById("rlMiniPlayer");
+      if (!mp) return;
+      const w = miniPlayerPos.collapsed ? 48 : Math.min(window.innerWidth * 0.88, 296);
+      const h = miniPlayerPos.collapsed ? 48 : 58;
+      const b = getMiniPlayerTopBounds(h);
+      const baseTop = (typeof miniPlayerPos.top === "number" && isFinite(miniPlayerPos.top)) ? miniPlayerPos.top : b.maxTop;
+      const clampedTop = Math.max(b.minTop, Math.min(b.maxTop, baseTop));
+      const leftPx = miniPlayerPos.side === "left" ? 12 : Math.max(12, Math.round(b.viewW - w - 12));
+      mp.style.left = leftPx + "px";
+      mp.style.top = clampedTop + "px";
+    }
+
+    function renderTimerPopoverUI() {
+      const idleV = document.getElementById("rlTpIdleView");
+      const runV = document.getElementById("rlTpRunView");
+      if (!idleV || !runV) return;
+      idleV.classList.toggle("hidden", audioTimer.active);
+      runV.classList.toggle("hidden", !audioTimer.active);
+
+      if (!audioTimer.active) {
+        document.querySelectorAll(".rl-tp-mode-btn").forEach(b => {
+          const on = b.dataset.tpMode === audioTimerPrefs.mode;
+          b.className = "rl-tp-mode-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer " + (on ? "bg-[#F48DA9] text-white" : "bg-transparent text-[#6B3F52]");
+        });
+        document.getElementById("rlTpDurPane")?.classList.toggle("hidden", audioTimerPrefs.mode !== "duration");
+        document.getElementById("rlTpStopAtPane")?.classList.toggle("hidden", audioTimerPrefs.mode !== "stop_at");
+        const minInp = document.getElementById("rlTpMinInput");
+        if (minInp && document.activeElement !== minInp) minInp.value = String(audioTimerPrefs.minutes || 20);
+        const timeInp = document.getElementById("rlTpTimeInput");
+        if (timeInp && document.activeElement !== timeInp) timeInp.value = audioTimerPrefs.stopAt || "22:30";
+        document.querySelectorAll(".rl-tp-end-btn").forEach(b => {
+          const on = b.dataset.tpEnd === audioTimerPrefs.endAction;
+          b.className = "rl-tp-end-btn py-1 rounded-full border-0 text-[10px] font-extrabold cursor-pointer " + (on ? "bg-[#FFFDFB] text-[#4E2A3A]" : "bg-transparent text-[#6B3F52]");
+        });
+      } else {
+        const lbl = document.getElementById("rlTpRunLabel");
+        const dig = document.getElementById("rlTpRunDigits");
+        const bar = document.getElementById("rlTpRunBar");
+        const pr = document.getElementById("btnRlTpPauseResume");
+        if (lbl) lbl.textContent = audioTimer.label || loc("Sesi Mendengarkan", "Listening Session");
+        if (dig) dig.textContent = fmtCountdownMmSs(audioTimer.remainingMs);
+        const pct = audioTimer.totalMs > 0 ? Math.max(0, Math.min(100, (audioTimer.remainingMs / audioTimer.totalMs) * 100)) : 0;
+        if (bar) bar.style.width = pct.toFixed(1) + "%";
+        if (pr) pr.textContent = audioTimer.running ? "Pause" : "Resume";
+      }
+    }
+
+    function positionTimerPopover(anchorEl) {
+      const pop = document.getElementById("rlTimerPopover");
+      if (!pop || !anchorEl) return;
+      const r = anchorEl.getBoundingClientRect();
+      const popW = 244;
+      const popH = pop.offsetHeight || 240;
+      const vv = window.visualViewport;
+      const vw = vv ? vv.width : window.innerWidth;
+      const vh = vv ? vv.height : window.innerHeight;
+      let left = Math.round(r.left + r.width / 2 - popW / 2);
+      left = Math.max(10, Math.min(vw - popW - 10, left));
+      let top = r.bottom + 8;
+      if (top + popH > vh - 14) top = Math.max(12, r.top - popH - 8);
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+
+    function openTimerPopover(anchorEl) {
+      const pop = document.getElementById("rlTimerPopover");
+      if (!pop) return;
+      if (!pop.classList.contains("hidden") && mpPopoverAnchor === anchorEl) {
+        pop.classList.add("hidden");
+        mpPopoverAnchor = null;
+        return;
+      }
+      mpPopoverAnchor = anchorEl;
+      renderTimerPopoverUI();
+      pop.classList.remove("hidden");
+      positionTimerPopover(anchorEl);
+    }
+
+    function syncAllTimerAndMiniPlayerUI() {
+      // 1. Update Full Modal Compact Stop Timer Strip
+      const stEl = document.getElementById("spDeckTimerStatus");
+      const dgEl = document.getElementById("spDeckTimerDigits");
+      const opBtn = document.getElementById("btnSpDeckTimerOpen");
+      if (audioTimer.active) {
+        const cd = fmtCountdownMmSs(audioTimer.remainingMs);
+        if (stEl) stEl.textContent = (audioTimer.label || (audioTimer.endAction === "fade" ? "Silent Fade" : "Chime")) + (audioTimer.running ? "" : " (Paused)");
+        if (dgEl) { dgEl.textContent = cd; dgEl.classList.remove("hidden"); }
+        if (opBtn) opBtn.textContent = loc("Atur", "Edit");
+      } else {
+        const previewTxt = audioTimerPrefs.mode === "stop_at"
+          ? ("Stop At " + (audioTimerPrefs.stopAt || "22:30"))
+          : ((audioTimerPrefs.minutes || 20) + " min · " + (audioTimerPrefs.endAction === "fade" ? "Fade" : "Chime"));
+        if (stEl) stEl.textContent = loc("Mati · ", "Off · ") + previewTxt;
+        if (dgEl) dgEl.classList.add("hidden");
+        if (opBtn) opBtn.textContent = "Set";
+      }
+
+      // 2. Update Popover if Open
+      const pop = document.getElementById("rlTimerPopover");
+      if (pop && !pop.classList.contains("hidden")) renderTimerPopoverUI();
+
+      // 3. Determine Floating Mini Player Visibility & Content
+      const mp = document.getElementById("rlMiniPlayer");
+      if (!mp) return;
+      const modalOpen = !!document.getElementById("winAudioStudio")?.classList.contains("open");
+      const introLocked = (() => {
+        const ov = document.getElementById("introOverlay");
+        return !!(ov && !ov.classList.contains("hidden"));
+      })();
+      const spPlaying = !!(spPlaybackState && spPlaybackState.is_playing);
+      const noiseOn = !!(focusAudio && focusAudio.mode && focusAudio.mode !== "off");
+      const shouldShow = !modalOpen && !introLocked && !mpHiddenForSession && (spPlaying || noiseOn || audioTimer.active);
+      mp.classList.toggle("hidden", !shouldShow);
+      if (!shouldShow) return;
+
+      const expEl = document.getElementById("rlMpExpanded");
+      const colEl = document.getElementById("rlMpCollapsed");
+      expEl?.classList.toggle("hidden", !!miniPlayerPos.collapsed);
+      colEl?.classList.toggle("hidden", !miniPlayerPos.collapsed);
+
+      const isSfxOnly = noiseOn && !spPlaying && !(spPlaybackState && spPlaybackState.item);
+      const noiseLabels = { brown: "Brown Noise", pink: "Pink Noise", rain: "Soft Rain", lofi: "Warm Hum" };
+      const titleStr = isSfxOnly
+        ? (noiseLabels[focusAudio.mode] || "Focus Noise")
+        : ((spPlaybackState && spPlaybackState.item && spPlaybackState.item.name) || (currentSpItem && currentSpItem.title) || "Spotify Player");
+      const artistStr = isSfxOnly
+        ? "Focus Noise & SFX"
+        : ((spPlaybackState && spPlaybackState.item && Array.isArray(spPlaybackState.item.artists) && spPlaybackState.item.artists.map(a => a.name).join(", ")) || (currentSpItem && displaySpCat(currentSpItem.cat)) || "Spotify");
+      const imgUrl = isSfxOnly ? "" : (
+        (spPlaybackState && spPlaybackState.item && spPlaybackState.item.album && spPlaybackState.item.album.images && spPlaybackState.item.album.images[0] && spPlaybackState.item.album.images[0].url)
+        || (currentSpItem && currentSpItem.cover) || ""
+      );
+
+      const artHtml = isSfxOnly ? MP_SVG_WAVE : (imgUrl ? ('<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />') : MP_SVG_CD_SMALL);
+      const artW = document.getElementById("rlMpArtWrap");
+      const bubArt = document.getElementById("rlMpBubbleArt");
+      if (artW && artW.dataset.lastSrc !== artHtml) { artW.innerHTML = artHtml; artW.dataset.lastSrc = artHtml; }
+      if (bubArt && bubArt.dataset.lastSrc !== artHtml) { bubArt.innerHTML = artHtml; bubArt.dataset.lastSrc = artHtml; }
+      document.getElementById("rlMpSpindle")?.classList.toggle("hidden", isSfxOnly);
+
+      const spinOk = (spPlaying || noiseOn) && !isSpMotionReduced();
+      document.getElementById("rlMpDisc")?.classList.toggle("is-spinning", spinOk && !isSfxOnly);
+      document.getElementById("rlMpBubbleDisc")?.classList.toggle("is-spinning", spinOk && !isSfxOnly);
+
+      const tEl = document.getElementById("rlMpTitle");
+      if (tEl) {
+        tEl.textContent = titleStr;
+        tEl.classList.toggle("is-scrolling", titleStr.length > 20 && !isSpMotionReduced());
+      }
+      const aEl = document.getElementById("rlMpArtist");
+      if (aEl) aEl.textContent = artistStr;
+
+      const badge = document.getElementById("rlMpTimerBadge");
+      const swBtn = document.getElementById("btnRlMpStopwatch");
+      if (audioTimer.active) {
+        if (badge) { badge.textContent = fmtCountdownMmSs(audioTimer.remainingMs); badge.classList.remove("hidden"); }
+        swBtn?.classList.add("hidden");
+      } else {
+        badge?.classList.add("hidden");
+        swBtn?.classList.remove("hidden");
+      }
+
+      const ppBtn = document.getElementById("btnRlMpPlayPause");
+      if (ppBtn) ppBtn.innerHTML = (spPlaying || noiseOn) ? MP_SVG_PAUSE : MP_SVG_PLAY;
+      document.getElementById("btnRlMpNext")?.classList.toggle("hidden", isSfxOnly);
+
+      // Hair-thin 2px SVG Progress Ring around Collapsed Bubble while timer runs
+      const ring = document.getElementById("rlMpRingProg");
+      if (ring) {
+        const circ = 138.23;
+        const frac = (audioTimer.active && audioTimer.totalMs > 0) ? Math.max(0, Math.min(1, audioTimer.remainingMs / audioTimer.totalMs)) : 0;
+        ring.style.strokeDashoffset = String((circ * (1 - frac)).toFixed(2));
+      }
+      applyMiniPlayerPosition();
+    }
+    window.syncFloatingMiniPlayer = syncAllTimerAndMiniPlayerUI;
+
+    // Watch modal open/close & intro unlock so Mini Player hides cleanly when modal or intro is open
+    try {
+      const winAud = document.getElementById("winAudioStudio");
+      const introOv = document.getElementById("introOverlay");
+      const mo = new MutationObserver(() => {
+        if (winAud && winAud.classList.contains("open")) {
+          mpHiddenForSession = false;
+          document.getElementById("rlTimerPopover")?.classList.add("hidden");
+        }
+        syncAllTimerAndMiniPlayerUI();
+      });
+      if (winAud) mo.observe(winAud, { attributes: true, attributeFilter: ["class"] });
+      if (introOv) mo.observe(introOv, { attributes: true, attributeFilter: ["class"] });
+    } catch {}
+
+    // Header audio button also re-shows hidden mini player when modal closes
+    document.getElementById("btnSoundToggle")?.addEventListener("click", () => { mpHiddenForSession = false; });
+
+    // Wire Floating Mini Player Controls
+    document.getElementById("btnRlMpCollapse")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click();
+      miniPlayerPos.collapsed = true;
+      saveMiniPlayerPos();
+      document.getElementById("rlTimerPopover")?.classList.add("hidden");
+      syncAllTimerAndMiniPlayerUI();
+    });
+    document.getElementById("btnRlMpHide")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click();
+      mpHiddenForSession = true;
+      document.getElementById("rlTimerPopover")?.classList.add("hidden");
+      syncAllTimerAndMiniPlayerUI();
+      showToast(loc("Mini player disembunyikan (audio tetap jalan · tap ikon speaker untuk munculkan lagi)", "Mini player hidden (audio keeps playing · tap speaker icon to show again)"));
+    });
+    document.getElementById("rlMpOpenModalZone")?.addEventListener("click", e => {
+      if (e.target.closest("#rlMpTimerBadge")) return;
+      sfx.click();
+      openWin("winAudioStudio");
+      switchAudioStudioTab((focusAudio.mode !== "off" && !(spPlaybackState && spPlaybackState.is_playing)) ? "noise" : "spotify");
+    });
+    document.getElementById("btnRlMpPlayPause")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click();
+      const spOn = !!(spPlaybackState && spPlaybackState.is_playing);
+      if (focusAudio.mode !== "off" && !spOn && !(spPlaybackState && spPlaybackState.item)) {
+        stopFocusNoise(false);
+      } else {
+        sendSpTransportCmd("toggle");
+      }
+    });
+    document.getElementById("btnRlMpNext")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click(); sendSpTransportCmd("next");
+    });
+    document.getElementById("btnRlMpStopwatch")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click(); openTimerPopover(e.currentTarget);
+    });
+    document.getElementById("rlMpTimerBadge")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click(); openTimerPopover(e.currentTarget);
+    });
+    document.getElementById("btnSpDeckTimerOpen")?.addEventListener("click", e => {
+      e.stopPropagation(); sfx.click(); openTimerPopover(e.currentTarget);
+    });
+
+    // Pointer Events Dragging on CD Handle & Collapsed Bubble ONLY (Snap Left/Right + Clamp)
+    function wireMiniPlayerDrag(handleEl, expandOnTap) {
+      if (!handleEl) return;
+      let startX = 0, startY = 0, origL = 0, origT = 0, moved = false, dragging = false;
+      const mp = document.getElementById("rlMiniPlayer");
+      handleEl.addEventListener("pointerdown", e => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        const r = mp.getBoundingClientRect();
+        origL = r.left; origT = r.top;
+        mp.classList.add("is-dragging");
+        try { handleEl.setPointerCapture(e.pointerId); } catch {}
+      });
+      handleEl.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 6) moved = true;
+        if (!moved) return;
+        const b = getMiniPlayerTopBounds(mp.offsetHeight || 56);
+        const nl = Math.max(8, Math.min(b.viewW - (mp.offsetWidth || 48) - 8, origL + dx));
+        const nt = Math.max(b.minTop, Math.min(b.maxTop, origT + dy));
+        mp.style.left = nl + "px";
+        mp.style.top = nt + "px";
+      });
+      const finishDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        mp.classList.remove("is-dragging");
+        try { handleEl.releasePointerCapture(e.pointerId); } catch {}
+        if (!moved && expandOnTap) {
+          sfx.click();
+          miniPlayerPos.collapsed = false;
+          saveMiniPlayerPos();
+          syncAllTimerAndMiniPlayerUI();
+          return;
+        }
+        const r = mp.getBoundingClientRect();
+        const b = getMiniPlayerTopBounds(r.height || 56);
+        miniPlayerPos.side = (r.left + r.width / 2) > (b.viewW / 2) ? "right" : "left";
+        miniPlayerPos.top = Math.max(b.minTop, Math.min(b.maxTop, Math.round(r.top)));
+        saveMiniPlayerPos();
+        applyMiniPlayerPosition();
+      };
+      handleEl.addEventListener("pointerup", finishDrag);
+      handleEl.addEventListener("pointercancel", finishDrag);
+    }
+    wireMiniPlayerDrag(document.getElementById("rlMpDragHandle"), false);
+    wireMiniPlayerDrag(document.getElementById("rlMpCollapsed"), true);
+
+    window.addEventListener("resize", applyMiniPlayerPosition);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", applyMiniPlayerPosition);
+
+    // Wire Shared Timer Popover Controls (User-Set Only)
+    document.getElementById("btnRlTpClose")?.addEventListener("click", () => {
+      document.getElementById("rlTimerPopover")?.classList.add("hidden");
+      mpPopoverAnchor = null;
+    });
+    document.addEventListener("pointerdown", e => {
+      const pop = document.getElementById("rlTimerPopover");
+      if (!pop || pop.classList.contains("hidden")) return;
+      if (pop.contains(e.target) || (mpPopoverAnchor && mpPopoverAnchor.contains(e.target))) return;
+      pop.classList.add("hidden");
+      mpPopoverAnchor = null;
+    });
+    document.querySelectorAll(".rl-tp-mode-btn").forEach(b => b.addEventListener("click", () => {
+      sfx.click(); audioTimerPrefs.mode = b.dataset.tpMode; saveAudioTimerPrefs(); renderTimerPopoverUI();
+    }));
+    document.querySelectorAll(".rl-tp-end-btn").forEach(b => b.addEventListener("click", () => {
+      sfx.click(); audioTimerPrefs.endAction = b.dataset.tpEnd; saveAudioTimerPrefs(); renderTimerPopoverUI();
+    }));
+    document.getElementById("btnRlTpMinus")?.addEventListener("click", () => {
+      sfx.click(); audioTimerPrefs.minutes = Math.max(1, (parseInt(audioTimerPrefs.minutes, 10) || 20) - 1); saveAudioTimerPrefs(); renderTimerPopoverUI();
+    });
+    document.getElementById("btnRlTpPlus")?.addEventListener("click", () => {
+      sfx.click(); audioTimerPrefs.minutes = Math.min(480, (parseInt(audioTimerPrefs.minutes, 10) || 20) + 1); saveAudioTimerPrefs(); renderTimerPopoverUI();
+    });
+    document.getElementById("rlTpMinInput")?.addEventListener("change", e => {
+      audioTimerPrefs.minutes = Math.max(1, Math.min(480, parseInt(e.target.value, 10) || 1));
+      saveAudioTimerPrefs(); renderTimerPopoverUI();
+    });
+    document.querySelectorAll(".rl-tp-add-chip").forEach(b => b.addEventListener("click", () => {
+      sfx.click();
+      const add = parseInt(b.dataset.tpAdd, 10) || 5;
+      audioTimerPrefs.minutes = Math.min(480, (parseInt(audioTimerPrefs.minutes, 10) || 0) + add);
+      saveAudioTimerPrefs(); renderTimerPopoverUI();
+    }));
+    document.getElementById("btnRlTpClear")?.addEventListener("click", () => {
+      sfx.click(); audioTimerPrefs.minutes = 1; saveAudioTimerPrefs(); renderTimerPopoverUI();
+    });
+    document.getElementById("rlTpTimeInput")?.addEventListener("change", e => {
+      audioTimerPrefs.stopAt = e.target.value || "22:30"; saveAudioTimerPrefs();
+    });
+    document.getElementById("btnRlTpStart")?.addEventListener("click", () => {
+      sfx.done();
+      audioTimerPrefs.label = (document.getElementById("rlTpLabelInput")?.value || "").trim().slice(0, 28);
+      if (audioTimerPrefs.mode === "duration") {
+        audioTimerPrefs.minutes = Math.max(1, Math.min(480, parseInt(document.getElementById("rlTpMinInput")?.value, 10) || 20));
+      } else {
+        audioTimerPrefs.stopAt = document.getElementById("rlTpTimeInput")?.value || "22:30";
+      }
+      saveAudioTimerPrefs();
+      startSharedAudioStopTimer({
+        mode: audioTimerPrefs.mode,
+        minutes: audioTimerPrefs.minutes,
+        stopAt: audioTimerPrefs.stopAt,
+        endAction: audioTimerPrefs.endAction,
+        label: audioTimerPrefs.label
+      });
+      document.getElementById("rlTimerPopover")?.classList.add("hidden");
+      mpPopoverAnchor = null;
+    });
+    document.getElementById("btnRlTpAdd5")?.addEventListener("click", () => {
+      if (!audioTimer.active) return;
+      sfx.click();
+      audioTimer.totalMs += 5 * 60000;
+      audioTimer.remainingMs += 5 * 60000;
+      if (audioTimer.running) audioTimer.endAt += 5 * 60000;
+      syncAllTimerAndMiniPlayerUI();
+    });
+    document.getElementById("btnRlTpPauseResume")?.addEventListener("click", () => {
+      sfx.click(); pauseOrResumeSharedTimer();
+    });
+    document.getElementById("btnRlTpCancel")?.addEventListener("click", () => {
+      sfx.click(); cancelSharedTimer();
+      document.getElementById("rlTimerPopover")?.classList.add("hidden");
+      mpPopoverAnchor = null;
+    });
+
     // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset + Spotify Account & Library
     syncRoutinePeriodButtons();
     syncAdhdHomeBars();
@@ -21572,6 +22802,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     renderDailyCompass();
     renderSpotifyAccountUI();
     renderSpotifyLibrary();
+    syncAllTimerAndMiniPlayerUI();
     renderHabits();
     // Auto-complete Spotify OAuth PKCE redirect callback (if returning from accounts.spotify.com)
     handleSpotifyOAuthCallback();
@@ -23474,7 +24705,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           "liliebe_adhd_microsteps",
           "liliebe_adhd_prefs",
           "liliebe_home_chores",
-          "liliebe_spotify_playlists"
+          "liliebe_spotify_playlists",
+          "roselock_audio_timer_prefs",
+          "roselock_mini_player_pos",
+          "roselock_audio_timer_log"
         ],
         creator_studio: [
           "liliebe_content_posts",
@@ -24134,6 +25368,1008 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (typeof applyTranslations === "function") applyTranslations();
       renderCloudSyncUI("offline");
       ensureFirebaseReady();
+    })();
+
+
+    // =========================================================================
+    // 34. IPAD + APPLE PENCIL SCRAPBOOK & DOODLE PAD + WEEKLY/MONTHLY WRAPPED RECEIPT
+    // =========================================================================
+    (function initScrapbookAndWrappedReceipt() {
+      const EXTRA_I18N = {
+        id: {
+          dockScrapbook: "Scrapbook",
+          scrapSavePng: "Simpan PNG",
+          scrapPencilOnly: "Gambar Khusus Apple Pencil",
+          scrapImportPhoto: "+ Foto / Strip",
+          recToday: "Hari Ini",
+          recWeekly: "Mingguan",
+          recMonthly: "Bulanan",
+          recFooterLbl: "Catatan Pendek Struk (bisa diedit)",
+          recSavePng: "Simpan Struk PNG"
+        },
+        en: {
+          dockScrapbook: "Scrapbook",
+          scrapSavePng: "Save Page PNG",
+          scrapPencilOnly: "Pencil Only Draw",
+          scrapImportPhoto: "+ Photo / Strip",
+          recToday: "Today",
+          recWeekly: "Weekly",
+          recMonthly: "Monthly",
+          recFooterLbl: "Short Receipt Note (editable)",
+          recSavePng: "Save Receipt PNG"
+        }
+      };
+      if (typeof I18N === "object" && I18N) {
+        if (I18N.id) Object.assign(I18N.id, EXTRA_I18N.id);
+        if (I18N.en) Object.assign(I18N.en, EXTRA_I18N.en);
+        Object.keys(I18N).forEach(code => {
+          if (code !== "id" && code !== "en" && I18N[code]) {
+            Object.keys(EXTRA_I18N.en).forEach(k => {
+              if (!I18N[code][k]) I18N[code][k] = EXTRA_I18N.en[k];
+            });
+          }
+        });
+      }
+
+      const locW = (idTxt, enTxt) => (typeof state === "object" && state && state.lang === "id") ? idTxt : enTxt;
+
+      async function shareOrDownloadCanvasPng(canvas, filename, titleText) {
+        try {
+          const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+          if (blob && navigator.share && navigator.canShare) {
+            const file = new File([blob], filename, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: titleText || "RoseLock" });
+              return true;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return false;
+        }
+        try {
+          const a = document.createElement("a");
+          a.download = filename;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // A. IPAD & APPLE PENCIL SCRAPBOOK & DOODLE PAD (STRICTLY INDEXEDDB!)
+      // -----------------------------------------------------------------------
+      const SCRAP_SWATCHES = ["#6B3F52", "#4E2A3A", "#F48DA9", "#7ED6A7", "#FFD166", "#B39DDB", "#81C7F5", "#FF9B71", "#FFFDFB"];
+      const Y2K_STICKERS = [
+        { id: "stk_heart", label: "Heart Gem", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 56C18 46 9 36 9 24a12.5 12.5 0 0 1 23-6.5A12.5 12.5 0 0 1 55 24c0 12-9 22-23 32Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 21 44 27 32 47 20 27Z" fill="#FADCE6" opacity="0.78"/><path d="M19 22h8l-4 6Z" fill="#FFFDFB" opacity="0.95"/></svg>' },
+        { id: "stk_bow", label: "Pastel Bow", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 30C22 18 8 17 8 29s13 13 24 5c11 8 24 7 24-5s-14-11-24 1Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M27 35 18 53l9-4 5-14M37 35l9 18-9-4-5-14" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.8" stroke-linejoin="round"/><circle cx="32" cy="31" r="6" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.8"/></svg>' },
+        { id: "stk_cd", label: "Holo CD", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#FADCE6" stroke="#6B3F52" stroke-width="3"/><path d="M32 6A26 26 0 0 1 58 32L32 32Z" fill="#DDF4E6" opacity="0.85"/><path d="M32 58A26 26 0 0 1 6 32L32 32Z" fill="#FFF6DC" opacity="0.85"/><circle cx="32" cy="32" r="10" fill="#FFFDFB" stroke="#6B3F52" stroke-width="2.6"/><circle cx="32" cy="32" r="4.5" fill="#F48DA9" stroke="#6B3F52" stroke-width="2"/></svg>' },
+        { id: "stk_milk", label: "Berry Milk", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M20 22h24l4 8v25a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V30l4-8Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M20 22 25 11h14l5 11Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><rect x="19" y="34" width="26" height="16" rx="4" fill="#F48DA9" opacity="0.88"/><circle cx="32" cy="42" r="4.5" fill="#FFFDFB"/></svg>' },
+        { id: "stk_matcha", label: "Matcha Cup", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M36 9 33 21" stroke="#F48DA9" stroke-width="4" stroke-linecap="round"/><path d="M18 22h28l-3 32a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3l-3-32Z" fill="#DDF4E6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M20 33h24l-2 21H22l-2-21Z" fill="#7ED6A7" opacity="0.8"/><path d="M16 22h32" stroke="#6B3F52" stroke-width="3.2" stroke-linecap="round"/><circle cx="28" cy="41" r="2.2" fill="#4E2A3A"/><circle cx="36" cy="41" r="2.2" fill="#4E2A3A"/><path d="M29.5 45c1.5 1.6 3.5 1.6 5 0" fill="none" stroke="#4E2A3A" stroke-width="2" stroke-linecap="round"/></svg>' },
+        { id: "stk_star", label: "Star Wand", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 7l6.2 14.5L54 23l-12 10.3L45.5 49 32 40.8 18.5 49 22 33.3 10 23l15.8-1.5L32 7Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="28" r="2.2" fill="#4E2A3A"/><circle cx="37" cy="28" r="2.2" fill="#4E2A3A"/><path d="M29 33c1.8 1.5 4.2 1.5 6 0" fill="none" stroke="#6B3F52" stroke-width="2" stroke-linecap="round"/></svg>' },
+        { id: "stk_cat", label: "Pixel Kitty", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 26 17 12l10 9h10l10-9 3 14c2 14-5 26-18 26S12 40 14 26Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="33" r="2.6" fill="#4E2A3A"/><circle cx="39" cy="33" r="2.6" fill="#4E2A3A"/><ellipse cx="20" cy="38" rx="3.5" ry="2" fill="#FADCE6"/><ellipse cx="44" cy="38" rx="3.5" ry="2" fill="#FADCE6"/><path d="M29 38l3 2.5 3-2.5" fill="none" stroke="#F48DA9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { id: "stk_cake", label: "Shortcake", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M11 32 42 18l11 14v19H11V32Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="38" width="40" height="6" fill="#FADCE6"/><circle cx="34" cy="18" r="6" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.6"/><path d="M32 12l4-4" stroke="#7ED6A7" stroke-width="3" stroke-linecap="round"/></svg>' },
+        { id: "stk_cloud", label: "Cozy Cloud", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M18 47h29a10 10 0 0 0 1-20 14 14 0 0 0-27-3 10 10 0 0 0-3 23Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="35" r="2.2" fill="#4E2A3A"/><circle cx="38" cy="35" r="2.2" fill="#4E2A3A"/><path d="M29 39c1.5 1.5 4.5 1.5 6 0" fill="none" stroke="#F48DA9" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        { id: "stk_daisy", label: "Daisy Bloom", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="#FFFDFB" stroke="#6B3F52" stroke-width="2.6"><ellipse cx="32" cy="14" rx="7" ry="10"/><ellipse cx="32" cy="50" rx="7" ry="10"/><ellipse cx="14" cy="32" rx="10" ry="7"/><ellipse cx="50" cy="32" rx="10" ry="7"/><ellipse cx="19" cy="19" rx="7" ry="9" transform="rotate(-45 19 19)"/><ellipse cx="45" cy="45" rx="7" ry="9" transform="rotate(-45 45 45)"/><ellipse cx="45" cy="19" rx="7" ry="9" transform="rotate(45 45 19)"/><ellipse cx="19" cy="45" rx="7" ry="9" transform="rotate(45 19 45)"/></g><circle cx="32" cy="32" r="11" fill="#FFE69B" stroke="#6B3F52" stroke-width="2.8"/></svg>' },
+        { id: "stk_crown", label: "Sparkle Crown", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M10 46 14 20l12 11 6-15 6 15 12-11 4 26H10Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="37" r="4" fill="#F48DA9" stroke="#6B3F52" stroke-width="2"/></svg>' },
+        { id: "stk_letter", label: "Love Note", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3"/><path d="M10 19 32 36 54 19" fill="none" stroke="#6B3F52" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 41c-4-3-6.5-5.5-6.5-8.2a3.5 3.5 0 0 1 6.5-1.8 3.5 3.5 0 0 1 6.5 1.8c0 2.7-2.5 5.2-6.5 8.2Z" fill="#F48DA9"/></svg>' }
+      ];
+
+      function svgToDataUrl(svgStr) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+      }
+
+      const scrap = {
+        date: typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10),
+        paper: "cream",
+        tool: "pen",
+        color: "#6B3F52",
+        size: 4,
+        pencilOnly: false,
+        drawing: false,
+        lastX: 0,
+        lastY: 0,
+        undoStack: [],
+        redoStack: [],
+        items: [],
+        selectedId: "",
+        saveTimer: null,
+        initialized: false
+      };
+
+      const scrapCanvas = document.getElementById("scrapCanvas");
+      const scrapCtx = scrapCanvas ? scrapCanvas.getContext("2d") : null;
+      const scrapBox = document.getElementById("scrapCanvasBox");
+      const scrapStage = document.getElementById("scrapOverlayStage");
+
+      function resizeScrapCanvas(preserveContent = true) {
+        if (!scrapCanvas || !scrapCtx || !scrapBox) return;
+        const rect = scrapBox.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (scrapCanvas.width === w && scrapCanvas.height === h) return;
+        let prevUrl = "";
+        if (preserveContent && scrapCanvas.width > 0 && scrapCanvas.height > 0) {
+          try { prevUrl = scrapCanvas.toDataURL("image/png"); } catch {}
+        }
+        scrapCanvas.width = w;
+        scrapCanvas.height = h;
+        scrapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scrapCtx.lineCap = "round";
+        scrapCtx.lineJoin = "round";
+        if (prevUrl) {
+          const im = new Image();
+          im.onload = () => { scrapCtx.drawImage(im, 0, 0, rect.width, rect.height); };
+          im.src = prevUrl;
+        }
+      }
+
+      function pushScrapUndo() {
+        if (!scrapCanvas || scrapCanvas.width === 0) return;
+        try {
+          scrap.undoStack.push(scrapCanvas.toDataURL("image/png"));
+          if (scrap.undoStack.length > 16) scrap.undoStack.shift();
+          scrap.redoStack = [];
+        } catch {}
+      }
+
+      function restoreScrapCanvasFromUrl(url) {
+        if (!scrapCanvas || !scrapCtx || !scrapBox) return Promise.resolve();
+        const rect = scrapBox.getBoundingClientRect();
+        scrapCtx.clearRect(0, 0, rect.width, rect.height);
+        if (!url) return Promise.resolve();
+        return new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => {
+            scrapCtx.globalCompositeOperation = "source-over";
+            scrapCtx.globalAlpha = 1;
+            scrapCtx.drawImage(im, 0, 0, rect.width, rect.height);
+            resolve();
+          };
+          im.onerror = () => resolve();
+          im.src = url;
+        });
+      }
+
+      function applyScrapPaperClass() {
+        if (!scrapBox) return;
+        scrapBox.classList.remove("scrap-paper-cream", "scrap-paper-dot", "scrap-paper-gingham", "scrap-paper-lined");
+        scrapBox.classList.add("scrap-paper-" + (scrap.paper || "cream"));
+        document.querySelectorAll(".scrap-paper-btn").forEach(b => {
+          const on = b.dataset.scrapPaper === scrap.paper;
+          b.className = "scrap-paper-btn px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]");
+        });
+      }
+
+      function scheduleScrapSave() {
+        const st = document.getElementById("scrapSaveState");
+        if (st) st.textContent = locW("Menyimpan...", "Saving...");
+        if (scrap.saveTimer) clearTimeout(scrap.saveTimer);
+        scrap.saveTimer = setTimeout(async () => {
+          if (!scrapCanvas || typeof window.idbSetScrapbook !== "function") return;
+          let strokeUrl = "";
+          try { strokeUrl = scrapCanvas.toDataURL("image/webp", 0.84); } catch {}
+          if (!strokeUrl || strokeUrl.length < 24) {
+            try { strokeUrl = scrapCanvas.toDataURL("image/png"); } catch {}
+          }
+          const rec = {
+            date: scrap.date,
+            paper: scrap.paper,
+            strokeDataUrl: strokeUrl,
+            items: scrap.items,
+            updatedAt: Date.now()
+          };
+          await window.idbSetScrapbook(scrap.date, rec);
+          if (st) st.textContent = locW("Tersimpan di IndexedDB ♡", "Saved in IndexedDB ♡");
+          renderScrapRecentStrip();
+        }, 550);
+      }
+
+      async function renderScrapRecentStrip() {
+        const strip = document.getElementById("scrapRecentStrip");
+        if (!strip || typeof window.idbListScrapbookDates !== "function") return;
+        const dates = await window.idbListScrapbookDates();
+        const today = typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10);
+        const uniq = Array.from(new Set([today, scrap.date, ...dates])).sort().reverse().slice(0, 10);
+        strip.innerHTML = uniq.map(d => {
+          const on = d === scrap.date;
+          const saved = dates.includes(d);
+          return '<button type="button" data-scrap-jump="' + esc(d) + '" class="px-2.5 py-1 rounded-full border text-[10px] font-extrabold cursor-pointer shrink-0 ' + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]") + '">' + esc(d) + (saved ? " ♡" : "") + '</button>';
+        }).join("");
+      }
+
+      function renderScrapOverlayItems() {
+        if (!scrapStage) return;
+        scrapStage.innerHTML = scrap.items.map(it => {
+          const sel = it.id === scrap.selectedId;
+          const w = Math.round((it.baseW || 84) * (it.scale || 1));
+          return '<div data-scrap-item="' + esc(it.id) + '" class="scrap-layer-item pointer-events-auto' + (sel ? " is-selected" : "") + '" style="left:' + it.x + '%;top:' + it.y + '%;width:' + w + 'px;transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);">' +
+            '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none rounded-lg" />' +
+          '</div>';
+        }).join("");
+        document.getElementById("scrapItemControls")?.classList.toggle("hidden", !scrap.selectedId);
+      }
+
+      async function loadScrapbookDate(dateIso) {
+        scrap.date = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
+        const di = document.getElementById("scrapDateInput");
+        if (di) di.value = scrap.date;
+        resizeScrapCanvas(false);
+        scrap.selectedId = "";
+        scrap.items = [];
+        scrap.paper = "cream";
+        scrap.undoStack = [];
+        scrap.redoStack = [];
+        if (scrapCanvas && scrapCtx && scrapBox) {
+          const r = scrapBox.getBoundingClientRect();
+          scrapCtx.clearRect(0, 0, r.width, r.height);
+        }
+        if (typeof window.idbGetScrapbook === "function") {
+          const rec = await window.idbGetScrapbook(scrap.date);
+          if (rec && typeof rec === "object") {
+            scrap.paper = rec.paper || "cream";
+            scrap.items = Array.isArray(rec.items) ? rec.items : [];
+            if (rec.strokeDataUrl) await restoreScrapCanvasFromUrl(rec.strokeDataUrl);
+          }
+        }
+        applyScrapPaperClass();
+        renderScrapOverlayItems();
+        pushScrapUndo();
+        renderScrapRecentStrip();
+      }
+      window.openScrapbookPage = () => {
+        setTimeout(() => {
+          resizeScrapCanvas(true);
+          if (!scrap.initialized) {
+            scrap.initialized = true;
+            loadScrapbookDate(scrap.date);
+          } else {
+            renderScrapRecentStrip();
+          }
+        }, 40);
+      };
+
+      // Render Swatches & All Y2K Stickers Immediately (No Gachapon Lock!)
+      const swWrap = document.getElementById("scrapSwatches");
+      if (swWrap) {
+        swWrap.innerHTML = SCRAP_SWATCHES.map(c =>
+          '<button type="button" data-scrap-color="' + c + '" class="w-6 h-6 rounded-full border-2 cursor-pointer shrink-0" style="background:' + c + ';border-color:' + (c === scrap.color ? "#F48DA9" : "#6B3F52") + ';"></button>'
+        ).join("");
+        swWrap.addEventListener("click", e => {
+          const c = e.target.closest("[data-scrap-color]")?.dataset.scrapColor;
+          if (!c) return;
+          sfx.click(); scrap.color = c;
+          const cp = document.getElementById("scrapColorPicker");
+          if (cp) cp.value = c;
+          swWrap.querySelectorAll("[data-scrap-color]").forEach(b => {
+            b.style.borderColor = b.dataset.scrapColor === c ? "#F48DA9" : "#6B3F52";
+          });
+        });
+      }
+
+      const stkTray = document.getElementById("scrapStickerTray");
+      if (stkTray) {
+        stkTray.innerHTML = Y2K_STICKERS.map(s =>
+          '<button type="button" data-add-sticker="' + s.id + '" title="' + esc(s.label) + '" class="w-11 h-11 rounded-xl border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FADCE6]/60 p-1.5 shrink-0 cursor-pointer flex items-center justify-center">' +
+            '<img src="' + svgToDataUrl(s.svg) + '" alt="' + esc(s.label) + '" class="w-full h-full object-contain pointer-events-none" />' +
+          '</button>'
+        ).join("");
+        stkTray.addEventListener("click", e => {
+          const sid = e.target.closest("[data-add-sticker]")?.dataset.addSticker;
+          const st = Y2K_STICKERS.find(x => x.id === sid);
+          if (!st) return;
+          sfx.click();
+          const item = { id: "it_" + Date.now(), kind: "sticker", src: svgToDataUrl(st.svg), x: 50, y: 50, baseW: 78, scale: 1, rot: 0 };
+          scrap.items.push(item);
+          scrap.selectedId = item.id;
+          renderScrapOverlayItems();
+          scheduleScrapSave();
+        });
+      }
+
+      // Photo / Photobooth Strip Import (Compressed for Lean IndexedDB)
+      document.getElementById("scrapPhotoInput")?.addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const maxDim = 720;
+            const sc = Math.min(1, maxDim / Math.max(im.width || 1, im.height || 1));
+            const tw = Math.max(40, Math.round(im.width * sc));
+            const th = Math.max(40, Math.round(im.height * sc));
+            const c = document.createElement("canvas");
+            c.width = tw; c.height = th;
+            c.getContext("2d").drawImage(im, 0, 0, tw, th);
+            let outUrl = "";
+            try { outUrl = c.toDataURL("image/webp", 0.82); } catch {}
+            if (!outUrl || outUrl.length < 30) outUrl = c.toDataURL("image/jpeg", 0.82);
+            const item = { id: "ph_" + Date.now(), kind: "photo", src: outUrl, x: 50, y: 50, baseW: 150, scale: 1, rot: 0 };
+            scrap.items.push(item);
+            scrap.selectedId = item.id;
+            renderScrapOverlayItems();
+            scheduleScrapSave();
+            sfx.done();
+            showToast(locW("Foto masuk ke Scrapbook! Geser & tap Stamp kalau sudah pas ♡", "Photo added! Drag & tap Stamp when ready ♡"));
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+        e.target.value = "";
+      });
+
+      // Drag & Select Floating Photos/Stickers on Overlay Stage
+      let dragItem = null, dStartX = 0, dStartY = 0, dOrigX = 0, dOrigY = 0;
+      scrapStage?.addEventListener("pointerdown", e => {
+        const el = e.target.closest("[data-scrap-item]");
+        if (!el) return;
+        e.stopPropagation();
+        const id = el.dataset.scrapItem;
+        scrap.selectedId = id;
+        renderScrapOverlayItems();
+        dragItem = scrap.items.find(x => x.id === id) || null;
+        if (!dragItem) return;
+        dStartX = e.clientX; dStartY = e.clientY;
+        dOrigX = dragItem.x; dOrigY = dragItem.y;
+        try { scrapStage.setPointerCapture(e.pointerId); } catch {}
+      });
+      scrapStage?.addEventListener("pointermove", e => {
+        if (!dragItem || !scrapBox) return;
+        const r = scrapBox.getBoundingClientRect();
+        const dxPct = ((e.clientX - dStartX) / Math.max(1, r.width)) * 100;
+        const dyPct = ((e.clientY - dStartY) / Math.max(1, r.height)) * 100;
+        dragItem.x = Math.max(5, Math.min(95, Number((dOrigX + dxPct).toFixed(1))));
+        dragItem.y = Math.max(5, Math.min(95, Number((dOrigY + dyPct).toFixed(1))));
+        renderScrapOverlayItems();
+      });
+      const endItemDrag = e => {
+        if (!dragItem) return;
+        dragItem = null;
+        try { scrapStage.releasePointerCapture(e.pointerId); } catch {}
+        scheduleScrapSave();
+      };
+      scrapStage?.addEventListener("pointerup", endItemDrag);
+      scrapStage?.addEventListener("pointercancel", endItemDrag);
+
+      function mutateSelectedScrapItem(fn) {
+        const it = scrap.items.find(x => x.id === scrap.selectedId);
+        if (!it) return;
+        sfx.click(); fn(it); renderScrapOverlayItems(); scheduleScrapSave();
+      }
+      document.getElementById("btnScrapItemScaleDown")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.scale = Math.max(0.35, Number((it.scale - 0.15).toFixed(2))); }));
+      document.getElementById("btnScrapItemScaleUp")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.scale = Math.min(3.2, Number((it.scale + 0.15).toFixed(2))); }));
+      document.getElementById("btnScrapItemRotL")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.rot = (it.rot || 0) - 12; }));
+      document.getElementById("btnScrapItemRotR")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.rot = (it.rot || 0) + 12; }));
+      document.getElementById("btnScrapItemDel")?.addEventListener("click", () => {
+        if (!scrap.selectedId) return;
+        sfx.click();
+        scrap.items = scrap.items.filter(x => x.id !== scrap.selectedId);
+        scrap.selectedId = "";
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+      document.getElementById("btnScrapItemStamp")?.addEventListener("click", () => {
+        const it = scrap.items.find(x => x.id === scrap.selectedId);
+        if (!it || !scrapCtx || !scrapBox) return;
+        const r = scrapBox.getBoundingClientRect();
+        const im = new Image();
+        im.onload = () => {
+          const w = (it.baseW || 84) * (it.scale || 1);
+          const h = w * ((im.height || 1) / (im.width || 1));
+          const cx = (it.x / 100) * r.width;
+          const cy = (it.y / 100) * r.height;
+          scrapCtx.save();
+          scrapCtx.globalCompositeOperation = "source-over";
+          scrapCtx.globalAlpha = 1;
+          scrapCtx.translate(cx, cy);
+          scrapCtx.rotate(((it.rot || 0) * Math.PI) / 180);
+          scrapCtx.drawImage(im, -w / 2, -h / 2, w, h);
+          scrapCtx.restore();
+          scrap.items = scrap.items.filter(x => x.id !== it.id);
+          scrap.selectedId = "";
+          pushScrapUndo();
+          renderScrapOverlayItems();
+          scheduleScrapSave();
+          sfx.done();
+        };
+        im.src = it.src;
+      });
+
+      // Pointer Events Drawing Engine (Apple Pencil Only Mode + Pressure Support)
+      function getCanvasPoint(e) {
+        const r = scrapCanvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+      scrapCanvas?.addEventListener("pointerdown", e => {
+        if (scrap.pencilOnly && e.pointerType !== "pen") return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (scrap.selectedId) { scrap.selectedId = ""; renderScrapOverlayItems(); }
+        resizeScrapCanvas(true);
+        scrap.drawing = true;
+        const pt = getCanvasPoint(e);
+        scrap.lastX = pt.x; scrap.lastY = pt.y;
+        try { scrapCanvas.setPointerCapture(e.pointerId); } catch {}
+      });
+      scrapCanvas?.addEventListener("pointermove", e => {
+        if (!scrap.drawing || !scrapCtx) return;
+        if (scrap.pencilOnly && e.pointerType !== "pen") return;
+        const pt = getCanvasPoint(e);
+        const pressure = (e.pointerType === "pen" && e.pressure > 0) ? Math.max(0.35, Math.min(1.65, e.pressure * 1.45)) : 1;
+        scrapCtx.save();
+        if (scrap.tool === "eraser") {
+          scrapCtx.globalCompositeOperation = "destination-out";
+          scrapCtx.strokeStyle = "rgba(0,0,0,1)";
+          scrapCtx.lineWidth = Math.max(8, scrap.size * 2.4);
+        } else if (scrap.tool === "highlighter") {
+          scrapCtx.globalCompositeOperation = "source-over";
+          scrapCtx.globalAlpha = 0.28;
+          scrapCtx.strokeStyle = scrap.color;
+          scrapCtx.lineWidth = Math.max(10, scrap.size * 2.6) * pressure;
+        } else if (scrap.tool === "marker") {
+          scrapCtx.globalCompositeOperation = "source-over";
+          scrapCtx.globalAlpha = 0.92;
+          scrapCtx.strokeStyle = scrap.color;
+          scrapCtx.lineWidth = Math.max(5, scrap.size * 1.7) * pressure;
+        } else {
+          scrapCtx.globalCompositeOperation = "source-over";
+          scrapCtx.globalAlpha = 1;
+          scrapCtx.strokeStyle = scrap.color;
+          scrapCtx.lineWidth = Math.max(1.2, scrap.size * pressure);
+        }
+        scrapCtx.lineCap = "round";
+        scrapCtx.lineJoin = "round";
+        scrapCtx.beginPath();
+        scrapCtx.moveTo(scrap.lastX, scrap.lastY);
+        scrapCtx.lineTo(pt.x, pt.y);
+        scrapCtx.stroke();
+        scrapCtx.restore();
+        scrap.lastX = pt.x; scrap.lastY = pt.y;
+      });
+      const finishScrapStroke = e => {
+        if (!scrap.drawing) return;
+        scrap.drawing = false;
+        try { scrapCanvas.releasePointerCapture(e.pointerId); } catch {}
+        pushScrapUndo();
+        scheduleScrapSave();
+      };
+      scrapCanvas?.addEventListener("pointerup", finishScrapStroke);
+      scrapCanvas?.addEventListener("pointercancel", finishScrapStroke);
+
+      // Toolbar Controls
+      document.getElementById("chkScrapPencilOnly")?.addEventListener("change", e => {
+        scrap.pencilOnly = !!e.target.checked;
+        if (scrapBox) scrapBox.style.touchAction = scrap.pencilOnly ? "pan-y" : "none";
+        showToast(scrap.pencilOnly ? locW("Mode Apple Pencil aktif — jari bisa scroll dengan aman ♡", "Pencil Only ON — fingers scroll safely ♡") : locW("Mode gambar bebas (jari & Pencil) ♡", "Free draw mode (finger & Pencil) ♡"));
+      });
+      document.querySelectorAll(".scrap-paper-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); scrap.paper = b.dataset.scrapPaper || "cream"; applyScrapPaperClass(); scheduleScrapSave();
+      }));
+      document.querySelectorAll(".scrap-tool-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); scrap.tool = b.dataset.scrapTool || "pen";
+        document.querySelectorAll(".scrap-tool-btn").forEach(x => {
+          const on = x.dataset.scrapTool === scrap.tool;
+          x.className = "scrap-tool-btn px-2.5 py-1 rounded-full border text-[10px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52]");
+        });
+      }));
+      document.getElementById("scrapColorPicker")?.addEventListener("input", e => { scrap.color = e.target.value; });
+      document.getElementById("scrapSizeSlider")?.addEventListener("input", e => {
+        scrap.size = Math.max(1, Math.min(28, parseInt(e.target.value, 10) || 4));
+        const lb = document.getElementById("scrapSizeLbl");
+        if (lb) lb.textContent = scrap.size + "px";
+      });
+      document.getElementById("btnScrapUndo")?.addEventListener("click", async () => {
+        if (scrap.undoStack.length <= 1) return;
+        sfx.click();
+        const cur = scrap.undoStack.pop();
+        scrap.redoStack.push(cur);
+        await restoreScrapCanvasFromUrl(scrap.undoStack[scrap.undoStack.length - 1]);
+        scheduleScrapSave();
+      });
+      document.getElementById("btnScrapRedo")?.addEventListener("click", async () => {
+        if (!scrap.redoStack.length) return;
+        sfx.click();
+        const nxt = scrap.redoStack.pop();
+        scrap.undoStack.push(nxt);
+        await restoreScrapCanvasFromUrl(nxt);
+        scheduleScrapSave();
+      });
+      document.getElementById("btnScrapClear")?.addEventListener("click", () => {
+        if (!scrapCtx || !scrapBox) return;
+        sfx.click();
+        const r = scrapBox.getBoundingClientRect();
+        scrapCtx.clearRect(0, 0, r.width, r.height);
+        scrap.items = [];
+        scrap.selectedId = "";
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+      function shiftIsoDate(iso, deltaDays) {
+        const d = new Date(iso + "T12:00:00");
+        d.setDate(d.getDate() + deltaDays);
+        return d.toISOString().slice(0, 10);
+      }
+      document.getElementById("btnScrapPrevDay")?.addEventListener("click", () => { sfx.click(); loadScrapbookDate(shiftIsoDate(scrap.date, -1)); });
+      document.getElementById("btnScrapNextDay")?.addEventListener("click", () => { sfx.click(); loadScrapbookDate(shiftIsoDate(scrap.date, 1)); });
+      document.getElementById("scrapDateInput")?.addEventListener("change", e => { if (e.target.value) loadScrapbookDate(e.target.value); });
+      document.getElementById("scrapRecentStrip")?.addEventListener("click", e => {
+        const d = e.target.closest("[data-scrap-jump]")?.dataset.scrapJump;
+        if (d) { sfx.click(); loadScrapbookDate(d); }
+      });
+
+      // Composite Paper + Strokes + Unstamped Items -> High-DPI PNG Export
+      document.getElementById("btnScrapSavePng")?.addEventListener("click", async () => {
+        if (!scrapCanvas || !scrapBox) return;
+        const r = scrapBox.getBoundingClientRect();
+        const w = Math.max(800, Math.round(r.width * 2));
+        const h = Math.max(600, Math.round(r.height * 2));
+        const scaleX = w / Math.max(1, r.width);
+        const scaleY = h / Math.max(1, r.height);
+        const out = document.createElement("canvas");
+        out.width = w; out.height = h;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#FFFDFB";
+        ctx.fillRect(0, 0, w, h);
+
+        if (scrap.paper === "dot") {
+          ctx.fillStyle = "rgba(107, 63, 82, 0.24)";
+          const sp = 16 * scaleX;
+          for (let y = sp; y < h; y += sp) {
+            for (let x = sp; x < w; x += sp) {
+              ctx.beginPath(); ctx.arc(x, y, 1.3 * scaleX, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        } else if (scrap.paper === "gingham") {
+          ctx.fillStyle = "rgba(250, 220, 230, 0.45)";
+          const sz = 24 * scaleX;
+          for (let x = 0; x < w; x += sz * 2) ctx.fillRect(x, 0, sz, h);
+          for (let y = 0; y < h; y += sz * 2) ctx.fillRect(0, y, w, sz);
+        } else if (scrap.paper === "lined") {
+          ctx.strokeStyle = "rgba(229, 198, 210, 0.72)";
+          ctx.lineWidth = 1.5 * scaleY;
+          const step = 26 * scaleY;
+          for (let y = step; y < h; y += step) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+        }
+
+        ctx.drawImage(scrapCanvas, 0, 0, w, h);
+
+        for (const it of scrap.items) {
+          await new Promise(resolve => {
+            const im = new Image();
+            im.onload = () => {
+              const iw = (it.baseW || 84) * (it.scale || 1) * scaleX;
+              const ih = iw * ((im.height || 1) / (im.width || 1));
+              const cx = (it.x / 100) * w;
+              const cy = (it.y / 100) * h;
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+              ctx.drawImage(im, -iw / 2, -ih / 2, iw, ih);
+              ctx.restore();
+              resolve();
+            };
+            im.onerror = () => resolve();
+            im.src = it.src;
+          });
+        }
+        // Subtle Roselock date stamp at bottom-right
+        ctx.fillStyle = "#946A7D";
+        ctx.font = "bold " + Math.round(11 * scaleX) + "px monospace";
+        ctx.textAlign = "right";
+        ctx.fillText("ROSELOCK SCRAPBOOK · " + scrap.date, w - 14 * scaleX, h - 12 * scaleY);
+
+        const ok = await shareOrDownloadCanvasPng(out, "roselock-scrapbook-" + scrap.date + ".png", "RoseLock Scrapbook " + scrap.date);
+        if (ok) { sfx.done(); showToast(locW("Halaman Scrapbook tersimpan PNG ♡", "Scrapbook page saved as PNG ♡")); }
+      });
+
+      // -----------------------------------------------------------------------
+      // B. WEEKLY / MONTHLY "WRAPPED" RECEIPT + 2X HIGH-DPI PNG EXPORT
+      // -----------------------------------------------------------------------
+      let activeReceiptPeriod = "today";
+
+      function getRangeIsoList(period) {
+        const today = typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10);
+        if (period === "today") return [today];
+        const out = [];
+        const base = new Date(today + "T12:00:00");
+        if (period === "weekly") {
+          for (let i = 6; i >= 0; i--) {
+            const d = new Date(base); d.setDate(base.getDate() - i);
+            out.push(d.toISOString().slice(0, 10));
+          }
+          return out;
+        }
+        // Monthly: 1st of current month through today
+        const y = base.getFullYear(), m = base.getMonth(), lastDay = base.getDate();
+        for (let day = 1; day <= lastDay; day++) {
+          const d = new Date(y, m, day, 12, 0, 0);
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      }
+
+      async function collectWrappedStats(period) {
+        const days = getRangeIsoList(period);
+        const daySet = new Set(days);
+        const safeJson = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+
+        // 1. Water logged (ml)
+        let waterMl = 0;
+        try {
+          const wd = (typeof waterData === "object" && waterData && waterData.days) ? waterData.days : (safeJson("liliebe_water_logs", {}).days || {});
+          days.forEach(d => {
+            const entry = wd[d];
+            if (typeof entry === "number") waterMl += entry;
+            else if (entry && typeof entry.ml === "number") waterMl += entry.ml;
+            else if (entry && typeof entry.totalMl === "number") waterMl += entry.totalMl;
+          });
+        } catch {}
+
+        // 2. Habits + Meds check-offs & Streak (respects Sick Mode freeze!)
+        let habitChecks = 0;
+        try {
+          if (period === "today") {
+            habitChecks += (state.habits || []).filter(h => h.done).length;
+          } else {
+            const doneNow = (state.habits || []).filter(h => h.done).length;
+            const histSum = Array.isArray(state.weeklyDoneHistory) ? state.weeklyDoneHistory.reduce((a, b) => a + (Number(b) || 0), 0) : 0;
+            habitChecks += Math.max(doneNow, period === "weekly" ? histSum : histSum);
+          }
+          const mLogs = safeJson("liliebe_med_logs", {});
+          days.forEach(d => {
+            const row = mLogs[d];
+            if (Array.isArray(row)) habitChecks += row.length;
+            else if (row && typeof row === "object") habitChecks += Object.values(row).filter(Boolean).length;
+          });
+        } catch {}
+        const sickModeOn = (() => { try { return localStorage.getItem("liliebe_wellness_mode") === "sick"; } catch { return false; } })();
+
+        // 3. Fit / XO Cardio sessions
+        let fitSessions = 0;
+        try {
+          const wLogs = Array.isArray(workoutLogs) ? workoutLogs : safeJson("liliebe_workout_logs", []);
+          wLogs.forEach(w => {
+            const d = String(w && (w.date || w.iso || (w.at ? new Date(w.at).toISOString().slice(0, 10) : ""))).slice(0, 10);
+            if (daySet.has(d)) fitSessions++;
+          });
+        } catch {}
+
+        // 4. Pet feedings (Lily, Liebe, Lulu, Lala + added pets + pet habits)
+        let petFeedings = 0;
+        try {
+          const minTs = new Date(days[0] + "T00:00:00").getTime();
+          (state.pets || []).forEach(p => {
+            if (p && p.lastFed && Number(p.lastFed) >= minTs) petFeedings++;
+          });
+          const ph = safeJson("liliebe_pet_habits", []);
+          if (Array.isArray(ph)) {
+            ph.forEach(item => {
+              if (item && item.doneDates && typeof item.doneDates === "object") {
+                days.forEach(d => { if (item.doneDates[d]) petFeedings++; });
+              } else if (item && item.lastDoneDate && daySet.has(String(item.lastDoneDate).slice(0, 10))) {
+                petFeedings++;
+              }
+            });
+          }
+        } catch {}
+
+        // 5. Focus / Stop Timer listening minutes
+        let listenMins = 0;
+        try {
+          const tLog = safeJson("roselock_audio_timer_log", {});
+          days.forEach(d => { listenMins += Number(tLog[d]) || 0; });
+          if (period === "today") {
+            listenMins += (state.schedule || []).filter(s => s.done).reduce((a, b) => a + (Number(b.minutes) || 0), 0);
+          }
+        } catch {}
+
+        // 6. Savings progress delta
+        let savingsDelta = 0;
+        try {
+          const sLogs = safeJson("liliebe_savings_logs", []);
+          if (Array.isArray(sLogs)) {
+            sLogs.forEach(lg => {
+              const d = String(lg && (lg.date || (lg.at ? new Date(lg.at).toISOString().slice(0, 10) : ""))).slice(0, 10);
+              if (daySet.has(d)) savingsDelta += Number(lg.amount) || 0;
+            });
+          }
+        } catch {}
+        const curCode = (() => { try { return localStorage.getItem("liliebe_currency") || "IDR"; } catch { return "IDR"; } })();
+
+        // 7. Scrapbook pages saved (from IndexedDB scrapbook_pages)
+        let scrapbookCount = 0;
+        try {
+          if (typeof window.idbListScrapbookDates === "function") {
+            const savedDates = await window.idbListScrapbookDates();
+            scrapbookCount = savedDates.filter(d => daySet.has(d)).length;
+          }
+        } catch {}
+
+        return {
+          days,
+          rangeLabel: days.length === 1 ? days[0] : (days[0] + " – " + days[days.length - 1]),
+          waterMl,
+          habitChecks,
+          streak: Number(state.streak) || 0,
+          sickModeOn,
+          fitSessions,
+          petFeedings,
+          listenMins,
+          savingsDelta,
+          curCode,
+          scrapbookCount
+        };
+      }
+
+      function buildBarcodeSvgHtml() {
+        const widths = [2,1,3,1,2,2,1,3,1,1,2,3,1,2,1,3,2,1,2,1,3,1,2,2,1,2,3,1,2,1,2,1,3,2];
+        let x = 8, rects = "";
+        widths.forEach((w, i) => {
+          if (i % 2 === 0) rects += '<rect x="' + x + '" y="2" width="' + (w * 2) + '" height="24" fill="#4E2A3A"/>';
+          x += w * 2 + 2;
+        });
+        return '<svg viewBox="0 0 ' + (x + 8) + ' 28" width="180" height="24" aria-hidden="true">' + rects + '</svg>';
+      }
+
+      let lastWrappedRender = null;
+
+      async function renderUpgradedReceipt() {
+        document.querySelectorAll(".rec-period-btn").forEach(b => {
+          const on = b.dataset.recPeriod === activeReceiptPeriod;
+          b.className = "rec-period-btn px-3 py-1 rounded-full border-0 text-[10.5px] font-extrabold cursor-pointer " + (on ? "bg-[#F48DA9] text-white" : "bg-transparent text-[#6B3F52]");
+        });
+        document.getElementById("recDailyInputsBox")?.classList.toggle("hidden", activeReceiptPeriod !== "today");
+        document.getElementById("recWrappedNoteBox")?.classList.toggle("hidden", activeReceiptPeriod === "today");
+
+        const footerInp = document.getElementById("recFooterNote");
+        if (footerInp && document.activeElement !== footerInp) {
+          footerInp.value = (state.receipt && state.receipt.wrappedFooter) || "";
+        }
+
+        const stats = await collectWrappedStats(activeReceiptPeriod);
+        const dispName = typeof window.getActiveDisplayName === "function" ? window.getActiveDisplayName() : (state.userName || "Liliebe");
+        const now = new Date();
+        const printTime = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const savTxt = stats.savingsDelta === 0
+          ? (stats.curCode + " 0")
+          : ((stats.savingsDelta > 0 ? "+" : "") + stats.curCode + " " + Math.round(stats.savingsDelta).toLocaleString());
+        const waterTxt = stats.waterMl >= 1000 ? ((stats.waterMl / 1000).toFixed(1) + " L") : (stats.waterMl + " ml");
+        const streakTxt = stats.streak + "d" + (stats.sickModeOn ? " (Frozen)" : "");
+        const customFoot = ((state.receipt && state.receipt.wrappedFooter) || "").trim() || locW("Terima kasih sudah hadir hari ini ♡", "Thank you for showing up softly ♡");
+
+        if (activeReceiptPeriod === "today") {
+          document.getElementById("recWake").value = state.receipt.wake || "07:30";
+          document.getElementById("recSleep").value = state.receipt.sleep || "8h 15m";
+          document.getElementById("recNotes").value = state.receipt.notes || "";
+          const mp = document.getElementById("moodPicker");
+          if (mp) {
+            mp.innerHTML = "";
+            MOOD_OPTIONS.forEach(m => {
+              const on = (state.receipt.moods || []).includes(m);
+              const b = document.createElement("button"); b.type = "button";
+              b.className = "px-2.5 py-1 text-[10px] font-extrabold rounded-full border-0 cursor-pointer " + (on ? "bg-[#FFE18D] text-[#4E2A3A]" : "bg-[#FFFDFB] text-[#946A7D]");
+              b.textContent = m;
+              b.addEventListener("click", () => {
+                const l = state.receipt.moods || [];
+                state.receipt.moods = l.includes(m) ? l.filter(x => x !== m) : [...l, m];
+                saveState(); renderUpgradedReceipt();
+              });
+              mp.appendChild(b);
+            });
+          }
+        }
+
+        const titleHeader = activeReceiptPeriod === "today"
+          ? (dispName.toUpperCase() + "'S DAY")
+          : (activeReceiptPeriod === "weekly" ? (dispName.toUpperCase() + " · WEEKLY WRAPPED") : (dispName.toUpperCase() + " · MONTHLY WRAPPED"));
+        const subHeader = activeReceiptPeriod === "today"
+          ? "COZY DAILY THERMAL RECEIPT"
+          : (activeReceiptPeriod === "weekly" ? "7-DAY COZY WRAPPED RECEIPT" : "MONTHLY COZY WRAPPED RECEIPT");
+
+        const rows = [
+          ["WATER LOGGED", waterTxt],
+          ["HABITS & MEDS", stats.habitChecks + " checks"],
+          ["STREAK STATUS", streakTxt],
+          ["FIT / XO CARDIO", stats.fitSessions + (stats.fitSessions === 1 ? " session" : " sessions")],
+          ["PET CARE & FEEDS", stats.petFeedings + (stats.petFeedings === 1 ? " time" : " times")],
+          ["FOCUS & AUDIO", stats.listenMins + " min"],
+          ["SAVINGS DELTA", savTxt],
+          ["SCRAPBOOK PAGES", stats.scrapbookCount + (stats.scrapbookCount === 1 ? " page" : " pages")]
+        ];
+
+        const doneItems = activeReceiptPeriod === "today" ? (state.schedule || []).filter(s => s.done) : [];
+        lastWrappedRender = { period: activeReceiptPeriod, titleHeader, subHeader, rangeLabel: stats.rangeLabel, printTime, rows, doneItems, note: activeReceiptPeriod === "today" ? (state.receipt.notes || "-") : customFoot, wake: state.receipt.wake, sleep: state.receipt.sleep, moods: (state.receipt.moods || []).join(" · ") || "Cozy", dispName };
+
+        const pv = document.getElementById("receiptPreview");
+        if (!pv) return;
+        pv.innerHTML =
+          '<div class="text-center space-y-0.5">' +
+            '<div class="pixel-font text-[11px] text-[#4E2A3A] tracking-wider">' + esc(titleHeader) + '</div>' +
+            '<div class="pixel-font text-[8px] text-[#946A7D] tracking-widest">' + esc(subHeader) + '</div>' +
+          '</div>' +
+          '<div class="pt-2 space-y-0.5 font-mono text-[10px]" style="border-top:1.5px dashed #E5C6D2;">' +
+            '<div class="flex justify-between"><span>RANGE</span><span class="tabular-nums">' + esc(stats.rangeLabel) + '</span></div>' +
+            '<div class="flex justify-between"><span>LEVEL / PRINTED</span><span class="tabular-nums">LV.' + (state.level || 1) + ' · ' + printTime + '</span></div>' +
+            (activeReceiptPeriod === "today" ? ('<div class="flex justify-between"><span>WAKE / SLEEP</span><span>' + esc(state.receipt.wake || "-") + ' · ' + esc(state.receipt.sleep || "-") + '</span></div>') : '') +
+          '</div>' +
+          '<div class="pt-2 space-y-1 font-mono text-[10.5px]" style="border-top:1.5px dashed #E5C6D2;">' +
+            rows.map(([k, v]) => '<div class="flex justify-between gap-2"><span class="text-[#6B3F52] font-bold">' + esc(k) + '</span><span class="font-extrabold text-[#4E2A3A] tabular-nums">' + esc(v) + '</span></div>').join("") +
+          '</div>' +
+          (doneItems.length ? (
+            '<div class="pt-2 space-y-0.5 font-mono text-[10px]" style="border-top:1.5px dashed #E5C6D2;">' +
+              '<div class="pixel-font text-[8px] text-[#6B3F52]">COMPLETED TODAY (' + doneItems.length + ')</div>' +
+              doneItems.slice(0, 6).map(i => '<div class="flex justify-between gap-2"><span class="truncate">• ' + esc(i.title) + '</span><span class="shrink-0">' + i.minutes + 'm</span></div>').join("") +
+            '</div>'
+          ) : '') +
+          '<div class="pt-2 text-center font-mono text-[10px]" style="border-top:1.5px dashed #E5C6D2;">' +
+            '<div class="text-[#6B3F52] font-bold whitespace-pre-wrap">' + esc(lastWrappedRender.note) + '</div>' +
+          '</div>' +
+          '<div class="pt-2.5 flex flex-col items-center gap-2" style="border-top:1.5px dashed #E5C6D2;">' +
+            '<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-dashed border-[#F48DA9] text-[#D85583] pixel-font text-[8.5px]" style="transform:rotate(-3deg);">' +
+              '<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M7 12.5C3.8 10.2 2 8 2 5.6A2.7 2.7 0 0 1 7 4.2 2.7 2.7 0 0 1 12 5.6c0 2.4-1.8 4.6-5 6.9Z" fill="#F48DA9"/></svg>' +
+              '<span>ROSELOCK STAMP ♡</span>' +
+            '</div>' +
+            buildBarcodeSvgHtml() +
+            '<div class="pixel-font text-[7.5px] tracking-[0.12em] text-[#B8899C]">✦ ROSELOCK BY LILIEBE STUDIO ✦</div>' +
+          '</div>';
+      }
+
+      // Override global renderReceipt cleanly so all existing callers render the upgraded Today/Weekly/Monthly receipt!
+      window.renderReceipt = renderUpgradedReceipt;
+      if (typeof renderReceipt === "function") {
+        // Keep local reference synced via button hooks
+      }
+
+      document.querySelectorAll(".rec-period-btn").forEach(b => b.addEventListener("click", () => {
+        sfx.click(); activeReceiptPeriod = b.dataset.recPeriod || "today"; renderUpgradedReceipt();
+      }));
+      document.getElementById("recFooterNote")?.addEventListener("input", e => {
+        if (!state.receipt) state.receipt = {};
+        state.receipt.wrappedFooter = e.target.value;
+        saveState();
+        renderUpgradedReceipt();
+      });
+      ["recWake", "recSleep", "recNotes"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", () => { setTimeout(renderUpgradedReceipt, 10); });
+      });
+
+      // Replace Save Receipt PNG button with crisp 2x High-DPI Offscreen Canvas + iOS Share Fallback
+      const oldBtn = document.getElementById("btnSaveReceiptImg");
+      if (oldBtn && oldBtn.parentNode) {
+        const freshBtn = oldBtn.cloneNode(true);
+        oldBtn.parentNode.replaceChild(freshBtn, oldBtn);
+        freshBtn.addEventListener("click", async () => {
+          if (!lastWrappedRender) await renderUpgradedReceipt();
+          const d = lastWrappedRender;
+          const W = 840;
+          const extraTasks = d.doneItems.length ? (38 + Math.min(6, d.doneItems.length) * 34) : 0;
+          const H = 980 + extraTasks;
+          const c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          const ctx = c.getContext("2d");
+
+          // Soft blush backdrop + thermal paper card with zigzag top/bottom
+          ctx.fillStyle = "#FFF1F5";
+          ctx.fillRect(0, 0, W, H);
+          const mx = 46, my = 36, pw = W - mx * 2, ph = H - my * 2;
+          const zig = 14, teeth = Math.floor(pw / 24), step = pw / teeth;
+
+          ctx.beginPath();
+          ctx.moveTo(mx, my + zig);
+          for (let i = 0; i < teeth; i++) {
+            ctx.lineTo(mx + i * step + step / 2, my);
+            ctx.lineTo(mx + (i + 1) * step, my + zig);
+          }
+          ctx.lineTo(mx + pw, my + ph - zig);
+          for (let i = teeth - 1; i >= 0; i--) {
+            ctx.lineTo(mx + i * step + step / 2, my + ph);
+            ctx.lineTo(mx + i * step, my + ph - zig);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#FFFDFB";
+          ctx.fill();
+          ctx.strokeStyle = "#6B3F52";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          // Header
+          let y = my + 68;
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#4E2A3A";
+          ctx.font = "bold 30px monospace";
+          ctx.fillText(d.titleHeader, W / 2, y);
+          y += 32;
+          ctx.fillStyle = "#946A7D";
+          ctx.font = "bold 18px monospace";
+          ctx.fillText(d.subHeader, W / 2, y);
+
+          const drawDash = () => {
+            y += 22;
+            ctx.strokeStyle = "#E5C6D2";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath(); ctx.moveTo(mx + 34, y); ctx.lineTo(mx + pw - 34, y); ctx.stroke();
+            ctx.setLineDash([]);
+            y += 34;
+          };
+          const drawRow = (l, r, boldR = true) => {
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#6B3F52";
+            ctx.font = "bold 20px monospace";
+            ctx.fillText(l, mx + 36, y);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#4E2A3A";
+            ctx.font = (boldR ? "bold " : "") + "21px monospace";
+            ctx.fillText(r, mx + pw - 36, y);
+            y += 36;
+          };
+
+          drawDash();
+          drawRow("RANGE", d.rangeLabel, false);
+          drawRow("LEVEL / PRINTED", "LV." + (state.level || 1) + " · " + d.printTime, false);
+          if (d.period === "today") drawRow("WAKE / SLEEP", (d.wake || "-") + " · " + (d.sleep || "-"), false);
+          drawDash();
+          d.rows.forEach(([k, v]) => drawRow(k, v, true));
+
+          if (d.doneItems.length) {
+            drawDash();
+            d.doneItems.slice(0, 6).forEach(it => drawRow("• " + String(it.title || "").slice(0, 24), (it.minutes || 0) + "m", false));
+          }
+
+          drawDash();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#6B3F52";
+          ctx.font = "bold 20px monospace";
+          ctx.fillText(String(d.note || "").slice(0, 48), W / 2, y);
+
+          // Roselock Heart Stamp
+          y += 56;
+          ctx.save();
+          ctx.translate(W / 2, y);
+          ctx.rotate(-0.05);
+          ctx.strokeStyle = "#F48DA9";
+          ctx.lineWidth = 4;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.roundRect(-146, -24, 292, 48, 24);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#D85583";
+          ctx.font = "bold 20px monospace";
+          ctx.fillText("♥ ROSELOCK STAMP ♥", 0, 7);
+          ctx.restore();
+
+          // Decorative Pixel Barcode
+          y += 46;
+          const widths = [2,1,3,1,2,2,1,3,1,1,2,3,1,2,1,3,2,1,2,1,3,1,2,2,1,2,3,1,2,1,2,1,3,2];
+          let totalBw = 0;
+          widths.forEach(w => { totalBw += w * 4 + 4; });
+          let bx = (W - totalBw) / 2;
+          ctx.fillStyle = "#4E2A3A";
+          widths.forEach((w, i) => {
+            if (i % 2 === 0) ctx.fillRect(bx, y, w * 4, 46);
+            bx += w * 4 + 4;
+          });
+
+          y += 74;
+          ctx.fillStyle = "#B8899C";
+          ctx.font = "bold 16px monospace";
+          ctx.fillText("✦ ROSELOCK BY LILIEBE STUDIO ✦", W / 2, y);
+
+          const slug = d.dispName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "roselock";
+          const ok = await shareOrDownloadCanvasPng(c, slug + "-" + d.period + "-receipt-" + todayIso() + ".png", d.titleHeader);
+          if (ok) { sfx.done(); showToast(locW("Struk tersimpan PNG ♡", "Receipt saved as PNG ♡")); }
+        });
+      }
+
+      if (typeof applyTranslations === "function") applyTranslations();
+      renderUpgradedReceipt();
     })();
 
 
