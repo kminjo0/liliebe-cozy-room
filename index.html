@@ -1750,16 +1750,16 @@
 
             <!-- 1-Tap Life Routine Templates (Mandi, Rapikan Kasur, Workout, Skincare — Zero Clutter!) -->
             <div id="routinePresetDrawer" class="hidden rounded-2xl bg-[#FFF6DC]/75 p-2.5 space-y-1.5">
-              <div class="text-[10px] font-extrabold text-[#7A5724]">Tap untuk tambah rutinitas teratur (hal ringan otomatis tanpa timer ♡):</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-routine-preset="Minum segelas air|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Minum Air (Pagi)</button>
-                <button type="button" data-routine-preset="Rapikan kasur|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Rapikan Kasur</button>
-                <button type="button" data-routine-preset="Mandi & skincare pagi|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Pagi</button>
-                <button type="button" data-routine-preset="Workout / Pilates|afternoon|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Workout (20m)</button>
-                <button type="button" data-routine-preset="Fokus kerja / belajar|afternoon|25" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Fokus Kerja (25m)</button>
-                <button type="button" data-routine-preset="Berendam santai + Spotify|evening|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Berendam (20m)</button>
-                <button type="button" data-routine-preset="Mandi & skincare malam|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Mandi Malam</button>
-                <button type="button" data-routine-preset="Siapkan baju & barang besok|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Siapkan Besok</button>
+              <div class="text-[10px] font-extrabold text-[#7A5724]" data-i18n="routinePresetHint">Tap to add a steady daily routine (light basics never force a timer ♡):</div>
+              <div class="flex flex-wrap gap-1.5" id="routinePresetButtons">
+                <button type="button" data-routine-preset="Drink a glass of water|Minum segelas air|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preWater">+ Drink Water (AM)</button>
+                <button type="button" data-routine-preset="Make the bed|Rapikan kasur|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preBed">+ Make Bed</button>
+                <button type="button" data-routine-preset="Morning shower & skincare|Mandi & skincare pagi|morning|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preShowerAm">+ Morning Shower</button>
+                <button type="button" data-routine-preset="Workout / Pilates|Workout / Pilates|afternoon|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preWorkout">+ Workout (20m)</button>
+                <button type="button" data-routine-preset="Focus work / study|Fokus kerja / belajar|afternoon|25" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preFocus">+ Focus Session (25m)</button>
+                <button type="button" data-routine-preset="Relaxing bath + Spotify|Berendam santai + Spotify|evening|20" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preBath">+ Bath Soak (20m)</button>
+                <button type="button" data-routine-preset="Night shower & skincare|Mandi & skincare malam|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="preShowerPm">+ Night Shower</button>
+                <button type="button" data-routine-preset="Prep clothes & bag for tomorrow|Siapkan baju & barang besok|evening|0" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold" data-i18n="prePrep">+ Prep Tomorrow</button>
               </div>
             </div>
 
@@ -1767,34 +1767,34 @@
             <div id="adhdLowBatBanner" class="hidden rounded-2xl bg-[#F3EEFA] px-3 py-2 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-[11px] font-extrabold text-[#5D4285]" data-i18n="adhdLowBatTitle">Low-Battery Day · Streak Protected ♡</div>
-                <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="adhdLowBatSub">Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)</div>
+                <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="adhdLowBatSub">Gentle pace today! Just 3 cozy basics (Water · Meal · Pets)</div>
               </div>
               <button id="btnExitLowBat" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Off</button>
             </div>
             <!-- Just 1 Thing Focus Mode Banner -->
             <div id="adhdFocusOneBar" class="hidden rounded-2xl bg-[#FCEEF2] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[10.5px] font-extrabold text-[#6B3F52]" data-i18n="adhdFocusOneNote">Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡</div>
+              <div class="text-[10.5px] font-extrabold text-[#6B3F52]" data-i18n="adhdFocusOneNote">Just 1 Thing Mode — hiding the rest so your brain stays calm ♡</div>
               <div class="flex items-center gap-1.5">
                 <button id="btnFocusOneStart5" type="button" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold">▶ 5m Start</button>
-                <button id="btnFocusOneNext" type="button" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold">Acak Lain</button>
-                <button id="btnFocusOneExit" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">Lihat Semua</button>
+                <button id="btnFocusOneNext" type="button" class="soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="focusShuffle">Pick Another</button>
+                <button id="btnFocusOneExit" type="button" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="focusShowAll">Show All</button>
               </div>
             </div>
             <div id="hubHabitList"></div>
             <!-- Zero-Guilt Tomorrow Rollover Bar -->
             <div id="adhdRolloverBar" class="hidden flex items-center justify-between gap-2 pt-1.5" style="border-top: 1px dashed var(--dashed-line);">
-              <span id="adhdRolloverText" class="text-[10px] font-bold text-[#946A7D]">Belum sempat hari ini? Nggak apa-apa ♡</span>
-              <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Geser ke Besok →</button>
+              <span id="adhdRolloverText" class="text-[10px] font-bold text-[#946A7D]" data-i18n="rolloverHint">Didn't get to everything today? That's okay ♡</span>
+              <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Move to Tomorrow →</button>
             </div>
             <form id="hubHabitAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
-              <input id="hubHabitInput" type="text" required placeholder="Tambah rutinitas (mandi, workout, baca)..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
-              <select id="hubHabitPeriod" title="Blok waktu" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#F3EEFA] rounded-full border-0 outline-none text-[#5D4285] shrink-0">
-                <option value="morning">Pagi</option>
-                <option value="afternoon" selected>Siang/Sore</option>
-                <option value="evening">Malam</option>
+              <input id="hubHabitInput" type="text" required placeholder="Add a routine (shower, workout, read)..." data-i18n-ph="routineAddPh" class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
+              <select id="hubHabitPeriod" title="Time block" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#F3EEFA] rounded-full border-0 outline-none text-[#5D4285] shrink-0">
+                <option value="morning" data-i18n="periodMorning">Morning</option>
+                <option value="afternoon" selected data-i18n="periodAfternoon">Afternoon</option>
+                <option value="evening" data-i18n="periodEvening">Evening</option>
               </select>
-              <select id="hubHabitTimerMode" title="Durasi kegiatan (opsional)" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
-                <option value="0" selected>Tanpa Timer</option>
+              <select id="hubHabitTimerMode" title="Optional timer duration" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
+                <option value="0" selected data-i18n="noTimerOpt">No Timer</option>
                 <option value="5">5 min</option>
                 <option value="10">10 min</option>
                 <option value="15">15 min</option>
@@ -1810,25 +1810,25 @@
             </form>
           </div>
 
-          <!-- PANE B: HOME RESET & CLEANING RADAR (BERSIH KAMAR & RUMAH TANPA KEWALAHAN!) -->
+          <!-- PANE B: HOME RESET & CLEANING RADAR -->
           <div id="homeCleaningPane" class="hidden space-y-3">
             <!-- 5-Minute Express Reset (Anti-Blank Guided 4 Steps!) -->
             <div class="rounded-2xl bg-[#FCEEF2]/70 p-3 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="font-title text-[13px] text-[#4E2A3A]">Kamar Berantakan? 5-Min Express Reset ♡</div>
-                  <div class="text-[10px] font-bold text-[#946A7D]">Bingung mulai dari mana? Ikuti 4 langkah urut ini aja!</div>
+                  <div class="font-title text-[13px] text-[#4E2A3A]" data-i18n="expressTitle">Messy Room? 5-Min Express Reset ♡</div>
+                  <div class="text-[10px] font-bold text-[#946A7D]" data-i18n="expressSub">Not sure where to start? Just follow these 4 easy steps!</div>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" id="btnExpressSpotify" class="soft-btn px-2.5 py-1 text-[10px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="Putar playlist Spotify sambil beres-beres ♡">♪ Spotify</button>
-                  <button type="button" id="btnStartExpress5mTimer" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold" title="Opsional: nyalakan timer 5 menit">▶ 5m</button>
-                  <button type="button" id="btnToggleExpressReset" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold">Buka 4 Langkah</button>
+                  <button type="button" id="btnExpressSpotify" class="soft-btn px-2.5 py-1 text-[10px] font-extrabold" style="background:#E6F8EE;color:#1F6644;">♪ Spotify</button>
+                  <button type="button" id="btnStartExpress5mTimer" class="soft-btn butter px-2.5 py-1 text-[10px] font-extrabold">▶ 5m</button>
+                  <button type="button" id="btnToggleExpressReset" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold" data-i18n="expressOpenBtn">4 Steps</button>
                 </div>
               </div>
               <div id="expressResetStepsBox" class="hidden space-y-1.5 pt-1.5" style="border-top:1px dashed #EED2DD;">
                 <div id="expressResetList" class="space-y-1"></div>
                 <div class="flex items-center justify-between pt-1">
-                  <span id="expressResetProgress" class="text-[10px] font-extrabold text-[#946A7D]">0 / 4 selesai</span>
+                  <span id="expressResetProgress" class="text-[10px] font-extrabold text-[#946A7D]">0 / 4 done</span>
                   <button type="button" id="btnResetExpressChecklist" class="soft-btn bg-[#FFFDFB] px-2.5 py-0.5 text-[9.5px] font-extrabold">Reset</button>
                 </div>
               </div>
@@ -1836,11 +1836,11 @@
 
             <!-- Zone Filter Chips -->
             <div id="choreZoneFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button type="button" data-chore-zone="all" class="chore-zone-btn soft-btn active px-3 py-1 text-[10px] font-extrabold shrink-0">Semua</button>
-              <button type="button" data-chore-zone="Kamar" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Kamar</button>
-              <button type="button" data-chore-zone="Rumah" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Rumah</button>
-              <button type="button" data-chore-zone="Kamar Mandi" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Kamar Mandi</button>
-              <button type="button" data-chore-zone="Dapur" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0">Dapur</button>
+              <button type="button" data-chore-zone="all" class="chore-zone-btn soft-btn active px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneAll">All</button>
+              <button type="button" data-chore-zone="Kamar" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneBedroom">Bedroom</button>
+              <button type="button" data-chore-zone="Rumah" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneHome">Home</button>
+              <button type="button" data-chore-zone="Kamar Mandi" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneBath">Bathroom</button>
+              <button type="button" data-chore-zone="Dapur" class="chore-zone-btn soft-btn bg-[#FFFDFB] px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneKitchen">Kitchen</button>
             </div>
 
             <!-- Interval Chores List (Same Calm UX as Pet Feeding Cards!) -->
@@ -1848,22 +1848,22 @@
 
             <!-- Add Custom Cleaning Chore Form -->
             <form id="homeChoreAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
-              <input id="homeChoreNameInput" type="text" required placeholder="Tambah jadwal bersih (ganti handuk, lap meja)..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#EDF8F1]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
+              <input id="homeChoreNameInput" type="text" required placeholder="Add cleaning chore (change towel, wipe desk)..." data-i18n-ph="choreAddPh" class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#EDF8F1]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
               <select id="homeChoreZoneSelect" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FCEEF2] rounded-full border-0 outline-none text-[#6B3F52] shrink-0">
-                <option value="Kamar">Kamar</option>
-                <option value="Rumah">Rumah</option>
-                <option value="Kamar Mandi">Kamar Mandi</option>
-                <option value="Dapur">Dapur</option>
+                <option value="Kamar" data-i18n="zoneBedroom">Bedroom</option>
+                <option value="Rumah" data-i18n="zoneHome">Home</option>
+                <option value="Kamar Mandi" data-i18n="zoneBath">Bathroom</option>
+                <option value="Dapur" data-i18n="zoneKitchen">Kitchen</option>
               </select>
               <select id="homeChoreIntervalSelect" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724] shrink-0">
-                <option value="1">Tiap hari</option>
-                <option value="2" selected>Tiap 2 hr</option>
-                <option value="3">Tiap 3 hr</option>
-                <option value="7">Tiap 7 hr</option>
-                <option value="14">Tiap 14 hr</option>
-                <option value="30">Tiap 30 hr</option>
+                <option value="1" data-i18n="iv1d">Every day</option>
+                <option value="2" selected data-i18n="iv2d">Every 2d</option>
+                <option value="3" data-i18n="iv3d">Every 3d</option>
+                <option value="7" data-i18n="iv7d">Every 7d</option>
+                <option value="14" data-i18n="iv14d">Every 14d</option>
+                <option value="30" data-i18n="iv30d">Every 30d</option>
               </select>
-              <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0">+ Add</button>
+              <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="add">+ Add</button>
             </form>
           </div>
         </div>
@@ -2164,11 +2164,11 @@
                       <option value="dinner">Dinner</option>
                       <option value="snack">Snack</option>
                     </select>
-                    <input id="dietQuickFoodInput" type="text" placeholder="Ketik makanan (mis. soto daging, 2 telur rebus, nasi + ayam)..." class="flex-1 min-w-0 text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                    <input id="dietQuickFoodInput" type="text" placeholder="Type a food (e.g. beef soup, 2 boiled eggs, rice + chicken)..." data-i18n-ph="dietFoodPh" class="flex-1 min-w-0 text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
                   </div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div id="dietQuickEstPreview" class="text-[10.5px] font-bold text-[#7A5724] flex-1 min-w-0 truncate">
-                      Ketik makanan untuk estimasi kalori otomatis ♡
+                    <div id="dietQuickEstPreview" class="text-[10.5px] font-bold text-[#7A5724] flex-1 min-w-0 truncate" data-i18n="dietEstHint">
+                      Type any food for instant calorie estimate ♡
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <input id="dietQuickKcalOverride" type="number" min="0" max="5000" placeholder="kcal" title="Optional custom kcal" class="w-20 text-center text-xs font-extrabold px-2 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
@@ -2798,12 +2798,12 @@
 
                 <!-- Anabul Quick-Add Banner -->
                 <div id="anabulQuickBar" class="hidden bg-[#FFF6DC]/85 rounded-2xl p-2.5 space-y-1.5">
-                  <div class="text-[10.5px] font-extrabold text-[#7A5724]">Anabul Corner Active ♡ — Tambah anabul 2D pixel kamu cepat:</div>
+                  <div class="text-[10.5px] font-extrabold text-[#7A5724]" data-i18n="anabulQuickHint">Anabul Corner Active ♡ — Quick-add your 2D pixel pet:</div>
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-anabul-quick="Mochi|cat|1|Wet food & kibble|Brush fur & refresh water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Calico</button>
-                    <button type="button" data-anabul-quick="Milo|cat_bsh|1|Wet food & kibble|Clean litter & brush" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Kucing Abu BSH</button>
-                    <button type="button" data-anabul-quick="Boba|puppy|1|Dog kibble & treats|Walk & brush coat" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Corgi</button>
-                    <button type="button" data-anabul-quick="Puff|puppy_poodle|1|Small breed kibble|Brush curls & ribbon" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Anjing Poodle</button>
+                    <button type="button" data-anabul-quick="Mochi|cat|1|Wet food & kibble|Brush fur & refresh water" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Calico Cat</button>
+                    <button type="button" data-anabul-quick="Milo|cat_bsh|1|Wet food & kibble|Clean litter & brush" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ BSH Grey Cat</button>
+                    <button type="button" data-anabul-quick="Boba|puppy|1|Dog kibble & treats|Walk & brush coat" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Corgi Puppy</button>
+                    <button type="button" data-anabul-quick="Puff|puppy_poodle|1|Small breed kibble|Brush curls & ribbon" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Toy Poodle</button>
                     <button type="button" data-anabul-quick="Nori|sugar_glider|1|Fruits, HPW & insects|Check cozy pouch" class="soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[10px] font-extrabold">+ Sugar Glider</button>
                   </div>
                 </div>
@@ -2889,7 +2889,7 @@
                     </div>
 
                     <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Pet Name</label><input id="editPetName" type="text" required placeholder="e.g. Mochi, Lily..." class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
-                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Nama di Kandang (opt)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Default: Pet Name" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
+                    <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5" data-i18n="cageNameLabel">Cage Nameplate (opt)</label><input id="editPetCageLabel" type="text" maxlength="16" placeholder="Default: Pet Name" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
                     <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Interval (days)</label><input id="editPetInterval" type="number" min="1" max="30" required class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
                     <div><label class="block text-[10px] font-extrabold text-[#946A7D] mb-0.5">Last Fed</label><input id="editPetLastFed" type="date" class="w-full text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" /></div>
                     <div class="col-span-2 text-[9.5px] font-semibold text-[#946A7D] -mt-1" data-i18n="speciesDefaultNote">Default is a general adult estimate — adjust for age, size, or vet guidance.</div>
@@ -2918,7 +2918,7 @@
                   <span data-icon-slot="mist_leaf" data-icon-size="22"></span>
                   <div>
                     <h2 class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="petHabitsTitle">Pet Habits &amp; Care Log</h2>
-                    <div class="text-[10px] font-bold text-[#946A7D]" data-i18n="petHabitsSub">Catat rutinitas harian, misting, ganti air &amp; observasi hewan ♡</div>
+                    <div class="text-[10px] font-bold text-[#946A7D]" data-i18n="petHabitsSub">Track daily pet routines, misting, water changes &amp; observations ♡</div>
                   </div>
                 </div>
                 <span id="petHabitCountBadge" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#EDF8F1] text-[#2D5A3E]">0/0</span>
@@ -2930,17 +2930,17 @@
               <!-- Add New Pet Habit Form -->
               <form id="petHabitAddForm" class="bg-[#EDF8F1]/75 rounded-2xl p-2.5 space-y-2">
                 <div class="flex items-center gap-1.5">
-                  <input id="petHabitNameInput" type="text" required placeholder="Tambah habit hewan (mist, ganti air, bersihkan kandang)..." class="flex-1 min-w-0 text-xs font-semibold px-3 py-2 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
-                  <button type="submit" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Add</button>
+                  <input id="petHabitNameInput" type="text" required placeholder="Add pet habit (mist, fresh water, spot-clean)..." data-i18n-ph="petHabitAddPh" class="flex-1 min-w-0 text-xs font-semibold px-3 py-2 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                  <button type="submit" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0" data-i18n="add">+ Add</button>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <select id="petHabitPetSelect" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
-                    <option value="all">Semua Hewan (All Pets)</option>
+                    <option value="all" data-i18n="allPetsOpt">All Pets</option>
                   </select>
                   <select id="petHabitFreqSelect" class="text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
-                    <option value="Daily">Harian (Daily)</option>
-                    <option value="Every 2d">Tiap 2 hr (Every 2d)</option>
-                    <option value="Weekly">Mingguan (Weekly)</option>
+                    <option value="Daily" data-i18n="freqDaily">Daily</option>
+                    <option value="Every 2d" data-i18n="iv2d">Every 2d</option>
+                    <option value="Weekly" data-i18n="freqWeekly">Weekly</option>
                   </select>
                 </div>
               </form>
@@ -2951,15 +2951,15 @@
               <!-- Ruled Pet Care Notes / Journal Area -->
               <div class="bg-[#FFF6DC]/65 rounded-2xl p-3 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-title text-xs text-[#4E2A3A]">Catatan &amp; Jurnal Hewan (Molt · Nafsu Makan · Vet)</span>
+                  <span class="font-title text-xs text-[#4E2A3A]" data-i18n="petNotesHeading">Pet Care Notes &amp; Journal (Molt · Appetite · Vet)</span>
                   <div class="flex items-center gap-1.5">
                     <select id="petNotePetSelect" class="text-xs font-bold px-2.5 py-1 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
-                      <option value="general">Umum (All Pets)</option>
+                      <option value="general" data-i18n="allPetsOpt">All Pets</option>
                     </select>
                     <span id="petNoteSavedBadge" class="text-[9.5px] font-extrabold text-[#2D5A3E] opacity-0 transition-opacity">Saved ♡</span>
                   </div>
                 </div>
-                <textarea id="petCareNotesArea" rows="6" placeholder="Tulis kebiasaan hewan, jadwal ganti kulit/molting, berat badan, atau catatan dokter hewan..." class="w-full font-hand text-[17px] leading-[32px] px-3 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A] resize-y" style="background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 30.5px,#F0CEDC 30.5px,#F0CEDC 32px);background-attachment:local;"></textarea>
+                <textarea id="petCareNotesArea" rows="6" placeholder="Write pet habits, shedding/molt dates, weight logs, or vet notes..." data-i18n-ph="petNotesPh" class="w-full font-hand text-[17px] leading-[32px] px-3 py-1 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A] resize-y" style="background-image:repeating-linear-gradient(to bottom,transparent 0px,transparent 30.5px,#F0CEDC 30.5px,#F0CEDC 32px);background-attachment:local;"></textarea>
               </div>
             </div>
 
@@ -2983,7 +2983,7 @@
                   <span data-icon-slot="hanger" data-icon-size="24"></span>
                   <div>
                     <h2 class="font-title text-[16px] m-0 text-[#4E2A3A]" data-i18n="closetHubTitle">OOTD &amp; Boutique Closet ♡</h2>
-                    <div class="text-[10px] font-bold text-[#946A7D]">Catat OOTD, lemari digital, outfit chibi &amp; packing list kamu</div>
+                    <div class="text-[10px] font-bold text-[#946A7D]" data-i18n="closetHubSub">Log daily OOTD looks, digital wardrobe, chibi outfits &amp; packing lists</div>
                   </div>
                 </div>
                 <span id="closetItemCountPill" class="pixel-font text-[9.5px] px-2.5 py-1 rounded-full bg-[#FCEEF2] text-[#D84C7B]">0 items</span>
@@ -2992,16 +2992,16 @@
               <!-- Optional 3D Room Corner Toggle (Put Boutique Closet in 3D Room if user prefers no-pet corner!) -->
               <div class="bg-[#FCEEF2]/65 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0 flex-1">
-                  <div class="text-[11px] font-extrabold text-[#4E2A3A]">Tampilkan Lemari OOTD di Pojok Kamar 3D</div>
-                  <div id="closetCornerStatusTxt" class="text-[9.5px] font-bold text-[#946A7D]">Opsional untuk mode tanpa kandang pet di kamar 3D</div>
+                  <div class="text-[11px] font-extrabold text-[#4E2A3A]" data-i18n="closetCornerTitle">Show OOTD Closet in 3D Room Corner</div>
+                  <div id="closetCornerStatusTxt" class="text-[9.5px] font-bold text-[#946A7D]" data-i18n="closetCornerSub">Optional no-pet boutique wardrobe display in your 3D room</div>
                 </div>
-                <button type="button" id="btnToggleCloset3DCorner" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Pasang di 3D</button>
+                <button type="button" id="btnToggleCloset3DCorner" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Place in 3D</button>
               </div>
 
               <div id="closetHubTodayBox" class="bg-gradient-to-r from-[#FCEEF2] via-[#FFFDFB] to-[#FFF6DC] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="space-y-1 min-w-0 flex-1">
                   <div class="font-title text-sm text-[#4E2A3A]">Today's OOTD Look ♡</div>
-                  <div id="closetHubTodayStatus" class="text-[11px] font-bold text-[#946A7D]">Belum ada OOTD hari ini — tap Log OOTD untuk simpan look kamu!</div>
+                  <div id="closetHubTodayStatus" class="text-[11px] font-bold text-[#946A7D]" data-i18n="closetTodayEmpty">No OOTD logged today — tap Log OOTD to save your outfit!</div>
                 </div>
                 <button type="button" id="btnClosetOpenOotd" class="soft-btn pink px-3.5 py-2 text-xs font-extrabold shrink-0">+ Log OOTD</button>
               </div>
@@ -3435,11 +3435,11 @@
         </div>
         <div class="bg-[#F3EEFA]/80 rounded-2xl p-2.5 space-y-1.5">
           <label class="flex items-center justify-between text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
-            <span>Body Doubling (Chibi nemenin &amp; kasih semangat)</span>
+            <span data-i18n="pomoBodyDoubling">Body Doubling (Chibi cheers you on)</span>
             <input id="chkBodyDoubling" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
           </label>
           <label class="flex items-center justify-between text-[11px] font-bold text-[#4E2A3A] cursor-pointer">
-            <span>Gentle Transition Chime (ingat 5m sebelum selesai)</span>
+            <span data-i18n="pomoTransitionChime">Gentle Transition Chime (5m warning bell)</span>
             <input id="chkTransitionChime" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]" />
           </label>
           <div class="flex items-center justify-between gap-1.5 pt-1" style="border-top: 1px dashed #DFCBE8;">
@@ -3453,7 +3453,7 @@
           <div class="flex items-center justify-between gap-1.5 pt-1" style="border-top: 1px dashed #DFCBE8;">
             <span class="text-[10.5px] font-extrabold text-[#1F6644] shrink-0">♪ Spotify:</span>
             <select id="pomoSpotifySelect" class="flex-1 min-w-0 text-xs font-bold px-2.5 py-1 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]">
-              <option value="">Tanpa Spotify</option>
+              <option value="" data-i18n="pomoNoSpotify">No Spotify</option>
             </select>
             <button type="button" id="btnPomoOpenSpotify" class="soft-btn px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" style="background:#E6F8EE;color:#1F6644;">+ Link</button>
           </div>
@@ -3558,7 +3558,7 @@
           <div class="bg-[#FCEEF2]/75 rounded-2xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="font-title text-[11px] text-[#4E2A3A]">Right-Wall Corner (3D Room)</span>
-              <span class="text-[9.5px] font-bold text-[#946A7D]">Ganti spot terrarium</span>
+              <span class="text-[9.5px] font-bold text-[#946A7D]" data-i18n="swapCornerHint">Swap room corner</span>
             </div>
             <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
               <button type="button" data-corner-pick="terrarium" class="corner-pick-btn soft-btn active py-1.5 px-1.5 text-[9.5px] font-extrabold">Terrarium</button>
@@ -4320,13 +4320,13 @@
             <div class="flex items-center justify-between gap-2 pt-1" style="border-top: 1px dashed #EED2DD;">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-[#4E2A3A]" data-i18n="roomCornerLabel">Room Right Corner</div>
-                <div class="text-[10px] font-semibold text-[#946A7D]">Terrarium / Anabul / Aquarium / Bird Cage / Lemari OOTD</div>
+                <div class="text-[10px] font-semibold text-[#946A7D]">Terrarium / Anabul / Aquarium / Bird Cage / OOTD Closet</div>
               </div>
               <select id="selRoomCornerMode" aria-label="Room Right Corner" class="text-xs font-extrabold bg-[#FFFDFB] text-[#4E2A3A] rounded-full px-3 py-1.5 border border-[#6B3F52]/30 outline-none cursor-pointer shrink-0">
                 <option value="terrarium">Terrarium (Exotic)</option>
-                <option value="anabul">Anabul Corner</option>
-                <option value="aquarium">Aquarium (Ikan / Akuatik)</option>
-                <option value="birdcage">Bird Cage (Tempat Burung)</option>
+                <option value="anabul">Anabul Corner (Cats/Dogs)</option>
+                <option value="aquarium">Aquarium (Fish/Aquatic)</option>
+                <option value="birdcage">Bird Cage (Aviary)</option>
                 <option value="wardrobe">OOTD Closet (No Pet)</option>
               </select>
             </div>
@@ -4338,8 +4338,8 @@
               <div class="font-title text-xs text-[#4E2A3A]">Reminders &amp; Notifications</div>
               <span id="notifStatusBadge" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">Checking...</span>
             </div>
-            <div id="notifIosTip" class="hidden rounded-xl bg-[#FCEEF2] px-2.5 py-2 text-[10.5px] font-bold text-[#6B3F52]">
-              iPhone / iPad Tip: Tap <b>Share → Add to Home Screen</b> dulu lalu buka dari icon RoseLock biar notif Lock Screen aktif ♡
+            <div id="notifIosTip" class="hidden rounded-xl bg-[#FCEEF2] px-2.5 py-2 text-[10.5px] font-bold text-[#6B3F52]" data-i18n="iosPwaTip">
+              iPhone / iPad Tip: Tap Share → Add to Home Screen first, then open from the RoseLock icon to enable Lock Screen alerts ♡
             </div>
             <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
               <label class="flex items-center gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 cursor-pointer">
@@ -4625,16 +4625,16 @@
       </div>
       <div class="cozy-win-body space-y-3">
         <div class="flex items-center gap-1.5 bg-[#FFF6DC]/80 p-1 rounded-full">
-          <button type="button" data-dump-tab="list" class="dump-tab-btn soft-btn active flex-1 py-1 text-[10.5px] font-extrabold">Ketik Cepat</button>
-          <button type="button" data-dump-tab="sketch" class="dump-tab-btn soft-btn bg-transparent flex-1 py-1 text-[10.5px] font-extrabold">Coret Apple Pencil</button>
+          <button type="button" data-dump-tab="list" class="dump-tab-btn soft-btn active flex-1 py-1 text-[10.5px] font-extrabold" data-i18n="dumpTabList">Quick Type</button>
+          <button type="button" data-dump-tab="sketch" class="dump-tab-btn soft-btn bg-transparent flex-1 py-1 text-[10.5px] font-extrabold" data-i18n="dumpTabSketch">Apple Pencil Sketch</button>
         </div>
 
         <!-- Pane 1: Quick Text Inbox + 1-Tap Triage -->
         <div id="dumpPaneList" class="space-y-2.5">
-          <p class="text-[11px] font-semibold text-[#946A7D] m-0">Taruh semua pikiran acak di sini dulu biar kepala lega — nanti tinggal pindahin ke Quest, Grocery, atau Wishlist ♡</p>
+          <p class="text-[11px] font-semibold text-[#946A7D] m-0" data-i18n="dumpIntro">Park random thoughts here so your head stays clear — triage to Routine, Grocery, or Wishlist anytime ♡</p>
           <form id="brainDumpForm" class="flex gap-1.5">
-            <input id="brainDumpInput" type="text" required placeholder="Eh keinget sesuatu... (beli kapas, balas chat, ide...)" class="flex-1 text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
-            <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0">Parkir ♡</button>
+            <input id="brainDumpInput" type="text" required placeholder="Quick thought... (buy cotton pads, reply chat, idea...)" data-i18n-ph="dumpInputPh" class="flex-1 text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
+            <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="dumpParkBtn">Park ♡</button>
           </form>
           <div id="brainDumpList" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
         </div>
@@ -4656,7 +4656,7 @@
           <div class="rounded-2xl overflow-hidden bg-[#FFFBF2] border border-[#EED2DD]" style="background-image:radial-gradient(#EED2DD 1px, transparent 1px); background-size:16px 16px;">
             <canvas id="brainDumpCanvas" width="380" height="230" class="w-full h-[220px] block" style="touch-action:none;"></canvas>
           </div>
-          <div class="text-[10px] font-bold text-[#946A7D] text-center">Coretan otomatis tersimpan di iPad / HP kamu ♡</div>
+          <div class="text-[10px] font-bold text-[#946A7D] text-center" data-i18n="dumpSketchSaved">Sketches auto-save locally on your iPad / phone ♡</div>
         </div>
       </div>
     </div>
@@ -4675,25 +4675,25 @@
       <div class="cozy-win-body space-y-3">
         <div class="bg-[#EDF8F1] rounded-2xl p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="font-title text-xs text-[#2D5A3E]">Butuh boost tanpa doomscrolling?</div>
-            <div id="dopaTodayStat" class="text-[10px] font-bold text-[#4E7A5F]">0x healthy recharge hari ini · tiap pilih +5 XP</div>
+            <div class="font-title text-xs text-[#2D5A3E]" data-i18n="dopaNeedBoost">Need a boost without doomscrolling?</div>
+            <div id="dopaTodayStat" class="text-[10px] font-bold text-[#4E7A5F]">0x healthy recharge today · +5 XP each</div>
           </div>
           <button id="btnSpinDopamine" type="button" class="soft-btn butter px-3 py-1.5 text-[10.5px] font-extrabold shrink-0">Spin Boost ✦</button>
         </div>
         <div id="dopaSpinResult" class="hidden rounded-2xl bg-[#FCEEF2] p-3 text-center space-y-1.5">
-          <div class="text-[10px] font-extrabold text-[#946A7D]">REKOMENDASI BUATMU SEKARANG:</div>
+          <div class="text-[10px] font-extrabold text-[#946A7D]" data-i18n="dopaPickedForYou">PICKED FOR YOU RIGHT NOW:</div>
           <div id="dopaSpinText" class="font-title text-base text-[#4E2A3A]"></div>
-          <button id="btnDoSpunDopa" type="button" class="soft-btn mint px-4 py-1 text-[10.5px] font-extrabold">Lakuin Sekarang (+5 XP) ♡</button>
+          <button id="btnDoSpunDopa" type="button" class="soft-btn mint px-4 py-1 text-[10.5px] font-extrabold" data-i18n="dopaDoNow">Do It Now (+5 XP) ♡</button>
         </div>
         <div id="dopamineMenuContainer" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
         <form id="dopamineAddForm" class="flex flex-wrap gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
-          <input id="dopaAddInput" type="text" required placeholder="Tambah menu dopamin sehatmu..." class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
+          <input id="dopaAddInput" type="text" required placeholder="Add your healthy dopamine boost..." data-i18n-ph="dopaAddPh" class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A]" />
           <select id="dopaAddCat" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#7A5724]">
-            <option value="quick">1–3m Cepat</option>
+            <option value="quick" data-i18n="dopaCatQuick">1–3m Quick</option>
             <option value="main">5–15m Recharge</option>
             <option value="treat">Cozy Treat</option>
           </select>
-          <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0">+ Add</button>
+          <button type="submit" class="soft-btn mint px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="add">+ Add</button>
         </form>
       </div>
     </div>
@@ -4711,7 +4711,7 @@
         <div class="flex items-center gap-1 bg-[#FCEEF2] p-1 rounded-full">
           <button type="button" data-audio-tab="spotify" class="audio-tab-btn soft-btn active flex-1 py-1.5 text-[11px] font-extrabold">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span data-i18n="tabSpotify">Spotify &amp; Berendam</span>
+            <span data-i18n="tabSpotify">Spotify &amp; Soak</span>
           </button>
           <button type="button" data-audio-tab="noise" class="audio-tab-btn soft-btn bg-transparent flex-1 py-1.5 text-[11px] font-extrabold">
             <span data-icon-slot="speaker" data-icon-size="14"></span>
@@ -4719,14 +4719,47 @@
           </button>
         </div>
 
-        <!-- AUDIO TAB 1: SPOTIFY PLAYLIST LIBRARY + ACTIVITY / BATH TIMER (Mirrors YouTube Workout UX!) -->
+        <!-- AUDIO TAB 1: SPOTIFY PLAYLIST LIBRARY + MY SPOTIFY ACCOUNT (PKCE OAUTH) + ACTIVITY/BATH TIMER -->
         <div id="audioPaneSpotify" class="space-y-3">
+          <!-- Connect Own Spotify Account (Browser PKCE OAuth — Loads User's Own Playlists!) -->
+          <div id="spAccountCard" class="rounded-2xl bg-[#E6F8EE]/85 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <div id="spUserAvatarWrap" class="w-8 h-8 rounded-full bg-[#FFFDFB] flex items-center justify-center overflow-hidden shrink-0">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="spAccountTitle" class="font-title text-xs text-[#1F6644] truncate" data-i18n="spAcctTitle">Connect Your Spotify Account</div>
+                  <div id="spAccountSub" class="text-[9.5px] font-bold text-[#4E7A5F] truncate" data-i18n="spAcctSub">Sign in to load your own Spotify playlists automatically ♡</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="btnSpRefreshMine" class="hidden soft-btn bg-[#FFFDFB] px-2.5 py-1 text-[9.5px] font-extrabold">↻ Sync</button>
+                <button type="button" id="btnSpConnectAcct" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold" data-i18n="spConnectBtn">Connect Spotify</button>
+                <button type="button" id="btnSpDisconnectAcct" class="hidden soft-btn pink px-2.5 py-1 text-[9.5px] font-extrabold" data-i18n="spDisconnectBtn">Sign Out</button>
+              </div>
+            </div>
+            <!-- 1-Time Client ID Setup Drawer (Zero Backend Secret Needed — Pure PKCE!) -->
+            <div id="spClientSetupBox" class="hidden bg-[#FFFDFB] rounded-xl p-2.5 space-y-1.5">
+              <div class="text-[10px] font-extrabold text-[#4E2A3A]" data-i18n="spClientSetupTitle">1-Time Spotify App Setup (Free &amp; Private in Your Browser)</div>
+              <div class="text-[9.5px] font-semibold text-[#946A7D] leading-snug" data-i18n="spClientSetupSteps">1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here &amp; tap Connect!</div>
+              <div class="flex items-center gap-1.5">
+                <input id="spRedirectUriDisplay" type="text" readonly class="flex-1 text-[10px] font-bold px-2.5 py-1 bg-[#FCEEF2]/65 rounded-lg border-0 outline-none text-[#6B3F52]" />
+                <button type="button" id="btnCopySpRedirect" class="soft-btn butter px-2.5 py-1 text-[9.5px] font-extrabold shrink-0">Copy URI</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="spClientIdInput" type="text" placeholder="Paste Spotify Client ID..." data-i18n-ph="spClientIdPh" class="flex-1 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none text-[#4E2A3A]" />
+                <button type="button" id="btnSaveSpClientId" class="soft-btn pink px-3 py-1.5 text-[10px] font-extrabold shrink-0" data-i18n="spLoginNow">Login ♡</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Inline Spotify Embed Player + Activity/Bath Timer Bar (Hidden until Play tapped) -->
           <div id="spPlayerCard" class="hidden bg-[#EDF8F1]/85 rounded-2xl p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0 flex-1">
                 <div id="spPlayerTitle" class="font-title text-xs text-[#2D5A3E] truncate">Spotify Playlist</div>
-                <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52]">Berendam · 20 menit</div>
+                <div id="spPlayerMeta" class="text-[9.5px] font-bold text-[#6B3F52]">Bath Soak · 20 min</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" id="btnSpToggleSize" class="soft-btn bg-[#FFFDFB] px-2 py-0.5 text-[9.5px] font-extrabold">Full List</button>
@@ -4745,7 +4778,7 @@
                   <button type="button" data-sp-min="45" class="sp-min-preset soft-btn bg-[#FCEEF2] px-2 py-0.5 text-[9.5px] font-extrabold">45m</button>
                 </div>
               </div>
-              <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Mulai Timer</button>
+              <button type="button" id="btnSpStartTimer" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">▶ Start Timer</button>
             </div>
 
             <!-- Official Spotify Embed Iframe -->
@@ -4754,45 +4787,46 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]">Buka di Spotify ↗</a>
-              <button type="button" id="btnSpMarkDone" class="soft-btn lime px-3.5 py-1.5 text-[10.5px] font-extrabold">✓ Selesai (+15 XP)</button>
+              <a id="spOpenExtLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="soft-btn bg-[#FFFDFB] px-3 py-1.5 text-[10.5px] font-extrabold no-underline text-[#2D5A3E]" data-i18n="spOpenApp">Open in Spotify ↗</a>
+              <button type="button" id="btnSpMarkDone" class="soft-btn lime px-3.5 py-1.5 text-[10.5px] font-extrabold" data-i18n="spMarkDone">✓ Done (+15 XP)</button>
             </div>
           </div>
 
-          <!-- Add Spotify Playlist / Track Form (Identical Easy UX to YouTube Workout!) -->
+          <!-- Add Spotify Playlist / Track Form -->
           <form id="spAddForm" class="bg-[#FFF6DC]/75 rounded-2xl p-3 space-y-2">
-            <div class="font-title text-xs text-[#4E2A3A]">+ Simpan Link Spotify (Berendam · Fokus · Bersih Kamar · Santai)</div>
-            <input id="spUrlInput" type="text" required placeholder="Paste link Spotify (open.spotify.com/playlist/... / album / track)" class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+            <div class="font-title text-xs text-[#4E2A3A]" data-i18n="spAddTitle">+ Save Spotify Link (Bath · Focus · Cleaning · Chill)</div>
+            <input id="spUrlInput" type="text" required placeholder="Paste Spotify URL (open.spotify.com/playlist/... / album / track)" data-i18n-ph="spUrlPh" class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
             <div class="grid grid-cols-12 gap-1.5">
-              <input id="spTitleInput" type="text" placeholder="Judul (mis. Berendam Santai ♡)" class="col-span-6 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
+              <input id="spTitleInput" type="text" placeholder="Title (e.g. Cozy Bath Soak ♡)" data-i18n-ph="spTitlePh" class="col-span-6 text-xs font-bold px-2.5 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]" />
               <select id="spCatInput" class="col-span-4 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A]">
-                <option value="Berendam">Berendam</option>
-                <option value="Fokus">Fokus</option>
-                <option value="Bersih Kamar">Bersih Kamar</option>
+                <option value="Berendam" data-i18n="spCatBath">Bath Soak</option>
+                <option value="Fokus" data-i18n="spCatFocus">Focus</option>
+                <option value="Bersih Kamar" data-i18n="spCatClean">Room Reset</option>
                 <option value="Workout">Workout</option>
-                <option value="Santai">Santai</option>
-                <option value="Tidur">Tidur</option>
+                <option value="Santai" data-i18n="spCatChill">Chill</option>
+                <option value="Tidur" data-i18n="spCatSleep">Sleep</option>
               </select>
-              <input id="spDurInput" type="number" min="5" max="180" value="20" title="Durasi timer (menit)" class="col-span-2 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
+              <input id="spDurInput" type="number" min="5" max="180" value="20" title="Duration (min)" class="col-span-2 text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none text-center text-[#4E2A3A]" />
             </div>
-            <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold">+ Simpan ke Library Spotify</button>
+            <button type="submit" class="w-full soft-btn mint py-1.5 text-xs font-extrabold" data-i18n="spSaveBtn">+ Save to Spotify Library</button>
           </form>
 
           <!-- Category Filter Row -->
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            <button type="button" data-sp-filter="all" class="sp-filt-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0">All</button>
+            <button type="button" data-sp-filter="all" class="sp-filt-btn soft-btn active px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="zoneAll">All</button>
+            <button type="button" id="spFiltMyAccount" data-sp-filter="account" class="hidden sp-filt-btn soft-btn mint px-2.5 py-1 text-[10px] font-extrabold shrink-0">My Spotify</button>
             <button type="button" data-sp-filter="fav" class="sp-filt-btn soft-btn butter px-2.5 py-1 text-[10px] font-extrabold shrink-0">★ Favorites</button>
-            <button type="button" data-sp-filter="Berendam" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Berendam</button>
-            <button type="button" data-sp-filter="Fokus" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Fokus</button>
-            <button type="button" data-sp-filter="Bersih Kamar" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Bersih Kamar</button>
+            <button type="button" data-sp-filter="Berendam" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatBath">Bath Soak</button>
+            <button type="button" data-sp-filter="Fokus" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatFocus">Focus</button>
+            <button type="button" data-sp-filter="Bersih Kamar" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatClean">Room Reset</button>
             <button type="button" data-sp-filter="Workout" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Workout</button>
-            <button type="button" data-sp-filter="Santai" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Santai</button>
-            <button type="button" data-sp-filter="Tidur" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0">Tidur</button>
+            <button type="button" data-sp-filter="Santai" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatChill">Chill</button>
+            <button type="button" data-sp-filter="Tidur" class="sp-filt-btn soft-btn px-2.5 py-1 text-[10px] font-extrabold shrink-0" data-i18n="spCatSleep">Sleep</button>
           </div>
 
           <div id="spLibraryList" class="space-y-2 max-h-60 overflow-y-auto"></div>
-          <div class="text-[9.5px] font-semibold text-[#946A7D] text-center">
-            Tips: Login ke <b>open.spotify.com</b> di Safari untuk putar lagu penuh di sini, atau tap <b>Buka di Spotify ↗</b> sambil timer tetap jalan ♡
+          <div class="text-[9.5px] font-semibold text-[#946A7D] text-center" data-i18n="spSafariTip">
+            Tip: Sign in to open.spotify.com in Safari for full tracks here, or tap Open in Spotify ↗ while your timer keeps running ♡
           </div>
         </div>
 
@@ -4800,8 +4834,8 @@
         <div id="audioPaneNoise" class="hidden space-y-3">
           <div class="bg-[#FFF6DC]/80 rounded-2xl p-3 flex items-center justify-between gap-2">
             <div>
-              <div class="font-title text-xs text-[#4E2A3A]">Efek Suara UI (Klik, Chime, Chest)</div>
-              <div class="text-[10px] font-semibold text-[#946A7D]">Suara tombol &amp; notifikasi halus</div>
+              <div class="font-title text-xs text-[#4E2A3A]" data-i18n="sfxTitle">UI Sound Effects (Clicks, Chimes, Chest)</div>
+              <div class="text-[10px] font-semibold text-[#946A7D]" data-i18n="sfxSub">Soft button &amp; chime feedback</div>
             </div>
             <button id="btnAudioSfxToggle" type="button" class="soft-btn mint px-3 py-1.5 text-[10.5px] font-extrabold">SFX: ON</button>
           </div>
@@ -4810,36 +4844,36 @@
             <div class="flex items-center justify-between">
               <div>
                 <div class="font-title text-xs text-[#4E2A3A]">ADHD Focus Soundscapes (Offline)</div>
-                <div class="text-[10px] font-semibold text-[#7A5E9E]">Brown noise bikin otak yang ramai lebih tenang ♡</div>
+                <div class="text-[10px] font-semibold text-[#7A5E9E]" data-i18n="noiseSub">Brown noise calms a busy mind ♡</div>
               </div>
               <span id="noiseActivePill" class="pixel-font text-[8.5px] px-2 py-0.5 rounded-full bg-[#FFFDFB] text-[#6B3F52]">OFF</span>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-noise-mode="brown" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
                 <span>Brown Noise</span>
-                <span class="text-[9px] font-semibold text-[#946A7D]">Hangat &amp; dalam</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]" data-i18n="noiseBrownSub">Warm &amp; deep</span>
               </button>
               <button type="button" data-noise-mode="pink" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
                 <span>Pink Noise</span>
-                <span class="text-[9px] font-semibold text-[#946A7D]">Air terjun lembut</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]" data-i18n="noisePinkSub">Soft waterfall</span>
               </button>
               <button type="button" data-noise-mode="rain" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
                 <span>Soft Rain</span>
-                <span class="text-[9px] font-semibold text-[#946A7D]">Hujan rintik cozy</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]" data-i18n="noiseRainSub">Cozy drizzle</span>
               </button>
               <button type="button" data-noise-mode="lofi" class="noise-mode-btn soft-btn bg-[#FFFDFB] py-2.5 px-2 text-[11px] font-extrabold flex-col gap-0.5">
                 <span>Warm Hum</span>
-                <span class="text-[9px] font-semibold text-[#946A7D]">Kamar tenang</span>
+                <span class="text-[9px] font-semibold text-[#946A7D]" data-i18n="noiseHumSub">Quiet room</span>
               </button>
             </div>
             <div class="bg-[#FFFDFB] rounded-xl px-3 py-2 space-y-1">
               <div class="flex items-center justify-between text-[10px] font-extrabold text-[#4E2A3A]">
-                <span>Volume Soundscape</span>
+                <span data-i18n="noiseVolLabel">Soundscape Volume</span>
                 <span id="noiseVolLbl" class="pixel-font text-[9.5px] text-[#E87FA8]">35%</span>
               </div>
               <input id="noiseVolSlider" type="range" min="5" max="100" value="35" class="w-full accent-[#E87FA8] cursor-pointer" />
             </div>
-            <button id="btnStopFocusNoise" type="button" class="w-full soft-btn pink py-1.5 text-[10.5px] font-extrabold">Matikan Focus Sound</button>
+            <button id="btnStopFocusNoise" type="button" class="w-full soft-btn pink py-1.5 text-[10.5px] font-extrabold" data-i18n="noiseStopBtn">Stop Focus Sound</button>
           </div>
         </div>
       </div>
@@ -7977,15 +8011,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             '<div class="min-w-0 flex-1">' +
               '<div class="flex items-center gap-1.5 flex-wrap">' +
                 '<span class="font-title text-[14px] text-[#4E2A3A]">' + esc(pet.name) + '</span>' +
-                (idx < 4 ? '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">Kandang #' + (idx + 1) + '</span>' : '') +
+                (idx < 4 ? '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + (state.lang === "id" ? "Kandang #" : "Habitat #") + (idx + 1) + '</span>' : '') +
                 '<span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ' + st.cls + '">' + esc(st.label) + '</span>' +
               '</div>' +
-              '<div class="text-[10px] font-bold text-[#946A7D] leading-snug truncate">' + esc(displaySpecies) + ' · <span class="text-[#6B3F52] whitespace-nowrap">' + tr("everyD", { n: pet.intervalDays }) + '</span>' + (cageTxt ? ' · <span class="text-[#D95B86]">Kandang: ' + esc(cageTxt) + '</span>' : '') + '</div>' +
+              '<div class="text-[10px] font-bold text-[#946A7D] leading-snug truncate">' + esc(displaySpecies) + ' · <span class="text-[#6B3F52] whitespace-nowrap">' + tr("everyD", { n: pet.intervalDays }) + '</span>' + (cageTxt ? ' · <span class="text-[#D95B86]">' + (state.lang === "id" ? "Kandang: " : "Nameplate: ") + esc(cageTxt) + '</span>' : '') + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
-            (idx > 0 ? '<button type="button" data-move-pet-up="' + pet.id + '" class="soft-btn w-7 h-8 text-[10px] font-black" title="Naikkan ke slot kandang 3D atas">↑</button>' : '') +
-            '<button type="button" data-edit-pet="' + pet.id + '" class="soft-btn w-8 h-8 text-xs font-black" title="Edit & Nama Kandang">✎</button>' +
+            (idx > 0 ? '<button type="button" data-move-pet-up="' + pet.id + '" class="soft-btn w-7 h-8 text-[10px] font-black" title="' + (state.lang === "id" ? "Naikkan ke slot kandang 3D atas" : "Move up in 3D room slots") + '">↑</button>' : '') +
+            '<button type="button" data-edit-pet="' + pet.id + '" class="soft-btn w-8 h-8 text-xs font-black" title="' + (state.lang === "id" ? "Edit & Nama Kandang" : "Edit Pet & Nameplate") + '">✎</button>' +
             '<button type="button" data-feed-pet="' + pet.id + '" ' + (pet.premolt ? "disabled" : "") + ' class="soft-btn ' + (pet.premolt ? "opacity-50 cursor-not-allowed" : st.isDue ? "pink" : "mint") + ' px-2.5 py-1.5 text-[10px] font-extrabold whitespace-nowrap">' +
               uiIconHtml(st.isDue ? "cricket_dish" : "heart", 14) +
               '<span>' + (pet.premolt ? tr("premoltS") : st.status === "fed" ? tr("fedOk") : tr("feedNow")) + '</span>' +
@@ -8145,17 +8179,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ? window.adhdGetVisibleHomeHabits(state.habits)
         : state.habits;
       const activeP = typeof window.getActiveRoutinePeriodFilter === "function" ? window.getActiveRoutinePeriodFilter() : "all";
+      const isIdLang = state.lang === "id";
       const pTagMap = {
-        morning: { lbl: "Pagi", cls: "bg-[#FFF6DC] text-[#7A5724]" },
-        afternoon: { lbl: "Siang/Sore", cls: "bg-[#EDF8F1] text-[#2D5A3E]" },
-        evening: { lbl: "Malam", cls: "bg-[#F3EEFA] text-[#5D4285]" }
+        morning: { lbl: isIdLang ? "Pagi" : "Morning", cls: "bg-[#FFF6DC] text-[#7A5724]" },
+        afternoon: { lbl: isIdLang ? "Siang/Sore" : "Afternoon", cls: "bg-[#EDF8F1] text-[#2D5A3E]" },
+        evening: { lbl: isIdLang ? "Malam" : "Evening", cls: "bg-[#F3EEFA] text-[#5D4285]" }
       };
 
       const hubListEl = document.getElementById("hubHabitList");
       if (!visHabits.length) {
         hubListEl.innerHTML = '<div class="py-5 text-center space-y-1.5">' +
-          '<div class="text-xs font-extrabold text-[#946A7D]">Belum ada rutinitas di blok waktu ini ♡</div>' +
-          '<div class="text-[10.5px] font-bold text-[#B0899B]">Tap <b>+ Template</b> di atas atau tambah rutinitas sendiri di bawah!</div>' +
+          '<div class="text-xs font-extrabold text-[#946A7D]">' + (isIdLang ? "Belum ada rutinitas di blok waktu ini ♡" : "No routines in this time block yet ♡") + '</div>' +
+          '<div class="text-[10.5px] font-bold text-[#B0899B]">' + (isIdLang ? "Tap <b>+ Template</b> di atas atau tambah rutinitas sendiri di bawah!" : "Tap <b>+ Template</b> above or add your own routine below!") + '</div>' +
         '</div>';
       } else {
         hubListEl.innerHTML = visHabits.map(h => {
@@ -9036,6 +9071,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (typeof renderWaterUI === "function") renderWaterUI();
       if (typeof renderEatModal === "function") renderEatModal();
       if (typeof renderDietPage === "function") renderDietPage();
+      if (typeof renderRoomCornerUI === "function") renderRoomCornerUI();
+      if (typeof window.syncRoutinePeriodButtons === "function") window.syncRoutinePeriodButtons();
+      if (typeof window.renderDailyCompass === "function") window.renderDailyCompass();
+      if (typeof window.renderHomeChores === "function") window.renderHomeChores();
+      if (typeof window.renderExpressReset === "function") window.renderExpressReset();
+      if (typeof window.renderSpotifyLibrary === "function") window.renderSpotifyLibrary();
+      if (typeof window.renderPetHabitsPage === "function") window.renderPetHabitsPage();
+      if (typeof window.renderDopamineMenu === "function") window.renderDopamineMenu();
+      if (typeof window.syncFocusNoiseUI === "function") window.syncFocusNoiseUI();
+      if (typeof window.syncAdhdHomeBars === "function") window.syncAdhdHomeBars();
       if (typeof loadBookPage === "function" && activeMainTab === "plan" && activePlanSub === "today") loadBookPage(bookCurrentDateIso, null);
     }
     document.getElementById("langSelect").addEventListener("change", e => {
@@ -12545,7 +12590,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const iso = todayIso();
       const list = foodLogs[iso] || [];
       if (!list.length) {
-        box.innerHTML = '<div class="text-[11px] font-bold text-[#946A7D] text-center py-3">Belum ada makanan tercatat hari ini — ketik di atas atau tap 50+ Foods ♡</div>';
+        box.innerHTML = '<div class="text-[11px] font-bold text-[#946A7D] text-center py-3">' +
+          (state.lang === "id"
+            ? "Belum ada makanan tercatat hari ini — ketik di atas atau tap 50+ Foods ♡"
+            : "No meals logged yet today — type a food above or tap 50+ Foods ♡") +
+          '</div>';
         return;
       }
       const slotMeta = {
@@ -12730,7 +12779,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const kcalInp = document.getElementById("dietQuickKcalOverride");
       if (!prev) return;
       if (!txt) {
-        prev.textContent = "Ketik makanan untuk estimasi kalori otomatis ♡";
+        prev.textContent = state.lang === "id" ? "Ketik makanan untuk estimasi kalori otomatis ♡" : "Type any food for instant calorie estimate ♡";
         if (kcalInp) kcalInp.placeholder = "kcal";
         return;
       }
@@ -12745,7 +12794,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const kcalInp = document.getElementById("dietQuickKcalOverride");
       const slot = document.getElementById("dietQuickSlot")?.value || "lunch";
       const txt = (inp?.value || "").trim();
-      if (!txt) { showToast("Ketik nama makanan dulu ya ♡"); return; }
+      if (!txt) { showToast(state.lang === "id" ? "Ketik nama makanan dulu ya ♡" : "Type a food name first ♡"); return; }
       const customK = parseInt(kcalInp?.value, 10);
       if (customK > 0) {
         const est = sumEstItems(txt);
@@ -12758,7 +12807,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (inp) inp.value = "";
       if (kcalInp) { kcalInp.value = ""; kcalInp.placeholder = "kcal"; }
       const prev = document.getElementById("dietQuickEstPreview");
-      if (prev) prev.textContent = "Ketik makanan untuk estimasi kalori otomatis ♡";
+      if (prev) prev.textContent = state.lang === "id" ? "Ketik makanan untuk estimasi kalori otomatis ♡" : "Type any food for instant calorie estimate ♡";
     });
     document.getElementById("dietTodayFoodLogList")?.addEventListener("click", e => {
       const multStr = e.target.closest("[data-diet-food-mult]")?.dataset.dietFoodMult;
@@ -15708,10 +15757,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         });
 
       if (!filtered.length) {
+        const isId = state.lang === "id";
         listEl.innerHTML =
           '<div class="bg-[#FCEEF2]/60 rounded-2xl p-5 text-center space-y-2">' +
-            '<div class="font-title text-sm text-[#4E2A3A]">Belum ada rencana konten di sini ♡</div>' +
-            '<div class="text-[11px] font-semibold text-[#946A7D]">Tap <b>+ New Content</b> untuk catat ide Reels, TikTok, YouTube, atau jadwal kerjaan brand/collab!</div>' +
+            '<div class="font-title text-sm text-[#4E2A3A]">' + (isId ? "Belum ada rencana konten di sini ♡" : "No content plans here yet ♡") + '</div>' +
+            '<div class="text-[11px] font-semibold text-[#946A7D]">' + (isId ? "Tap <b>+ New Content</b> untuk catat ide Reels, TikTok, YouTube, atau jadwal kerjaan brand/collab!" : "Tap <b>+ New Content</b> to plan Reels, TikTok, YouTube, or brand/collab posts!") + '</div>' +
           '</div>';
         return;
       }
@@ -15965,13 +16015,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
       const todayKey = todayIso();
       const todayOotd = ootdLogs[todayKey];
+      const isId = state.lang === "id";
       const statusEl = document.getElementById("closetHubTodayStatus");
       if (statusEl) {
         if (todayOotd && (todayOotd.occasion || todayOotd.notes || (todayOotd.itemIds && todayOotd.itemIds.length) || todayOotd.hasPhoto)) {
           const cnt = (todayOotd.itemIds || []).length;
-          statusEl.textContent = (todayOotd.occasion || "Daily") + (cnt ? (" · " + cnt + " items worn") : "") + (todayOotd.notes ? (" — " + todayOotd.notes) : "");
+          statusEl.textContent = (todayOotd.occasion || "Daily") + (cnt ? (" · " + cnt + (isId ? " item dipakai" : " items worn")) : "") + (todayOotd.notes ? (" — " + todayOotd.notes) : "");
         } else {
-          statusEl.textContent = "Belum ada OOTD hari ini — tap + Log OOTD untuk simpan look kamu ♡";
+          statusEl.textContent = isId
+            ? "Belum ada OOTD hari ini — tap + Log OOTD untuk simpan look kamu ♡"
+            : "No OOTD logged today — tap + Log OOTD to save your look ♡";
         }
       }
 
@@ -15979,7 +16032,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (recentBox) {
         const keys = Object.keys(ootdLogs).sort().reverse().slice(0, 4);
         if (!keys.length) {
-          recentBox.innerHTML = '<div class="text-center text-[11px] font-semibold text-[#946A7D] py-2">Lemari bajumu sudah aktif di sudut kanan 3D Room — tap lemari di kamar kapan aja buat buka OOTD ♡</div>';
+          recentBox.innerHTML = '<div class="text-center text-[11px] font-semibold text-[#946A7D] py-2">' +
+            (isId
+              ? 'Lemari bajumu bisa dipasang di sudut kanan 3D Room kapan saja — tap + Log OOTD di atas buat simpan look ♡'
+              : 'Your cozy closet is ready — tap + Log OOTD above or place the Wardrobe in your 3D Room anytime ♡') +
+            '</div>';
         } else {
           recentBox.innerHTML =
             '<div class="text-[10.5px] font-extrabold text-[#946A7D]">Recent OOTD Log</div>' +
@@ -16023,16 +16080,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("anabulQuickBar")?.classList.toggle("hidden", !isAnabul);
       const closetToggleBtn = document.getElementById("btnToggleCloset3DCorner");
       const closetCornerTxt = document.getElementById("closetCornerStatusTxt");
+      const isId = state.lang === "id";
       if (closetToggleBtn) {
-        closetToggleBtn.textContent = isCloset ? "Aktif di Kamar 3D ✓" : "Pasang di 3D";
+        closetToggleBtn.textContent = isCloset ? (isId ? "Aktif di Kamar 3D ✓" : "Active in 3D ✓") : (isId ? "Pasang di 3D" : "Place in 3D");
         closetToggleBtn.classList.toggle("active", isCloset);
         closetToggleBtn.classList.toggle("mint", isCloset);
         closetToggleBtn.classList.toggle("bg-[#FFFDFB]", !isCloset);
       }
       if (closetCornerTxt) {
         closetCornerTxt.textContent = isCloset
-          ? "Lemari OOTD sedang aktif di pojok kanan kamar 3D ♡ (tap lagi untuk kembali ke kandang pet)"
-          : "Opsional untuk mode tanpa kandang pet di pojok kanan kamar 3D";
+          ? (isId ? "Lemari OOTD sedang aktif di pojok kanan kamar 3D ♡ (tap lagi untuk kembali ke kandang pet)" : "OOTD Boutique Closet is live in your 3D room corner ♡ (tap again to switch back to pets)")
+          : (isId ? "Opsional untuk mode tanpa kandang pet di pojok kanan kamar 3D" : "Optional no-pet boutique wardrobe display in your 3D room");
       }
 
       // Update Pet Care header for active enclosure mode
@@ -17507,6 +17565,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     // 16B. ADHD COZY TOOLKIT (I18N + STORAGE + SOUNDSCAPES + MICRO-STEPS + DOPAMINE)
     // =========================================================================
+    const loc = (idTxt, enTxt) => (state.lang === "id" ? idTxt : enTxt);
     const I18N_ADHD = {
       id: {
         adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Low Bat", adhdDopaBtn:"Dopamine",
@@ -17514,7 +17573,57 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"Pelan-pelan aja! Cukup 3 hal ringan hari ini (Air · Makan · Pet)",
         adhdFocusOneNote:"Mode Fokus 1 Tugas — yang lain disembunyikan dulu biar tenang ♡",
         adhdRolloverBtn:"Geser ke Besok →", adhdDumpTitle:"Quick Brain Dump",
-        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Cozy Audio & Focus Noise"
+        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Spotify & Cozy Audio",
+        routinePresetHint:"Tap untuk tambah rutinitas teratur (hal ringan otomatis tanpa timer ♡):",
+        preWater:"+ Minum Air (Pagi)", preBed:"+ Rapikan Kasur", preShowerAm:"+ Mandi Pagi",
+        preWorkout:"+ Workout (20m)", preFocus:"+ Fokus Kerja (25m)", preBath:"+ Berendam (20m)",
+        preShowerPm:"+ Mandi Malam", prePrep:"+ Siapkan Besok",
+        focusShuffle:"Acak Lain", focusShowAll:"Lihat Semua", rolloverHint:"Belum sempat hari ini? Nggak apa-apa ♡",
+        routineAddPh:"Tambah rutinitas (mandi, workout, baca)...",
+        periodMorning:"Pagi", periodAfternoon:"Siang/Sore", periodEvening:"Malam", noTimerOpt:"Tanpa Timer",
+        expressTitle:"Kamar Berantakan? 5-Min Express Reset ♡",
+        expressSub:"Bingung mulai dari mana? Ikuti 4 langkah urut ini aja!",
+        expressOpenBtn:"Buka 4 Langkah",
+        zoneAll:"Semua", zoneBedroom:"Kamar", zoneHome:"Rumah", zoneBath:"Kamar Mandi", zoneKitchen:"Dapur",
+        choreAddPh:"Tambah jadwal bersih (ganti handuk, lap meja)...",
+        iv1d:"Tiap hari", iv2d:"Tiap 2 hr", iv3d:"Tiap 3 hr", iv7d:"Tiap 7 hr", iv14d:"Tiap 14 hr", iv30d:"Tiap 30 hr",
+        anabulQuickHint:"Anabul Corner Aktif ♡ — Tambah anabul 2D pixel kamu cepat:",
+        cageNameLabel:"Nama di Kandang (opt)", petHabitAddPh:"Tambah habit hewan (mist, ganti air, bersihkan kandang)...",
+        allPetsOpt:"Semua Hewan (All Pets)", freqDaily:"Harian", freqWeekly:"Mingguan",
+        petNotesHeading:"Catatan & Jurnal Hewan (Molt · Nafsu Makan · Vet)",
+        petNotesPh:"Tulis kebiasaan hewan, jadwal ganti kulit/molting, berat badan, atau catatan dokter hewan...",
+        closetHubSub:"Catat OOTD, lemari digital, outfit chibi & packing list kamu",
+        closetCornerTitle:"Tampilkan Lemari OOTD di Pojok Kamar 3D",
+        closetCornerSub:"Opsional untuk mode tanpa kandang pet di kamar 3D",
+        closetTodayEmpty:"Belum ada OOTD hari ini — tap Log OOTD untuk simpan look kamu!",
+        pomoBodyDoubling:"Body Doubling (Chibi nemenin & kasih semangat)",
+        pomoTransitionChime:"Gentle Transition Chime (ingat 5m sebelum selesai)",
+        pomoNoSpotify:"Tanpa Spotify", swapCornerHint:"Ganti spot terrarium",
+        iosPwaTip:"Tips iPhone / iPad: Tap Share → Add to Home Screen dulu lalu buka dari icon RoseLock biar notif Lock Screen aktif ♡",
+        dietFoodPh:"Ketik makanan (mis. soto daging, 2 telur rebus, nasi + ayam)...",
+        dietEstHint:"Ketik makanan untuk estimasi kalori otomatis ♡",
+        dumpTabList:"Ketik Cepat", dumpTabSketch:"Coret Apple Pencil",
+        dumpIntro:"Taruh semua pikiran acak di sini dulu biar kepala lega — nanti tinggal pindahin ke Rutinitas, Grocery, atau Wishlist ♡",
+        dumpInputPh:"Eh keinget sesuatu... (beli kapas, balas chat, ide...)", dumpParkBtn:"Parkir ♡",
+        dumpSketchSaved:"Coretan otomatis tersimpan di iPad / HP kamu ♡",
+        dopaNeedBoost:"Butuh boost tanpa doomscrolling?", dopaPickedForYou:"REKOMENDASI BUATMU SEKARANG:",
+        dopaDoNow:"Lakuin Sekarang (+5 XP) ♡", dopaAddPh:"Tambah menu dopamin sehatmu...", dopaCatQuick:"1–3m Cepat",
+        spAcctTitle:"Sambungkan Akun Spotify Kamu", spAcctSub:"Login pakai akun Spotify kamu untuk muat semua playlist milikmu otomatis ♡",
+        spConnectBtn:"Login Spotify", spDisconnectBtn:"Keluar",
+        spClientSetupTitle:"Setup 1x Spotify App (Gratis & Privat di Browser Kamu)",
+        spClientSetupSteps:"1. Buka developer.spotify.com/dashboard → Create App · 2. Masukkan Redirect URI di bawah · 3. Paste Client ID lalu tap Login ♡",
+        spClientIdPh:"Paste Spotify Client ID...", spLoginNow:"Login ♡",
+        spOpenApp:"Buka di Spotify ↗", spMarkDone:"✓ Selesai (+15 XP)",
+        spAddTitle:"+ Simpan Link Spotify Manual (Berendam · Fokus · Bersih Kamar)",
+        spUrlPh:"Paste link Spotify (open.spotify.com/playlist/... / album / track)",
+        spTitlePh:"Judul (mis. Berendam Santai ♡)",
+        spCatBath:"Berendam", spCatFocus:"Fokus", spCatClean:"Bersih Kamar", spCatChill:"Santai", spCatSleep:"Tidur",
+        spSaveBtn:"+ Simpan ke Library Spotify",
+        spSafariTip:"Tips: Login ke open.spotify.com di Safari untuk putar lagu penuh di sini, atau tap Buka di Spotify ↗ sambil timer tetap jalan ♡",
+        sfxTitle:"Efek Suara UI (Klik, Chime, Chest)", sfxSub:"Suara tombol & notifikasi halus",
+        noiseSub:"Brown noise bikin otak yang ramai lebih tenang ♡",
+        noiseBrownSub:"Hangat & dalam", noisePinkSub:"Air terjun lembut", noiseRainSub:"Hujan rintik cozy", noiseHumSub:"Kamar tenang",
+        noiseVolLabel:"Volume Soundscape", noiseStopBtn:"Matikan Focus Sound", accountTitle:"Akun Cozy (Nama + PIN)"
       },
       en: {
         adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Low Bat", adhdDopaBtn:"Dopamine",
@@ -17522,7 +17631,57 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"Gentle pace today! Just 3 cozy basics (Water · Meal · Pets)",
         adhdFocusOneNote:"Just 1 Thing Mode — hiding the rest so your brain stays calm ♡",
         adhdRolloverBtn:"Move to Tomorrow →", adhdDumpTitle:"Quick Brain Dump",
-        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Cozy Audio & Focus Noise"
+        adhdDopaTitle:"Cozy Dopamine Menu", adhdAudioTitle:"Spotify & Cozy Audio",
+        routinePresetHint:"Tap to add a steady daily routine (light basics never force a timer ♡):",
+        preWater:"+ Drink Water (AM)", preBed:"+ Make Bed", preShowerAm:"+ Morning Shower",
+        preWorkout:"+ Workout (20m)", preFocus:"+ Focus Session (25m)", preBath:"+ Bath Soak (20m)",
+        preShowerPm:"+ Night Shower", prePrep:"+ Prep Tomorrow",
+        focusShuffle:"Pick Another", focusShowAll:"Show All", rolloverHint:"Didn't get to everything today? That's okay ♡",
+        routineAddPh:"Add a routine (shower, workout, read)...",
+        periodMorning:"Morning", periodAfternoon:"Afternoon", periodEvening:"Evening", noTimerOpt:"No Timer",
+        expressTitle:"Messy Room? 5-Min Express Reset ♡",
+        expressSub:"Not sure where to start? Just follow these 4 easy steps!",
+        expressOpenBtn:"4 Steps",
+        zoneAll:"All", zoneBedroom:"Bedroom", zoneHome:"Home", zoneBath:"Bathroom", zoneKitchen:"Kitchen",
+        choreAddPh:"Add cleaning chore (change towel, wipe desk)...",
+        iv1d:"Every day", iv2d:"Every 2d", iv3d:"Every 3d", iv7d:"Every 7d", iv14d:"Every 14d", iv30d:"Every 30d",
+        anabulQuickHint:"Anabul Corner Active ♡ — Quick-add your 2D pixel pet:",
+        cageNameLabel:"Cage Nameplate (opt)", petHabitAddPh:"Add pet habit (mist, fresh water, spot-clean)...",
+        allPetsOpt:"All Pets", freqDaily:"Daily", freqWeekly:"Weekly",
+        petNotesHeading:"Pet Care Notes & Journal (Molt · Appetite · Vet)",
+        petNotesPh:"Write pet habits, shedding/molt dates, weight logs, or vet notes...",
+        closetHubSub:"Log daily OOTD looks, digital wardrobe, chibi outfits & packing lists",
+        closetCornerTitle:"Show OOTD Closet in 3D Room Corner",
+        closetCornerSub:"Optional no-pet boutique wardrobe display in your 3D room",
+        closetTodayEmpty:"No OOTD logged today — tap Log OOTD to save your outfit!",
+        pomoBodyDoubling:"Body Doubling (Chibi cheers you on)",
+        pomoTransitionChime:"Gentle Transition Chime (5m warning bell)",
+        pomoNoSpotify:"No Spotify", swapCornerHint:"Swap room corner",
+        iosPwaTip:"iPhone / iPad Tip: Tap Share → Add to Home Screen first, then open from the RoseLock icon to enable Lock Screen alerts ♡",
+        dietFoodPh:"Type a food (e.g. beef soup, 2 boiled eggs, rice + chicken)...",
+        dietEstHint:"Type any food for instant calorie estimate ♡",
+        dumpTabList:"Quick Type", dumpTabSketch:"Apple Pencil Sketch",
+        dumpIntro:"Park random thoughts here so your head stays clear — triage to Routine, Grocery, or Wishlist anytime ♡",
+        dumpInputPh:"Quick thought... (buy cotton pads, reply chat, idea...)", dumpParkBtn:"Park ♡",
+        dumpSketchSaved:"Sketches auto-save locally on your iPad / phone ♡",
+        dopaNeedBoost:"Need a boost without doomscrolling?", dopaPickedForYou:"PICKED FOR YOU RIGHT NOW:",
+        dopaDoNow:"Do It Now (+5 XP) ♡", dopaAddPh:"Add your healthy dopamine boost...", dopaCatQuick:"1–3m Quick",
+        spAcctTitle:"Connect Your Spotify Account", spAcctSub:"Sign in to load your own Spotify playlists automatically ♡",
+        spConnectBtn:"Connect Spotify", spDisconnectBtn:"Sign Out",
+        spClientSetupTitle:"1-Time Spotify App Setup (Free & Private in Your Browser)",
+        spClientSetupSteps:"1. Open developer.spotify.com/dashboard → Create App · 2. Add Redirect URI below · 3. Paste Client ID here & tap Login ♡",
+        spClientIdPh:"Paste Spotify Client ID...", spLoginNow:"Login ♡",
+        spOpenApp:"Open in Spotify ↗", spMarkDone:"✓ Done (+15 XP)",
+        spAddTitle:"+ Save Spotify Link Manually (Bath · Focus · Cleaning)",
+        spUrlPh:"Paste Spotify URL (open.spotify.com/playlist/... / album / track)",
+        spTitlePh:"Title (e.g. Cozy Bath Soak ♡)",
+        spCatBath:"Bath Soak", spCatFocus:"Focus", spCatClean:"Room Reset", spCatChill:"Chill", spCatSleep:"Sleep",
+        spSaveBtn:"+ Save to Spotify Library", accountTitle:"Cozy Account (Name + PIN)",
+        spSafariTip:"Tip: Sign in to open.spotify.com in Safari for full tracks here, or tap Open in Spotify ↗ while your timer keeps running ♡",
+        sfxTitle:"UI Sound Effects (Clicks, Chimes, Chest)", sfxSub:"Soft button & chime feedback",
+        noiseSub:"Brown noise calms a busy mind ♡",
+        noiseBrownSub:"Warm & deep", noisePinkSub:"Soft waterfall", noiseRainSub:"Cozy drizzle", noiseHumSub:"Quiet room",
+        noiseVolLabel:"Soundscape Volume", noiseStopBtn:"Stop Focus Sound"
       },
       ja: {
         adhdDumpBtn:"ブレインダンプ", adhdFocusOneBtn:"1つ集中", adhdLowBatBtn:"省エネ日", adhdDopaBtn:"ご褒美",
@@ -17530,7 +17689,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"無理しないでOK！今日は水・ごはん・ペットの3つだけで花丸",
         adhdFocusOneNote:"1つだけ集中モード — 他のタスクは一時お休み ♡",
         adhdRolloverBtn:"明日へ移動 →", adhdDumpTitle:"クイック・ブレインダンプ",
-        adhdDopaTitle:"ドーパミンメニュー", adhdAudioTitle:"音声＆集中ノイズ"
+        adhdDopaTitle:"ドーパミンメニュー", adhdAudioTitle:"Spotify＆音声スタジオ"
       },
       ko: {
         adhdDumpBtn:"브레인덤프", adhdFocusOneBtn:"1개 집중", adhdLowBatBtn:"저전력", adhdDopaBtn:"도파민",
@@ -17538,7 +17697,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"천천히 해요! 오늘은 물 · 식사 · 반려동물 3가지만 챙겨도 충분해요",
         adhdFocusOneNote:"딱 1개 집중 모드 — 나머지는 잠시 숨겨둘게요 ♡",
         adhdRolloverBtn:"내일로 미루기 →", adhdDumpTitle:"빠른 브레인 덤프",
-        adhdDopaTitle:"코지 도파민 메뉴", adhdAudioTitle:"오디오 & 집중 사운드"
+        adhdDopaTitle:"코지 도파민 메뉴", adhdAudioTitle:"Spotify & 사운드"
       },
       zh: {
         adhdDumpBtn:"灵感速记", adhdFocusOneBtn:"专注1件", adhdLowBatBtn:"低电量", adhdDopaBtn:"多巴胺",
@@ -17546,7 +17705,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"慢慢来！今天只需完成3件小事（喝水·吃饭·照顾宠物）",
         adhdFocusOneNote:"只看1件事模式 — 暂时隐藏其他任务，安心开始 ♡",
         adhdRolloverBtn:"移到明天 →", adhdDumpTitle:"快速清空大脑",
-        adhdDopaTitle:"健康多巴胺菜单", adhdAudioTitle:"音效与专注白噪音"
+        adhdDopaTitle:"健康多巴胺菜单", adhdAudioTitle:"Spotify 与白噪音"
       },
       es: {
         adhdDumpBtn:"Brain Dump", adhdFocusOneBtn:"Solo 1", adhdLowBatBtn:"Baja Bat.", adhdDopaBtn:"Dopamina",
@@ -17554,7 +17713,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"Sin presión hoy: solo 3 básicos suaves (Agua · Comida · Mascotas)",
         adhdFocusOneNote:"Modo Solo 1 Tarea — ocultando lo demás para calma mental ♡",
         adhdRolloverBtn:"Mover a Mañana →", adhdDumpTitle:"Vaciado Mental Rápido",
-        adhdDopaTitle:"Menú de Dopamina", adhdAudioTitle:"Audio y Ruido de Enfoque"
+        adhdDopaTitle:"Menú de Dopamina", adhdAudioTitle:"Spotify y Audio"
       },
       fr: {
         adhdDumpBtn:"Vide-tête", adhdFocusOneBtn:"Focus 1", adhdLowBatBtn:"Batterie Basse", adhdDopaBtn:"Dopamine",
@@ -17562,7 +17721,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"À ton rythme ! Juste 3 essentiels aujourd'hui (Eau · Repas · Animaux)",
         adhdFocusOneNote:"Mode 1 Seule Tâche — le reste attend gentiment ♡",
         adhdRolloverBtn:"Décaler à Demain →", adhdDumpTitle:"Vide-tête Rapide",
-        adhdDopaTitle:"Menu Dopamine", adhdAudioTitle:"Audio & Bruits de Focus"
+        adhdDopaTitle:"Menu Dopamine", adhdAudioTitle:"Spotify & Audio"
       },
       th: {
         adhdDumpBtn:"จดกันลืม", adhdFocusOneBtn:"โฟกัส 1", adhdLowBatBtn:"แบตต่ำ", adhdDopaBtn:"โดพามีน",
@@ -17570,7 +17729,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         adhdLowBatSub:"ค่อยๆ ไปนะ! วันนี้แค่ 3 อย่างเบาๆ (ดื่มน้ำ · กินข้าว · ดูแลสัตว์เลี้ยง)",
         adhdFocusOneNote:"โหมดโฟกัสทีละ 1 อย่าง — ซ่อนอย่างอื่นไว้ก่อนให้สบายใจ ♡",
         adhdRolloverBtn:"เลื่อนไปพรุ่งนี้ →", adhdDumpTitle:"จดความคิดไวๆ",
-        adhdDopaTitle:"เมนูดอพามีนฮีลใจ", adhdAudioTitle:"เสียงและไวท์นอยส์โฟกัส"
+        adhdDopaTitle:"เมนูดอพามีนฮีลใจ", adhdAudioTitle:"Spotify และเสียงโฟกัส"
       }
     };
     Object.keys(I18N_ADHD).forEach(code => { if (I18N[code]) Object.assign(I18N[code], I18N_ADHD[code]); });
@@ -17594,6 +17753,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       { id: "dp_8", cat: "treat", text: "Pakai lip balm / hand cream wangi favorit" },
       { id: "dp_9", cat: "treat", text: "Ganti outfit chibi lucu di Dress Up ♡" }
     ];
+    const DOPAMINE_EN_MAP = {
+      dp_1: "Drink 1 glass of cold water / iced matcha",
+      dp_2: "Say hi to your pets in the cozy room",
+      dp_3: "60-second neck & shoulder stretch",
+      dp_4: "Open a window & take 3 slow deep breaths",
+      dp_5: "Play 1–2 favorite songs & sway gently",
+      dp_6: "Take a 5-minute phone-free walk",
+      dp_7: "Free doodle in the planner with Apple Pencil",
+      dp_8: "Put on your favorite lip balm / hand cream",
+      dp_9: "Try a cute new chibi outfit in Dress Up ♡"
+    };
+    function displayDopamineText(it) {
+      if (!it) return "";
+      if (state.lang !== "id" && DOPAMINE_EN_MAP[it.id]) return DOPAMINE_EN_MAP[it.id];
+      return it.text || "";
+    }
 
     function adhdRead(k, fb) {
       try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
@@ -17647,7 +17822,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       focusAudio.nodes = [];
       focusAudio.mode = "off";
       syncFocusNoiseUI();
-      if (!silent) showToast("Focus sound dimatikan");
+      if (!silent) showToast(loc("Focus sound dimatikan", "Focus sound turned off"));
     }
 
     function startFocusNoise(mode) {
@@ -17725,9 +17900,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         focusAudio.mode = mode;
         syncFocusNoiseUI();
         const labels = { brown: "Brown Noise", pink: "Pink Noise", rain: "Soft Rain", lofi: "Warm Hum" };
-        showToast((labels[mode] || mode) + " aktif ♡");
+        showToast((labels[mode] || mode) + loc(" aktif ♡", " playing ♡"));
       } catch (err) {
-        showToast("Tap sekali lagi untuk menyalakan audio ♡");
+        showToast(loc("Tap sekali lagi untuk menyalakan audio ♡", "Tap once more to start audio ♡"));
       }
     }
 
@@ -17784,7 +17959,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       renderHeaderStats();
       syncFocusNoiseUI();
       if (state.soundEnabled) sfx.click();
-      showToast(state.soundEnabled ? "Efek suara UI aktif" : "Efek suara UI dimatikan");
+      showToast(state.soundEnabled ? loc("Efek suara UI aktif", "UI sound effects ON") : loc("Efek suara UI dimatikan", "UI sound effects OFF"));
     });
 
     // =========================================================================
@@ -17795,14 +17970,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     const BODY_DOUBLE_LINES_ID = [
       "Masih bareng aku ya ♡ pelan-pelan aja!",
       "Kamu keren banget udah mulai ♡",
-      "Jangan lupa minum seteguk air ya 💧",
+      "Jangan lupa minum seteguk air ya ♡",
       "Satu langkah kecil tetap kemajuan ♡",
       "Otak lagi ramai? Parkir dulu di Brain Dump ya!"
     ];
     const BODY_DOUBLE_LINES_EN = [
       "Still right here with you ♡ gentle pace!",
       "Proud of you for starting ♡",
-      "Take a tiny sip of water!",
+      "Take a tiny sip of water ♡",
       "Tiny steps still count ♡",
       "Random thought? Park it in Brain Dump!"
     ];
@@ -17838,7 +18013,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     window.adhdOnTimerTick = function(q) {
       if (!q || !q.active || !q.running) return;
-      // 1. Gentle Transition Chime (5 min left for >= 15m timers, or 1 min left for 2m-10m micro-starts)
       if (adhdPrefs.transitionChime) {
         const warnAt = q.totalSec >= 900 ? 300 : (q.totalSec >= 180 ? 60 : -1);
         const key = q.title + "_" + q.totalSec;
@@ -17846,14 +18020,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           adhdLastChimeQuestKey = key;
           playGentleTransitionChime();
           const minTxt = Math.round(warnAt / 60);
-          const msg = state.lang === "id"
-            ? (minTxt + " menit lagi selesai — siap-siap transisi pelan ya ♡")
-            : (minTxt + "m left — gentle transition heads-up ♡");
+          const msg = loc(
+            minTxt + " menit lagi selesai — siap-siap transisi pelan ya ♡",
+            minTxt + "m left — gentle transition heads-up ♡"
+          );
           showToast(msg);
           if (typeof showChibiBubble === "function") showChibiBubble(msg);
         }
       }
-      // 2. Body Doubling Chibi Encouragement every 4 minutes while running
       if (adhdPrefs.bodyDoubling) {
         const elapsed = q.totalSec - q.remainSec;
         if (elapsed > 0 && elapsed % 240 === 0 && adhdLastCheerSec !== elapsed) {
@@ -17877,22 +18051,35 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     function generateSmartMicroSteps(title) {
       const t = String(title || "").toLowerCase();
+      const isId = state.lang === "id";
       if (/(kamar|beres|clean|tidy|rapih|rapi|laundry|cuci)/.test(t)) {
-        return ["Ambil 3 barang yang berserakan dulu (1m)", "Taruh baju/sampah ke tempatnya (2m)", "Rapikan 1 permukaan meja aja ♡"];
+        return isId
+          ? ["Ambil 3 barang yang berserakan dulu (1m)", "Taruh baju/sampah ke tempatnya (2m)", "Rapikan 1 permukaan meja aja ♡"]
+          : ["Pick up 3 loose items first (1m)", "Put clothes & trash in their bins (2m)", "Clear just 1 desk surface ♡"];
       }
       if (/(konten|content|reel|tiktok|video|edit|post|foto|shoot)/.test(t)) {
-        return ["Tulis 1 kalimat hook / ide utama", "Siapkan lighting / bahan 2 menit", "Rekam atau edit 15 detik pertama dulu"];
+        return isId
+          ? ["Tulis 1 kalimat hook / ide utama", "Siapkan lighting / bahan 2 menit", "Rekam atau edit 15 detik pertama dulu"]
+          : ["Write 1 main hook sentence", "Set up lighting / props for 2 mins", "Film or edit just the first 15 seconds"];
       }
       if (/(code|coding|kerja|work|tugas|nugas|belajar|study|baca|tulis|write)/.test(t)) {
-        return ["Buka file / tab yang dibutuhkan saja", "Kerjakan 1 bagian paling kecil selama 5 menit", "Catat titik berhenti biar gampang lanjut"];
+        return isId
+          ? ["Buka file / tab yang dibutuhkan saja", "Kerjakan 1 bagian paling kecil selama 5 menit", "Catat titik berhenti biar gampang lanjut"]
+          : ["Open only the 1 file or tab you need", "Do the smallest piece for 5 minutes", "Jot down where you stopped for next time"];
       }
       if (/(pilates|workout|cardio|olahraga|gym|stretch|lari|yoga)/.test(t)) {
-        return ["Ganti baju olahraga & gelar matras", "Pemanasan 2 menit pelan-pelan", "Mulai 5 menit pertama (boleh berhenti kapan aja ♡)"];
+        return isId
+          ? ["Ganti baju olahraga & gelar matras", "Pemanasan 2 menit pelan-pelan", "Mulai 5 menit pertama (boleh berhenti kapan aja ♡)"]
+          : ["Change into workout clothes & roll out mat", "Warm up gently for 2 minutes", "Start the first 5 minutes (stopping is always okay ♡)"];
       }
       if (/(pet|lily|liebe|lulu|lala|kandang|terrarium|ikan|burung|kucing|anjing)/.test(t)) {
-        return ["Cek air minum / kelembapan kandang", "Siapkan pakan secukupnya", "Kasih makan & catat di tab Pets ♡"];
+        return isId
+          ? ["Cek air minum / kelembapan kandang", "Siapkan pakan secukupnya", "Kasih makan & catat di tab Pets ♡"]
+          : ["Check fresh water & enclosure humidity", "Prepare the right portion of food", "Feed & log it in the Pets book ♡"];
       }
-      return ["Siapkan 1 hal paling kecil untuk mulai (1m)", "Kerjakan versi mini selama 3–5 menit", "Cukup dulu & kasih apresiasi ke diri sendiri ♡"];
+      return isId
+        ? ["Siapkan 1 hal paling kecil untuk mulai (1m)", "Kerjakan versi mini selama 3–5 menit", "Cukup dulu & kasih apresiasi ke diri sendiri ♡"]
+        : ["Prep just 1 tiny thing to begin (1m)", "Do a mini version for 3–5 minutes", "Pause & celebrate starting ♡"];
     }
 
     function syncAdhdHomeBars() {
@@ -17932,8 +18119,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         state.streakDays[dayIdx] = true;
         saveState();
         renderDockStreak();
-        if (typeof showChibiBubble === "function") showChibiBubble("Low-Battery Day ♡ Istirahat & pelan-pelan aja ya!");
-        showToast("Low-Battery Mode ON · Streak hari ini aman ♡");
+        if (typeof showChibiBubble === "function") showChibiBubble(loc("Low-Battery Day ♡ Istirahat & pelan-pelan aja ya!", "Low-Battery Day ♡ Rest & go gently today!"));
+        showToast(loc("Low-Battery Mode ON · Streak hari ini aman ♡", "Low-Battery Mode ON · Today's streak is safe ♡"));
       } else {
         showToast("Low-Battery Mode OFF");
       }
@@ -17955,7 +18142,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         : ((state.habits || []).find(h => !h.done && h.id === adhdPrefs.focusOneId) || pickRandomUnfinishedHabit());
       if (!target) {
         adhdPrefs.focusOneMode = false; saveAdhdPrefs(); syncAdhdHomeBars(); renderHabits();
-        showToast("Semua quest hari ini sudah selesai! Keren banget ♡");
+        showToast(loc("Semua quest hari ini sudah selesai! Keren banget ♡", "All tasks done for today! So proud of you ♡"));
         return;
       }
       adhdPrefs.focusOneMode = true;
@@ -17965,7 +18152,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sfx.click();
       syncAdhdHomeBars();
       renderHabits();
-      showToast("Fokus 1 tugas dulu: " + target.name + " ♡");
+      showToast(loc("Fokus 1 tugas dulu: ", "Focusing on 1 task: ") + target.name + " ♡");
     }
 
     window.adhdGetVisibleHomeHabits = function(habits) {
@@ -17980,7 +18167,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const fBtn = document.getElementById("btnFocusOneStart5");
         if (fBtn) {
           const isLight = typeof window.isLightRoutineNoTimer === "function" && window.isLightRoutineNoTimer(pick.name) && !(parseInt(pick.minutes, 10) > 0);
-          fBtn.textContent = isLight ? "✓ Selesai" : "▶ 5m Start";
+          fBtn.textContent = isLight ? loc("✓ Selesai", "✓ Done") : "▶ 5m Start";
           fBtn.classList.toggle("mint", isLight);
           fBtn.classList.toggle("butter", !isLight);
         }
@@ -17998,7 +18185,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const done = steps.filter(s => s.done).length;
       const isOpen = adhdPrefs.expandedHabitId === h.id;
       const lbl = steps.length ? (done + "/" + steps.length) : "Steps";
-      return '<button type="button" data-adhd-steps-toggle="' + h.id + '" class="soft-btn ' + (isOpen ? "active" : (steps.length ? "lav" : "bg-[#FCEEF2]/80")) + ' px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Pecah jadi langkah kecil">' + lbl + '</button>';
+      return '<button type="button" data-adhd-steps-toggle="' + h.id + '" class="soft-btn ' + (isOpen ? "active" : (steps.length ? "lav" : "bg-[#FCEEF2]/80")) + ' px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="' + loc("Pecah jadi langkah kecil", "Break into tiny steps") + '">' + lbl + '</button>';
     };
 
     window.adhdHabitDrawerHtml = function(h) {
@@ -18007,12 +18194,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const isLight = typeof window.isLightRoutineNoTimer === "function" && window.isLightRoutineNoTimer(h.name) && !(parseInt(h.minutes, 10) > 0);
       return '<div class="mt-2 mb-1 rounded-2xl bg-[#FCEEF2]/55 p-2.5 space-y-2">' +
         '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
-          '<span class="text-[10px] font-extrabold text-[#6B3F52]">Langkah Mini (+5 XP tiap centang)</span>' +
+          '<span class="text-[10px] font-extrabold text-[#6B3F52]">' + loc("Langkah Mini (+5 XP tiap centang)", "Mini Steps (+5 XP each)") + '</span>' +
           '<div class="flex items-center gap-1">' +
-            '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">✦ Auto-Pecah</button>' +
+            '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">' + loc("✦ Auto-Pecah", "✦ Auto-Split") + '</button>' +
             (isLight ? '' : '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>') +
-            '<button type="button" data-adhd-open-spotify="' + h.id + '" class="soft-btn px-2 py-0.5 text-[9px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="Putar Spotify sambil kerjain ini ♡">♪ Spotify</button>' +
-            '<button type="button" data-adhd-postpone="' + h.id + '" class="soft-btn lav px-2 py-0.5 text-[9px] font-extrabold" title="Geser ke besok tanpa rasa bersalah">→ Besok</button>' +
+            '<button type="button" data-adhd-open-spotify="' + h.id + '" class="soft-btn px-2 py-0.5 text-[9px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="' + loc("Putar Spotify sambil kerjain ini ♡", "Play Spotify while doing this ♡") + '">♪ Spotify</button>' +
+            '<button type="button" data-adhd-postpone="' + h.id + '" class="soft-btn lav px-2 py-0.5 text-[9px] font-extrabold" title="' + loc("Geser ke besok tanpa rasa bersalah", "Move gently to tomorrow") + '">' + loc("→ Besok", "→ Tomorrow") + '</button>' +
           '</div>' +
         '</div>' +
         (steps.length
@@ -18025,9 +18212,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '<button type="button" data-adhd-step-del="' + h.id + '|' + st.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 px-1 cursor-pointer">✕</button>' +
               '</div>'
             ).join("") + '</div>'
-          : '<div class="text-[10px] font-semibold text-[#946A7D]">Tap <b>✦ Auto-Pecah</b> atau tulis langkah super kecil di bawah biar gampang mulai ♡</div>') +
+          : '<div class="text-[10px] font-semibold text-[#946A7D]">' + loc('Tap <b>✦ Auto-Pecah</b> atau tulis langkah super kecil di bawah biar gampang mulai ♡', 'Tap <b>✦ Auto-Split</b> or type a tiny step below to make starting easy ♡') + '</div>') +
         '<div class="flex gap-1.5">' +
-          '<input type="text" data-adhd-step-input="' + h.id + '" placeholder="Langkah mini (mis. buka laptop aja)..." class="flex-1 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />' +
+          '<input type="text" data-adhd-step-input="' + h.id + '" placeholder="' + loc("Langkah mini (mis. buka laptop aja)...", "Tiny step (e.g. just open laptop)...") + '" class="flex-1 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />' +
           '<button type="button" data-adhd-step-add="' + h.id + '" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">+</button>' +
         '</div>' +
       '</div>';
@@ -18054,7 +18241,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (h) {
           adhdMicroSteps[autoId] = generateSmartMicroSteps(h.name).map((txt, i) => ({ id: "ms_" + Date.now() + "_" + i, text: txt, done: false }));
           adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
-          sfx.done(); renderHabits(); showToast("Dipecah jadi 3 langkah mini ♡");
+          sfx.done(); renderHabits(); showToast(loc("Dipecah jadi 3 langkah mini ♡", "Split into 3 tiny steps ♡"));
         }
         return true;
       }
@@ -18074,7 +18261,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           h.done = true;
           adhdPrefs.expandedHabitId = "";
           saveState(); saveAdhdPrefs(); renderHabits(); renderWeek();
-          sfx.click(); showToast("'" + h.name + "' digeser tenang ke besok ♡");
+          sfx.click(); showToast(loc("'" + h.name + "' digeser tenang ke besok ♡", "Moved '" + h.name + "' gently to tomorrow ♡"));
         }
         return true;
       }
@@ -18088,7 +18275,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
           if (st.done) {
             sfx.done(); awardXp(5, 2);
-            if (typeof triggerChibiTap === "function") triggerChibiTap("+5 XP langkah mini ♡");
+            if (typeof triggerChibiTap === "function") triggerChibiTap(loc("+5 XP langkah mini ♡", "+5 XP tiny step ♡"));
             if (arr.length > 0 && arr.every(x => x.done)) {
               const parent = state.habits.find(x => x.id === hid);
               if (parent && !parent.done) toggleHabitDone(hid, true);
@@ -18113,7 +18300,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!adhdMicroSteps[addId]) adhdMicroSteps[addId] = [];
         adhdMicroSteps[addId].push({ id: "ms_" + Date.now(), text: txt, done: false });
         adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
-        sfx.click(); renderHabits(); showToast("Langkah mini ditambahkan ♡");
+        sfx.click(); renderHabits(); showToast(loc("Langkah mini ditambahkan ♡", "Mini step added ♡"));
         return true;
       }
       return false;
@@ -18148,8 +18335,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       adhdPrefs.focusOneMode = false;
       saveState(); saveAdhdPrefs();
       sfx.done(); syncAdhdHomeBars(); renderHabits(); renderWeek();
-      showToast(unfinished.length + " quest digeser tenang ke catatan besok ♡");
-      if (typeof showChibiBubble === "function") showChibiBubble("Sisanya buat besok aja — kamu udah hebat hari ini ♡");
+      showToast(loc(unfinished.length + " quest digeser tenang ke catatan besok ♡", "Moved " + unfinished.length + " task(s) gently to tomorrow ♡"));
+      if (typeof showChibiBubble === "function") showChibiBubble(loc("Sisanya buat besok aja — kamu udah hebat hari ini ♡", "Save the rest for tomorrow — you did great today ♡"));
     });
 
     // =========================================================================
@@ -18160,7 +18347,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const box = document.getElementById("brainDumpList");
       if (!box) return;
       if (!adhdBrainDump.length) {
-        box.innerHTML = '<div class="rounded-2xl bg-[#FFF6DC]/65 p-4 text-center text-[11px] font-bold text-[#946A7D]">Kepala lagi tenang &amp; bersih ♡<br/>Kalau tiba-tiba keinget sesuatu, langsung ketik di atas ya!</div>';
+        box.innerHTML = '<div class="rounded-2xl bg-[#FFF6DC]/65 p-4 text-center text-[11px] font-bold text-[#946A7D]">' +
+          loc("Kepala lagi tenang &amp; bersih ♡<br/>Kalau tiba-tiba keinget sesuatu, langsung ketik di atas ya!",
+              "Mind is calm &amp; clear ♡<br/>Whenever a random thought pops up, park it above!") +
+        '</div>';
         return;
       }
       box.innerHTML = adhdBrainDump.map(item =>
@@ -18192,7 +18382,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       adhdWrite(ADHD_KEYS.dump, adhdBrainDump);
       inp.value = "";
       sfx.click(); renderBrainDumpList();
-      showToast("Diparkir di Brain Dump ♡");
+      showToast(loc("Diparkir di Brain Dump ♡", "Parked in Brain Dump ♡"));
     });
     document.getElementById("brainDumpList")?.addEventListener("click", e => {
       const del = e.target.closest("[data-dump-del]")?.dataset.dumpDel;
@@ -18205,7 +18395,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!item) return;
       if (toQ) {
         addNewHabit(item.text, 0);
-        showToast("Dipindah ke Today's Quests ♡");
+        showToast(loc("Dipindah ke Rutinitas Hari Ini ♡", "Moved to Today's Routine ♡"));
       } else if (toG) {
         try {
           const g = JSON.parse(localStorage.getItem("liliebe_diet_grocery") || "[]");
@@ -18213,7 +18403,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           localStorage.setItem("liliebe_diet_grocery", JSON.stringify(g));
           if (typeof renderDietPage === "function") renderDietPage();
         } catch {}
-        sfx.done(); showToast("Dipindah ke Plan → Diet Grocery ♡");
+        sfx.done(); showToast(loc("Dipindah ke Plan → Diet Grocery ♡", "Moved to Plan → Diet Grocery ♡"));
       } else if (toW) {
         try {
           const w = JSON.parse(localStorage.getItem("liliebe_savings_goals") || "[]");
@@ -18221,7 +18411,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           localStorage.setItem("liliebe_savings_goals", JSON.stringify(w));
           if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
         } catch {}
-        sfx.done(); showToast("Masuk Wishlist (Wait 7 Days) ♡");
+        sfx.done(); showToast(loc("Masuk Wishlist (Tunggu 7 Hari) ♡", "Added to Wishlist (Wait 7 Days) ♡"));
       } else sfx.click();
       adhdBrainDump = adhdBrainDump.filter(x => x.id !== id);
       adhdWrite(ADHD_KEYS.dump, adhdBrainDump);
@@ -18292,7 +18482,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("btnDumpClearSketch")?.addEventListener("click", () => {
       const cv = document.getElementById("brainDumpCanvas");
       if (cv) { cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); idbSet("adhd_braindump_sketch", ""); }
-      sfx.click(); showToast("Coretan Brain Dump dibersihkan ♡");
+      sfx.click(); showToast(loc("Coretan Brain Dump dibersihkan ♡", "Brain Dump sketch cleared ♡"));
     });
 
     // =========================================================================
@@ -18304,12 +18494,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!box) return;
       if (adhdDopamine.countDate !== todayIso()) { adhdDopamine.countDate = todayIso(); adhdDopamine.count = 0; adhdWrite(ADHD_KEYS.dopa, adhdDopamine); }
       const stat = document.getElementById("dopaTodayStat");
-      if (stat) stat.textContent = adhdDopamine.count + "x healthy recharge hari ini · tiap pilih +5 XP";
+      if (stat) stat.textContent = adhdDopamine.count + loc("x healthy recharge hari ini · tiap pilih +5 XP", "x healthy recharges today · +5 XP each");
 
       const cats = [
-        { k: "quick", title: "Appetizers · 1–3 Menit Cepat", bg: "#FFF6DC" },
-        { k: "main",  title: "Mains · 5–15 Menit Recharge", bg: "#EDF8F1" },
-        { k: "treat", title: "Cozy Treats · Self-Reward",   bg: "#FCEEF2" }
+        { k: "quick", title: loc("Appetizers · 1–3 Menit Cepat", "Appetizers · 1–3m Quick"), bg: "#FFF6DC" },
+        { k: "main",  title: loc("Mains · 5–15 Menit Recharge", "Mains · 5–15m Recharge"), bg: "#EDF8F1" },
+        { k: "treat", title: loc("Cozy Treats · Self-Reward", "Cozy Treats · Self-Reward"), bg: "#FCEEF2" }
       ];
       box.innerHTML = cats.map(c => {
         const list = adhdDopamine.items.filter(x => x.cat === c.k);
@@ -18318,7 +18508,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           '<div class="text-[10px] font-extrabold text-[#6B3F52]">' + c.title + '</div>' +
           '<div class="space-y-1">' + list.map(it =>
             '<div class="flex items-center justify-between gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5">' +
-              '<button type="button" data-dopa-do="' + it.id + '" class="text-left text-[11.5px] font-bold text-[#4E2A3A] flex-1 bg-transparent border-0 p-0 cursor-pointer">✦ ' + esc(it.text) + '</button>' +
+              '<button type="button" data-dopa-do="' + it.id + '" class="text-left text-[11.5px] font-bold text-[#4E2A3A] flex-1 bg-transparent border-0 p-0 cursor-pointer">✦ ' + esc(displayDopamineText(it)) + '</button>' +
               '<button type="button" data-dopa-del="' + it.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 px-1 cursor-pointer">✕</button>' +
             '</div>'
           ).join("") + '</div></div>';
@@ -18346,18 +18536,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (!adhdDopamine.items.length) return;
       sfx.click();
       lastSpunDopa = adhdDopamine.items[Math.floor(Math.random() * adhdDopamine.items.length)];
-      document.getElementById("dopaSpinText").textContent = lastSpunDopa.text;
+      document.getElementById("dopaSpinText").textContent = displayDopamineText(lastSpunDopa);
       document.getElementById("dopaSpinResult")?.classList.remove("hidden");
     });
     document.getElementById("btnDoSpunDopa")?.addEventListener("click", () => {
-      if (lastSpunDopa) completeDopamineBoost(lastSpunDopa.text);
+      if (lastSpunDopa) completeDopamineBoost(displayDopamineText(lastSpunDopa));
     });
     document.getElementById("dopamineMenuContainer")?.addEventListener("click", e => {
       const doId = e.target.closest("[data-dopa-do]")?.dataset.dopaDo;
       const delId = e.target.closest("[data-dopa-del]")?.dataset.dopaDel;
       if (doId) {
         const it = adhdDopamine.items.find(x => x.id === doId);
-        if (it) completeDopamineBoost(it.text);
+        if (it) completeDopamineBoost(displayDopamineText(it));
       } else if (delId) {
         adhdDopamine.items = adhdDopamine.items.filter(x => x.id !== delId);
         adhdWrite(ADHD_KEYS.dopa, adhdDopamine);
@@ -18372,11 +18562,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const cat = document.getElementById("dopaAddCat")?.value || "quick";
       adhdDopamine.items.push({ id: "dp_" + Date.now(), cat, text: txt });
       adhdWrite(ADHD_KEYS.dopa, adhdDopamine);
-      inp.value = ""; sfx.click(); renderDopamineMenu(); showToast("Ditambahkan ke Dopamine Menu ♡");
+      inp.value = ""; sfx.click(); renderDopamineMenu(); showToast(loc("Ditambahkan ke Dopamine Menu ♡", "Added to Dopamine Menu ♡"));
     });
 
     // =========================================================================
-    // 8. PET HABITS & CARE LOG BOOK PAGE (SYNCED TO PETS SPIRAL BOOK!)
+    // 8. PETS SPIRAL BOOK — PET HABITS & CARE LOG PAGE (liliebe_pet_habits / notes)
     // =========================================================================
     const I18N_PETBOOK = {
       id: { navCloset:"Closet", petsSubCare:"Makan & Kandang", petsSubHabits:"Habit & Jurnal Hewan", petHabitsTitle:"Habit & Jurnal Hewan", petHabitsSub:"Catat rutinitas harian, misting, ganti air & observasi hewan ♡" },
@@ -18398,6 +18588,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       { id: "ph_2", name: "Ganti air minum / wadah air segar", petId: "all", freq: "Daily", doneDate: "", streak: 1 },
       { id: "ph_3", name: "Spot-clean kandang & cek suhu", petId: "all", freq: "Every 2d", doneDate: "", streak: 1 }
     ];
+    const PET_HABIT_EN_MAP = {
+      ph_1: "Mist enclosure & check humidity",
+      ph_2: "Refresh drinking water / bowl",
+      ph_3: "Spot-clean enclosure & check temp"
+    };
+    function displayPetHabitName(h) {
+      if (!h) return "";
+      if (state.lang !== "id" && PET_HABIT_EN_MAP[h.id]) return PET_HABIT_EN_MAP[h.id];
+      return h.name || "";
+    }
 
     let petHabitsList = adhdRead(PETBOOK_KEYS.petHabits, null);
     if (!Array.isArray(petHabitsList)) { petHabitsList = DEFAULT_PET_HABITS; adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList); }
@@ -18421,21 +18621,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const petSel = document.getElementById("petHabitPetSelect");
       if (petSel) {
         const prev = petSel.value || "all";
-        petSel.innerHTML = '<option value="all">Semua Hewan (All Pets)</option>' +
+        petSel.innerHTML = '<option value="all">' + loc("Semua Hewan", "All Pets") + '</option>' +
           pets.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
         petSel.value = pets.some(p => p.id === prev) ? prev : "all";
       }
       const noteSel = document.getElementById("petNotePetSelect");
       if (noteSel) {
         const prevN = activePetNoteKey || "general";
-        noteSel.innerHTML = '<option value="general">Umum (All Pets)</option>' +
+        noteSel.innerHTML = '<option value="general">' + loc("Umum (Semua Hewan)", "General (All Pets)") + '</option>' +
           pets.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
         noteSel.value = (prevN === "general" || pets.some(p => p.id === prevN)) ? prevN : "general";
         activePetNoteKey = noteSel.value;
       }
       const filterBar = document.getElementById("petHabitFilterBar");
       if (filterBar) {
-        const chips = [{ id: "all", label: "All Pets" }, ...pets.map(p => ({ id: p.id, label: p.name }))];
+        const chips = [{ id: "all", label: loc("Semua Hewan", "All Pets") }, ...pets.map(p => ({ id: p.id, label: p.name }))];
         filterBar.innerHTML = chips.map(c => {
           const on = activePetHabitFilter === c.id;
           return '<button type="button" data-ph-filter="' + esc(c.id) + '" class="soft-btn ' + (on ? "active" : "bg-[#FFFDFB]") + ' px-3 py-1 text-[10px] font-extrabold shrink-0">' + esc(c.label) + '</button>';
@@ -18448,7 +18648,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const today = todayIso();
       const pets = Array.isArray(state.pets) ? state.pets : [];
       const petNameOf = (id) => {
-        if (!id || id === "all") return "All Pets";
+        if (!id || id === "all") return loc("Semua Hewan", "All Pets");
         const f = pets.find(p => p.id === id);
         return f ? f.name : "Pet";
       };
@@ -18462,7 +18662,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const listEl = document.getElementById("petHabitList");
       if (listEl) {
         if (!visible.length) {
-          listEl.innerHTML = '<div class="text-center py-5 text-xs font-bold text-[#946A7D]">Belum ada habit hewan — tambahkan rutinitas perawatan di atas ♡</div>';
+          listEl.innerHTML = '<div class="text-center py-5 text-xs font-bold text-[#946A7D]">' +
+            loc("Belum ada habit hewan — tambahkan rutinitas perawatan di atas ♡", "No pet habits yet — add a care routine above ♡") +
+          '</div>';
         } else {
           listEl.innerHTML = visible.map(h => {
             const done = h.doneDate === today;
@@ -18470,7 +18672,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               '<button type="button" data-ph-toggle="' + esc(h.id) + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
                 svgCheckCircle(done) +
                 '<div class="min-w-0 flex-1">' +
-                  '<div class="text-[12.5px] font-bold truncate ' + (done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</div>' +
+                  '<div class="text-[12.5px] font-bold truncate ' + (done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(displayPetHabitName(h)) + '</div>' +
                   '<div class="flex items-center gap-1.5 mt-0.5">' +
                     '<span class="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#7A3552] text-[9px] font-extrabold">' + esc(petNameOf(h.petId)) + '</span>' +
                     '<span class="px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E] text-[9px] font-extrabold">' + esc(h.freq || "Daily") + '</span>' +
@@ -18507,7 +18709,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       petHabitsList.push({ id: "ph_" + Date.now(), name, petId, freq, doneDate: "", streak: 1 });
       adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList);
       inp.value = ""; sfx.click(); renderPetHabitsPage();
-      showToast("Habit hewan ditambahkan ♡");
+      showToast(loc("Habit hewan ditambahkan ♡", "Pet habit added ♡"));
     });
 
     document.getElementById("petHabitList")?.addEventListener("click", e => {
@@ -18524,7 +18726,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           it.streak = (it.streak || 0) + 1;
           sfx.done();
           if (typeof awardXp === "function") awardXp(10, 5);
-          showToast("Pet habit done! +10 XP ♡");
+          showToast(loc("Habit hewan selesai! +10 XP ♡", "Pet habit done! +10 XP ♡"));
         }
         adhdWrite(PETBOOK_KEYS.petHabits, petHabitsList);
         renderPetHabitsPage();
@@ -18556,7 +18758,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
 
     // =========================================================================
-    // 9. DAILY COMPASS ("SEKARANG NGAPAIN?"), 3-BLOCK ROUTINE & HOME RESET RADAR
+    // 9. DAILY COMPASS ("WHAT TO DO NEXT?"), 3-BLOCK ROUTINE & HOME RESET RADAR
     // =========================================================================
     const I18N_ROUTINE = {
       id: { compassLabel:"Langkah paling gampang sekarang:", routineTab:"Rutinitas", cleaningTab:"Bersih Rumah" },
@@ -18582,12 +18784,42 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       { id: "ch_mop",     name: "Pel lantai & lap debu",          zone: "Rumah",       intervalDays: 7, lastDoneAt: Date.now() - 4.0 * 86400000 },
       { id: "ch_bath",    name: "Bersihkan kamar mandi",          zone: "Kamar Mandi", intervalDays: 7, lastDoneAt: Date.now() - 6.2 * 86400000 }
     ];
+    const CHORE_EN_MAP = {
+      ch_bed: "Make bed & tidy desk surface",
+      ch_trash: "Empty bedroom trash bin",
+      ch_sweep: "Sweep / vacuum bedroom floor",
+      ch_laundry: "Do laundry & put away clothes",
+      ch_sheets: "Change bedsheets & pillowcases",
+      ch_mop: "Mop floor & wipe dust",
+      ch_bath: "Clean bathroom sink & shower"
+    };
+    const CHORE_ZONE_EN = {
+      "Kamar": "Bedroom",
+      "Rumah": "Home",
+      "Kamar Mandi": "Bathroom",
+      "Dapur": "Kitchen"
+    };
+    function displayChoreName(c) {
+      if (!c) return "";
+      if (state.lang !== "id" && CHORE_EN_MAP[c.id]) return CHORE_EN_MAP[c.id];
+      return c.name || "";
+    }
+    function displayChoreZone(z) {
+      const val = z || "Kamar";
+      return state.lang === "id" ? val : (CHORE_ZONE_EN[val] || val);
+    }
 
-    const EXPRESS_RESET_STEPS = [
+    const EXPRESS_RESET_STEPS_ID = [
       "1. Buang semua sampah, tisu & bungkus ke tempat sampah",
       "2. Taruh semua baju kotor ke keranjang laundry",
       "3. Bawa gelas, botol & piring kotor ke dapur",
       "4. Rapikan kasur & bereskan 1 permukaan meja ♡"
+    ];
+    const EXPRESS_RESET_STEPS_EN = [
+      "1. Toss all trash, tissues & wrappers into the bin",
+      "2. Drop all worn clothes into the laundry basket",
+      "3. Bring cups, bottles & dishes back to the kitchen",
+      "4. Make your bed & clear 1 desk surface ♡"
     ];
 
     let homeChores = adhdRead(CHORE_KEYS.homeChores, null);
@@ -18625,21 +18857,26 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     function syncRoutinePeriodButtons() {
       const nowP = getCurrentTimePeriod();
-      const lblMap = { morning: "Pagi", afternoon: "Siang/Sore", evening: "Malam", all: "Semua" };
+      const lblMap = state.lang === "id"
+        ? { morning: "Pagi", afternoon: "Siang/Sore", evening: "Malam", all: "Semua" }
+        : { morning: "Morning", afternoon: "Afternoon", evening: "Evening", all: "All" };
+      const nowSuffix = state.lang === "id" ? "• Skrg" : "• Now";
       document.querySelectorAll(".routine-period-btn").forEach(b => {
         const p = b.dataset.routinePeriod;
         const on = p === activeRoutinePeriod;
         b.classList.toggle("active", on);
-        b.innerHTML = lblMap[p] + (p === nowP ? ' <span class="text-[8.5px] opacity-80">• Skrg</span>' : '');
+        b.innerHTML = (lblMap[p] || p) + (p === nowP ? ' <span class="text-[8.5px] opacity-80">' + nowSuffix + '</span>' : '');
       });
       const sel = document.getElementById("hubHabitPeriod");
       if (sel && activeRoutinePeriod !== "all") sel.value = activeRoutinePeriod;
     }
+    window.syncRoutinePeriodButtons = syncRoutinePeriodButtons;
 
     function renderExpressReset() {
       const list = document.getElementById("expressResetList");
       if (!list) return;
-      list.innerHTML = EXPRESS_RESET_STEPS.map((txt, i) => {
+      const stepsArr = state.lang === "id" ? EXPRESS_RESET_STEPS_ID : EXPRESS_RESET_STEPS_EN;
+      list.innerHTML = stepsArr.map((txt, i) => {
         const done = !!expressResetChecks[i];
         return '<button type="button" data-express-idx="' + i + '" class="w-full flex items-center gap-2 text-left px-2.5 py-2 rounded-xl border-0 cursor-pointer ' + (done ? "bg-[#EDF8F1]" : "bg-[#FFFDFB]") + '">' +
           svgCheckCircle(done) +
@@ -18648,8 +18885,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }).join("");
       const doneCnt = expressResetChecks.filter(Boolean).length;
       const prog = document.getElementById("expressResetProgress");
-      if (prog) prog.textContent = doneCnt === 4 ? "4 / 4 selesai — Kamar lega banget! ♡" : (doneCnt + " / 4 selesai");
+      if (prog) {
+        prog.textContent = doneCnt === 4
+          ? loc("4 / 4 selesai — Kamar lega banget! ♡", "4 / 4 done — Room feels so much lighter! ♡")
+          : (doneCnt + loc(" / 4 selesai", " / 4 done"));
+      }
+      const toggleBtn = document.getElementById("btnToggleExpressReset");
+      const stepsBox = document.getElementById("expressResetStepsBox");
+      if (toggleBtn && stepsBox) {
+        toggleBtn.textContent = stepsBox.classList.contains("hidden") ? loc("Buka 4 Langkah", "4 Steps") : loc("Tutup", "Hide");
+      }
     }
+    window.renderExpressReset = renderExpressReset;
 
     function renderHomeChores() {
       const dueCount = homeChores.filter(c => choreDaysLeft(c) <= 0).length;
@@ -18672,7 +18919,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         .sort((a, b) => choreDaysLeft(a) - choreDaysLeft(b));
 
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="text-center py-4 text-xs font-bold text-[#946A7D]">Belum ada jadwal di area ini — tambah di bawah ♡</div>';
+        listEl.innerHTML = '<div class="text-center py-4 text-xs font-bold text-[#946A7D]">' +
+          loc("Belum ada jadwal di area ini — tambah di bawah ♡", "No chores in this zone yet — add one below ♡") +
+        '</div>';
         return;
       }
 
@@ -18682,10 +18931,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const isTomorrow = dLeft === 1;
         const isDoneToday = c.lastDoneAt && (Date.now() - c.lastDoneAt) < 12 * 3600000 && !isDue;
         const statusPill = isDue
-          ? '<span class="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#D84C7B] text-[9px] font-extrabold">Due Today</span>'
+          ? '<span class="px-2 py-0.5 rounded-full bg-[#FCEEF2] text-[#D84C7B] text-[9px] font-extrabold">' + loc("Hari Ini", "Due Today") + '</span>'
           : (isTomorrow
-            ? '<span class="px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8B6418] text-[9px] font-extrabold">Tomorrow</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E] text-[9px] font-extrabold">' + (isDoneToday ? "Done ✓" : ("In " + dLeft + "d")) + '</span>');
+            ? '<span class="px-2 py-0.5 rounded-full bg-[#FFF6DC] text-[#8B6418] text-[9px] font-extrabold">' + loc("Besok", "Tomorrow") + '</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-[#EDF8F1] text-[#2D5A3E] text-[9px] font-extrabold">' + (isDoneToday ? "Done ✓" : (loc("Lagi " + dLeft + " hr", "In " + dLeft + "d"))) + '</span>');
         const ivLbl = state.lang === "id"
           ? (c.intervalDays === 1 ? "Tiap hari" : ("Tiap " + c.intervalDays + " hr"))
           : (c.intervalDays === 1 ? "Every day" : ("Every " + c.intervalDays + "d"));
@@ -18693,11 +18942,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return '<div class="py-2.5 flex items-center justify-between gap-2">' +
           '<div class="min-w-0 flex-1">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
-              '<span class="text-[12.5px] font-bold text-[#4E2A3A] truncate">' + esc(c.name) + '</span>' +
+              '<span class="text-[12.5px] font-bold text-[#4E2A3A] truncate">' + esc(displayChoreName(c)) + '</span>' +
               statusPill +
             '</div>' +
             '<div class="flex items-center gap-1.5 mt-0.5 text-[9.5px] font-bold text-[#946A7D]">' +
-              '<span class="px-1.5 py-0.2 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + esc(c.zone || "Kamar") + '</span>' +
+              '<span class="px-1.5 py-0.2 rounded-full bg-[#F3EEFA] text-[#5D4285]">' + esc(displayChoreZone(c.zone)) + '</span>' +
               '<span>' + esc(ivLbl) + '</span>' +
             '</div>' +
           '</div>' +
@@ -18714,15 +18963,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     function renderDailyCompass() {
       const nowP = getCurrentTimePeriod();
       const periodLabels = {
-        morning: state.lang === "id" ? "PAGI ♡" : "MORNING ♡",
-        afternoon: state.lang === "id" ? "SIANG / SORE ♡" : "AFTERNOON ♡",
-        evening: state.lang === "id" ? "MALAM ♡" : "EVENING ♡"
+        morning: loc("PAGI ♡", "MORNING ♡"),
+        afternoon: loc("SIANG / SORE ♡", "AFTERNOON ♡"),
+        evening: loc("MALAM ♡", "EVENING ♡")
       };
       const pillEl = document.getElementById("compassPeriodPill");
-      if (pillEl) pillEl.textContent = periodLabels[nowP] || "SEKARANG ♡";
+      if (pillEl) pillEl.textContent = periodLabels[nowP] || loc("SEKARANG ♡", "NOW ♡");
 
       const candidates = [];
-      // 1. Undone routines in CURRENT time block first!
       const curHabits = (state.habits || []).filter(h => !h.done && (h.period || inferHabitPeriod(h.name)) === nowP);
       curHabits.forEach(h => {
         const mins = parseInt(h.minutes, 10) || 0;
@@ -18730,43 +18978,44 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           kind: "habit",
           id: h.id,
           title: h.name,
-          sub: mins > 0 ? ("Durasi santai " + mins + " menit · tap untuk mulai") : "Centang biasa aja, tanpa timer ♡",
-          btnLabel: mins > 0 ? ("▶ " + mins + "m") : "✓ Selesai",
+          sub: mins > 0
+            ? loc("Durasi santai " + mins + " menit · tap untuk mulai", "Cozy " + mins + "m timer · tap to start")
+            : loc("Centang biasa aja, tanpa timer ♡", "Simple check-off, no timer needed ♡"),
+          btnLabel: mins > 0 ? ("▶ " + mins + "m") : loc("✓ Selesai", "✓ Done"),
           minutes: mins
         });
       });
-      // 2. Due Home Reset chores
       homeChores.filter(c => choreDaysLeft(c) <= 0).forEach(c => {
         candidates.push({
           kind: "chore",
           id: c.id,
-          title: "Bersih " + (c.zone || "Kamar") + ": " + c.name,
-          sub: "Jadwal beres-beres hari ini · +15 XP",
-          btnLabel: "✓ Beres"
+          title: displayChoreZone(c.zone) + ": " + displayChoreName(c),
+          sub: loc("Jadwal beres-beres hari ini · +15 XP", "Due on your Home Reset radar · +15 XP"),
+          btnLabel: loc("✓ Beres", "✓ Done")
         });
       });
-      // 3. Hungry pets (if not in wardrobe-only mode)
       const isClosetOnly = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
       if (!isClosetOnly && typeof isPetDue === "function") {
         (state.pets || []).filter(isPetDue).forEach(p => {
           candidates.push({
             kind: "pet",
             id: p.id,
-            title: "Kasih makan " + p.name + " ♡",
-            sub: p.food || "Waktunya makan hari ini",
-            btnLabel: "Buka Pets →"
+            title: loc("Kasih makan " + p.name + " ♡", "Feed " + p.name + " ♡"),
+            sub: p.food || loc("Waktunya makan hari ini", "Feeding time today"),
+            btnLabel: loc("Buka Pets →", "Open Pets →")
           });
         });
       }
-      // 4. Other undone routines from other periods
       (state.habits || []).filter(h => !h.done && (h.period || inferHabitPeriod(h.name)) !== nowP).forEach(h => {
         const mins = parseInt(h.minutes, 10) || 0;
         candidates.push({
           kind: "habit",
           id: h.id,
           title: h.name,
-          sub: mins > 0 ? ("Opsional · " + mins + " menit") : "Rutinitas ringan · tanpa timer ♡",
-          btnLabel: mins > 0 ? ("▶ " + mins + "m") : "✓ Selesai",
+          sub: mins > 0
+            ? loc("Opsional · " + mins + " menit", "Optional · " + mins + "m")
+            : loc("Rutinitas ringan · tanpa timer ♡", "Light routine · no timer ♡"),
+          btnLabel: mins > 0 ? ("▶ " + mins + "m") : loc("✓ Selesai", "✓ Done"),
           minutes: mins
         });
       });
@@ -18776,8 +19025,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const actBtn = document.getElementById("btnCompassAction");
       if (!candidates.length) {
         currentCompassCandidate = null;
-        if (titleEl) titleEl.textContent = "Semua beres buat jam ini — istirahat tenang yuk ♡";
-        if (subEl) subEl.textContent = "Kamu hebat udah menjalani hari dengan teratur!";
+        if (titleEl) titleEl.textContent = loc("Semua beres buat jam ini — istirahat tenang yuk ♡", "All caught up for now — take a cozy breather ♡");
+        if (subEl) subEl.textContent = loc("Kamu hebat udah menjalani hari dengan teratur!", "You're doing amazing keeping your day steady!");
         if (actBtn) { actBtn.textContent = "Dopamine ♡"; actBtn.className = "soft-btn pink px-3 py-1.5 text-[10.5px] font-extrabold shrink-0"; }
         return;
       }
@@ -18792,7 +19041,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     window.renderDailyCompass = renderDailyCompass;
 
-    // Switch Routine vs Bersih Rumah tabs
+    // Switch Routine vs Home Reset tabs
     document.querySelectorAll("[data-home-list-mode]").forEach(b => b.addEventListener("click", () => {
       sfx.click();
       activeHomeListMode = b.dataset.homeListMode;
@@ -18820,7 +19069,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       renderHabits();
     });
 
-    // 1-Tap Routine Templates Drawer
+    // 1-Tap Routine Templates Drawer (supports 4-part "enName|idName|period|mins" or legacy 3-part)
     document.getElementById("btnToggleRoutinePresets")?.addEventListener("click", () => {
       sfx.click();
       document.getElementById("routinePresetDrawer")?.classList.toggle("hidden");
@@ -18828,9 +19077,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("routinePresetDrawer")?.addEventListener("click", e => {
       const raw = e.target.closest("[data-routine-preset]")?.dataset.routinePreset;
       if (!raw) return;
-      const [name, period, minStr] = raw.split("|");
+      const parts = raw.split("|");
+      let name = "", period = "morning", minStr = "0";
+      if (parts.length >= 4) {
+        name = state.lang === "id" ? parts[1] : parts[0];
+        period = parts[2];
+        minStr = parts[3];
+      } else {
+        [name, period, minStr] = parts;
+      }
       const exists = (state.habits || []).some(h => h.name.toLowerCase() === name.toLowerCase());
-      if (exists) { showToast("'" + name + "' sudah ada di rutinitasmu ♡"); return; }
+      if (exists) { showToast(loc("'" + name + "' sudah ada di rutinitasmu ♡", "'" + name + "' is already in your routine ♡")); return; }
       addNewHabit(name, parseInt(minStr, 10) || 0, period);
       activeRoutinePeriod = period;
       syncRoutinePeriodButtons();
@@ -18856,8 +19113,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           ch.lastDoneAt = Date.now();
           adhdWrite(CHORE_KEYS.homeChores, homeChores);
           sfx.done(); awardXp(15, 8);
-          if (typeof triggerChibiTap === "function") triggerChibiTap("Kamar makin rapi! +15 XP ♡");
-          showToast("Beres: " + ch.name + " (+15 XP) ♡");
+          if (typeof triggerChibiTap === "function") triggerChibiTap(loc("Kamar makin rapi! +15 XP ♡", "Room feels fresher! +15 XP ♡"));
+          showToast(loc("Beres: ", "Done: ") + displayChoreName(ch) + " (+15 XP) ♡");
           renderHomeChores();
         }
       } else if (c.kind === "pet") {
@@ -18871,9 +19128,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sfx.click();
       const box = document.getElementById("expressResetStepsBox");
       if (!box) return;
-      const open = box.classList.toggle("hidden");
-      document.getElementById("btnToggleExpressReset").textContent = open ? "Buka 4 Langkah" : "Tutup";
-      if (!open) renderExpressReset();
+      const hiddenNow = box.classList.toggle("hidden");
+      document.getElementById("btnToggleExpressReset").textContent = hiddenNow ? loc("Buka 4 Langkah", "4 Steps") : loc("Tutup", "Hide");
+      if (!hiddenNow) renderExpressReset();
     });
     document.getElementById("btnStartExpress5mTimer")?.addEventListener("click", () => {
       sfx.click();
@@ -18891,8 +19148,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (expressResetChecks.every(Boolean) && !expressResetRewarded) {
         expressResetRewarded = true;
         awardXp(25, 12);
-        if (typeof triggerChibiTap === "function") triggerChibiTap("Kamar kamu jauh lebih lega! +25 XP ♡");
-        showToast("5-Min Room Reset selesai! +25 XP ♡");
+        if (typeof triggerChibiTap === "function") triggerChibiTap(loc("Kamar kamu jauh lebih lega! +25 XP ♡", "Your room feels so much lighter! +25 XP ♡"));
+        showToast(loc("5-Min Room Reset selesai! +25 XP ♡", "5-Min Room Reset complete! +25 XP ♡"));
       }
     });
     document.getElementById("btnResetExpressChecklist")?.addEventListener("click", () => {
@@ -18913,8 +19170,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ch.lastDoneAt = Date.now();
         adhdWrite(CHORE_KEYS.homeChores, homeChores);
         sfx.done(); awardXp(15, 8);
-        if (typeof triggerChibiTap === "function") triggerChibiTap("Bersih-bersih selesai! +15 XP ♡");
-        showToast("Beres: " + ch.name + " (+15 XP) ♡");
+        if (typeof triggerChibiTap === "function") triggerChibiTap(loc("Bersih-bersih selesai! +15 XP ♡", "Cleaning done! +15 XP ♡"));
+        showToast(loc("Beres: ", "Done: ") + displayChoreName(ch) + " (+15 XP) ♡");
         renderHomeChores(); renderDailyCompass();
         return;
       }
@@ -18935,11 +19192,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       homeChores.push({ id: "ch_" + Date.now(), name, zone, intervalDays: iv, lastDoneAt: 0 });
       adhdWrite(CHORE_KEYS.homeChores, homeChores);
       inp.value = ""; sfx.click(); renderHomeChores(); renderDailyCompass();
-      showToast("Jadwal bersih ditambahkan ♡");
+      showToast(loc("Jadwal bersih ditambahkan ♡", "Chore added to Home Reset ♡"));
     });
 
     // =========================================================================
-    // 10. SPOTIFY PLAYLIST LIBRARY + BATH / ACTIVITY TIMER (MIRRORS YOUTUBE WORKOUT!)
+    // 10. SPOTIFY ACCOUNT (PKCE OAUTH) + PLAYLIST LIBRARY + BATH / ACTIVITY TIMER
     // =========================================================================
     const I18N_SPOTIFY = {
       id: { bathSpotifyChip:"Berendam · Spotify", tabSpotify:"Spotify & Berendam", tabFocusNoise:"Focus Noise & SFX" },
@@ -18955,19 +19212,295 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     const SPOTIFY_KEYS = { spotifyPlaylists: "liliebe_spotify_playlists" };
     if (typeof LS_KEYS === "object") Object.assign(LS_KEYS, SPOTIFY_KEYS);
+    const SPOTIFY_OAUTH_LS = "liliebe_spotify_oauth";
+
+    const SP_CAT_EN = {
+      "Berendam": "Bath Soak",
+      "Fokus": "Focus",
+      "Bersih Kamar": "Room Reset",
+      "Workout": "Workout",
+      "Santai": "Chill",
+      "Tidur": "Sleep",
+      "My Spotify": "My Spotify"
+    };
+    function displaySpCat(cat) {
+      const c = cat || "Berendam";
+      return state.lang === "id" ? (c === "My Spotify" ? "Akun Spotify" : c) : (SP_CAT_EN[c] || c);
+    }
 
     let spotifyPlaylists = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
     if (!Array.isArray(spotifyPlaylists)) spotifyPlaylists = [];
+    let spOAuth = Object.assign({
+      clientId: "",
+      accessToken: "",
+      refreshToken: "",
+      expiresAt: 0,
+      verifier: "",
+      user: null,
+      myPlaylists: [],
+      lastSync: 0
+    }, adhdRead(SPOTIFY_OAUTH_LS, {}));
+    if (!Array.isArray(spOAuth.myPlaylists)) spOAuth.myPlaylists = [];
+
     let activeSpotifyFilter = "all";
     let currentSpItem = null;
     let spTimerMin = 20;
     let spPlayerExpanded = false;
+
+    function saveSpOAuth() { adhdWrite(SPOTIFY_OAUTH_LS, spOAuth); }
+    function spRedirectUri() {
+      try { return window.location.origin + window.location.pathname; }
+      catch { return "https://roselock.liliebeworld.my.id/"; }
+    }
+    function getAllSpotifyItems() {
+      const acct = Array.isArray(spOAuth.myPlaylists) ? spOAuth.myPlaylists : [];
+      const seen = new Set(acct.map(x => x.spId || x.url));
+      const manual = spotifyPlaylists.filter(x => !seen.has(x.spId || x.url));
+      return [...acct, ...manual];
+    }
+
+    async function generatePkcePair() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+      const bytes = new Uint8Array(64);
+      crypto.getRandomValues(bytes);
+      let verifier = "";
+      for (let i = 0; i < bytes.length; i++) verifier += chars[bytes[i] % chars.length];
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+      const bin = String.fromCharCode.apply(null, Array.from(new Uint8Array(digest)));
+      const challenge = btoa(bin).split("+").join("-").split("/").join("_").split("=").join("");
+      return { verifier, challenge };
+    }
+
+    async function startSpotifyPkceLogin(clientIdRaw) {
+      const cid = String(clientIdRaw || "").trim();
+      if (!cid || cid.length < 16) {
+        showToast(loc("Masukkan Spotify Client ID yang valid dulu ya ♡", "Please paste a valid Spotify Client ID first ♡"));
+        return;
+      }
+      try {
+        const pair = await generatePkcePair();
+        spOAuth.clientId = cid;
+        spOAuth.verifier = pair.verifier;
+        saveSpOAuth();
+        const params = new URLSearchParams({
+          client_id: cid,
+          response_type: "code",
+          redirect_uri: spRedirectUri(),
+          scope: "user-read-private playlist-read-private playlist-read-collaborative",
+          code_challenge_method: "S256",
+          code_challenge: pair.challenge,
+          state: "roselock_sp"
+        });
+        window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
+      } catch (err) {
+        showToast(loc("Gagal membuka login Spotify — cek koneksi ya ♡", "Could not start Spotify login — check connection ♡"));
+      }
+    }
+
+    async function refreshSpotifyTokenIfNeeded() {
+      if (!spOAuth.accessToken) return false;
+      if (Date.now() < (spOAuth.expiresAt || 0) - 60000) return true;
+      if (!spOAuth.refreshToken || !spOAuth.clientId) return false;
+      try {
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            client_id: spOAuth.clientId,
+            grant_type: "refresh_token",
+            refresh_token: spOAuth.refreshToken
+          })
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data.access_token) return false;
+        spOAuth.accessToken = data.access_token;
+        if (data.refresh_token) spOAuth.refreshToken = data.refresh_token;
+        spOAuth.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
+        saveSpOAuth();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function renderSpotifyAccountUI() {
+      const redirEl = document.getElementById("spRedirectUriDisplay");
+      if (redirEl) redirEl.value = spRedirectUri();
+      const cidInp = document.getElementById("spClientIdInput");
+      if (cidInp && !cidInp.value && spOAuth.clientId) cidInp.value = spOAuth.clientId;
+
+      const isConn = !!(spOAuth.accessToken && spOAuth.user);
+      const titleEl = document.getElementById("spAccountTitle");
+      const subEl = document.getElementById("spAccountSub");
+      const avWrap = document.getElementById("spUserAvatarWrap");
+      const btnConn = document.getElementById("btnSpConnectAcct");
+      const btnRef = document.getElementById("btnSpRefreshMine");
+      const btnDisc = document.getElementById("btnSpDisconnectAcct");
+      const filtAcct = document.getElementById("spFiltMyAccount");
+      const setupBox = document.getElementById("spClientSetupBox");
+
+      if (isConn) {
+        const cnt = (spOAuth.myPlaylists || []).length;
+        if (titleEl) titleEl.textContent = (spOAuth.user.name || "Spotify") + " · Connected ✓";
+        if (subEl) subEl.textContent = cnt + loc(" playlist dari akun Spotify kamu dimuat ♡", " playlists loaded from your Spotify account ♡");
+        if (avWrap) {
+          if (spOAuth.user.avatar) {
+            avWrap.innerHTML = '<img src="' + esc(spOAuth.user.avatar) + '" alt="" class="w-full h-full object-cover" />';
+          } else {
+            avWrap.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+          }
+        }
+        btnConn?.classList.add("hidden");
+        btnRef?.classList.remove("hidden");
+        btnDisc?.classList.remove("hidden");
+        setupBox?.classList.add("hidden");
+        if (filtAcct) {
+          filtAcct.classList.toggle("hidden", cnt === 0);
+          filtAcct.textContent = loc("Akun Spotify", "My Spotify") + " (" + cnt + ")";
+        }
+      } else {
+        if (titleEl) titleEl.textContent = loc("Hubungkan Akun Spotify Kamu", "Connect Your Spotify Account");
+        if (subEl) subEl.textContent = loc("Login untuk langsung muat semua playlist akun kamu ♡", "Sign in to load your own Spotify playlists automatically ♡");
+        if (avWrap) {
+          avWrap.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>';
+        }
+        btnConn?.classList.remove("hidden");
+        btnRef?.classList.add("hidden");
+        btnDisc?.classList.add("hidden");
+        filtAcct?.classList.add("hidden");
+      }
+    }
+
+    async function syncMySpotifyAccount(showFeedback = false) {
+      const ok = await refreshSpotifyTokenIfNeeded();
+      if (!ok) {
+        if (showFeedback) showToast(loc("Sesi Spotify habis — klik Hubungkan ulang ya ♡", "Spotify session expired — please reconnect ♡"));
+        renderSpotifyAccountUI();
+        return false;
+      }
+      const btnRef = document.getElementById("btnSpRefreshMine");
+      if (btnRef) btnRef.textContent = "...";
+      try {
+        const hdrs = { Authorization: "Bearer " + spOAuth.accessToken };
+        const meRes = await fetch("https://api.spotify.com/v1/me", { headers: hdrs });
+        if (!meRes.ok) throw new Error("me_err");
+        const me = await meRes.json();
+        spOAuth.user = {
+          id: me.id || "",
+          name: me.display_name || me.id || "Spotify",
+          avatar: (me.images && me.images[0] && me.images[0].url) ? me.images[0].url : ""
+        };
+
+        // Preserve user's favorites across syncs
+        const prevFav = {};
+        (spOAuth.myPlaylists || []).forEach(x => { if (x.fav) prevFav[x.id] = true; });
+
+        const collected = [];
+        let nextUrl = "https://api.spotify.com/v1/me/playlists?limit=50";
+        let pageGuard = 0;
+        while (nextUrl && pageGuard < 2) {
+          pageGuard++;
+          const plRes = await fetch(nextUrl, { headers: hdrs });
+          if (!plRes.ok) break;
+          const plData = await plRes.json();
+          const items = Array.isArray(plData.items) ? plData.items : [];
+          items.forEach(pl => {
+            if (!pl || !pl.id) return;
+            const itemId = "spacct_" + pl.id;
+            collected.push({
+              id: itemId,
+              spId: pl.id,
+              title: pl.name || "Spotify Playlist",
+              url: (pl.external_urls && pl.external_urls.spotify) ? pl.external_urls.spotify : ("https://open.spotify.com/playlist/" + pl.id),
+              kind: "playlist",
+              cat: "My Spotify",
+              dur: 20,
+              cover: (pl.images && pl.images[0] && pl.images[0].url) ? pl.images[0].url : "",
+              tracks: (pl.tracks && typeof pl.tracks.total === "number") ? pl.tracks.total : 0,
+              owner: (pl.owner && pl.owner.display_name) ? pl.owner.display_name : "",
+              fromAccount: true,
+              fav: !!prevFav[itemId]
+            });
+          });
+          nextUrl = plData.next || "";
+        }
+        spOAuth.myPlaylists = collected;
+        spOAuth.lastSync = Date.now();
+        saveSpOAuth();
+        renderSpotifyAccountUI();
+        renderSpotifyLibrary();
+        if (showFeedback) {
+          sfx.done();
+          showToast(loc("Tersambung! " + collected.length + " playlist akun kamu dimuat ♡", "Connected! Loaded " + collected.length + " of your Spotify playlists ♡"));
+        }
+        return true;
+      } catch (err) {
+        if (showFeedback) showToast(loc("Gagal memuat playlist — coba Sync lagi ya ♡", "Could not fetch playlists — try Sync again ♡"));
+        renderSpotifyAccountUI();
+        return false;
+      } finally {
+        if (btnRef) btnRef.textContent = "↻ Sync";
+      }
+    }
+
+    async function handleSpotifyOAuthCallback() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("state") !== "roselock_sp") return;
+        const code = params.get("code");
+        const err = params.get("error");
+        // Clean URL immediately so refresh never retries an old code
+        try { window.history.replaceState({}, document.title, window.location.pathname + window.location.hash); } catch {}
+        if (err || !code) {
+          showToast(loc("Login Spotify dibatalkan", "Spotify sign-in canceled"));
+          return;
+        }
+        if (!spOAuth.clientId || !spOAuth.verifier) {
+          showToast(loc("Sesi PKCE tidak ditemukan — coba login ulang ya ♡", "PKCE session missing — please tap Login again ♡"));
+          return;
+        }
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            client_id: spOAuth.clientId,
+            grant_type: "authorization_code",
+            code,
+            redirect_uri: spRedirectUri(),
+            code_verifier: spOAuth.verifier
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) {
+          showToast(loc("Gagal tukar token Spotify — cek Redirect URI di Dashboard ya ♡", "Spotify token exchange failed — check your Redirect URI in Spotify Dashboard ♡"));
+          return;
+        }
+        spOAuth.accessToken = data.access_token;
+        if (data.refresh_token) spOAuth.refreshToken = data.refresh_token;
+        spOAuth.expiresAt = Date.now() + (Number(data.expires_in) || 3600) * 1000;
+        spOAuth.verifier = "";
+        saveSpOAuth();
+
+        // Dismiss intro smoothly if still visible so user lands directly in their Spotify playlists!
+        const intro = document.getElementById("introOverlay");
+        if (intro && !intro.classList.contains("hidden")) {
+          intro.classList.add("hidden");
+          if (typeof onIntroDismissed === "function") onIntroDismissed();
+        }
+        activeSpotifyFilter = "account";
+        openWin("winAudioStudio");
+        switchAudioStudioTab("spotify");
+        await syncMySpotifyAccount(true);
+      } catch {}
+    }
 
     const origReloadWithSpotify = window.reloadAdhdFromStorage;
     window.reloadAdhdFromStorage = function() {
       if (typeof origReloadWithSpotify === "function") origReloadWithSpotify();
       const loadedSp = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
       spotifyPlaylists = Array.isArray(loadedSp) ? loadedSp : [];
+      renderSpotifyAccountUI();
       renderSpotifyLibrary();
     };
 
@@ -18995,7 +19528,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         b.classList.toggle("active", on);
         b.classList.toggle("bg-transparent", !on);
       });
-      if (t === "spotify") renderSpotifyLibrary();
+      if (t === "spotify") { renderSpotifyAccountUI(); renderSpotifyLibrary(); }
       else syncFocusNoiseUI();
     }
     window.switchAudioStudioTab = switchAudioStudioTab;
@@ -19004,9 +19537,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const sel = document.getElementById("pomoSpotifySelect");
       if (!sel) return;
       const prev = sel.value;
-      sel.innerHTML = '<option value="">Tanpa Spotify</option>' +
-        spotifyPlaylists.map(p => '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(p.cat) + ')</option>').join("");
-      if (spotifyPlaylists.some(p => p.id === prev)) sel.value = prev;
+      const acct = Array.isArray(spOAuth.myPlaylists) ? spOAuth.myPlaylists : [];
+      let html = '<option value="">' + loc("Tanpa Spotify", "No Spotify") + '</option>';
+      if (acct.length) {
+        html += '<optgroup label="' + loc("Akun Spotify Kamu", "My Spotify Account") + '">' +
+          acct.map(p => '<option value="' + esc(p.id) + '">' + esc(p.title) + (p.tracks ? (' (' + p.tracks + ')') : '') + '</option>').join("") +
+        '</optgroup>';
+      }
+      if (spotifyPlaylists.length) {
+        html += '<optgroup label="' + loc("Link Tersimpan", "Saved Links") + '">' +
+          spotifyPlaylists.map(p => '<option value="' + esc(p.id) + '">' + esc(p.title) + ' (' + esc(displaySpCat(p.cat)) + ')</option>').join("") +
+        '</optgroup>';
+      }
+      sel.innerHTML = html;
+      const allItems = getAllSpotifyItems();
+      if (allItems.some(p => p.id === prev)) sel.value = prev;
     }
     window.syncPomoSpotifySelect = syncPomoSpotifySelect;
 
@@ -19019,17 +19564,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (btn) { btn.textContent = "⏸ Pause Timer"; btn.classList.remove("pink"); btn.classList.add("butter"); }
       } else if (state.quest && state.quest.active && !state.quest.running) {
         dig.textContent = fmtTime(state.quest.remainSec);
-        if (btn) { btn.textContent = "▶ Lanjut Timer"; btn.classList.add("pink"); btn.classList.remove("butter"); }
+        if (btn) { btn.textContent = loc("▶ Lanjut Timer", "▶ Resume Timer"); btn.classList.add("pink"); btn.classList.remove("butter"); }
       } else {
         dig.textContent = String(spTimerMin).padStart(2, "0") + ":00";
-        if (btn) { btn.textContent = "▶ Mulai " + spTimerMin + "m"; btn.classList.add("pink"); btn.classList.remove("butter"); }
+        if (btn) { btn.textContent = loc("▶ Mulai " + spTimerMin + "m", "▶ Start " + spTimerMin + "m"); btn.classList.add("pink"); btn.classList.remove("butter"); }
       }
     }
 
     function openSpotifyPlayerItem(item, autoStartTimer = false) {
       if (!item) return;
       const parsed = parseSpotifyUrl(item.url);
-      if (!parsed) { showToast("Link Spotify tidak valid"); return; }
+      if (!parsed) { showToast(loc("Link Spotify tidak valid", "Invalid Spotify link")); return; }
       currentSpItem = item;
       spTimerMin = Math.max(5, parseInt(item.dur, 10) || 20);
       document.querySelectorAll(".sp-min-preset").forEach(b => {
@@ -19043,7 +19588,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const iframe = document.getElementById("spPlayerIframe");
       const ext = document.getElementById("spOpenExtLink");
       if (titleEl) titleEl.textContent = item.title;
-      if (metaEl) metaEl.textContent = (item.cat || "Berendam") + " · " + spTimerMin + " menit (" + parsed.kind + ")";
+      if (metaEl) metaEl.textContent = displaySpCat(item.cat) + " · " + spTimerMin + loc(" menit", " min") + (item.tracks ? (" · " + item.tracks + " tracks") : (" (" + parsed.kind + ")"));
       if (iframe && iframe.src !== parsed.embedUrl) iframe.src = parsed.embedUrl;
       if (ext) ext.href = parsed.extUrl;
       card?.classList.remove("hidden");
@@ -19054,11 +19599,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         openWin("winAudioStudio");
         switchAudioStudioTab("spotify");
         syncSpTimerDigits();
-        showToast("Timer " + spTimerMin + "m jalan! Tap Play di Spotify bawah ♡");
+        showToast(loc("Timer " + spTimerMin + "m jalan! Tap Play di Spotify bawah ♡", spTimerMin + "m timer running! Tap Play in Spotify below ♡"));
       }
     }
     window.openSpotifyPlayerById = function(id, autoStart = false) {
-      const it = spotifyPlaylists.find(x => x.id === id);
+      const it = getAllSpotifyItems().find(x => x.id === id);
       if (it) {
         openWin("winAudioStudio");
         switchAudioStudioTab("spotify");
@@ -19075,14 +19620,19 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       else if (/(tidur|sleep|malam|skincare)/.test(t)) activeSpotifyFilter = "Tidur";
       else if (/(kerja|work|belajar|study|code|baca)/.test(t)) activeSpotifyFilter = "Fokus";
       else activeSpotifyFilter = "all";
+      const allItems = getAllSpotifyItems();
+      const matched = activeSpotifyFilter === "all" ? allItems : allItems.filter(p => p.cat === activeSpotifyFilter);
+      if (!matched.length && (spOAuth.myPlaylists || []).length > 0) activeSpotifyFilter = "account";
       openWin("winAudioStudio");
       switchAudioStudioTab("spotify");
-      // Auto-select matching favorite/first playlist if available in filtered category
-      const pool = activeSpotifyFilter === "all" ? spotifyPlaylists : spotifyPlaylists.filter(p => p.cat === activeSpotifyFilter);
+      const pool = activeSpotifyFilter === "all" ? allItems
+        : activeSpotifyFilter === "account" ? (spOAuth.myPlaylists || [])
+        : allItems.filter(p => p.cat === activeSpotifyFilter);
       if (pool.length && !currentSpItem) openSpotifyPlayerItem(pool[0], false);
     };
 
     function renderSpotifyLibrary() {
+      renderSpotifyAccountUI();
       syncPomoSpotifySelect();
       document.querySelectorAll(".sp-filt-btn").forEach(b => {
         const on = b.dataset.spFilter === activeSpotifyFilter;
@@ -19090,43 +19640,100 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       });
       const listEl = document.getElementById("spLibraryList");
       if (!listEl) return;
-      const filtered = spotifyPlaylists.filter(p => {
+      const allItems = getAllSpotifyItems();
+      const filtered = allItems.filter(p => {
         if (activeSpotifyFilter === "all") return true;
+        if (activeSpotifyFilter === "account") return !!p.fromAccount;
         if (activeSpotifyFilter === "fav") return !!p.fav;
         return p.cat === activeSpotifyFilter;
       });
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="text-center py-5 rounded-2xl bg-[#FCEEF2]/50 space-y-1">' +
-          '<div class="text-xs font-extrabold text-[#6B3F52]">Belum ada playlist Spotify di sini ♡</div>' +
-          '<div class="text-[10px] font-bold text-[#946A7D]">Copy link playlist dari Spotify lalu paste di kotak atas — persis kayak YouTube Workout!</div>' +
+        listEl.innerHTML = '<div class="text-center py-5 rounded-2xl bg-[#FCEEF2]/50 space-y-1 px-3">' +
+          '<div class="text-xs font-extrabold text-[#6B3F52]">' + loc("Belum ada playlist Spotify di sini ♡", "No Spotify playlists here yet ♡") + '</div>' +
+          '<div class="text-[10px] font-bold text-[#946A7D]">' + loc("Hubungkan akun Spotify kamu di atas atau paste link playlist di kotak kuning ♡", "Connect your Spotify account above or paste a playlist link in the box above ♡") + '</div>' +
         '</div>';
         return;
       }
       listEl.innerHTML = filtered.map(p => {
         const isPlaying = currentSpItem && currentSpItem.id === p.id;
+        const thumbHtml = p.cover
+          ? '<img src="' + esc(p.cover) + '" alt="" class="w-9 h-9 rounded-xl object-cover shrink-0 bg-[#E6F8EE]" loading="lazy" />'
+          : '<div class="w-9 h-9 rounded-xl bg-[#E6F8EE] flex items-center justify-center shrink-0">' +
+              '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '</div>';
         return '<div class="rounded-2xl p-2.5 flex items-center justify-between gap-2 ' + (isPlaying ? "bg-[#EDF8F1]" : "bg-[#FCEEF2]/55") + '">' +
           '<div class="flex items-center gap-2 min-w-0 flex-1">' +
-            '<div class="w-9 h-9 rounded-xl bg-[#E6F8EE] flex items-center justify-center shrink-0">' +
-              '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.6"/><path d="M7.5 10.2c3-1 6.5-.8 9.2.6M8.2 13.1c2.4-.7 5.2-.6 7.5.5M9 15.8c1.9-.5 4-.4 5.7.4" fill="none" stroke="#3E2030" stroke-width="1.5" stroke-linecap="round"/></svg>' +
-            '</div>' +
+            thumbHtml +
             '<div class="min-w-0 flex-1">' +
               '<div class="text-xs font-extrabold text-[#4E2A3A] truncate">' + esc(p.title) + '</div>' +
-              '<div class="flex items-center gap-1 mt-0.5">' +
-                '<span class="px-2 py-0.2 rounded-full bg-[#FFFDFB] text-[#2D5A3E] text-[9px] font-extrabold">' + esc(p.cat || "Berendam") + '</span>' +
-                '<span class="pixel-font text-[8.5px] text-[#946A7D]">' + (p.dur || 20) + 'm</span>' +
+              '<div class="flex items-center gap-1 mt-0.5 flex-wrap">' +
+                '<span class="px-2 py-0.2 rounded-full ' + (p.fromAccount ? "bg-[#E6F8EE] text-[#1F6644]" : "bg-[#FFFDFB] text-[#2D5A3E]") + ' text-[9px] font-extrabold">' + esc(displaySpCat(p.cat)) + '</span>' +
+                (p.tracks ? ('<span class="text-[9px] font-bold text-[#946A7D]">' + p.tracks + ' tracks</span>') : ('<span class="pixel-font text-[8.5px] text-[#946A7D]">' + (p.dur || 20) + 'm</span>')) +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-1 shrink-0">' +
             '<button type="button" data-sp-fav="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-xs ' + (p.fav ? "butter" : "bg-[#FFFDFB]") + '" title="Favorite">' + (p.fav ? "★" : "☆") + '</button>' +
             '<button type="button" data-sp-play="' + esc(p.id) + '" class="soft-btn mint px-2.5 py-1 text-[10px] font-extrabold">▶ Play</button>' +
-            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold" title="Putar + nyalakan timer ' + (p.dur || 20) + ' menit">+ Timer</button>' +
-            '<button type="button" data-sp-del="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>' +
+            '<button type="button" data-sp-play-timer="' + esc(p.id) + '" class="soft-btn pink px-2 py-1 text-[9.5px] font-extrabold" title="' + loc("Putar + nyalakan timer " + (p.dur || 20) + " menit", "Play + start " + (p.dur || 20) + "m timer") + '">+ Timer</button>' +
+            (p.fromAccount ? '' : '<button type="button" data-sp-del="' + esc(p.id) + '" class="soft-btn w-7 h-7 text-[10px] font-black">✕</button>') +
           '</div>' +
         '</div>';
       }).join("");
     }
     window.renderSpotifyLibrary = renderSpotifyLibrary;
+
+    // Spotify OAuth Account Controls
+    document.getElementById("btnSpConnectAcct")?.addEventListener("click", () => {
+      sfx.click();
+      const box = document.getElementById("spClientSetupBox");
+      if (!box) return;
+      renderSpotifyAccountUI();
+      if (spOAuth.clientId && box.classList.contains("hidden")) {
+        // Show pre-filled setup box so user can tap Login ♡ right away or tweak Client ID
+        box.classList.remove("hidden");
+      } else {
+        box.classList.toggle("hidden");
+      }
+      if (!box.classList.contains("hidden")) {
+        setTimeout(() => document.getElementById("spClientIdInput")?.focus(), 80);
+      }
+    });
+    document.getElementById("btnCopySpRedirect")?.addEventListener("click", async () => {
+      const uri = spRedirectUri();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(uri);
+        else {
+          const inp = document.getElementById("spRedirectUriDisplay");
+          if (inp) { inp.select(); document.execCommand("copy"); }
+        }
+        sfx.done();
+        showToast(loc("Redirect URI disalin! Paste ke Spotify Dashboard ♡", "Redirect URI copied! Paste into Spotify Dashboard ♡"));
+      } catch {
+        showToast(uri);
+      }
+    });
+    document.getElementById("btnSaveSpClientId")?.addEventListener("click", () => {
+      const cid = (document.getElementById("spClientIdInput")?.value || "").trim();
+      startSpotifyPkceLogin(cid);
+    });
+    document.getElementById("btnSpRefreshMine")?.addEventListener("click", () => {
+      sfx.click();
+      syncMySpotifyAccount(true);
+    });
+    document.getElementById("btnSpDisconnectAcct")?.addEventListener("click", () => {
+      sfx.click();
+      spOAuth.accessToken = "";
+      spOAuth.refreshToken = "";
+      spOAuth.expiresAt = 0;
+      spOAuth.user = null;
+      spOAuth.myPlaylists = [];
+      saveSpOAuth();
+      if (activeSpotifyFilter === "account") activeSpotifyFilter = "all";
+      renderSpotifyAccountUI();
+      renderSpotifyLibrary();
+      showToast(loc("Akun Spotify diputus ♡", "Spotify account disconnected ♡"));
+    });
 
     // Hook into 1-second timer updates so #spTimerLiveDigits ticks live!
     const origAdhdTick = window.adhdOnTimerTick;
@@ -19160,13 +19767,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const rawUrl = (urlInp?.value || "").trim();
       const parsed = parseSpotifyUrl(rawUrl);
       if (!parsed) {
-        showToast("Paste link Spotify yang valid (open.spotify.com/playlist/...) ♡");
+        showToast(loc("Paste link Spotify yang valid (open.spotify.com/playlist/...) ♡", "Paste a valid Spotify URL (open.spotify.com/playlist/...) ♡"));
         return;
       }
       const cat = document.getElementById("spCatInput")?.value || "Berendam";
       const dur = Math.max(5, Math.min(180, parseInt(document.getElementById("spDurInput")?.value, 10) || 20));
-      const title = (document.getElementById("spTitleInput")?.value || "").trim() || (cat + " Playlist ♡");
-      const item = { id: "sp_" + Date.now(), title, url: parsed.extUrl, kind: parsed.kind, cat, dur, fav: false };
+      const title = (document.getElementById("spTitleInput")?.value || "").trim() || (displaySpCat(cat) + " Playlist ♡");
+      const item = { id: "sp_" + Date.now(), spId: parsed.id, title, url: parsed.extUrl, kind: parsed.kind, cat, dur, fav: false };
       spotifyPlaylists.unshift(item);
       adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists);
       urlInp.value = "";
@@ -19175,7 +19782,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       sfx.done();
       renderSpotifyLibrary();
       openSpotifyPlayerItem(item, false);
-      showToast("Playlist Spotify tersimpan! ♡");
+      showToast(loc("Playlist Spotify tersimpan! ♡", "Spotify playlist saved! ♡"));
     });
 
     document.querySelectorAll(".sp-filt-btn").forEach(b => b.addEventListener("click", () => {
@@ -19183,20 +19790,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }));
 
     document.getElementById("spLibraryList")?.addEventListener("click", e => {
+      const allItems = getAllSpotifyItems();
       const playId = e.target.closest("[data-sp-play]")?.dataset.spPlay;
       if (playId) {
-        const it = spotifyPlaylists.find(x => x.id === playId);
+        const it = allItems.find(x => x.id === playId);
         if (it) { sfx.click(); openSpotifyPlayerItem(it, false); renderSpotifyLibrary(); }
         return;
       }
       const playTimerId = e.target.closest("[data-sp-play-timer]")?.dataset.spPlayTimer;
       if (playTimerId) {
-        const it = spotifyPlaylists.find(x => x.id === playTimerId);
+        const it = allItems.find(x => x.id === playTimerId);
         if (it) { sfx.done(); openSpotifyPlayerItem(it, true); renderSpotifyLibrary(); }
         return;
       }
       const favId = e.target.closest("[data-sp-fav]")?.dataset.spFav;
       if (favId) {
+        const acctIt = (spOAuth.myPlaylists || []).find(x => x.id === favId);
+        if (acctIt) {
+          acctIt.fav = !acctIt.fav;
+          saveSpOAuth();
+          sfx.click(); renderSpotifyLibrary();
+          return;
+        }
         const it = spotifyPlaylists.find(x => x.id === favId);
         if (it) { it.fav = !it.fav; adhdWrite(SPOTIFY_KEYS.spotifyPlaylists, spotifyPlaylists); sfx.click(); renderSpotifyLibrary(); }
         return;
@@ -19231,7 +19846,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         saveState(); renderQuestPill(); syncSpTimerDigits();
         return;
       }
-      const label = currentSpItem ? currentSpItem.title : "Berendam Santai ♡";
+      const label = currentSpItem ? currentSpItem.title : loc("Berendam Santai ♡", "Cozy Bath Soak ♡");
       const pose = currentSpItem && currentSpItem.cat === "Workout" ? "workout"
         : (currentSpItem && (currentSpItem.cat === "Fokus" || currentSpItem.cat === "Bersih Kamar")) ? "working"
         : "sleeping";
@@ -19239,7 +19854,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       openWin("winAudioStudio");
       switchAudioStudioTab("spotify");
       syncSpTimerDigits();
-      showToast("Timer " + spTimerMin + "m dimulai! Selesai bakal ada bunyi halus ♡");
+      showToast(loc("Timer " + spTimerMin + "m dimulai! Selesai bakal ada bunyi halus ♡", spTimerMin + "m timer started! Gentle chime when done ♡"));
     });
 
     document.getElementById("btnSpToggleSize")?.addEventListener("click", () => {
@@ -19264,13 +19879,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (state.quest && state.quest.active) {
         state.quest.active = false; state.quest.running = false; saveState(); renderQuestPill();
       }
-      const label = currentSpItem ? currentSpItem.title : "Berendam Santai";
-      if (typeof triggerChibiTap === "function") triggerChibiTap("Selesai: " + label + " +15 XP ♡");
-      showToast("Selesai! +15 XP · Badan & pikiran makin fresh ♡");
+      const label = currentSpItem ? currentSpItem.title : loc("Berendam Santai", "Cozy Bath Soak");
+      if (typeof triggerChibiTap === "function") triggerChibiTap(loc("Selesai: ", "Done: ") + label + " +15 XP ♡");
+      showToast(loc("Selesai! +15 XP · Badan & pikiran makin fresh ♡", "Done! +15 XP · Feeling refreshed & cozy ♡"));
       syncSpTimerDigits();
     });
 
-    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset + Spotify Library
+    // Boot sync for ADHD Cozy Toolkit + Pet Habits Book + Daily Compass & Home Reset + Spotify Account & Library
     syncRoutinePeriodButtons();
     syncAdhdHomeBars();
     syncFocusNoiseUI();
@@ -19278,8 +19893,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     renderHomeChores();
     renderExpressReset();
     renderDailyCompass();
+    renderSpotifyAccountUI();
     renderSpotifyLibrary();
     renderHabits();
+    // Auto-complete Spotify OAuth PKCE redirect callback (if returning from accounts.spotify.com)
+    handleSpotifyOAuthCallback();
 
 
     // =========================================================================
