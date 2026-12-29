@@ -2674,6 +2674,9 @@
                     <button type="button" data-cnt-plat="TikTok" class="cnt-plat-btn soft-btn bg-[#F3EEFA]/75 px-2.5 py-1 text-[10px] font-extrabold shrink-0">TikTok</button>
                     <button type="button" data-cnt-plat="Threads" class="cnt-plat-btn soft-btn bg-[#F2ECEF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Threads</button>
                     <button type="button" data-cnt-plat="Facebook" class="cnt-plat-btn soft-btn bg-[#E3F2FD] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Facebook</button>
+                    <button type="button" data-cnt-plat="Shopee" class="cnt-plat-btn soft-btn bg-[#FFE8DF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Shopee</button>
+                    <button type="button" data-cnt-plat="Lynk.id" class="cnt-plat-btn soft-btn bg-[#E6F8EE] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Lynk.id</button>
+                    <button type="button" data-cnt-plat="Pinterest" class="cnt-plat-btn soft-btn bg-[#FFE4D9] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Pinterest</button>
                     <button type="button" data-cnt-plat="YouTube" class="cnt-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
                     <button type="button" data-cnt-plat="X" class="cnt-plat-btn soft-btn bg-[#FFF6DC]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">X</button>
                     <button type="button" data-cnt-plat="LinkedIn" class="cnt-plat-btn soft-btn bg-[#EDF8F1]/80 px-2.5 py-1 text-[10px] font-extrabold shrink-0">LinkedIn</button>
@@ -2706,6 +2709,8 @@
                         <option value="TikTok">TikTok</option>
                         <option value="Threads">Threads</option>
                         <option value="Facebook">Facebook</option>
+                        <option value="Shopee">Shopee</option>
+                        <option value="Lynk.id">Lynk.id</option>
                         <option value="YouTube">YouTube</option>
                         <option value="X">X</option>
                         <option value="LinkedIn">LinkedIn</option>
@@ -2717,6 +2722,8 @@
                       <label class="block text-[9.5px] font-extrabold text-[#946A7D] mb-0.5">Format</label>
                       <select id="cntFormat" class="w-full text-xs font-bold px-2 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none">
                         <option value="Reel / Short">Reel / Short</option>
+                        <option value="Shopee Video / Affiliate">Shopee Video / Affiliate</option>
+                        <option value="Digital Product / Lynk">Digital Product / Lynk</option>
                         <option value="Carousel">Carousel</option>
                         <option value="Feed Post">Feed Post</option>
                         <option value="Story">Story</option>
@@ -2791,6 +2798,9 @@
                     <button type="button" data-cs-an-plat="Instagram" class="cs-an-plat-btn soft-btn bg-[#FCEEF2] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Instagram</button>
                     <button type="button" data-cs-an-plat="Threads" class="cs-an-plat-btn soft-btn bg-[#F2ECEF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Threads</button>
                     <button type="button" data-cs-an-plat="Facebook" class="cs-an-plat-btn soft-btn bg-[#E3F2FD] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Facebook</button>
+                    <button type="button" data-cs-an-plat="Shopee" class="cs-an-plat-btn soft-btn bg-[#FFE8DF] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Shopee</button>
+                    <button type="button" data-cs-an-plat="Lynk.id" class="cs-an-plat-btn soft-btn bg-[#E6F8EE] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Lynk.id</button>
+                    <button type="button" data-cs-an-plat="Pinterest" class="cs-an-plat-btn soft-btn bg-[#FFE4D9] px-2.5 py-1 text-[10px] font-extrabold shrink-0">Pinterest</button>
                     <button type="button" data-cs-an-plat="YouTube" class="cs-an-plat-btn soft-btn bg-[#FFD6E5]/70 px-2.5 py-1 text-[10px] font-extrabold shrink-0">YouTube</button>
                   </div>
                   <button type="button" id="btnCsToggleImport" class="soft-btn mint px-3 py-1 text-[10px] font-extrabold shrink-0" data-i18n="csImportBtn">+ Import Data</button>
@@ -2835,20 +2845,20 @@
                   <!-- Importer 1: AI Screenshot Copy-Paste -->
                   <div id="csImpPaneAi" class="space-y-2">
                     <div class="text-[10px] font-semibold text-[#6B3F52] leading-snug bg-[#F3EEFA]/75 rounded-xl p-2.5" data-i18n="csImpAiSteps">
-                      1. Screenshot your TikTok / IG / Threads / FB Insights · 2. Tap Copy AI Prompt &amp; paste with screenshots into free ChatGPT / Gemini · 3. Paste the CSV output below &amp; save ♡
+                      1. Screenshot your TikTok / IG / Threads / FB / Shopee / Lynk / Pinterest Insights · 2. Tap Copy AI Prompt &amp; paste with screenshots into free ChatGPT / Gemini · 3. Paste the CSV output below &amp; save ♡
                     </div>
                     <div class="flex items-center gap-1.5">
                       <button type="button" id="btnCsCopyInsightPrompt" class="soft-btn lav flex-1 py-1.5 text-[10.5px] font-extrabold" data-i18n="csCopyInsightBtn">✦ Copy AI Prompt for Screenshots</button>
                       <button type="button" id="btnCsPasteClipboard" class="soft-btn butter px-3 py-1.5 text-[10.5px] font-extrabold" data-i18n="csPasteBtn">Paste</button>
                     </div>
-                    <textarea id="csAiCsvInput" rows="4" placeholder="platform,date,hour,title,views,likes,comments,shares,followers&#10;Threads,2026-12-28,19,Cozy ADHD Tips,18400,1420,95,210,12500" class="w-full text-[11px] font-mono p-2.5 bg-[#FCEEF2]/50 rounded-xl border-0 outline-none text-[#4E2A3A]"></textarea>
+                    <textarea id="csAiCsvInput" rows="4" placeholder="platform,date,hour,title,views,likes,comments,shares,followers&#10;Shopee,2026-12-28,19,Racun Cozy Room,18400,1420,95,210,12500" class="w-full text-[11px] font-mono p-2.5 bg-[#FCEEF2]/50 rounded-xl border-0 outline-none text-[#4E2A3A]"></textarea>
                     <button type="button" id="btnCsParseAiCsv" class="w-full soft-btn mint py-1.5 text-xs font-extrabold" data-i18n="csSaveImportBtn">Parse &amp; Save to Analytics ♡</button>
                   </div>
 
-                  <!-- Importer 2: CSV File Upload (TikTok Studio / Meta Business Suite / Threads / FB) -->
+                  <!-- Importer 2: CSV File Upload (TikTok Studio / Meta Business Suite / Shopee / Lynk / Pinterest) -->
                   <div id="csImpPaneCsv" class="hidden space-y-2">
                     <div class="text-[10px] font-semibold text-[#6B3F52] bg-[#EDF8F1]/80 rounded-xl p-2.5" data-i18n="csImpCsvHint">
-                      Upload .csv export from TikTok Studio or Meta Business Suite (Instagram / Facebook / Threads) — auto-detects Views, Likes, Comments, Shares &amp; Dates ♡
+                      Upload .csv export from TikTok Studio, Meta (IG / FB / Threads), Shopee, Lynk.id, or Pinterest — auto-detects Views, Likes, Comments, Shares &amp; Dates ♡
                     </div>
                     <div class="flex items-center gap-2">
                       <select id="csCsvPlatformHint" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/70 rounded-xl border-0 outline-none">
@@ -2856,6 +2866,9 @@
                         <option value="Instagram">Instagram / Meta CSV</option>
                         <option value="Threads">Threads CSV</option>
                         <option value="Facebook">Facebook / Meta CSV</option>
+                        <option value="Shopee">Shopee Video / Affiliate CSV</option>
+                        <option value="Lynk.id">Lynk.id CSV</option>
+                        <option value="Pinterest">Pinterest Analytics CSV</option>
                         <option value="YouTube">YouTube Studio CSV</option>
                       </select>
                       <input id="csCsvFileInput" type="file" accept=".csv,.txt" class="flex-1 text-[10.5px] font-bold text-[#6B3F52]" />
@@ -2870,6 +2883,9 @@
                         <option value="Instagram">Instagram</option>
                         <option value="Threads">Threads</option>
                         <option value="Facebook">Facebook</option>
+                        <option value="Shopee">Shopee</option>
+                        <option value="Lynk.id">Lynk.id</option>
+                        <option value="Pinterest">Pinterest</option>
                         <option value="YouTube">YouTube</option>
                       </select>
                       <input id="csManDate" type="date" class="text-xs font-bold px-2 py-1.5 bg-[#FCEEF2]/65 rounded-xl border-0 outline-none" />
@@ -2940,6 +2956,9 @@
                       <option value="Instagram">Instagram</option>
                       <option value="Threads">Threads</option>
                       <option value="Facebook">Facebook</option>
+                      <option value="Shopee">Shopee</option>
+                      <option value="Lynk.id">Lynk.id</option>
+                      <option value="Pinterest">Pinterest</option>
                       <option value="YouTube">YouTube</option>
                     </select>
                   </div>
@@ -3151,6 +3170,9 @@
                     <input id="csMkIg" type="text" placeholder="@instagram · e.g. 18K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#FCEEF2]/80 rounded-xl border-0 outline-none" />
                     <input id="csMkThreads" type="text" placeholder="@threads · e.g. 12K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#F2ECEF] rounded-xl border-0 outline-none" />
                     <input id="csMkFb" type="text" placeholder="Facebook Page · e.g. 20K followers" class="text-xs font-bold px-2.5 py-1.5 bg-[#E3F2FD]/85 rounded-xl border-0 outline-none" />
+                    <input id="csMkShopee" type="text" placeholder="Shopee Video / Affiliate link..." class="text-xs font-bold px-2.5 py-1.5 bg-[#FFE8DF]/85 rounded-xl border-0 outline-none" />
+                    <input id="csMkLynk" type="text" placeholder="lynk.id/username..." class="text-xs font-bold px-2.5 py-1.5 bg-[#E6F8EE]/85 rounded-xl border-0 outline-none" />
+                    <input id="csMkPinterest" type="text" placeholder="Pinterest · @username / monthly views" class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#FFE4D9]/80 rounded-xl border-0 outline-none" />
                     <input id="csMkEmail" type="text" placeholder="Business Email / WhatsApp..." class="col-span-2 text-xs font-bold px-2.5 py-1.5 bg-[#EDF8F1]/80 rounded-xl border-0 outline-none" />
                     <textarea id="csMkBio" rows="2" placeholder="Short creator bio &amp; audience vibe (e.g. Gen-Z &amp; Millennial women in Indonesia who love cozy routines, self-care &amp; aesthetic finds)..." class="col-span-2 text-xs font-semibold p-2 bg-[#FCEEF2]/45 rounded-xl border-0 outline-none"></textarea>
                     <input id="csMkDemo" type="text" placeholder="Audience Demographics (e.g. 82% Women · 18-34 · Jakarta, Bandung, Surabaya)" class="col-span-2 text-xs font-semibold px-2.5 py-1.5 bg-[#FFF6DC]/80 rounded-xl border-0 outline-none" />
@@ -16198,6 +16220,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       "TikTok":      { bg: "#F3EEFA", fg: "#5D4285" },
       "Threads":     { bg: "#F2ECEF", fg: "#3E2030" },
       "Facebook":    { bg: "#E3F2FD", fg: "#1E5AA8" },
+      "Shopee":      { bg: "#FFE8DF", fg: "#C84B21" },
+      "Lynk.id":     { bg: "#E6F8EE", fg: "#1D7A4F" },
       "YouTube":     { bg: "#FFD6E5", fg: "#B9325E" },
       "X":           { bg: "#FFF6DC", fg: "#7A5724" },
       "X / Threads": { bg: "#FFF6DC", fg: "#7A5724" },
@@ -21092,6 +21116,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: 500000 },
               { id: "rc3b", name: "Threads Post / Thread Series", price: 600000 },
               { id: "rc3c", name: "Facebook Reels / Page Post", price: 1000000 },
+              { id: "rc3d", name: "Shopee Video / Affiliate Tag", price: 800000 },
+              { id: "rc3e", name: "Lynk.id Bio Feature / Link Slot", price: 450000 },
+              { id: "rc3f", name: "Pinterest Idea Pin / Board Feature", price: 550000 },
               { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: 500000 },
               { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: 750000 },
               { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 2x Story", price: 2900000 }
@@ -21115,6 +21142,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             ig: "",
             threads: "",
             fb: "",
+            shopee: "",
+            lynk: "",
+            pinterest: "",
             email: "",
             bio: "",
             demo: "80% Women · 18-34 · Jakarta, Bandung, Surabaya"
@@ -21568,6 +21598,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const platRaw = (iPlat >= 0 && cols[iPlat]) ? cols[iPlat] : (defaultPlat || "TikTok");
           const plat = /thread/i.test(platRaw) ? "Threads"
             : /face|fb/i.test(platRaw) ? "Facebook"
+            : /shopee|spv/i.test(platRaw) ? "Shopee"
+            : /lynk/i.test(platRaw) ? "Lynk.id"
+            : /pinter|pin/i.test(platRaw) ? "Pinterest"
             : /insta|ig/i.test(platRaw) ? "Instagram"
             : /you|yt/i.test(platRaw) ? "YouTube"
             : "TikTok";
@@ -21624,11 +21657,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
       document.getElementById("btnCsCopyInsightPrompt")?.addEventListener("click", () => {
         const prompt = [
-          "Tolong baca semua screenshot TikTok / Instagram / Threads / Facebook Insights yang aku kirimkan dan ubah menjadi tabel CSV murni TANPA penjelasan tambahan.",
+          "Tolong baca semua screenshot Insights (TikTok / Instagram / Threads / Facebook / Shopee / Lynk.id / Pinterest) yang aku kirimkan dan ubah menjadi tabel CSV murni TANPA penjelasan tambahan.",
           "Gunakan persis header berikut di baris pertama:",
           "platform,date,hour,title,views,likes,comments,shares,followers",
           "Aturan:",
-          "- platform: TikTok / Instagram / Threads / Facebook / YouTube",
+          "- platform: TikTok / Instagram / Threads / Facebook / Shopee / Lynk.id / Pinterest / YouTube",
           "- date: format YYYY-MM-DD (kalau tidak terlihat, pakai tanggal hari ini)",
           "- hour: angka jam 0-23 (kalau tidak terlihat, isi 19)",
           "- semua angka tanpa titik/koma (contoh 18400 bukan 18.4K)",
@@ -22010,6 +22043,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (autoTask && Array.isArray(contentPosts)) {
           const dealPlat = /thread/i.test(sow) ? "Threads"
             : /fb|facebook/i.test(sow) ? "Facebook"
+            : /shopee|spv/i.test(sow) ? "Shopee"
+            : /lynk/i.test(sow) ? "Lynk.id"
+            : /pinter|pin\b/i.test(sow) ? "Pinterest"
             : /ig|insta|reel|story/i.test(sow) ? "Instagram"
             : /yt|youtube/i.test(sow) ? "YouTube"
             : "TikTok";
@@ -22017,7 +22053,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             id: "cnt_" + Date.now(),
             title: brand + " — " + sow,
             platform: dealPlat,
-            format: /story/i.test(sow) ? "Story" : /thread/i.test(sow) ? "Thread / Blog" : "Reel / Short",
+            format: /story/i.test(sow) ? "Story" : /thread/i.test(sow) ? "Thread / Blog" : /shopee/i.test(sow) ? "Shopee Video / Affiliate" : /lynk/i.test(sow) ? "Digital Product / Lynk" : "Reel / Short",
             stage: "Scripting",
             date,
             time: "19:00",
@@ -22083,6 +22119,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const story = round50k(rawVideo * 0.35);
         const threads = round50k(rawVideo * 0.4);
         const fbPost = round50k(rawVideo * 0.7);
+        const shopeeVid = round50k(rawVideo * 0.55);
+        const lynkSlot = round50k(rawVideo * 0.3);
+        const pinPost = round50k(rawVideo * 0.4);
         const mirror = round50k(rawVideo * 0.35);
         const ads = round50k(rawVideo * 0.5);
         const bundle = round50k((video + reels + story) * 0.85);
@@ -22092,6 +22131,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           { id: "rc3", name: "Instagram Story (3 Frames + Link)", price: story },
           { id: "rc3b", name: "Threads Post / Thread Series", price: threads },
           { id: "rc3c", name: "Facebook Reels / Page Post", price: fbPost },
+          { id: "rc3d", name: "Shopee Video / Affiliate Tag", price: shopeeVid },
+          { id: "rc3e", name: "Lynk.id Bio Feature / Link Slot", price: lynkSlot },
+          { id: "rc3f", name: "Pinterest Idea Pin / Board Feature", price: pinPost },
           { id: "rc4", name: "Add-On: Cross-Post / Mirroring", price: mirror },
           { id: "rc5", name: "Add-On: Ads / Spark Usage Rights (30d)", price: ads },
           { id: "rc6", name: "Bundle: 1x TikTok + 1x Reels + 3x Story (-15%)", price: bundle }
@@ -22406,11 +22448,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         setV("csMkIg", m.ig);
         setV("csMkThreads", m.threads);
         setV("csMkFb", m.fb);
+        setV("csMkShopee", m.shopee);
+        setV("csMkLynk", m.lynk);
+        setV("csMkPinterest", m.pinterest);
         setV("csMkEmail", m.email || csData.billing.contact);
         setV("csMkBio", m.bio);
         setV("csMkDemo", m.demo);
       }
-      ["csMkName", "csMkNiche", "csMkTikTok", "csMkIg", "csMkThreads", "csMkFb", "csMkEmail", "csMkBio", "csMkDemo"].forEach(id => {
+      ["csMkName", "csMkNiche", "csMkTikTok", "csMkIg", "csMkThreads", "csMkFb", "csMkShopee", "csMkLynk", "csMkPinterest", "csMkEmail", "csMkBio", "csMkDemo"].forEach(id => {
         document.getElementById(id)?.addEventListener("input", () => {
           csData.mediaKit = {
             name: document.getElementById("csMkName")?.value || "",
@@ -22419,6 +22464,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             ig: document.getElementById("csMkIg")?.value || "",
             threads: document.getElementById("csMkThreads")?.value || "",
             fb: document.getElementById("csMkFb")?.value || "",
+            shopee: document.getElementById("csMkShopee")?.value || "",
+            lynk: document.getElementById("csMkLynk")?.value || "",
+            pinterest: document.getElementById("csMkPinterest")?.value || "",
             email: document.getElementById("csMkEmail")?.value || "",
             bio: document.getElementById("csMkBio")?.value || "",
             demo: document.getElementById("csMkDemo")?.value || ""
@@ -22514,6 +22562,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
                 (m.threads ? '<div>Threads: <b>' + esc(m.threads) + '</b></div>' : '') +
                 (m.fb ? '<div>Facebook: <b>' + esc(m.fb) + '</b></div>' : '') +
+                (m.shopee ? '<div>Shopee: <b>' + esc(m.shopee) + '</b></div>' : '') +
+                (m.lynk ? '<div>Lynk.id: <b>' + esc(m.lynk) + '</b></div>' : '') +
+                (m.pinterest ? '<div>Pinterest: <b>' + esc(m.pinterest) + '</b></div>' : '') +
                 (m.email || b.contact ? '<div>' + esc(m.email || b.contact) + '</div>' : '') +
               '</div>' +
             '</div>' +
@@ -22634,6 +22685,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 (m.ig ? '<div>Instagram: <b>' + esc(m.ig) + '</b></div>' : '') +
                 (m.threads ? '<div>Threads: <b>' + esc(m.threads) + '</b></div>' : '') +
                 (m.fb ? '<div>Facebook: <b>' + esc(m.fb) + '</b></div>' : '') +
+                (m.shopee ? '<div>Shopee: <b>' + esc(m.shopee) + '</b></div>' : '') +
+                (m.lynk ? '<div>Lynk.id: <b>' + esc(m.lynk) + '</b></div>' : '') +
+                (m.pinterest ? '<div>Pinterest: <b>' + esc(m.pinterest) + '</b></div>' : '') +
                 (m.email ? '<div>' + esc(m.email) + '</div>' : '') +
               '</div>' +
             '</div>' +
