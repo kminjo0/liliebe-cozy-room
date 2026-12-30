@@ -1,0 +1,6 @@
+# Raw contact sheets & local QA preview artifacts (keep repo/Cloudflare Pages lean)
+assets/raw/
+assets/scrapbook/_excluded_tapes/
+assets/scrapbook/_slice-preview.html
+.DS_Store
+__pycache__/

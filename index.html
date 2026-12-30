@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="RoseLock" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Dancing+Script:wght@500;700&family=Fredoka:wght@500;600&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Thai:wght@500;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@500;700&family=Silkscreen:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1259,6 +1259,7 @@
     #winGachapon select,
     #journalSubScrapbook input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     #journalSubScrapbook select,
+    #journalSubScrapbook textarea,
     #journalSubReceipt input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
     #journalSubReceipt textarea {
       font-size: max(16px, 1rem);
@@ -1761,7 +1762,8 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      max-height: 460px;
+      min-height: 340px;
+      max-height: 540px;
       border: 2px solid #6B3F52;
       border-radius: 18px;
       overflow: hidden;
@@ -1769,6 +1771,10 @@
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
+      box-shadow: inset 0 2px 10px rgba(107, 63, 82, 0.06);
+    }
+    @media (min-width: 720px) {
+      .scrap-canvas-box { min-height: 440px; max-height: 600px; }
     }
     .scrap-paper-cream { background: #FFFDFB; }
     .scrap-paper-dot {
@@ -1790,16 +1796,322 @@
     .scrap-layer-item {
       position: absolute;
       transform-origin: center center;
-      cursor: move;
+      cursor: grab;
       touch-action: none;
-      border: 1.5px dashed transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      box-sizing: border-box;
+    }
+    .scrap-layer-item:active { cursor: grabbing; }
+    .scrap-layer-item.is-locked { cursor: default; }
+    .scrap-layer-item.is-selected::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 1.5px dashed #F48DA9;
       border-radius: 10px;
-      padding: 2px;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(255, 253, 251, 0.85);
     }
-    .scrap-layer-item.is-selected {
-      border-color: #F48DA9;
-      background: rgba(255, 241, 245, 0.28);
+    .scrap-layer-item.is-locked.is-selected::after {
+      border-color: #B493A3;
+      border-style: dotted;
     }
+    .scrap-handle {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #FFFDFB;
+      border: 2px solid #6B3F52;
+      box-shadow: 0 2px 5px rgba(78, 42, 58, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6B3F52;
+      z-index: 8;
+      touch-action: none;
+      pointer-events: auto;
+    }
+    .scrap-handle-resize {
+      right: -13px;
+      bottom: -13px;
+      background: #F48DA9;
+      color: #FFFDFB;
+      cursor: nwse-resize;
+    }
+    .scrap-handle-rotate {
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FFF9E8;
+      cursor: grab;
+    }
+    .scrap-handle-rotate::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      width: 1.5px;
+      height: 10px;
+      background: #F48DA9;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .scrap-handle-washi-l {
+      left: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #FADCE6;
+      cursor: ew-resize;
+    }
+    .scrap-handle-washi-r {
+      right: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #F48DA9;
+      color: #FFFDFB;
+      cursor: ew-resize;
+    }
+    .scrap-lock-pill {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #FFF9E8;
+      border: 1.5px solid #6B3F52;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 7;
+    }
+    /* Floating Contextual Action Bar */
+    .scrap-float-bar {
+      position: absolute;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(255, 253, 251, 0.96);
+      border: 1.8px solid #6B3F52;
+      box-shadow: 0 6px 16px rgba(78, 42, 58, 0.22);
+      touch-action: manipulation;
+      max-width: calc(100% - 16px);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .scrap-float-bar.hidden { display: none !important; }
+    .scrap-fbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 63, 82, 0.16);
+      background: #FFF6F9;
+      color: #4E2A3A;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .scrap-fbtn:hover { background: #FADCE6; }
+    .scrap-fbtn.is-primary { background: #F48DA9; color: #FFFDFB; border-color: #6B3F52; }
+    .scrap-fbtn.is-danger { background: #FFE8EE; color: #B8325D; }
+    /* Frame photo slot clipping */
+    .scrap-frame-slot {
+      position: absolute;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .scrap-frame-slot.is-empty-hint {
+      background: rgba(250, 220, 230, 0.28);
+      border: 1px dashed rgba(244, 141, 169, 0.8);
+    }
+    .scrap-frame-slot-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transform-origin: center center;
+    }
+    /* Mini Note Safe Area Text */
+    .scrap-note-text {
+      position: absolute;
+      overflow: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    /* 4-Tab Asset Drawer */
+    .scrap-drawer-shell {
+      background: #FFFDFB;
+      border: 1.8px solid #6B3F52;
+      border-radius: 18px;
+      box-shadow: 0 3px 0 rgba(107, 63, 82, 0.14);
+      overflow: hidden;
+    }
+    .scrap-drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px;
+      background: #FFF1F5;
+      border-bottom: 1.5px dashed #E5C6D2;
+    }
+    @media (max-width: 560px) {
+      .scrap-drawer-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+    .scrap-dtab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 253, 251, 0.8);
+      color: #6B3F52;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .scrap-dtab.is-active {
+      background: #F48DA9;
+      color: #FFFDFB;
+      border-color: #6B3F52;
+      box-shadow: 0 2px 0 #6B3F52;
+    }
+    .scrap-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 7px;
+      max-height: 215px;
+      overflow-y: auto;
+      padding: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 720px) {
+      .scrap-thumb-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); max-height: 230px; }
+    }
+    .scrap-asset-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid rgba(107, 63, 82, 0.16);
+      background: #FFF9FB;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .scrap-asset-tile:hover { border-color: #F48DA9; background: #FFF1F5; }
+    .scrap-asset-tile:active { transform: scale(0.94); }
+    .scrap-asset-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .scrap-washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 7px;
+      max-height: 215px;
+      overflow-y: auto;
+      padding: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scrap-washi-card {
+      border-radius: 12px;
+      border: 1.5px solid rgba(107, 63, 82, 0.18);
+      background: #FFFDFB;
+      padding: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+    }
+    .scrap-washi-card.is-active {
+      border-color: #6B3F52;
+      background: #FADCE6;
+      box-shadow: 0 2px 0 #6B3F52;
+    }
+    .scrap-washi-strip-preview {
+      width: 100%;
+      height: 26px;
+      border-radius: 4px;
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .scrap-inspector-card {
+      background: #FFF9EE;
+      border: 1.8px solid #6B3F52;
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 3px 0 rgba(107, 63, 82, 0.14);
+    }
+    .scrap-inspector-card.hidden { display: none !important; }
+    .scrap-font-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(107, 63, 82, 0.22);
+      background: #FFFDFB;
+      color: #4E2A3A;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .scrap-font-chip.is-active {
+      border-color: #6B3F52;
+      background: #F48DA9;
+      color: #FFFDFB;
+    }
+    .scrap-washi-preview-ghost {
+      position: absolute;
+      pointer-events: none;
+      border: 1.5px dashed #F48DA9;
+      background: rgba(244, 141, 169, 0.22);
+      transform-origin: 0 50%;
+      z-index: 55;
+      border-radius: 3px;
+    }
+    .scrap-washi-preview-ghost.hidden { display: none !important; }
+    .scrap-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      width: 78px;
+      height: 78px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.06);
+      filter: drop-shadow(0 6px 12px rgba(78, 42, 58, 0.26));
+    }
+    .scrap-drag-ghost.hidden { display: none !important; }
     .wrapped-receipt-shell {
       position: relative;
       background: #FFFDFB;
@@ -4606,8 +4918,9 @@
         </div>
 
         <!-- JOURNAL SUB-TAB 4: VISION BOARD -->
-        <!-- JOURNAL SUB-TAB 4: SCRAPBOOK & DOODLE PAD (iPAD + APPLE PENCIL READY) -->
-        <div id="journalSubScrapbook" class="hidden book-single-pane space-y-3">
+        <!-- JOURNAL SUB-TAB 4: SCRAPBOOK & DOODLE PAD (iPAD + APPLE PENCIL + 4-TAB ASSET STUDIO) -->
+        <div id="journalSubScrapbook" class="hidden book-single-pane space-y-2.5">
+          <!-- Top Bar: Title + Date Navigation + Save Page PNG -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
             <div class="flex items-center gap-2">
               <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
@@ -4617,9 +4930,9 @@
               <span class="font-title text-lg text-[#4E2A3A] leading-tight" data-i18n="dockScrapbook">Scrapbook</span>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" id="btnScrapPrevDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer">‹</button>
+              <button type="button" id="btnScrapPrevDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer" aria-label="Previous day">‹</button>
               <input id="scrapDateInput" type="date" class="px-2.5 py-1 rounded-full bg-[#FFF1F5] border border-[#6B3F52]/20 text-[#4E2A3A] font-bold outline-none" />
-              <button type="button" id="btnScrapNextDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer">›</button>
+              <button type="button" id="btnScrapNextDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer" aria-label="Next day">›</button>
               <button type="button" id="btnScrapSavePng" class="px-3 py-1.5 rounded-full border-2 border-[#6B3F52] bg-[#F48DA9] text-white text-[10.5px] font-extrabold cursor-pointer flex items-center gap-1" style="box-shadow:0 2px 0 #6B3F52;">
                 <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n="scrapSavePng">Save Page PNG</span>
@@ -4627,7 +4940,7 @@
             </div>
           </div>
 
-          <!-- Compact Apple Pencil Mode + Paper Style + Photo Import Row -->
+          <!-- Apple Pencil Mode + Paper Style + Photo Import Row -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF1F5]/85 rounded-2xl px-3 py-2 border border-[#6B3F52]/15">
             <label class="inline-flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer select-none">
               <input id="chkScrapPencilOnly" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" />
@@ -4639,65 +4952,214 @@
               <button type="button" data-scrap-paper="dot" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Dot Grid</button>
               <button type="button" data-scrap-paper="gingham" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Gingham</button>
               <button type="button" data-scrap-paper="lined" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Lined</button>
+              <label class="ml-1 px-2.5 py-0.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] hover:bg-[#FADCE6] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer inline-flex items-center gap-1">
+                <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="scrapImportPhoto">+ Photo</span>
+                <input id="scrapPhotoInput" type="file" accept="image/*" class="hidden" />
+              </label>
             </div>
           </div>
 
-          <!-- Compact Drawing Toolbar -->
-          <div class="bg-[#FFFDFB] rounded-2xl p-2.5 space-y-2 border border-[#6B3F52]/18">
+          <!-- Compact Drawing & Mode Toolbar -->
+          <div class="bg-[#FFFDFB] rounded-2xl p-2 space-y-1.5 border border-[#6B3F52]/18">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex items-center gap-1 flex-wrap">
+                <button type="button" data-scrap-tool="select" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Select</button>
                 <button type="button" data-scrap-tool="pen" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">Pen</button>
                 <button type="button" data-scrap-tool="highlighter" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Highlighter</button>
                 <button type="button" data-scrap-tool="marker" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Marker</button>
                 <button type="button" data-scrap-tool="eraser" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Eraser</button>
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" id="btnScrapUndo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Undo">↶ Undo</button>
-                <button type="button" id="btnScrapRedo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Redo">↷ Redo</button>
+                <button type="button" id="btnScrapUndo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Undo">Undo</button>
+                <button type="button" id="btnScrapRedo" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer" title="Redo">Redo</button>
                 <button type="button" id="btnScrapClear" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFF9E8] text-[#7A5724] text-[10px] font-extrabold cursor-pointer" title="Clear page">Clear</button>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="scrapSwatches" class="flex items-center gap-1.5 flex-wrap"></div>
               <div class="flex items-center gap-2">
-                <input id="scrapColorPicker" type="color" value="#6B3F52" title="Custom color" class="w-7 h-7 rounded-full border border-[#6B3F52]/30 cursor-pointer bg-transparent p-0" />
+                <input id="scrapColorPicker" type="color" value="#6B3F52" title="Custom color" class="w-6 h-6 rounded-full border border-[#6B3F52]/30 cursor-pointer bg-transparent p-0" />
                 <span class="pixel-font text-[8.5px] text-[#946A7D]" id="scrapSizeLbl">4px</span>
-                <input id="scrapSizeSlider" type="range" min="1" max="28" value="4" class="w-24 accent-[#F48DA9] cursor-pointer" />
+                <input id="scrapSizeSlider" type="range" min="1" max="28" value="4" class="w-20 accent-[#F48DA9] cursor-pointer" />
               </div>
             </div>
+          </div>
+
+          <!-- Active Washi Draw-to-Lay Banner (shown when Washi Draw mode is armed) -->
+          <div id="scrapWashiDrawHint" class="hidden flex items-center justify-between gap-2 px-3 py-1.5 rounded-full bg-[#FFF9E8] border border-[#6B3F52]/30 text-[10.5px] font-extrabold text-[#6B3F52]">
+            <span class="flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 15 15 4l5 5-11 11-5-5Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>Washi Draw Mode: drag across page from Point A to B to lay tape</span>
+            </span>
+            <button type="button" id="btnScrapWashiDrawDone" class="px-2.5 py-0.5 rounded-full bg-[#F48DA9] text-white border border-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Done</button>
           </div>
 
           <!-- High-DPI Canvas Box (touch-action: none strictly here!) + Interactive Layer Stage -->
           <div id="scrapCanvasBox" class="scrap-canvas-box scrap-paper-cream">
             <canvas id="scrapCanvas" class="w-full h-full block"></canvas>
             <div id="scrapOverlayStage" class="absolute inset-0 pointer-events-none"></div>
-          </div>
-
-          <!-- Active Placed Photo / Sticker Transform Controls (shown when an item is selected) -->
-          <div id="scrapItemControls" class="hidden bg-[#FFF9E8] rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 border border-[#6B3F52]/20">
-            <span class="text-[10px] font-extrabold text-[#7A5724]">Drag item on page · Resize / Rotate:</span>
-            <div class="flex items-center gap-1 flex-wrap">
-              <button type="button" id="btnScrapItemScaleDown" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">− Size</button>
-              <button type="button" id="btnScrapItemScaleUp" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">+ Size</button>
-              <button type="button" id="btnScrapItemRotL" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">↺</button>
-              <button type="button" id="btnScrapItemRotR" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">↻</button>
-              <button type="button" id="btnScrapItemStamp" class="px-2.5 py-1 rounded-lg border border-[#6B3F52] bg-[#7ED6A7] text-[#1E4B35] text-[10px] font-extrabold cursor-pointer">✓ Stamp</button>
-              <button type="button" id="btnScrapItemDel" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#C63869] text-[10px] font-extrabold cursor-pointer">✕</button>
+            <!-- Live Washi Draw-to-Lay Preview Ghost -->
+            <div id="scrapWashiPreviewGhost" class="scrap-washi-preview-ghost hidden"></div>
+            <!-- Floating Contextual Action Bar (clamped inside canvas box) -->
+            <div id="scrapFloatBar" class="scrap-float-bar hidden no-scrollbar" role="toolbar" aria-label="Selected item actions">
+              <button type="button" id="btnScrapFloatEdit" class="scrap-fbtn is-primary hidden" title="Edit item">Edit</button>
+              <button type="button" id="btnScrapFloatLayerUp" class="scrap-fbtn" title="Bring Forward">Layer ↑</button>
+              <button type="button" id="btnScrapFloatLayerDown" class="scrap-fbtn" title="Send Backward">Layer ↓</button>
+              <button type="button" id="btnScrapFloatFront" class="scrap-fbtn" title="Bring to Front">Front</button>
+              <button type="button" id="btnScrapFloatBack" class="scrap-fbtn" title="Send to Back">Back</button>
+              <button type="button" id="btnScrapFloatFlip" class="scrap-fbtn" title="Flip Horizontally">Flip H</button>
+              <button type="button" id="btnScrapFloatDup" class="scrap-fbtn" title="Duplicate">Dup</button>
+              <button type="button" id="btnScrapFloatLock" class="scrap-fbtn" title="Lock or Unlock">Lock</button>
+              <button type="button" id="btnScrapFloatDel" class="scrap-fbtn is-danger" title="Delete">Del</button>
             </div>
           </div>
 
-          <!-- Photos & All Unlocked Y2K Pastel / Pixel SVG Stickers Tray -->
-          <div class="bg-[#FFF1F5]/75 rounded-2xl p-2.5 space-y-2 border border-[#6B3F52]/15">
-            <div class="flex items-center justify-between gap-2">
-              <span class="pixel-font text-[9px] text-[#6B3F52]">PHOTOS &amp; Y2K STICKERS</span>
-              <label class="px-2.5 py-1 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] hover:bg-[#FADCE6] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer inline-flex items-center gap-1">
-                <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="scrapImportPhoto">+ Photo / Strip</span>
-                <input id="scrapPhotoInput" type="file" accept="image/*" class="hidden" />
+          <!-- Hidden File Input for Frame Photo Slot Insertion -->
+          <input id="scrapFramePhotoInput" type="file" accept="image/*" class="hidden" />
+
+          <!-- Contextual Inspector 1: Frame Photo Slot Controls -->
+          <div id="scrapFrameInspector" class="scrap-inspector-card hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]" id="scrapFrameInspTitle">FRAME PHOTO CLIPPER</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" id="btnScrapFrameInsertPhoto" class="px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">Insert Photo</button>
+                <button type="button" id="btnScrapFrameAbovePhoto" class="px-2 py-1 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Above Latest Photo</button>
+                <button type="button" id="btnScrapFrameClearSlot" class="px-2 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFE8EE] text-[#B8325D] text-[10px] font-extrabold cursor-pointer">Clear Slot</button>
+                <button type="button" id="btnScrapFrameInspClose" class="w-6 h-6 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[11px] font-black cursor-pointer">×</button>
+              </div>
+            </div>
+            <div id="scrapFrameSlotTabs" class="flex items-center gap-1.5 flex-wrap"></div>
+            <div class="grid grid-cols-3 gap-2 text-[10px] font-extrabold text-[#6B3F52]">
+              <label class="flex flex-col gap-0.5">
+                <span>Zoom <span id="scrapFrameZoomLbl">100%</span></span>
+                <input id="scrapFrameZoom" type="range" min="100" max="280" value="105" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span>Pan X</span>
+                <input id="scrapFramePanX" type="range" min="-50" max="50" value="0" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span>Pan Y</span>
+                <input id="scrapFramePanY" type="range" min="-50" max="50" value="0" class="accent-[#F48DA9] cursor-pointer" />
               </label>
             </div>
-            <div id="scrapStickerTray" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
+
+          <!-- Contextual Inspector 2: Mini Note Text & Google Fonts Picker -->
+          <div id="scrapNoteInspector" class="scrap-inspector-card hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]">MINI NOTE EDITOR &amp; FONT PICKER</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnScrapNoteStampDate" class="px-2.5 py-1 rounded-full border border-[#6B3F52]/30 bg-[#FADCE6] text-[#4E2A3A] text-[10px] font-extrabold cursor-pointer">Stamp Today's Date</button>
+                <button type="button" id="btnScrapNoteInspClose" class="w-6 h-6 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[11px] font-black cursor-pointer">×</button>
+              </div>
+            </div>
+            <textarea id="scrapNoteTextInput" rows="3" placeholder="Write your cozy note here..." class="w-full rounded-xl border border-[#6B3F52]/30 bg-[#FFFDFB] px-3 py-2 text-[#4E2A3A] outline-none focus:border-[#F48DA9]"></textarea>
+            <!-- 8 Google Fonts Picker (Live Typeface Previews) -->
+            <div class="space-y-1">
+              <span class="pixel-font text-[8px] text-[#946A7D]">FONT STYLE</span>
+              <div id="scrapNoteFontList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <!-- Size, Line Height, Align, Bold/Italic -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label class="flex items-center gap-1.5 text-[10px] font-extrabold text-[#6B3F52]">
+                  <span>Size</span>
+                  <input id="scrapNoteFontSize" type="range" min="10" max="34" value="16" class="w-20 accent-[#F48DA9] cursor-pointer" />
+                  <span id="scrapNoteFontSizeLbl" class="pixel-font text-[8.5px]">16</span>
+                </label>
+                <label class="flex items-center gap-1.5 text-[10px] font-extrabold text-[#6B3F52]">
+                  <span>Line</span>
+                  <input id="scrapNoteLineHeight" type="range" min="10" max="19" value="13" class="w-16 accent-[#F48DA9] cursor-pointer" />
+                </label>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-note-align="left" class="scrap-note-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">L</button>
+                <button type="button" data-note-align="center" class="scrap-note-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">C</button>
+                <button type="button" data-note-align="right" class="scrap-note-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">R</button>
+                <button type="button" id="btnScrapNoteBold" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] font-black cursor-pointer">B</button>
+                <button type="button" id="btnScrapNoteItalic" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[10px] italic font-bold cursor-pointer">I</button>
+              </div>
+            </div>
+            <!-- Curated Text Color Swatches -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="scrapNoteColorSwatches" class="flex items-center gap-1.5 flex-wrap"></div>
+              <span class="text-[9.5px] font-bold text-[#946A7D]">Swap paper keeps your text ♡</span>
+            </div>
+            <!-- Swap Note Paper Strip -->
+            <div id="scrapNotePaperSwap" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <!-- Contextual Inspector 3: Dynamic Washi Tape Inspector -->
+          <div id="scrapWashiInspector" class="scrap-inspector-card hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]">WASHI TAPE INSPECTOR</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-washi-edge="torn" class="scrap-washi-edge-btn px-2 py-0.5 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[9.5px] font-extrabold cursor-pointer">Torn</button>
+                <button type="button" data-washi-edge="scallop" class="scrap-washi-edge-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Scallop</button>
+                <button type="button" data-washi-edge="straight" class="scrap-washi-edge-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Straight</button>
+                <button type="button" id="btnScrapWashiFlip" class="px-2 py-0.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Flip</button>
+                <button type="button" id="btnScrapWashiInspClose" class="w-6 h-6 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[11px] font-black cursor-pointer">×</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-extrabold text-[#6B3F52]">
+              <label class="flex flex-col gap-0.5">
+                <span>Length <span id="scrapWashiLenLbl">240</span></span>
+                <input id="scrapWashiLen" type="range" min="60" max="600" value="240" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span>Width <span id="scrapWashiWidLbl">34</span></span>
+                <input id="scrapWashiWid" type="range" min="18" max="68" value="34" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span>Angle <span id="scrapWashiAngLbl">0°</span></span>
+                <input id="scrapWashiAng" type="range" min="-180" max="180" value="0" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span>Opacity <span id="scrapWashiOpLbl">90%</span></span>
+                <input id="scrapWashiOp" type="range" min="40" max="100" value="90" class="accent-[#F48DA9] cursor-pointer" />
+              </label>
+            </div>
+            <div id="scrapWashiSwapStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <!-- 4-Tab Collapsible Scrapbook Asset Drawer (Stickers | Frames | Mini Notes | Washi Tape) -->
+          <div id="scrapAssetDrawer" class="scrap-drawer-shell">
+            <div class="scrap-drawer-tabs" role="tablist" aria-label="Scrapbook asset categories">
+              <button type="button" role="tab" data-scrap-dtab="stickers" class="scrap-dtab is-active">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l2.6 5.6L21 9.4l-4.5 4.2 1.1 6.2L12 16.8 6.4 19.8l1.1-6.2L3 9.4l6.4-.8L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span>Stickers</span>
+              </button>
+              <button type="button" role="tab" data-scrap-dtab="frames" class="scrap-dtab">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="10" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Frames</span>
+              </button>
+              <button type="button" role="tab" data-scrap-dtab="mini_notes" class="scrap-dtab">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 4h14v12l-4 4H5V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span>Mini Notes</span>
+              </button>
+              <button type="button" role="tab" data-scrap-dtab="washi" class="scrap-dtab">
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 14.5 14.5 4l5.5 5.5L9.5 20 4 14.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span>Washi Tape</span>
+              </button>
+            </div>
+
+            <!-- Drawer Filter Bar + Collapse Toggle -->
+            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-[#FFF9FB] border-b border-[#6B3F52]/10">
+              <div id="scrapDrawerFilters" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"></div>
+              <button type="button" id="btnScrapDrawerToggle" class="px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer shrink-0">Hide</button>
+            </div>
+
+            <!-- Drawer Sub-Tip / Washi Quick Action Row -->
+            <div id="scrapDrawerTipBar" class="hidden px-2.5 py-1.5 bg-[#FFFDFB] border-b border-[#6B3F52]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#7D5166]"></div>
+
+            <!-- Drawer Content Grid (lazy-loaded thumbnails or Washi strip selector) -->
+            <div id="scrapDrawerBody"></div>
+          </div>
+
+          <!-- Floating Drag-From-Drawer Ghost -->
+          <img id="scrapDragGhost" class="scrap-drag-ghost hidden" src="" alt="" />
 
           <!-- Mini Recent Saved Scrapbook Pages Strip (Stored in IndexedDB) -->
           <div class="space-y-1">
@@ -25391,7 +25853,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           "liliebe_push_prefs",
           "liliebe_currency",
           "liliebe_creator_enabled",
-          "roselock_calendar_stamps"
+          "roselock_calendar_stamps",
+          "roselock_recent_stickers"
         ],
         wellness: [
           "liliebe_water_logs",
@@ -26161,27 +26624,45 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
 
       // -----------------------------------------------------------------------
-      // A. IPAD & APPLE PENCIL SCRAPBOOK & DOODLE PAD (STRICTLY INDEXEDDB!)
+      // A. IPAD & APPLE PENCIL SCRAPBOOK STUDIO (4-TAB ASSETS + UNIFIED ENGINE)
       // -----------------------------------------------------------------------
       const SCRAP_SWATCHES = ["#6B3F52", "#4E2A3A", "#F48DA9", "#7ED6A7", "#FFD166", "#B39DDB", "#81C7F5", "#FF9B71", "#FFFDFB"];
-      const Y2K_STICKERS = [
-        { id: "stk_heart", label: "Heart Gem", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 56C18 46 9 36 9 24a12.5 12.5 0 0 1 23-6.5A12.5 12.5 0 0 1 55 24c0 12-9 22-23 32Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 21 44 27 32 47 20 27Z" fill="#FADCE6" opacity="0.78"/><path d="M19 22h8l-4 6Z" fill="#FFFDFB" opacity="0.95"/></svg>' },
-        { id: "stk_bow", label: "Pastel Bow", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 30C22 18 8 17 8 29s13 13 24 5c11 8 24 7 24-5s-14-11-24 1Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M27 35 18 53l9-4 5-14M37 35l9 18-9-4-5-14" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.8" stroke-linejoin="round"/><circle cx="32" cy="31" r="6" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.8"/></svg>' },
-        { id: "stk_cd", label: "Holo CD", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#FADCE6" stroke="#6B3F52" stroke-width="3"/><path d="M32 6A26 26 0 0 1 58 32L32 32Z" fill="#DDF4E6" opacity="0.85"/><path d="M32 58A26 26 0 0 1 6 32L32 32Z" fill="#FFF6DC" opacity="0.85"/><circle cx="32" cy="32" r="10" fill="#FFFDFB" stroke="#6B3F52" stroke-width="2.6"/><circle cx="32" cy="32" r="4.5" fill="#F48DA9" stroke="#6B3F52" stroke-width="2"/></svg>' },
-        { id: "stk_milk", label: "Berry Milk", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M20 22h24l4 8v25a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V30l4-8Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M20 22 25 11h14l5 11Z" fill="#FADCE6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><rect x="19" y="34" width="26" height="16" rx="4" fill="#F48DA9" opacity="0.88"/><circle cx="32" cy="42" r="4.5" fill="#FFFDFB"/></svg>' },
-        { id: "stk_matcha", label: "Matcha Cup", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M36 9 33 21" stroke="#F48DA9" stroke-width="4" stroke-linecap="round"/><path d="M18 22h28l-3 32a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3l-3-32Z" fill="#DDF4E6" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><path d="M20 33h24l-2 21H22l-2-21Z" fill="#7ED6A7" opacity="0.8"/><path d="M16 22h32" stroke="#6B3F52" stroke-width="3.2" stroke-linecap="round"/><circle cx="28" cy="41" r="2.2" fill="#4E2A3A"/><circle cx="36" cy="41" r="2.2" fill="#4E2A3A"/><path d="M29.5 45c1.5 1.6 3.5 1.6 5 0" fill="none" stroke="#4E2A3A" stroke-width="2" stroke-linecap="round"/></svg>' },
-        { id: "stk_star", label: "Star Wand", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 7l6.2 14.5L54 23l-12 10.3L45.5 49 32 40.8 18.5 49 22 33.3 10 23l15.8-1.5L32 7Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="28" r="2.2" fill="#4E2A3A"/><circle cx="37" cy="28" r="2.2" fill="#4E2A3A"/><path d="M29 33c1.8 1.5 4.2 1.5 6 0" fill="none" stroke="#6B3F52" stroke-width="2" stroke-linecap="round"/></svg>' },
-        { id: "stk_cat", label: "Pixel Kitty", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 26 17 12l10 9h10l10-9 3 14c2 14-5 26-18 26S12 40 14 26Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="33" r="2.6" fill="#4E2A3A"/><circle cx="39" cy="33" r="2.6" fill="#4E2A3A"/><ellipse cx="20" cy="38" rx="3.5" ry="2" fill="#FADCE6"/><ellipse cx="44" cy="38" rx="3.5" ry="2" fill="#FADCE6"/><path d="M29 38l3 2.5 3-2.5" fill="none" stroke="#F48DA9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-        { id: "stk_cake", label: "Shortcake", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M11 32 42 18l11 14v19H11V32Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="38" width="40" height="6" fill="#FADCE6"/><circle cx="34" cy="18" r="6" fill="#F48DA9" stroke="#6B3F52" stroke-width="2.6"/><path d="M32 12l4-4" stroke="#7ED6A7" stroke-width="3" stroke-linecap="round"/></svg>' },
-        { id: "stk_cloud", label: "Cozy Cloud", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M18 47h29a10 10 0 0 0 1-20 14 14 0 0 0-27-3 10 10 0 0 0-3 23Z" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="35" r="2.2" fill="#4E2A3A"/><circle cx="38" cy="35" r="2.2" fill="#4E2A3A"/><path d="M29 39c1.5 1.5 4.5 1.5 6 0" fill="none" stroke="#F48DA9" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        { id: "stk_daisy", label: "Daisy Bloom", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="#FFFDFB" stroke="#6B3F52" stroke-width="2.6"><ellipse cx="32" cy="14" rx="7" ry="10"/><ellipse cx="32" cy="50" rx="7" ry="10"/><ellipse cx="14" cy="32" rx="10" ry="7"/><ellipse cx="50" cy="32" rx="10" ry="7"/><ellipse cx="19" cy="19" rx="7" ry="9" transform="rotate(-45 19 19)"/><ellipse cx="45" cy="45" rx="7" ry="9" transform="rotate(-45 45 45)"/><ellipse cx="45" cy="19" rx="7" ry="9" transform="rotate(45 45 19)"/><ellipse cx="19" cy="45" rx="7" ry="9" transform="rotate(45 19 45)"/></g><circle cx="32" cy="32" r="11" fill="#FFE69B" stroke="#6B3F52" stroke-width="2.8"/></svg>' },
-        { id: "stk_crown", label: "Sparkle Crown", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M10 46 14 20l12 11 6-15 6 15 12-11 4 26H10Z" fill="#FFE69B" stroke="#6B3F52" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="37" r="4" fill="#F48DA9" stroke="#6B3F52" stroke-width="2"/></svg>' },
-        { id: "stk_letter", label: "Love Note", svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="34" rx="6" fill="#FFFDFB" stroke="#6B3F52" stroke-width="3"/><path d="M10 19 32 36 54 19" fill="none" stroke="#6B3F52" stroke-width="2.8" stroke-linejoin="round"/><path d="M32 41c-4-3-6.5-5.5-6.5-8.2a3.5 3.5 0 0 1 6.5-1.8 3.5 3.5 0 0 1 6.5 1.8c0 2.7-2.5 5.2-6.5 8.2Z" fill="#F48DA9"/></svg>' }
+      const RECENT_STICKERS_KEY = "roselock_recent_stickers";
+      if (typeof LS_KEYS === "object" && LS_KEYS) LS_KEYS.recentStickers = RECENT_STICKERS_KEY;
+
+      const MINI_NOTE_FONTS = [
+        { id: "Caveat", label: "Caveat", css: "'Caveat', cursive" },
+        { id: "Patrick Hand", label: "Patrick Hand", css: "'Patrick Hand', cursive" },
+        { id: "Dancing Script", label: "Dancing Script", css: "'Dancing Script', cursive" },
+        { id: "Playfair Display", label: "Playfair", css: "'Playfair Display', Georgia, serif" },
+        { id: "Cormorant Garamond", label: "Cormorant", css: "'Cormorant Garamond', Georgia, serif" },
+        { id: "Special Elite", label: "Typewriter", css: "'Special Elite', monospace" },
+        { id: "Quicksand", label: "Quicksand", css: "'Quicksand', sans-serif" },
+        { id: "Silkscreen", label: "Silkscreen", css: "'Silkscreen', monospace" }
       ];
 
-      function svgToDataUrl(svgStr) {
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
-      }
+      const MINI_NOTE_COLORS = [
+        { hex: "#3A2D2D", name: "Soft Ink Black" },
+        { hex: "#5C3D2E", name: "Cocoa Brown" },
+        { hex: "#7A283B", name: "Burgundy" },
+        { hex: "#B55B76", name: "Dusty Rose" },
+        { hex: "#5D7052", name: "Matcha Olive" },
+        { hex: "#344966", name: "Muted Navy" },
+        { hex: "#F6EFE9", name: "Antique Cream" },
+        { hex: "#FFFFFF", name: "Pure White" }
+      ];
+
+      const WASHI_SOLID_FALLBACKS = [
+        { id: "washi_solid_pink", name: "Strawberry Milk", solidColor: "#F48DA9", swatchColor: "#F48DA9" },
+        { id: "washi_solid_matcha", name: "Matcha Cream", solidColor: "#A6D19A", swatchColor: "#A6D19A" },
+        { id: "washi_solid_butter", name: "Butter Vanilla", solidColor: "#F5DC89", swatchColor: "#F5DC89" },
+        { id: "washi_solid_lilac", name: "Lavender Mist", solidColor: "#CAB2E6", swatchColor: "#CAB2E6" },
+        { id: "washi_solid_sky", name: "Cloud Sky", solidColor: "#9ECCF3", swatchColor: "#9ECCF3" }
+      ];
+
+      const STICKER_CATS = ["All", "Recent", "Matcha", "Pink Y2K", "Vintage", "Mint Choco", "Sweet Lolita", "Ocean", "Angelic", "Paris", "Cherry", "Dark Rose", "Ephemera"];
+      const FRAME_SUBCATS = ["All", "Cameras", "Film & Polaroid", "Devices", "Windows", "Ornate & Vintage", "ID & Cards"];
+      const NOTE_SUBCATS = ["All", "Blank", "Labeled", "Shaped"];
 
       const scrap = {
         date: typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10),
@@ -26197,15 +26678,156 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         redoStack: [],
         items: [],
         selectedId: "",
+        activeInspector: "", // "" | "frame" | "mini_note" | "washi"
+        activeFrameSlot: 0,
         saveTimer: null,
-        initialized: false
+        initialized: false,
+        manifest: { stickers: [], frames: [], miniNotes: [], washiTapes: [] },
+        manifestLoaded: false,
+        drawerTab: "stickers",
+        drawerOpen: true,
+        stickerFilter: "All",
+        frameFilter: "All",
+        noteFilter: "All",
+        washiDrawMode: true,
+        activeWashiPatternId: "",
+        insertScatterIdx: 0,
+        recentStickers: (() => {
+          try { const a = JSON.parse(localStorage.getItem(RECENT_STICKERS_KEY) || "[]"); return Array.isArray(a) ? a.slice(0, 20) : []; } catch { return []; }
+        })()
       };
 
       const scrapCanvas = document.getElementById("scrapCanvas");
       const scrapCtx = scrapCanvas ? scrapCanvas.getContext("2d") : null;
       const scrapBox = document.getElementById("scrapCanvasBox");
       const scrapStage = document.getElementById("scrapOverlayStage");
+      const scrapFloatBar = document.getElementById("scrapFloatBar");
+      const washiGhostEl = document.getElementById("scrapWashiPreviewGhost");
+      const dragGhostEl = document.getElementById("scrapDragGhost");
 
+      function cloneItems(list) {
+        try { return JSON.parse(JSON.stringify(list || [])); } catch { return []; }
+      }
+
+      function nextZIndex(preferTop) {
+        let maxZ = 10;
+        scrap.items.forEach(it => { if ((it.zIndex || 10) > maxZ) maxZ = it.zIndex; });
+        return preferTop ? maxZ + 2 : maxZ + 1;
+      }
+
+      function getFontCss(fontId) {
+        const f = MINI_NOTE_FONTS.find(x => x.id === fontId);
+        return f ? f.css : "'Patrick Hand', cursive";
+      }
+
+      function recordRecentSticker(id) {
+        if (!id) return;
+        scrap.recentStickers = [id, ...scrap.recentStickers.filter(x => x !== id)].slice(0, 20);
+        try { localStorage.setItem(RECENT_STICKERS_KEY, JSON.stringify(scrap.recentStickers)); } catch {}
+      }
+
+      // Deterministic Seeded PRNG + Torn / Scallop / Straight Washi Edge Path Builder
+      function mulberry32(seed) {
+        let a = (seed >>> 0) || 1337;
+        return function() {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function buildWashiEdgePoints(len, wid, edgeStyle, seed) {
+        const L = Math.max(40, len);
+        const H = Math.max(16, wid);
+        const rnd = mulberry32(seed || 4242);
+        const pts = [];
+        if (edgeStyle === "straight") {
+          return [[0, 0], [L, 0], [L, H], [0, H]];
+        }
+        if (edgeStyle === "scallop") {
+          const bumps = Math.max(3, Math.round(H / 9));
+          const amp = Math.min(6, H * 0.16);
+          pts.push([amp, 0]);
+          pts.push([L - amp, 0]);
+          // Right scalloped edge
+          for (let i = 0; i < bumps; i++) {
+            const y0 = (i / bumps) * H;
+            const yMid = ((i + 0.5) / bumps) * H;
+            const y1 = ((i + 1) / bumps) * H;
+            pts.push([L, yMid]);
+            pts.push([L - amp, y1]);
+          }
+          pts.push([amp, H]);
+          // Left scalloped edge
+          for (let i = bumps - 1; i >= 0; i--) {
+            const yMid = ((i + 0.5) / bumps) * H;
+            const y0 = (i / bumps) * H;
+            pts.push([0, yMid]);
+            pts.push([amp, y0]);
+          }
+          return pts;
+        }
+        // Default: realistic fibrous torn paper edges
+        const steps = Math.max(7, Math.round(H / 4.5));
+        const maxTear = Math.min(11, Math.max(5, H * 0.24));
+        const leftPts = [];
+        const rightPts = [];
+        for (let i = 0; i <= steps; i++) {
+          const y = (i / steps) * H;
+          const jagL = (i === 0 || i === steps) ? rnd() * (maxTear * 0.5) : (0.15 + rnd() * 0.85) * maxTear;
+          const jagR = (i === 0 || i === steps) ? rnd() * (maxTear * 0.5) : (0.15 + rnd() * 0.85) * maxTear;
+          leftPts.push([Number(jagL.toFixed(1)), Number(y.toFixed(1))]);
+          rightPts.push([Number((L - jagR).toFixed(1)), Number(y.toFixed(1))]);
+        }
+        pts.push(...rightPts);
+        for (let i = leftPts.length - 1; i >= 0; i--) pts.push(leftPts[i]);
+        return pts;
+      }
+
+      function buildWashiSvgPath(len, wid, edgeStyle, seed) {
+        const pts = buildWashiEdgePoints(len, wid, edgeStyle, seed);
+        if (!pts.length) return "";
+        return "M" + pts.map(p => p[0] + "," + p[1]).join(" L") + " Z";
+      }
+
+      function getAllWashiPatterns() {
+        return [...(scrap.manifest.washiTapes || []), ...WASHI_SOLID_FALLBACKS];
+      }
+
+      function findWashiPattern(pid) {
+        const all = getAllWashiPatterns();
+        return all.find(w => w.id === pid) || all[0] || WASHI_SOLID_FALLBACKS[0];
+      }
+
+      async function loadScrapManifest() {
+        if (scrap.manifestLoaded) return;
+        try {
+          const res = await fetch("./assets/scrapbook/manifest.json?v=26", { cache: "no-cache" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === "object") {
+              scrap.manifest = {
+                stickers: Array.isArray(data.stickers) ? data.stickers : [],
+                frames: Array.isArray(data.frames) ? data.frames : [],
+                miniNotes: Array.isArray(data.miniNotes) ? data.miniNotes : [],
+                washiTapes: Array.isArray(data.washiTapes) ? data.washiTapes : []
+              };
+            }
+          }
+        } catch {}
+        scrap.manifestLoaded = true;
+        if (!scrap.activeWashiPatternId) {
+          const firstW = getAllWashiPatterns()[0];
+          if (firstW) scrap.activeWashiPatternId = firstW.id;
+        }
+        renderScrapDrawer();
+        renderMiniNoteInspectorStatic();
+      }
+
+      // -----------------------------------------------------------------------
+      // CANVAS SIZING & UNIFIED UNDO / REDO (STROKES + ALL OBJECT ITEMS)
+      // -----------------------------------------------------------------------
       function resizeScrapCanvas(preserveContent = true) {
         if (!scrapCanvas || !scrapCtx || !scrapBox) return;
         const rect = scrapBox.getBoundingClientRect();
@@ -26230,13 +26852,27 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
       }
 
+      function captureScrapSnapshot() {
+        let strokeUrl = "";
+        try { if (scrapCanvas && scrapCanvas.width > 0) strokeUrl = scrapCanvas.toDataURL("image/png"); } catch {}
+        return { strokeUrl, items: cloneItems(scrap.items), paper: scrap.paper };
+      }
+
       function pushScrapUndo() {
         if (!scrapCanvas || scrapCanvas.width === 0) return;
         try {
-          scrap.undoStack.push(scrapCanvas.toDataURL("image/png"));
-          if (scrap.undoStack.length > 16) scrap.undoStack.shift();
+          scrap.undoStack.push(captureScrapSnapshot());
+          if (scrap.undoStack.length > 25) scrap.undoStack.shift();
           scrap.redoStack = [];
+          updateUndoRedoButtons();
         } catch {}
+      }
+
+      function updateUndoRedoButtons() {
+        const u = document.getElementById("btnScrapUndo");
+        const r = document.getElementById("btnScrapRedo");
+        if (u) u.style.opacity = scrap.undoStack.length > 1 ? "1" : "0.45";
+        if (r) r.style.opacity = scrap.redoStack.length > 0 ? "1" : "0.45";
       }
 
       function restoreScrapCanvasFromUrl(url) {
@@ -26257,6 +26893,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         });
       }
 
+      async function applyScrapSnapshot(snap) {
+        if (!snap) return;
+        scrap.paper = snap.paper || "cream";
+        scrap.items = cloneItems(snap.items);
+        if (scrap.selectedId && !scrap.items.some(x => x.id === scrap.selectedId)) {
+          scrap.selectedId = "";
+          scrap.activeInspector = "";
+        }
+        applyScrapPaperClass();
+        await restoreScrapCanvasFromUrl(snap.strokeUrl || "");
+        renderScrapOverlayItems();
+        syncInspectors();
+        updateUndoRedoButtons();
+        scheduleScrapSave();
+      }
+
       function applyScrapPaperClass() {
         if (!scrapBox) return;
         scrapBox.classList.remove("scrap-paper-cream", "scrap-paper-dot", "scrap-paper-gingham", "scrap-paper-lined");
@@ -26265,6 +26917,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const on = b.dataset.scrapPaper === scrap.paper;
           b.className = "scrap-paper-btn px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]");
         });
+      }
+
+      function syncToolButtons() {
+        const isWashiArmed = scrap.drawerTab === "washi" && scrap.washiDrawMode;
+        document.getElementById("scrapWashiDrawHint")?.classList.toggle("hidden", !isWashiArmed);
+        document.querySelectorAll(".scrap-tool-btn").forEach(x => {
+          const on = !isWashiArmed && x.dataset.scrapTool === scrap.tool;
+          x.className = "scrap-tool-btn px-2.5 py-1 rounded-full border text-[10px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52]");
+        });
+        if (scrapCanvas) {
+          scrapCanvas.style.cursor = isWashiArmed ? "crosshair" : (scrap.tool === "select" ? "default" : "crosshair");
+        }
       }
 
       function scheduleScrapSave() {
@@ -26288,7 +26952,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           await window.idbSetScrapbook(scrap.date, rec);
           if (st) st.textContent = locW("Tersimpan di IndexedDB ♡", "Saved in IndexedDB ♡");
           renderScrapRecentStrip();
-        }, 550);
+        }, 500);
       }
 
       async function renderScrapRecentStrip() {
@@ -26304,104 +26968,698 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }).join("");
       }
 
+      // -----------------------------------------------------------------------
+      // NORMALIZE & RENDER ALL OVERLAY ITEMS (STICKERS, FRAMES, MINI NOTES, WASHI, PHOTOS)
+      // -----------------------------------------------------------------------
+      function getSelectedItem() {
+        return scrap.items.find(x => x.id === scrap.selectedId) || null;
+      }
+
+      function normalizeItem(it, idx) {
+        if (!it.type) it.type = it.kind || "sticker";
+        if (typeof it.zIndex !== "number") it.zIndex = 10 + idx;
+        if (typeof it.x !== "number") it.x = 50;
+        if (typeof it.y !== "number") it.y = 50;
+        if (typeof it.scale !== "number") it.scale = 1;
+        if (typeof it.rot !== "number") it.rot = typeof it.angle === "number" ? it.angle : 0;
+        if (it.type === "washi") {
+          if (typeof it.length !== "number") it.length = 240;
+          if (typeof it.width !== "number") it.width = 34;
+          if (typeof it.angle !== "number") it.angle = it.rot || 0;
+          if (typeof it.opacity !== "number") it.opacity = 0.90;
+          if (!it.edgeStyle) it.edgeStyle = "torn";
+          if (!it.seed) it.seed = Math.floor(1000 + Math.random() * 8999);
+        }
+        return it;
+      }
+
       function renderScrapOverlayItems() {
-        if (!scrapStage) return;
-        scrapStage.innerHTML = scrap.items.map(it => {
+        if (!scrapStage || !scrapBox) return;
+        const boxRect = scrapBox.getBoundingClientRect();
+        const boxW = Math.max(240, boxRect.width || 640);
+        const washiScale = boxW / 640;
+
+        const sorted = [...scrap.items].map((it, idx) => normalizeItem(it, idx)).sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
+
+        scrapStage.innerHTML = sorted.map(it => {
           const sel = it.id === scrap.selectedId;
-          const w = Math.round((it.baseW || 84) * (it.scale || 1));
-          return '<div data-scrap-item="' + esc(it.id) + '" class="scrap-layer-item pointer-events-auto' + (sel ? " is-selected" : "") + '" style="left:' + it.x + '%;top:' + it.y + '%;width:' + w + 'px;transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);">' +
-            '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none rounded-lg" />' +
+          const locked = !!it.locked;
+          const flipT = it.flipX ? " scaleX(-1)" : "";
+          const z = it.zIndex || 10;
+
+          let innerHtml = "";
+          let boxStyle = "";
+
+          if (it.type === "washi") {
+            const wPx = Math.max(36, Math.round(it.length * washiScale));
+            const hPx = Math.max(14, Math.round(it.width * washiScale));
+            const pat = findWashiPattern(it.patternId);
+            const clipId = "wclip_" + it.id.replace(/[^a-zA-Z0-9_]/g, "");
+            const patId = "wpat_" + it.id.replace(/[^a-zA-Z0-9_]/g, "");
+            const pathD = buildWashiSvgPath(wPx, hPx, it.edgeStyle || "torn", it.seed || 4242);
+            const patW = Math.max(40, Math.round(hPx * (pat.aspectRatio || 4.8)));
+            const fillAttr = pat.src
+              ? 'url(#' + patId + ')'
+              : (pat.solidColor || "#F48DA9");
+            const patDef = pat.src
+              ? '<pattern id="' + patId + '" patternUnits="userSpaceOnUse" width="' + patW + '" height="' + hPx + '"' + (it.flipX ? ' patternTransform="scale(-1,1)"' : '') + '>' +
+                  '<image href="' + esc(pat.src) + '" x="0" y="0" width="' + patW + '" height="' + hPx + '" preserveAspectRatio="none" />' +
+                '</pattern>'
+              : "";
+
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.angle || 0) + 'deg);';
+            innerHtml =
+              '<svg viewBox="0 0 ' + wPx + ' ' + hPx + '" width="' + wPx + '" height="' + hPx + '" class="block w-full h-full pointer-events-none" style="opacity:' + (it.opacity ?? 0.9) + ';filter:drop-shadow(0 2px 3px rgba(0,0,0,0.09));">' +
+                '<defs>' + patDef + '<clipPath id="' + clipId + '"><path d="' + pathD + '"/></clipPath></defs>' +
+                '<g clip-path="url(#' + clipId + ')">' +
+                  '<rect x="0" y="0" width="' + wPx + '" height="' + hPx + '" fill="' + fillAttr + '" />' +
+                  '<rect x="0" y="0" width="' + wPx + '" height="' + hPx + '" fill="rgba(255,255,255,0.08)" />' +
+                '</g>' +
+              '</svg>';
+          } else if (it.type === "frame") {
+            const wPx = Math.round((it.baseW || 175) * (it.scale || 1));
+            const hPx = Math.round(wPx / Math.max(0.25, it.aspectRatio || 1));
+            const openings = Array.isArray(it.openings) ? it.openings : [];
+            const slots = Array.isArray(it.slots) ? it.slots : [];
+            const slotsHtml = openings.map((op, oi) => {
+              const slot = slots[oi];
+              const rad = (op.shape === "oval" || op.shape === "circle") ? "border-radius:50%;" : "";
+              const maskCss = op.maskSrc
+                ? '-webkit-mask-image:url(' + esc(op.maskSrc) + ');mask-image:url(' + esc(op.maskSrc) + ');-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;'
+                : "";
+              const slotStyle = 'left:' + (op.x * 100).toFixed(2) + '%;top:' + (op.y * 100).toFixed(2) + '%;width:' + (op.w * 100).toFixed(2) + '%;height:' + (op.h * 100).toFixed(2) + '%;' + rad + maskCss;
+              if (slot && slot.src) {
+                const zm = (slot.zoom || 1.05);
+                const px = slot.panX || 0;
+                const py = slot.panY || 0;
+                return '<div class="scrap-frame-slot" style="' + slotStyle + '">' +
+                  '<img src="' + esc(slot.src) + '" alt="" draggable="false" class="scrap-frame-slot-img" style="transform:translate(calc(-50% + ' + px + '%), calc(-50% + ' + py + '%)) scale(' + zm + ');" />' +
+                '</div>';
+              }
+              return '<div class="scrap-frame-slot' + (sel ? ' is-empty-hint' : '') + '" style="' + slotStyle + '"></div>';
+            }).join("");
+
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
+            innerHtml =
+              '<div class="relative w-full h-full pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '">' +
+                slotsHtml +
+                '<img src="' + esc(it.src) + '" alt="" draggable="false" class="relative z-[2] w-full h-full object-contain block pointer-events-none" />' +
+              '</div>';
+          } else if (it.type === "mini_note") {
+            const wPx = Math.round((it.baseW || 170) * (it.scale || 1));
+            const hPx = Math.round(wPx / Math.max(0.25, it.aspectRatio || 1));
+            const sa = it.safeArea || { top: 16, right: 14, bottom: 14, left: 14 };
+            const scaledFont = Math.max(8, Number(((it.fontSize || 16) * (it.scale || 1)).toFixed(1)));
+            const textStyle =
+              'top:' + sa.top + '%;right:' + sa.right + '%;bottom:' + sa.bottom + '%;left:' + sa.left + '%;' +
+              'font-family:' + getFontCss(it.fontFamily || "Patrick Hand") + ';' +
+              'font-size:' + scaledFont + 'px;' +
+              'line-height:' + (it.lineHeight || 1.3) + ';' +
+              'color:' + (it.textColor || it.defaultTextColor || "#3A2D2D") + ';' +
+              'text-align:' + (it.align || "left") + ';' +
+              'font-weight:' + (it.bold ? "700" : "500") + ';' +
+              'font-style:' + (it.italic ? "italic" : "normal") + ';';
+            const displayTxt = (it.text && it.text.length) ? esc(it.text) : (sel ? '<span style="opacity:0.45;">Double-tap to write...</span>' : "");
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
+            innerHtml =
+              '<div class="relative w-full h-full pointer-events-none">' +
+                '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-full object-contain block pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />' +
+                '<div class="scrap-note-text" style="' + textStyle + '">' + displayTxt + '</div>' +
+              '</div>';
+          } else {
+            // Sticker or Photo
+            const wPx = Math.round((it.baseW || (it.type === "photo" ? 155 : 96)) * (it.scale || 1));
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
+            innerHtml = '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none' + (it.type === "photo" ? " rounded-lg shadow-sm" : "") + '" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />';
+          }
+
+          let handlesHtml = "";
+          if (sel && !locked) {
+            if (it.type === "washi") {
+              handlesHtml =
+                '<div data-scrap-handle="washi-l" class="scrap-handle scrap-handle-washi-l" title="Extend / Rotate Left">' +
+                  '<svg viewBox="0 0 16 16" width="11" height="11"><path d="M10 4 6 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                '</div>' +
+                '<div data-scrap-handle="washi-r" class="scrap-handle scrap-handle-washi-r" title="Extend / Rotate Right">' +
+                  '<svg viewBox="0 0 16 16" width="11" height="11"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                '</div>';
+            } else {
+              handlesHtml =
+                '<div data-scrap-handle="rotate" class="scrap-handle scrap-handle-rotate" title="Rotate">' +
+                  '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 11a8 8 0 1 0-2.3 5.6M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                '</div>' +
+                '<div data-scrap-handle="resize" class="scrap-handle scrap-handle-resize" title="Resize">' +
+                  '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                '</div>';
+            }
+          }
+          if (locked && sel) {
+            handlesHtml = '<div class="scrap-lock-pill" title="Locked"><svg viewBox="0 0 24 24" width="11" height="11"><rect x="5" y="11" width="14" height="10" rx="2" fill="#F48DA9" stroke="#6B3F52" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="#6B3F52" stroke-width="2"/></svg></div>';
+          }
+
+          return '<div data-scrap-item="' + esc(it.id) + '" class="scrap-layer-item pointer-events-auto' + (sel ? " is-selected" : "") + (locked ? " is-locked" : "") + '" style="' + boxStyle + '">' +
+            innerHtml + handlesHtml +
           '</div>';
         }).join("");
-        document.getElementById("scrapItemControls")?.classList.toggle("hidden", !scrap.selectedId);
+
+        positionFloatingActionBar();
       }
 
-      async function loadScrapbookDate(dateIso) {
-        scrap.date = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
-        const di = document.getElementById("scrapDateInput");
-        if (di) di.value = scrap.date;
-        resizeScrapCanvas(false);
-        scrap.selectedId = "";
-        scrap.items = [];
-        scrap.paper = "cream";
-        scrap.undoStack = [];
-        scrap.redoStack = [];
-        if (scrapCanvas && scrapCtx && scrapBox) {
-          const r = scrapBox.getBoundingClientRect();
-          scrapCtx.clearRect(0, 0, r.width, r.height);
+      function positionFloatingActionBar() {
+        if (!scrapFloatBar || !scrapBox) return;
+        const it = getSelectedItem();
+        if (!it) {
+          scrapFloatBar.classList.add("hidden");
+          return;
         }
-        if (typeof window.idbGetScrapbook === "function") {
-          const rec = await window.idbGetScrapbook(scrap.date);
-          if (rec && typeof rec === "object") {
-            scrap.paper = rec.paper || "cream";
-            scrap.items = Array.isArray(rec.items) ? rec.items : [];
-            if (rec.strokeDataUrl) await restoreScrapCanvasFromUrl(rec.strokeDataUrl);
-          }
+        const editBtn = document.getElementById("btnScrapFloatEdit");
+        if (editBtn) {
+          const canEdit = it.type === "frame" || it.type === "mini_note" || it.type === "washi";
+          editBtn.classList.toggle("hidden", !canEdit);
+          editBtn.textContent = it.type === "frame" ? "Insert Photo" : (it.type === "mini_note" ? "Edit Text" : "Edit Washi");
         }
-        applyScrapPaperClass();
-        renderScrapOverlayItems();
-        pushScrapUndo();
-        renderScrapRecentStrip();
-      }
-      window.openScrapbookPage = () => {
-        setTimeout(() => {
-          resizeScrapCanvas(true);
-          if (!scrap.initialized) {
-            scrap.initialized = true;
-            loadScrapbookDate(scrap.date);
-          } else {
-            renderScrapRecentStrip();
-          }
-        }, 40);
-      };
+        const lockBtn = document.getElementById("btnScrapFloatLock");
+        if (lockBtn) lockBtn.textContent = it.locked ? "Unlock" : "Lock";
 
-      // Render Swatches & All Y2K Stickers Immediately (No Gachapon Lock!)
-      const swWrap = document.getElementById("scrapSwatches");
-      if (swWrap) {
-        swWrap.innerHTML = SCRAP_SWATCHES.map(c =>
-          '<button type="button" data-scrap-color="' + c + '" class="w-6 h-6 rounded-full border-2 cursor-pointer shrink-0" style="background:' + c + ';border-color:' + (c === scrap.color ? "#F48DA9" : "#6B3F52") + ';"></button>'
-        ).join("");
-        swWrap.addEventListener("click", e => {
-          const c = e.target.closest("[data-scrap-color]")?.dataset.scrapColor;
-          if (!c) return;
-          sfx.click(); scrap.color = c;
-          const cp = document.getElementById("scrapColorPicker");
-          if (cp) cp.value = c;
-          swWrap.querySelectorAll("[data-scrap-color]").forEach(b => {
-            b.style.borderColor = b.dataset.scrapColor === c ? "#F48DA9" : "#6B3F52";
+        scrapFloatBar.classList.remove("hidden");
+        const boxR = scrapBox.getBoundingClientRect();
+        const barW = Math.min(boxR.width - 16, scrapFloatBar.offsetWidth || 280);
+        const barH = scrapFloatBar.offsetHeight || 36;
+        const cx = (it.x / 100) * boxR.width;
+        const cy = (it.y / 100) * boxR.height;
+        const left = Math.max(8, Math.min(boxR.width - barW - 8, cx - barW / 2));
+        // Place neatly above or below item, clamped strictly inside box
+        let top = cy - 78;
+        if (top < 8) top = Math.min(boxR.height - barH - 8, cy + 56);
+        top = Math.max(8, Math.min(boxR.height - barH - 8, top));
+        scrapFloatBar.style.left = Math.round(left) + "px";
+        scrapFloatBar.style.top = Math.round(top) + "px";
+      }
+
+      // -----------------------------------------------------------------------
+      // CONTEXTUAL INSPECTORS (FRAME SLOTS / MINI NOTE FONT PICKER / WASHI)
+      // -----------------------------------------------------------------------
+      function syncInspectors() {
+        const it = getSelectedItem();
+        const fInsp = document.getElementById("scrapFrameInspector");
+        const nInsp = document.getElementById("scrapNoteInspector");
+        const wInsp = document.getElementById("scrapWashiInspector");
+        if (!it) {
+          scrap.activeInspector = "";
+          fInsp?.classList.add("hidden");
+          nInsp?.classList.add("hidden");
+          wInsp?.classList.add("hidden");
+          return;
+        }
+        fInsp?.classList.toggle("hidden", !(scrap.activeInspector === "frame" && it.type === "frame"));
+        nInsp?.classList.toggle("hidden", !(scrap.activeInspector === "mini_note" && it.type === "mini_note"));
+        wInsp?.classList.toggle("hidden", !(scrap.activeInspector === "washi" && it.type === "washi"));
+
+        if (scrap.activeInspector === "frame" && it.type === "frame") {
+          const ops = it.openings || [];
+          if (scrap.activeFrameSlot >= ops.length) scrap.activeFrameSlot = 0;
+          const titleEl = document.getElementById("scrapFrameInspTitle");
+          if (titleEl) titleEl.textContent = (it.name || "FRAME") + " (" + Math.max(1, ops.length) + " SLOT" + (ops.length > 1 ? "S" : "") + ")";
+          const tabs = document.getElementById("scrapFrameSlotTabs");
+          if (tabs) {
+            tabs.innerHTML = ops.map((op, oi) => {
+              const filled = !!(it.slots && it.slots[oi] && it.slots[oi].src);
+              const on = oi === scrap.activeFrameSlot;
+              return '<button type="button" data-frame-slot="' + oi + '" class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold cursor-pointer ' + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52]") + '">Slot ' + (oi + 1) + (filled ? " ✓" : "") + '</button>';
+            }).join("");
+          }
+          const sl = (it.slots && it.slots[scrap.activeFrameSlot]) || { zoom: 1.05, panX: 0, panY: 0 };
+          const zEl = document.getElementById("scrapFrameZoom");
+          const pxEl = document.getElementById("scrapFramePanX");
+          const pyEl = document.getElementById("scrapFramePanY");
+          const zLbl = document.getElementById("scrapFrameZoomLbl");
+          if (zEl) zEl.value = Math.round((sl.zoom || 1.05) * 100);
+          if (zLbl) zLbl.textContent = Math.round((sl.zoom || 1.05) * 100) + "%";
+          if (pxEl) pxEl.value = Math.round(sl.panX || 0);
+          if (pyEl) pyEl.value = Math.round(sl.panY || 0);
+        }
+
+        if (scrap.activeInspector === "mini_note" && it.type === "mini_note") {
+          const ta = document.getElementById("scrapNoteTextInput");
+          if (ta && document.activeElement !== ta) ta.value = it.text || "";
+          const fs = document.getElementById("scrapNoteFontSize");
+          const fsl = document.getElementById("scrapNoteFontSizeLbl");
+          const lh = document.getElementById("scrapNoteLineHeight");
+          if (fs) fs.value = it.fontSize || 16;
+          if (fsl) fsl.textContent = String(it.fontSize || 16);
+          if (lh) lh.value = Math.round((it.lineHeight || 1.3) * 10);
+
+          document.querySelectorAll("#scrapNoteFontList [data-note-font]").forEach(b => {
+            b.classList.toggle("is-active", b.dataset.noteFont === (it.fontFamily || "Patrick Hand"));
           });
-        });
+          document.querySelectorAll(".scrap-note-align-btn").forEach(b => {
+            const on = b.dataset.noteAlign === (it.align || "left");
+            b.style.background = on ? "#F48DA9" : "#FFFDFB";
+            b.style.color = on ? "#FFFDFB" : "#6B3F52";
+          });
+          const bBtn = document.getElementById("btnScrapNoteBold");
+          const iBtn = document.getElementById("btnScrapNoteItalic");
+          if (bBtn) { bBtn.style.background = it.bold ? "#F48DA9" : "#FFFDFB"; bBtn.style.color = it.bold ? "#FFFDFB" : "#6B3F52"; }
+          if (iBtn) { iBtn.style.background = it.italic ? "#F48DA9" : "#FFFDFB"; iBtn.style.color = it.italic ? "#FFFDFB" : "#6B3F52"; }
+          document.querySelectorAll("#scrapNoteColorSwatches [data-note-color]").forEach(b => {
+            b.style.boxShadow = b.dataset.noteColor.toLowerCase() === (it.textColor || it.defaultTextColor || "#3A2D2D").toLowerCase()
+              ? "0 0 0 2px #FFFDFB, 0 0 0 4px #F48DA9" : "none";
+          });
+        }
+
+        if (scrap.activeInspector === "washi" && it.type === "washi") {
+          const lEl = document.getElementById("scrapWashiLen");
+          const wEl = document.getElementById("scrapWashiWid");
+          const aEl = document.getElementById("scrapWashiAng");
+          const oEl = document.getElementById("scrapWashiOp");
+          if (lEl) lEl.value = Math.round(it.length || 240);
+          if (wEl) wEl.value = Math.round(it.width || 34);
+          if (aEl) aEl.value = Math.round(it.angle || 0);
+          if (oEl) oEl.value = Math.round((it.opacity ?? 0.9) * 100);
+          const ll = document.getElementById("scrapWashiLenLbl");
+          const wl = document.getElementById("scrapWashiWidLbl");
+          const al = document.getElementById("scrapWashiAngLbl");
+          const ol = document.getElementById("scrapWashiOpLbl");
+          if (ll) ll.textContent = String(Math.round(it.length || 240));
+          if (wl) wl.textContent = String(Math.round(it.width || 34));
+          if (al) al.textContent = Math.round(it.angle || 0) + "°";
+          if (ol) ol.textContent = Math.round((it.opacity ?? 0.9) * 100) + "%";
+          document.querySelectorAll(".scrap-washi-edge-btn").forEach(b => {
+            const on = b.dataset.washiEdge === (it.edgeStyle || "torn");
+            b.className = "scrap-washi-edge-btn px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52]");
+          });
+          const swStrip = document.getElementById("scrapWashiSwapStrip");
+          if (swStrip && !swStrip.dataset.built) {
+            swStrip.dataset.built = "1";
+            swStrip.innerHTML = getAllWashiPatterns().map(wp => {
+              const bg = wp.src
+                ? 'background-image:url(' + esc(wp.src) + ');background-repeat:repeat-x;background-size:auto 100%;'
+                : 'background:' + wp.solidColor + ';opacity:0.85;';
+              return '<button type="button" data-washi-swap="' + esc(wp.id) + '" title="' + esc(wp.name) + '" class="w-16 h-7 rounded-md border border-[#6B3F52]/30 shrink-0 cursor-pointer" style="' + bg + '"></button>';
+            }).join("");
+          }
+        }
       }
 
-      const stkTray = document.getElementById("scrapStickerTray");
-      if (stkTray) {
-        stkTray.innerHTML = Y2K_STICKERS.map(s =>
-          '<button type="button" data-add-sticker="' + s.id + '" title="' + esc(s.label) + '" class="w-11 h-11 rounded-xl border border-[#6B3F52]/20 bg-[#FFFDFB] hover:bg-[#FADCE6]/60 p-1.5 shrink-0 cursor-pointer flex items-center justify-center">' +
-            '<img src="' + svgToDataUrl(s.svg) + '" alt="' + esc(s.label) + '" class="w-full h-full object-contain pointer-events-none" />' +
-          '</button>'
-        ).join("");
-        stkTray.addEventListener("click", e => {
-          const sid = e.target.closest("[data-add-sticker]")?.dataset.addSticker;
-          const st = Y2K_STICKERS.find(x => x.id === sid);
+      function renderMiniNoteInspectorStatic() {
+        const fl = document.getElementById("scrapNoteFontList");
+        if (fl && !fl.dataset.built) {
+          fl.dataset.built = "1";
+          fl.innerHTML = MINI_NOTE_FONTS.map(f =>
+            '<button type="button" data-note-font="' + esc(f.id) + '" class="scrap-font-chip" style="font-family:' + f.css + ';">' + esc(f.label) + '</button>'
+          ).join("");
+        }
+        const cs = document.getElementById("scrapNoteColorSwatches");
+        if (cs && !cs.dataset.built) {
+          cs.dataset.built = "1";
+          cs.innerHTML = MINI_NOTE_COLORS.map(c =>
+            '<button type="button" data-note-color="' + c.hex + '" title="' + esc(c.name) + '" class="w-6 h-6 rounded-full border-2 border-[#6B3F52]/50 cursor-pointer shrink-0" style="background:' + c.hex + ';"></button>'
+          ).join("");
+        }
+        const ps = document.getElementById("scrapNotePaperSwap");
+        if (ps && scrap.manifest.miniNotes.length) {
+          ps.innerHTML = scrap.manifest.miniNotes.map(mn =>
+            '<button type="button" data-note-swap="' + esc(mn.id) + '" title="' + esc(mn.name) + '" class="w-10 h-10 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] p-1 shrink-0 cursor-pointer flex items-center justify-center">' +
+              '<img src="' + esc(mn.thumb || mn.src) + '" loading="lazy" decoding="async" alt="" class="max-w-full max-h-full object-contain pointer-events-none" />' +
+            '</button>'
+          ).join("");
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // INSERT ASSETS (STICKER / FRAME / MINI NOTE / WASHI)
+      // -----------------------------------------------------------------------
+      function getScatterCoords(dropX, dropY) {
+        if (typeof dropX === "number" && typeof dropY === "number") {
+          return { x: Math.max(8, Math.min(92, Number(dropX.toFixed(1)))), y: Math.max(8, Math.min(92, Number(dropY.toFixed(1)))) };
+        }
+        const offsets = [[0, 0], [4, -3], [-4, 3], [5, 4], [-5, -4], [2, 5], [-3, -5]];
+        const o = offsets[scrap.insertScatterIdx % offsets.length];
+        scrap.insertScatterIdx++;
+        return { x: 50 + o[0], y: 50 + o[1] };
+      }
+
+      function insertManifestItem(kind, assetId, dropX, dropY) {
+        const pos = getScatterCoords(dropX, dropY);
+        if (kind === "sticker") {
+          const st = scrap.manifest.stickers.find(x => x.id === assetId);
           if (!st) return;
-          sfx.click();
-          const item = { id: "it_" + Date.now(), kind: "sticker", src: svgToDataUrl(st.svg), x: 50, y: 50, baseW: 78, scale: 1, rot: 0 };
+          recordRecentSticker(st.id);
+          const item = {
+            id: "stk_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            type: "sticker",
+            assetId: st.id,
+            src: st.src,
+            aspectRatio: st.aspectRatio || 1,
+            x: pos.x,
+            y: pos.y,
+            baseW: 96,
+            scale: 1,
+            rot: 0,
+            flipX: false,
+            locked: false,
+            zIndex: nextZIndex(false)
+          };
           scrap.items.push(item);
           scrap.selectedId = item.id;
-          renderScrapOverlayItems();
-          scheduleScrapSave();
-        });
+          scrap.activeInspector = "";
+        } else if (kind === "frame") {
+          const fr = scrap.manifest.frames.find(x => x.id === assetId);
+          if (!fr) return;
+          const item = {
+            id: "frm_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            type: "frame",
+            assetId: fr.id,
+            name: fr.name || "Frame",
+            src: fr.src,
+            aspectRatio: fr.aspectRatio || 1,
+            openings: cloneItems(fr.openings || []),
+            slots: (fr.openings || []).map(() => null),
+            x: pos.x,
+            y: pos.y,
+            baseW: 175,
+            scale: 1,
+            rot: 0,
+            flipX: false,
+            locked: false,
+            zIndex: nextZIndex(true) // Frames default above photos!
+          };
+          scrap.items.push(item);
+          scrap.selectedId = item.id;
+          scrap.activeFrameSlot = 0;
+          scrap.activeInspector = "frame";
+        } else if (kind === "mini_note") {
+          const mn = scrap.manifest.miniNotes.find(x => x.id === assetId);
+          if (!mn) return;
+          const item = {
+            id: "note_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            type: "mini_note",
+            assetId: mn.id,
+            name: mn.name || "Mini Note",
+            src: mn.src,
+            aspectRatio: mn.aspectRatio || 1,
+            safeArea: cloneItems(mn.safeArea || { top: 16, right: 14, bottom: 14, left: 14 }),
+            defaultTextColor: mn.defaultTextColor || "#3A2D2D",
+            textColor: mn.defaultTextColor || "#3A2D2D",
+            text: "",
+            fontFamily: "Patrick Hand",
+            fontSize: 16,
+            lineHeight: 1.3,
+            align: "left",
+            bold: false,
+            italic: false,
+            x: pos.x,
+            y: pos.y,
+            baseW: 175,
+            scale: 1,
+            rot: 0,
+            flipX: false,
+            locked: false,
+            zIndex: nextZIndex(false)
+          };
+          scrap.items.push(item);
+          scrap.selectedId = item.id;
+          scrap.activeInspector = "mini_note";
+        } else if (kind === "washi") {
+          const pat = findWashiPattern(assetId || scrap.activeWashiPatternId);
+          const item = {
+            id: "washi_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            type: "washi",
+            patternId: pat.id,
+            x: pos.x,
+            y: pos.y,
+            length: 240,
+            width: 34,
+            angle: -4,
+            opacity: 0.90,
+            edgeStyle: "torn",
+            seed: Math.floor(1000 + Math.random() * 8999),
+            flipX: false,
+            locked: false,
+            zIndex: nextZIndex(true)
+          };
+          scrap.items.push(item);
+          scrap.selectedId = item.id;
+          scrap.activeInspector = "washi";
+        }
+        // Switch away from pen if user is placing assets unless washi draw armed
+        if (kind !== "washi") {
+          scrap.tool = "select";
+          syncToolButtons();
+        }
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+        sfx.click();
       }
 
-      // Photo / Photobooth Strip Import (Compressed for Lean IndexedDB)
-      document.getElementById("scrapPhotoInput")?.addEventListener("change", e => {
-        const f = e.target.files?.[0];
-        if (!f) return;
+      // -----------------------------------------------------------------------
+      // 4-TAB ASSET DRAWER RENDERER + DRAG-FROM-DRAWER
+      // -----------------------------------------------------------------------
+      function renderScrapDrawer() {
+        document.querySelectorAll("[data-scrap-dtab]").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.scrapDtab === scrap.drawerTab);
+        });
+        const filtersEl = document.getElementById("scrapDrawerFilters");
+        const tipEl = document.getElementById("scrapDrawerTipBar");
+        const bodyEl = document.getElementById("scrapDrawerBody");
+        const togBtn = document.getElementById("btnScrapDrawerToggle");
+        if (togBtn) togBtn.textContent = scrap.drawerOpen ? "Hide" : "Show";
+        if (!filtersEl || !bodyEl || !tipEl) return;
+
+        bodyEl.classList.toggle("hidden", !scrap.drawerOpen);
+        tipEl.classList.add("hidden");
+
+        if (scrap.drawerTab === "stickers") {
+          const presentCats = new Set(scrap.manifest.stickers.map(s => s.category));
+          const pills = STICKER_CATS.filter(c => c === "All" || c === "Recent" || presentCats.has(c));
+          filtersEl.innerHTML = pills.map(c => {
+            const on = c === scrap.stickerFilter;
+            const cnt = c === "All" ? scrap.manifest.stickers.length : (c === "Recent" ? scrap.recentStickers.length : scrap.manifest.stickers.filter(s => s.category === c).length);
+            return '<button type="button" data-scrap-filter="' + esc(c) + '" class="px-2.5 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer shrink-0 ' + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]") + '">' + esc(c) + ' <span style="opacity:0.72;">' + cnt + '</span></button>';
+          }).join("");
+
+          let list = scrap.manifest.stickers;
+          if (scrap.stickerFilter === "Recent") {
+            list = scrap.recentStickers.map(id => scrap.manifest.stickers.find(s => s.id === id)).filter(Boolean);
+          } else if (scrap.stickerFilter !== "All") {
+            list = list.filter(s => s.category === scrap.stickerFilter);
+          }
+
+          if (!list.length) {
+            bodyEl.innerHTML = '<div class="p-4 text-center text-[11px] font-bold text-[#946A7D]">' + (scrap.stickerFilter === "Recent" ? "Tap any sticker to build your Recent tray ♡" : "No stickers in this category yet.") + '</div>';
+          } else {
+            bodyEl.innerHTML = '<div class="scrap-thumb-grid">' + list.map(s =>
+              '<button type="button" data-asset-kind="sticker" data-asset-id="' + esc(s.id) + '" data-asset-src="' + esc(s.thumb || s.src) + '" title="' + esc(s.name) + '" class="scrap-asset-tile">' +
+                '<img src="' + esc(s.thumb || s.src) + '" loading="lazy" decoding="async" alt="' + esc(s.name) + '" />' +
+              '</button>'
+            ).join("") + '</div>';
+          }
+        } else if (scrap.drawerTab === "frames") {
+          const presentSub = new Set(scrap.manifest.frames.map(f => f.subCategory));
+          const pills = FRAME_SUBCATS.filter(c => c === "All" || presentSub.has(c));
+          filtersEl.innerHTML = pills.map(c => {
+            const on = c === scrap.frameFilter;
+            const cnt = c === "All" ? scrap.manifest.frames.length : scrap.manifest.frames.filter(f => f.subCategory === c).length;
+            return '<button type="button" data-scrap-filter="' + esc(c) + '" class="px-2.5 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer shrink-0 ' + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]") + '">' + esc(c) + ' <span style="opacity:0.72;">' + cnt + '</span></button>';
+          }).join("");
+
+          if (scrap.drawerOpen) {
+            tipEl.classList.remove("hidden");
+            tipEl.innerHTML = '<span>Place frames on top of photos or tap <b>Insert Photo</b> after selecting a frame.</span>';
+          }
+
+          let list = scrap.manifest.frames;
+          if (scrap.frameFilter !== "All") list = list.filter(f => f.subCategory === scrap.frameFilter);
+          bodyEl.innerHTML = '<div class="scrap-thumb-grid">' + list.map(f =>
+            '<button type="button" data-asset-kind="frame" data-asset-id="' + esc(f.id) + '" data-asset-src="' + esc(f.thumb || f.src) + '" title="' + esc(f.name) + '" class="scrap-asset-tile">' +
+              '<img src="' + esc(f.thumb || f.src) + '" loading="lazy" decoding="async" alt="' + esc(f.name) + '" />' +
+              ((f.openings && f.openings.length > 1) ? '<span class="absolute bottom-1 right-1 px-1 rounded-full bg-[#F48DA9] text-white text-[8px] font-black">' + f.openings.length + '</span>' : '') +
+            '</button>'
+          ).join("") + '</div>';
+        } else if (scrap.drawerTab === "mini_notes") {
+          const presentSub = new Set(scrap.manifest.miniNotes.map(n => n.subCategory));
+          const pills = NOTE_SUBCATS.filter(c => c === "All" || presentSub.has(c));
+          filtersEl.innerHTML = pills.map(c => {
+            const on = c === scrap.noteFilter;
+            const cnt = c === "All" ? scrap.manifest.miniNotes.length : scrap.manifest.miniNotes.filter(n => n.subCategory === c).length;
+            return '<button type="button" data-scrap-filter="' + esc(c) + '" class="px-2.5 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer shrink-0 ' + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]") + '">' + esc(c) + ' <span style="opacity:0.72;">' + cnt + '</span></button>';
+          }).join("");
+
+          if (scrap.drawerOpen) {
+            tipEl.classList.remove("hidden");
+            tipEl.innerHTML = '<span>Tap a Mini Note to place it, then double-tap or tap <b>Edit Text</b> to pick from 8 Google Fonts.</span>';
+          }
+
+          let list = scrap.manifest.miniNotes;
+          if (scrap.noteFilter !== "All") list = list.filter(n => n.subCategory === scrap.noteFilter);
+          bodyEl.innerHTML = '<div class="scrap-thumb-grid">' + list.map(n =>
+            '<button type="button" data-asset-kind="mini_note" data-asset-id="' + esc(n.id) + '" data-asset-src="' + esc(n.thumb || n.src) + '" title="' + esc(n.name) + '" class="scrap-asset-tile">' +
+              '<img src="' + esc(n.thumb || n.src) + '" loading="lazy" decoding="async" alt="' + esc(n.name) + '" />' +
+            '</button>'
+          ).join("") + '</div>';
+        } else if (scrap.drawerTab === "washi") {
+          filtersEl.innerHTML =
+            '<label class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-[#4E2A3A] cursor-pointer select-none px-1">' +
+              '<input id="chkScrapWashiDrawMode" type="checkbox" class="w-3.5 h-3.5 accent-[#F48DA9]" ' + (scrap.washiDrawMode ? "checked" : "") + ' />' +
+              '<span>Draw-to-Lay (Point A → B)</span>' +
+            '</label>' +
+            '<button type="button" id="btnScrapWashiAddStrip" class="ml-1 px-2.5 py-0.5 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[9.5px] font-extrabold cursor-pointer shrink-0">+ Add Strip</button>';
+
+          if (scrap.drawerOpen) {
+            tipEl.classList.remove("hidden");
+            tipEl.innerHTML = '<span>Pick a pattern then drag across the page to lay custom-length tape, or tap <b>+ Add Strip</b> (double-tap pattern).</span>';
+          }
+
+          const allW = getAllWashiPatterns();
+          bodyEl.innerHTML = '<div class="scrap-washi-grid">' + allW.map(w => {
+            const on = w.id === scrap.activeWashiPatternId;
+            const prevStyle = w.src
+              ? 'background-image:url(' + esc(w.src) + ');'
+              : 'background:' + w.solidColor + ';opacity:0.84;';
+            return '<button type="button" data-washi-pick="' + esc(w.id) + '" class="scrap-washi-card' + (on ? " is-active" : "") + '">' +
+              '<div class="scrap-washi-strip-preview" style="' + prevStyle + '"></div>' +
+              '<div class="text-[9.5px] font-extrabold text-[#6B3F52] mt-1 truncate">' + esc(w.name) + '</div>' +
+            '</button>';
+          }).join("") + '</div>';
+        }
+        syncToolButtons();
+      }
+
+      // Drawer Event Listeners
+      document.getElementById("scrapAssetDrawer")?.addEventListener("click", e => {
+        const dtab = e.target.closest("[data-scrap-dtab]")?.dataset.scrapDtab;
+        if (dtab) {
+          sfx.click();
+          scrap.drawerTab = dtab;
+          scrap.drawerOpen = true;
+          renderScrapDrawer();
+          return;
+        }
+        if (e.target.closest("#btnScrapDrawerToggle")) {
+          sfx.click();
+          scrap.drawerOpen = !scrap.drawerOpen;
+          renderScrapDrawer();
+          return;
+        }
+        const flt = e.target.closest("[data-scrap-filter]")?.dataset.scrapFilter;
+        if (flt) {
+          sfx.click();
+          if (scrap.drawerTab === "stickers") scrap.stickerFilter = flt;
+          else if (scrap.drawerTab === "frames") scrap.frameFilter = flt;
+          else if (scrap.drawerTab === "mini_notes") scrap.noteFilter = flt;
+          renderScrapDrawer();
+          return;
+        }
+        if (e.target.closest("#btnScrapWashiAddStrip")) {
+          insertManifestItem("washi", scrap.activeWashiPatternId);
+          return;
+        }
+        const wp = e.target.closest("[data-washi-pick]")?.dataset.washiPick;
+        if (wp) {
+          sfx.click();
+          const now = Date.now();
+          const isDouble = (scrap._lastWashiPick === wp && now - (scrap._lastWashiPickTs || 0) < 340);
+          scrap._lastWashiPick = wp;
+          scrap._lastWashiPickTs = now;
+          scrap.activeWashiPatternId = wp;
+          if (isDouble) {
+            insertManifestItem("washi", wp);
+          } else {
+            scrap.washiDrawMode = true;
+            renderScrapDrawer();
+            showToast(locW("Seret di kanvas untuk menempel Washi Tape ♡", "Drag on canvas to lay Washi Tape ♡"));
+          }
+          return;
+        }
+      });
+
+      document.getElementById("scrapAssetDrawer")?.addEventListener("change", e => {
+        if (e.target && e.target.id === "chkScrapWashiDrawMode") {
+          scrap.washiDrawMode = !!e.target.checked;
+          syncToolButtons();
+        }
+      });
+
+      document.getElementById("btnScrapWashiDrawDone")?.addEventListener("click", () => {
+        scrap.washiDrawMode = false;
+        const chk = document.getElementById("chkScrapWashiDrawMode");
+        if (chk) chk.checked = false;
+        syncToolButtons();
+      });
+
+      // Tap-to-Insert (native click: works on touch, mouse, Apple Pencil & keyboard) + Drag-From-Drawer onto Canvas
+      let drawerDrag = null;
+      let lastDrawerDropTs = 0;
+
+      document.getElementById("scrapDrawerBody")?.addEventListener("click", e => {
+        if (Date.now() - lastDrawerDropTs < 320) return;
+        const tile = e.target.closest("[data-asset-kind]");
+        if (!tile) return;
+        insertManifestItem(tile.dataset.assetKind, tile.dataset.assetId);
+        const recentBadge = document.querySelector('#scrapDrawerFilters [data-scrap-filter="Recent"] span');
+        if (recentBadge) recentBadge.textContent = String(scrap.recentStickers.length);
+      });
+
+      document.getElementById("scrapDrawerBody")?.addEventListener("pointerdown", e => {
+        const tile = e.target.closest("[data-asset-kind]");
+        if (!tile) return;
+        drawerDrag = {
+          kind: tile.dataset.assetKind,
+          id: tile.dataset.assetId,
+          src: tile.dataset.assetSrc,
+          startX: e.clientX,
+          startY: e.clientY,
+          dragging: false,
+          pointerId: e.pointerId
+        };
+      });
+      window.addEventListener("pointermove", e => {
+        if (!drawerDrag || e.pointerId !== drawerDrag.pointerId) return;
+        const dist = Math.hypot(e.clientX - drawerDrag.startX, e.clientY - drawerDrag.startY);
+        if (!drawerDrag.dragging && dist > 14) {
+          drawerDrag.dragging = true;
+          if (dragGhostEl) {
+            dragGhostEl.src = drawerDrag.src;
+            dragGhostEl.classList.remove("hidden");
+          }
+        }
+        if (drawerDrag.dragging && dragGhostEl) {
+          dragGhostEl.style.left = e.clientX + "px";
+          dragGhostEl.style.top = e.clientY + "px";
+        }
+      });
+      window.addEventListener("pointerup", e => {
+        if (!drawerDrag || e.pointerId !== drawerDrag.pointerId) return;
+        const dd = drawerDrag;
+        drawerDrag = null;
+        if (dragGhostEl) dragGhostEl.classList.add("hidden");
+        if (dd.dragging && scrapBox) {
+          const r = scrapBox.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+            lastDrawerDropTs = Date.now();
+            const xPct = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
+            const yPct = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+            insertManifestItem(dd.kind, dd.id, xPct, yPct);
+            const recentBadge = document.querySelector('#scrapDrawerFilters [data-scrap-filter="Recent"] span');
+            if (recentBadge) recentBadge.textContent = String(scrap.recentStickers.length);
+          }
+        }
+      });
+      window.addEventListener("pointercancel", () => {
+        drawerDrag = null;
+        dragGhostEl?.classList.add("hidden");
+      });
+
+      // -----------------------------------------------------------------------
+      // PHOTO IMPORT (STANDALONE PHOTO & FRAME SLOT PHOTO)
+      // -----------------------------------------------------------------------
+      function compressImageFile(file, maxDim, cb) {
         const r = new FileReader();
         r.onload = () => {
           const im = new Image();
           im.onload = () => {
-            const maxDim = 720;
             const sc = Math.min(1, maxDim / Math.max(im.width || 1, im.height || 1));
             const tw = Math.max(40, Math.round(im.width * sc));
             const th = Math.max(40, Math.round(im.height * sc));
@@ -26409,115 +27667,650 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             c.width = tw; c.height = th;
             c.getContext("2d").drawImage(im, 0, 0, tw, th);
             let outUrl = "";
-            try { outUrl = c.toDataURL("image/webp", 0.82); } catch {}
-            if (!outUrl || outUrl.length < 30) outUrl = c.toDataURL("image/jpeg", 0.82);
-            const item = { id: "ph_" + Date.now(), kind: "photo", src: outUrl, x: 50, y: 50, baseW: 150, scale: 1, rot: 0 };
-            scrap.items.push(item);
-            scrap.selectedId = item.id;
-            renderScrapOverlayItems();
-            scheduleScrapSave();
-            sfx.done();
-            showToast(locW("Foto masuk ke Scrapbook! Geser & tap Stamp kalau sudah pas ♡", "Photo added! Drag & tap Stamp when ready ♡"));
+            try { outUrl = c.toDataURL("image/webp", 0.84); } catch {}
+            if (!outUrl || outUrl.length < 30) outUrl = c.toDataURL("image/jpeg", 0.84);
+            cb(outUrl, tw / Math.max(1, th));
           };
           im.src = r.result;
         };
-        r.readAsDataURL(f);
+        r.readAsDataURL(file);
+      }
+
+      document.getElementById("scrapPhotoInput")?.addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        compressImageFile(f, 760, (outUrl, ar) => {
+          const pos = getScatterCoords();
+          const item = {
+            id: "ph_" + Date.now(),
+            type: "photo",
+            src: outUrl,
+            aspectRatio: ar,
+            x: pos.x,
+            y: pos.y,
+            baseW: 165,
+            scale: 1,
+            rot: 0,
+            flipX: false,
+            locked: false,
+            zIndex: nextZIndex(false)
+          };
+          scrap.items.push(item);
+          scrap.selectedId = item.id;
+          scrap.activeInspector = "";
+          scrap.tool = "select";
+          syncToolButtons();
+          pushScrapUndo();
+          renderScrapOverlayItems();
+          syncInspectors();
+          scheduleScrapSave();
+          sfx.done();
+          showToast(locW("Foto masuk ke Scrapbook ♡", "Photo added to Scrapbook ♡"));
+        });
         e.target.value = "";
       });
 
-      // Drag & Select Floating Photos/Stickers on Overlay Stage
-      let dragItem = null, dStartX = 0, dStartY = 0, dOrigX = 0, dOrigY = 0;
+      document.getElementById("scrapFramePhotoInput")?.addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const it = getSelectedItem();
+        if (!it || it.type !== "frame") return;
+        compressImageFile(f, 840, outUrl => {
+          if (!Array.isArray(it.slots)) it.slots = [];
+          it.slots[scrap.activeFrameSlot] = { src: outUrl, zoom: 1.06, panX: 0, panY: 0 };
+          pushScrapUndo();
+          renderScrapOverlayItems();
+          syncInspectors();
+          scheduleScrapSave();
+          sfx.done();
+          showToast(locW("Foto masuk ke dalam Frame ♡", "Photo clipped inside Frame ♡"));
+        });
+        e.target.value = "";
+      });
+
+      // -----------------------------------------------------------------------
+      // UNIFIED POINTER EVENTS TRANSFORM ENGINE (MOVE, RESIZE, ROTATE, WASHI ENDPOINTS, PINCH)
+      // -----------------------------------------------------------------------
+      let activeOp = null; // { mode: "move"|"resize"|"rotate"|"washi-l"|"washi-r", item, ... }
+      const activePointers = new Map();
+      let pinchState = null;
+      let lastTapInfo = { id: "", ts: 0 };
+
       scrapStage?.addEventListener("pointerdown", e => {
-        const el = e.target.closest("[data-scrap-item]");
-        if (!el) return;
+        const handleEl = e.target.closest("[data-scrap-handle]");
+        const itemEl = e.target.closest("[data-scrap-item]");
+        if (!itemEl) return;
         e.stopPropagation();
-        const id = el.dataset.scrapItem;
+
+        const id = itemEl.dataset.scrapItem;
+        const it = scrap.items.find(x => x.id === id);
+        if (!it) return;
+
+        // Track multi-touch pointers for two-finger pinch/rotate on iPad
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        const now = Date.now();
+        const isDoubleTap = (!handleEl && lastTapInfo.id === id && now - lastTapInfo.ts < 340);
+        lastTapInfo = { id, ts: now };
+
         scrap.selectedId = id;
+        if (it.type !== scrap.activeInspector) scrap.activeInspector = "";
+
+        if (isDoubleTap && it.type === "mini_note") {
+          scrap.activeInspector = "mini_note";
+          renderScrapOverlayItems();
+          syncInspectors();
+          setTimeout(() => document.getElementById("scrapNoteTextInput")?.focus(), 40);
+          return;
+        }
+        if (isDoubleTap && it.type === "frame") {
+          scrap.activeInspector = "frame";
+          renderScrapOverlayItems();
+          syncInspectors();
+          return;
+        }
+
         renderScrapOverlayItems();
-        dragItem = scrap.items.find(x => x.id === id) || null;
-        if (!dragItem) return;
-        dStartX = e.clientX; dStartY = e.clientY;
-        dOrigX = dragItem.x; dOrigY = dragItem.y;
+        syncInspectors();
+
+        if (it.locked) return;
+
+        const boxR = scrapBox.getBoundingClientRect();
+        const cx = boxR.left + (it.x / 100) * boxR.width;
+        const cy = boxR.top + (it.y / 100) * boxR.height;
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          activeOp = null;
+          pinchState = {
+            item: it,
+            startDist: Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y)),
+            startAng: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x),
+            origScale: it.scale || 1,
+            origRot: it.type === "washi" ? (it.angle || 0) : (it.rot || 0),
+            origLen: it.length || 240,
+            moved: false
+          };
+          return;
+        }
+
+        if (handleEl) {
+          const hType = handleEl.dataset.scrapHandle;
+          const washiScale = Math.max(240, boxR.width) / 640;
+          if (hType === "resize") {
+            activeOp = {
+              mode: "resize",
+              item: it,
+              cx, cy,
+              startDist: Math.max(14, Math.hypot(e.clientX - cx, e.clientY - cy)),
+              origScale: it.scale || 1,
+              moved: false,
+              pointerId: e.pointerId
+            };
+          } else if (hType === "rotate") {
+            activeOp = {
+              mode: "rotate",
+              item: it,
+              cx, cy,
+              startAng: Math.atan2(e.clientY - cy, e.clientX - cx),
+              origRot: it.rot || 0,
+              moved: false,
+              pointerId: e.pointerId
+            };
+          } else if (hType === "washi-l" || hType === "washi-r") {
+            // Anchor the OPPOSITE endpoint while dragging this endpoint!
+            const halfPx = (it.length * washiScale) / 2;
+            const rad = ((it.angle || 0) * Math.PI) / 180;
+            const sign = hType === "washi-r" ? -1 : 1; // anchor is opposite end
+            const ax = cx + Math.cos(rad) * halfPx * sign;
+            const ay = cy + Math.sin(rad) * halfPx * sign;
+            activeOp = {
+              mode: hType,
+              item: it,
+              ax, ay,
+              washiScale,
+              moved: false,
+              pointerId: e.pointerId
+            };
+          }
+        } else {
+          activeOp = {
+            mode: "move",
+            item: it,
+            startX: e.clientX,
+            startY: e.clientY,
+            origX: it.x,
+            origY: it.y,
+            moved: false,
+            pointerId: e.pointerId
+          };
+        }
         try { scrapStage.setPointerCapture(e.pointerId); } catch {}
       });
+
       scrapStage?.addEventListener("pointermove", e => {
-        if (!dragItem || !scrapBox) return;
-        const r = scrapBox.getBoundingClientRect();
-        const dxPct = ((e.clientX - dStartX) / Math.max(1, r.width)) * 100;
-        const dyPct = ((e.clientY - dStartY) / Math.max(1, r.height)) * 100;
-        dragItem.x = Math.max(5, Math.min(95, Number((dOrigX + dxPct).toFixed(1))));
-        dragItem.y = Math.max(5, Math.min(95, Number((dOrigY + dyPct).toFixed(1))));
+        if (activePointers.has(e.pointerId)) {
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (pinchState && activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          const ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+          const dDeg = ((ang - pinchState.startAng) * 180) / Math.PI;
+          const ratio = dist / pinchState.startDist;
+          if (pinchState.item.type === "washi") {
+            pinchState.item.length = Math.max(60, Math.min(600, Math.round(pinchState.origLen * ratio)));
+            pinchState.item.angle = Math.round(pinchState.origRot + dDeg);
+          } else {
+            pinchState.item.scale = Math.max(0.32, Math.min(3.5, Number((pinchState.origScale * ratio).toFixed(2))));
+            pinchState.item.rot = Math.round(pinchState.origRot + dDeg);
+          }
+          pinchState.moved = true;
+          renderScrapOverlayItems();
+          return;
+        }
+        if (!activeOp || e.pointerId !== activeOp.pointerId || !scrapBox) return;
+        const boxR = scrapBox.getBoundingClientRect();
+        const it = activeOp.item;
+
+        if (activeOp.mode === "move") {
+          const dxPct = ((e.clientX - activeOp.startX) / Math.max(1, boxR.width)) * 100;
+          const dyPct = ((e.clientY - activeOp.startY) / Math.max(1, boxR.height)) * 100;
+          if (Math.abs(dxPct) > 0.2 || Math.abs(dyPct) > 0.2) activeOp.moved = true;
+          it.x = Math.max(3, Math.min(97, Number((activeOp.origX + dxPct).toFixed(1))));
+          it.y = Math.max(3, Math.min(97, Number((activeOp.origY + dyPct).toFixed(1))));
+        } else if (activeOp.mode === "resize") {
+          const curDist = Math.max(14, Math.hypot(e.clientX - activeOp.cx, e.clientY - activeOp.cy));
+          it.scale = Math.max(0.32, Math.min(3.5, Number((activeOp.origScale * (curDist / activeOp.startDist)).toFixed(2))));
+          activeOp.moved = true;
+        } else if (activeOp.mode === "rotate") {
+          const curAng = Math.atan2(e.clientY - activeOp.cy, e.clientX - activeOp.cx);
+          const deltaDeg = ((curAng - activeOp.startAng) * 180) / Math.PI;
+          it.rot = Math.round(activeOp.origRot + deltaDeg);
+          activeOp.moved = true;
+        } else if (activeOp.mode === "washi-l" || activeOp.mode === "washi-r") {
+          const dx = e.clientX - activeOp.ax;
+          const dy = e.clientY - activeOp.ay;
+          const pxLen = Math.max(36, Math.hypot(dx, dy));
+          let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+          if (activeOp.mode === "washi-l") deg += 180;
+          while (deg > 180) deg -= 360;
+          while (deg < -180) deg += 360;
+          const midX = (activeOp.ax + e.clientX) / 2;
+          const midY = (activeOp.ay + e.clientY) / 2;
+          it.x = Math.max(3, Math.min(97, Number((((midX - boxR.left) / Math.max(1, boxR.width)) * 100).toFixed(1))));
+          it.y = Math.max(3, Math.min(97, Number((((midY - boxR.top) / Math.max(1, boxR.height)) * 100).toFixed(1))));
+          it.length = Math.max(60, Math.min(600, Math.round(pxLen / Math.max(0.25, activeOp.washiScale))));
+          it.angle = Math.round(deg);
+          activeOp.moved = true;
+          syncInspectors();
+        }
         renderScrapOverlayItems();
       });
-      const endItemDrag = e => {
-        if (!dragItem) return;
-        dragItem = null;
-        try { scrapStage.releasePointerCapture(e.pointerId); } catch {}
-        scheduleScrapSave();
-      };
-      scrapStage?.addEventListener("pointerup", endItemDrag);
-      scrapStage?.addEventListener("pointercancel", endItemDrag);
 
-      function mutateSelectedScrapItem(fn) {
-        const it = scrap.items.find(x => x.id === scrap.selectedId);
+      const endStageOp = e => {
+        activePointers.delete(e.pointerId);
+        if (pinchState && activePointers.size < 2) {
+          if (pinchState.moved) { pushScrapUndo(); scheduleScrapSave(); }
+          pinchState = null;
+        }
+        if (!activeOp || e.pointerId !== activeOp.pointerId) return;
+        const didMove = activeOp.moved;
+        activeOp = null;
+        try { scrapStage.releasePointerCapture(e.pointerId); } catch {}
+        if (didMove) {
+          pushScrapUndo();
+          syncInspectors();
+          scheduleScrapSave();
+        }
+      };
+      scrapStage?.addEventListener("pointerup", endStageOp);
+      scrapStage?.addEventListener("pointercancel", endStageOp);
+
+      // -----------------------------------------------------------------------
+      // FLOATING CONTEXTUAL ACTION BAR HANDLERS
+      // -----------------------------------------------------------------------
+      document.getElementById("btnScrapFloatEdit")?.addEventListener("click", () => {
+        const it = getSelectedItem();
         if (!it) return;
-        sfx.click(); fn(it); renderScrapOverlayItems(); scheduleScrapSave();
+        sfx.click();
+        if (it.type === "frame" || it.type === "mini_note" || it.type === "washi") {
+          scrap.activeInspector = (scrap.activeInspector === it.type) ? "" : it.type;
+          syncInspectors();
+          if (scrap.activeInspector === "mini_note") {
+            setTimeout(() => document.getElementById("scrapNoteTextInput")?.focus(), 40);
+          }
+        }
+      });
+
+      function reorderSelectedLayer(dir) {
+        const it = getSelectedItem();
+        if (!it) return;
+        sfx.click();
+        const sorted = [...scrap.items].sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
+        const idx = sorted.findIndex(x => x.id === it.id);
+        if (dir === "up" && idx < sorted.length - 1) {
+          const tmp = sorted[idx + 1];
+          sorted[idx + 1] = sorted[idx];
+          sorted[idx] = tmp;
+        } else if (dir === "down" && idx > 0) {
+          const tmp = sorted[idx - 1];
+          sorted[idx - 1] = sorted[idx];
+          sorted[idx] = tmp;
+        } else if (dir === "front") {
+          sorted.splice(idx, 1);
+          sorted.push(it);
+        } else if (dir === "back") {
+          sorted.splice(idx, 1);
+          sorted.unshift(it);
+        }
+        sorted.forEach((x, i) => { x.zIndex = 10 + i; });
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
       }
-      document.getElementById("btnScrapItemScaleDown")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.scale = Math.max(0.35, Number((it.scale - 0.15).toFixed(2))); }));
-      document.getElementById("btnScrapItemScaleUp")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.scale = Math.min(3.2, Number((it.scale + 0.15).toFixed(2))); }));
-      document.getElementById("btnScrapItemRotL")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.rot = (it.rot || 0) - 12; }));
-      document.getElementById("btnScrapItemRotR")?.addEventListener("click", () => mutateSelectedScrapItem(it => { it.rot = (it.rot || 0) + 12; }));
-      document.getElementById("btnScrapItemDel")?.addEventListener("click", () => {
+      document.getElementById("btnScrapFloatLayerUp")?.addEventListener("click", () => reorderSelectedLayer("up"));
+      document.getElementById("btnScrapFloatLayerDown")?.addEventListener("click", () => reorderSelectedLayer("down"));
+      document.getElementById("btnScrapFloatFront")?.addEventListener("click", () => reorderSelectedLayer("front"));
+      document.getElementById("btnScrapFloatBack")?.addEventListener("click", () => reorderSelectedLayer("back"));
+
+      document.getElementById("btnScrapFloatFlip")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.locked) return;
+        sfx.click();
+        it.flipX = !it.flipX;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+
+      document.getElementById("btnScrapFloatDup")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it) return;
+        sfx.click();
+        const copy = cloneItems(it);
+        copy.id = it.type + "_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+        copy.x = Math.min(92, (it.x || 50) + 4);
+        copy.y = Math.min(92, (it.y || 50) + 4);
+        copy.locked = false;
+        copy.zIndex = nextZIndex(false);
+        if (copy.type === "washi") copy.seed = Math.floor(1000 + Math.random() * 8999);
+        scrap.items.push(copy);
+        scrap.selectedId = copy.id;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+
+      document.getElementById("btnScrapFloatLock")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it) return;
+        sfx.click();
+        it.locked = !it.locked;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+
+      document.getElementById("btnScrapFloatDel")?.addEventListener("click", () => {
         if (!scrap.selectedId) return;
         sfx.click();
         scrap.items = scrap.items.filter(x => x.id !== scrap.selectedId);
         scrap.selectedId = "";
+        scrap.activeInspector = "";
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+
+      // -----------------------------------------------------------------------
+      // INSPECTOR CONTROLS BINDING (FRAME / MINI NOTE / WASHI)
+      // -----------------------------------------------------------------------
+      // Frame Inspector
+      document.getElementById("btnScrapFrameInspClose")?.addEventListener("click", () => { scrap.activeInspector = ""; syncInspectors(); });
+      document.getElementById("btnScrapFrameInsertPhoto")?.addEventListener("click", () => {
+        document.getElementById("scrapFramePhotoInput")?.click();
+      });
+      document.getElementById("btnScrapFrameAbovePhoto")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "frame") return;
+        const photos = scrap.items.filter(x => x.type === "photo");
+        const maxPhotoZ = photos.reduce((m, p) => Math.max(m, p.zIndex || 10), 10);
+        it.zIndex = maxPhotoZ + 1;
+        // Snap lightly toward the most recent photo if requested
+        if (photos.length) {
+          const latest = photos[photos.length - 1];
+          it.x = latest.x;
+          it.y = latest.y;
+        }
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+        sfx.click();
+      });
+      document.getElementById("btnScrapFrameClearSlot")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "frame" || !Array.isArray(it.slots)) return;
+        it.slots[scrap.activeFrameSlot] = null;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+      document.getElementById("scrapFrameSlotTabs")?.addEventListener("click", e => {
+        const idx = e.target.closest("[data-frame-slot]")?.dataset.frameSlot;
+        if (idx === undefined) return;
+        scrap.activeFrameSlot = parseInt(idx, 10) || 0;
+        syncInspectors();
+      });
+      ["scrapFrameZoom", "scrapFramePanX", "scrapFramePanY"].forEach(id => {
+        const el = document.getElementById(id);
+        el?.addEventListener("input", () => {
+          const it = getSelectedItem();
+          if (!it || it.type !== "frame") return;
+          if (!Array.isArray(it.slots) || !it.slots[scrap.activeFrameSlot]) return;
+          const sl = it.slots[scrap.activeFrameSlot];
+          if (id === "scrapFrameZoom") {
+            sl.zoom = Number((parseInt(el.value, 10) / 100).toFixed(2));
+            const zl = document.getElementById("scrapFrameZoomLbl");
+            if (zl) zl.textContent = el.value + "%";
+          } else if (id === "scrapFramePanX") {
+            sl.panX = parseInt(el.value, 10) || 0;
+          } else {
+            sl.panY = parseInt(el.value, 10) || 0;
+          }
+          renderScrapOverlayItems();
+        });
+        el?.addEventListener("change", () => { pushScrapUndo(); scheduleScrapSave(); });
+      });
+
+      // Mini Note Inspector
+      document.getElementById("btnScrapNoteInspClose")?.addEventListener("click", () => { scrap.activeInspector = ""; syncInspectors(); });
+      document.getElementById("scrapNoteTextInput")?.addEventListener("input", e => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        it.text = e.target.value;
         renderScrapOverlayItems();
         scheduleScrapSave();
       });
-      document.getElementById("btnScrapItemStamp")?.addEventListener("click", () => {
-        const it = scrap.items.find(x => x.id === scrap.selectedId);
-        if (!it || !scrapCtx || !scrapBox) return;
-        const r = scrapBox.getBoundingClientRect();
-        const im = new Image();
-        im.onload = () => {
-          const w = (it.baseW || 84) * (it.scale || 1);
-          const h = w * ((im.height || 1) / (im.width || 1));
-          const cx = (it.x / 100) * r.width;
-          const cy = (it.y / 100) * r.height;
-          scrapCtx.save();
-          scrapCtx.globalCompositeOperation = "source-over";
-          scrapCtx.globalAlpha = 1;
-          scrapCtx.translate(cx, cy);
-          scrapCtx.rotate(((it.rot || 0) * Math.PI) / 180);
-          scrapCtx.drawImage(im, -w / 2, -h / 2, w, h);
-          scrapCtx.restore();
-          scrap.items = scrap.items.filter(x => x.id !== it.id);
-          scrap.selectedId = "";
-          pushScrapUndo();
-          renderScrapOverlayItems();
-          scheduleScrapSave();
-          sfx.done();
-        };
-        im.src = it.src;
+      document.getElementById("scrapNoteTextInput")?.addEventListener("change", () => { pushScrapUndo(); });
+      document.getElementById("btnScrapNoteStampDate")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        sfx.click();
+        const d = new Date((scrap.date || new Date().toISOString().slice(0, 10)) + "T12:00:00");
+        const stamp = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        it.text = (it.text ? it.text.trimEnd() + "\n" : "") + stamp + " ♡";
+        const ta = document.getElementById("scrapNoteTextInput");
+        if (ta) ta.value = it.text;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+      document.getElementById("scrapNoteFontList")?.addEventListener("click", e => {
+        const f = e.target.closest("[data-note-font]")?.dataset.noteFont;
+        const it = getSelectedItem();
+        if (!f || !it || it.type !== "mini_note") return;
+        sfx.click();
+        it.fontFamily = f;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+      document.getElementById("scrapNoteFontSize")?.addEventListener("input", e => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        it.fontSize = parseInt(e.target.value, 10) || 16;
+        const lb = document.getElementById("scrapNoteFontSizeLbl");
+        if (lb) lb.textContent = String(it.fontSize);
+        renderScrapOverlayItems();
+      });
+      document.getElementById("scrapNoteFontSize")?.addEventListener("change", () => { pushScrapUndo(); scheduleScrapSave(); });
+      document.getElementById("scrapNoteLineHeight")?.addEventListener("input", e => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        it.lineHeight = Number(((parseInt(e.target.value, 10) || 13) / 10).toFixed(1));
+        renderScrapOverlayItems();
+      });
+      document.getElementById("scrapNoteLineHeight")?.addEventListener("change", () => { pushScrapUndo(); scheduleScrapSave(); });
+      document.querySelectorAll(".scrap-note-align-btn").forEach(b => b.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        sfx.click();
+        it.align = b.dataset.noteAlign || "left";
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      }));
+      document.getElementById("btnScrapNoteBold")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        sfx.click();
+        it.bold = !it.bold;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+      document.getElementById("btnScrapNoteItalic")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "mini_note") return;
+        sfx.click();
+        it.italic = !it.italic;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+      document.getElementById("scrapNoteColorSwatches")?.addEventListener("click", e => {
+        const c = e.target.closest("[data-note-color]")?.dataset.noteColor;
+        const it = getSelectedItem();
+        if (!c || !it || it.type !== "mini_note") return;
+        sfx.click();
+        it.textColor = c;
+        it.customColorPicked = true;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      });
+      document.getElementById("scrapNotePaperSwap")?.addEventListener("click", e => {
+        const nid = e.target.closest("[data-note-swap]")?.dataset.noteSwap;
+        const it = getSelectedItem();
+        const mn = scrap.manifest.miniNotes.find(x => x.id === nid);
+        if (!mn || !it || it.type !== "mini_note") return;
+        sfx.click();
+        it.assetId = mn.id;
+        it.name = mn.name;
+        it.src = mn.src;
+        it.aspectRatio = mn.aspectRatio || 1;
+        it.safeArea = cloneItems(mn.safeArea || it.safeArea);
+        // Auto-adjust ink if user hasn't picked a custom color (or switching dark/light)
+        const wasDefault = !it.customColorPicked || it.textColor === it.defaultTextColor;
+        it.defaultTextColor = mn.defaultTextColor || "#3A2D2D";
+        if (wasDefault) it.textColor = it.defaultTextColor;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
       });
 
-      // Pointer Events Drawing Engine (Apple Pencil Only Mode + Pressure Support)
+      // Washi Inspector
+      document.getElementById("btnScrapWashiInspClose")?.addEventListener("click", () => { scrap.activeInspector = ""; syncInspectors(); });
+      document.querySelectorAll(".scrap-washi-edge-btn").forEach(b => b.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "washi") return;
+        sfx.click();
+        it.edgeStyle = b.dataset.washiEdge || "torn";
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        syncInspectors();
+        scheduleScrapSave();
+      }));
+      document.getElementById("btnScrapWashiFlip")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "washi") return;
+        sfx.click();
+        it.flipX = !it.flipX;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+      ["scrapWashiLen", "scrapWashiWid", "scrapWashiAng", "scrapWashiOp"].forEach(id => {
+        const el = document.getElementById(id);
+        el?.addEventListener("input", () => {
+          const it = getSelectedItem();
+          if (!it || it.type !== "washi") return;
+          const v = parseInt(el.value, 10) || 0;
+          if (id === "scrapWashiLen") it.length = v;
+          else if (id === "scrapWashiWid") it.width = v;
+          else if (id === "scrapWashiAng") it.angle = v;
+          else if (id === "scrapWashiOp") it.opacity = Number((v / 100).toFixed(2));
+          syncInspectors();
+          renderScrapOverlayItems();
+        });
+        el?.addEventListener("change", () => { pushScrapUndo(); scheduleScrapSave(); });
+      });
+      document.getElementById("scrapWashiSwapStrip")?.addEventListener("click", e => {
+        const pid = e.target.closest("[data-washi-swap]")?.dataset.washiSwap;
+        const it = getSelectedItem();
+        if (!pid || !it || it.type !== "washi") return;
+        sfx.click();
+        it.patternId = pid;
+        pushScrapUndo();
+        renderScrapOverlayItems();
+        scheduleScrapSave();
+      });
+
+      // -----------------------------------------------------------------------
+      // POINTER EVENTS DRAWING ENGINE + WASHI DRAW-TO-LAY (POINT A -> POINT B)
+      // -----------------------------------------------------------------------
+      let washiDrawState = null;
+
       function getCanvasPoint(e) {
         const r = scrapCanvas.getBoundingClientRect();
-        return { x: e.clientX - r.left, y: e.clientY - r.top };
+        return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
       }
+
       scrapCanvas?.addEventListener("pointerdown", e => {
-        if (scrap.pencilOnly && e.pointerType !== "pen") return;
         if (e.button !== 0 && e.pointerType === "mouse") return;
-        if (scrap.selectedId) { scrap.selectedId = ""; renderScrapOverlayItems(); }
+
+        // Deselect cleanly when tapping empty canvas
+        if (scrap.selectedId) {
+          scrap.selectedId = "";
+          scrap.activeInspector = "";
+          renderScrapOverlayItems();
+          syncInspectors();
+        }
+
+        // Check Washi Draw-to-Lay Mode first!
+        if (scrap.drawerTab === "washi" && scrap.washiDrawMode) {
+          const pt = getCanvasPoint(e);
+          washiDrawState = { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y, pointerId: e.pointerId };
+          try { scrapCanvas.setPointerCapture(e.pointerId); } catch {}
+          if (washiGhostEl) {
+            washiGhostEl.style.left = pt.x + "px";
+            washiGhostEl.style.top = (pt.y - 17) + "px";
+            washiGhostEl.style.width = "16px";
+            washiGhostEl.style.height = "34px";
+            washiGhostEl.style.transform = "rotate(0deg)";
+            washiGhostEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        if (scrap.tool === "select") return;
+        if (scrap.pencilOnly && e.pointerType !== "pen") return;
+
         resizeScrapCanvas(true);
         scrap.drawing = true;
         const pt = getCanvasPoint(e);
         scrap.lastX = pt.x; scrap.lastY = pt.y;
         try { scrapCanvas.setPointerCapture(e.pointerId); } catch {}
       });
+
       scrapCanvas?.addEventListener("pointermove", e => {
+        if (washiDrawState && e.pointerId === washiDrawState.pointerId) {
+          const pt = getCanvasPoint(e);
+          washiDrawState.x1 = pt.x;
+          washiDrawState.y1 = pt.y;
+          const dx = pt.x - washiDrawState.x0;
+          const dy = pt.y - washiDrawState.y0;
+          const len = Math.max(18, Math.hypot(dx, dy));
+          const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+          if (washiGhostEl) {
+            washiGhostEl.style.left = washiDrawState.x0 + "px";
+            washiGhostEl.style.top = (washiDrawState.y0 - 17) + "px";
+            washiGhostEl.style.width = Math.round(len) + "px";
+            washiGhostEl.style.height = "34px";
+            washiGhostEl.style.transform = "rotate(" + deg.toFixed(1) + "deg)";
+          }
+          return;
+        }
         if (!scrap.drawing || !scrapCtx) return;
         if (scrap.pencilOnly && e.pointerType !== "pen") return;
         const pt = getCanvasPoint(e);
@@ -26552,31 +28345,145 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         scrapCtx.restore();
         scrap.lastX = pt.x; scrap.lastY = pt.y;
       });
-      const finishScrapStroke = e => {
+
+      const finishCanvasPointer = e => {
+        if (washiDrawState && e.pointerId === washiDrawState.pointerId) {
+          const st = washiDrawState;
+          washiDrawState = null;
+          washiGhostEl?.classList.add("hidden");
+          try { scrapCanvas.releasePointerCapture(e.pointerId); } catch {}
+          const r = scrapBox.getBoundingClientRect();
+          const dx = st.x1 - st.x0;
+          const dy = st.y1 - st.y0;
+          const dist = Math.hypot(dx, dy);
+          if (dist >= 24) {
+            const washiScale = Math.max(240, r.width) / 640;
+            const midX = (st.x0 + st.x1) / 2;
+            const midY = (st.y0 + st.y1) / 2;
+            const pat = findWashiPattern(scrap.activeWashiPatternId);
+            const item = {
+              id: "washi_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+              type: "washi",
+              patternId: pat.id,
+              x: Math.max(4, Math.min(96, Number(((midX / Math.max(1, r.width)) * 100).toFixed(1)))),
+              y: Math.max(4, Math.min(96, Number(((midY / Math.max(1, r.height)) * 100).toFixed(1)))),
+              length: Math.max(60, Math.min(600, Math.round(dist / Math.max(0.25, washiScale)))),
+              width: 34,
+              angle: Math.round((Math.atan2(dy, dx) * 180) / Math.PI),
+              opacity: 0.90,
+              edgeStyle: "torn",
+              seed: Math.floor(1000 + Math.random() * 8999),
+              flipX: false,
+              locked: false,
+              zIndex: nextZIndex(true)
+            };
+            scrap.items.push(item);
+            scrap.selectedId = item.id;
+            scrap.activeInspector = "washi";
+            pushScrapUndo();
+            renderScrapOverlayItems();
+            syncInspectors();
+            scheduleScrapSave();
+            sfx.done();
+          }
+          return;
+        }
         if (!scrap.drawing) return;
         scrap.drawing = false;
         try { scrapCanvas.releasePointerCapture(e.pointerId); } catch {}
         pushScrapUndo();
         scheduleScrapSave();
       };
-      scrapCanvas?.addEventListener("pointerup", finishScrapStroke);
-      scrapCanvas?.addEventListener("pointercancel", finishScrapStroke);
+      scrapCanvas?.addEventListener("pointerup", finishCanvasPointer);
+      scrapCanvas?.addEventListener("pointercancel", finishCanvasPointer);
 
-      // Toolbar Controls
+      // -----------------------------------------------------------------------
+      // PAGE LOADING, TOOLBAR, SWATCHES, DATE NAV
+      // -----------------------------------------------------------------------
+      async function loadScrapbookDate(dateIso) {
+        scrap.date = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
+        const di = document.getElementById("scrapDateInput");
+        if (di) di.value = scrap.date;
+        resizeScrapCanvas(false);
+        scrap.selectedId = "";
+        scrap.activeInspector = "";
+        scrap.items = [];
+        scrap.paper = "cream";
+        scrap.undoStack = [];
+        scrap.redoStack = [];
+        if (scrapCanvas && scrapCtx && scrapBox) {
+          const r = scrapBox.getBoundingClientRect();
+          scrapCtx.clearRect(0, 0, r.width, r.height);
+        }
+        if (typeof window.idbGetScrapbook === "function") {
+          const rec = await window.idbGetScrapbook(scrap.date);
+          if (rec && typeof rec === "object") {
+            scrap.paper = rec.paper || "cream";
+            scrap.items = Array.isArray(rec.items) ? rec.items.map((x, i) => normalizeItem(x, i)) : [];
+            if (rec.strokeDataUrl) await restoreScrapCanvasFromUrl(rec.strokeDataUrl);
+          }
+        }
+        applyScrapPaperClass();
+        renderScrapOverlayItems();
+        syncInspectors();
+        pushScrapUndo();
+        renderScrapRecentStrip();
+      }
+
+      window.openScrapbookPage = () => {
+        loadScrapManifest();
+        setTimeout(() => {
+          resizeScrapCanvas(true);
+          if (!scrap.initialized) {
+            scrap.initialized = true;
+            loadScrapbookDate(scrap.date);
+          } else {
+            renderScrapOverlayItems();
+            renderScrapRecentStrip();
+          }
+        }, 45);
+      };
+      window.addEventListener("resize", () => {
+        if (scrap.initialized && !document.getElementById("journalSubScrapbook")?.classList.contains("hidden")) {
+          resizeScrapCanvas(true);
+          renderScrapOverlayItems();
+        }
+      });
+
+      const swWrap = document.getElementById("scrapSwatches");
+      if (swWrap) {
+        swWrap.innerHTML = SCRAP_SWATCHES.map(c =>
+          '<button type="button" data-scrap-color="' + c + '" class="w-5 h-5 rounded-full border-2 cursor-pointer shrink-0" style="background:' + c + ';border-color:' + (c === scrap.color ? "#F48DA9" : "#6B3F52") + ';"></button>'
+        ).join("");
+        swWrap.addEventListener("click", e => {
+          const c = e.target.closest("[data-scrap-color]")?.dataset.scrapColor;
+          if (!c) return;
+          sfx.click(); scrap.color = c;
+          const cp = document.getElementById("scrapColorPicker");
+          if (cp) cp.value = c;
+          swWrap.querySelectorAll("[data-scrap-color]").forEach(b => {
+            b.style.borderColor = b.dataset.scrapColor === c ? "#F48DA9" : "#6B3F52";
+          });
+        });
+      }
+
       document.getElementById("chkScrapPencilOnly")?.addEventListener("change", e => {
         scrap.pencilOnly = !!e.target.checked;
         if (scrapBox) scrapBox.style.touchAction = scrap.pencilOnly ? "pan-y" : "none";
         showToast(scrap.pencilOnly ? locW("Mode Apple Pencil aktif — jari bisa scroll dengan aman ♡", "Pencil Only ON — fingers scroll safely ♡") : locW("Mode gambar bebas (jari & Pencil) ♡", "Free draw mode (finger & Pencil) ♡"));
       });
       document.querySelectorAll(".scrap-paper-btn").forEach(b => b.addEventListener("click", () => {
-        sfx.click(); scrap.paper = b.dataset.scrapPaper || "cream"; applyScrapPaperClass(); scheduleScrapSave();
+        sfx.click(); scrap.paper = b.dataset.scrapPaper || "cream"; applyScrapPaperClass(); pushScrapUndo(); scheduleScrapSave();
       }));
       document.querySelectorAll(".scrap-tool-btn").forEach(b => b.addEventListener("click", () => {
-        sfx.click(); scrap.tool = b.dataset.scrapTool || "pen";
-        document.querySelectorAll(".scrap-tool-btn").forEach(x => {
-          const on = x.dataset.scrapTool === scrap.tool;
-          x.className = "scrap-tool-btn px-2.5 py-1 rounded-full border text-[10px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52]");
-        });
+        sfx.click();
+        scrap.tool = b.dataset.scrapTool || "pen";
+        if (scrap.drawerTab === "washi" && scrap.washiDrawMode) {
+          scrap.washiDrawMode = false;
+          const chk = document.getElementById("chkScrapWashiDrawMode");
+          if (chk) chk.checked = false;
+        }
+        syncToolButtons();
       }));
       document.getElementById("scrapColorPicker")?.addEventListener("input", e => { scrap.color = e.target.value; });
       document.getElementById("scrapSizeSlider")?.addEventListener("input", e => {
@@ -26589,16 +28496,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         sfx.click();
         const cur = scrap.undoStack.pop();
         scrap.redoStack.push(cur);
-        await restoreScrapCanvasFromUrl(scrap.undoStack[scrap.undoStack.length - 1]);
-        scheduleScrapSave();
+        await applyScrapSnapshot(scrap.undoStack[scrap.undoStack.length - 1]);
       });
       document.getElementById("btnScrapRedo")?.addEventListener("click", async () => {
         if (!scrap.redoStack.length) return;
         sfx.click();
         const nxt = scrap.redoStack.pop();
         scrap.undoStack.push(nxt);
-        await restoreScrapCanvasFromUrl(nxt);
-        scheduleScrapSave();
+        await applyScrapSnapshot(nxt);
       });
       document.getElementById("btnScrapClear")?.addEventListener("click", () => {
         if (!scrapCtx || !scrapBox) return;
@@ -26607,10 +28512,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         scrapCtx.clearRect(0, 0, r.width, r.height);
         scrap.items = [];
         scrap.selectedId = "";
+        scrap.activeInspector = "";
         pushScrapUndo();
         renderScrapOverlayItems();
+        syncInspectors();
         scheduleScrapSave();
       });
+
       function shiftIsoDate(iso, deltaDays) {
         const d = new Date(iso + "T12:00:00");
         d.setDate(d.getDate() + deltaDays);
@@ -26624,20 +28532,59 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (d) { sfx.click(); loadScrapbookDate(d); }
       });
 
-      // Composite Paper + Strokes + Unstamped Items -> High-DPI PNG Export
+      // -----------------------------------------------------------------------
+      // HIGH-DPI PNG EXPORT (PAPER + STROKES + STICKERS + FRAMES W/ CLIPPED PHOTOS + MINI NOTES + WASHI)
+      // -----------------------------------------------------------------------
+      function loadImgSafe(src) {
+        return new Promise(resolve => {
+          if (!src) return resolve(null);
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = src;
+        });
+      }
+
+      function wrapCanvasLines(ctx, text, maxW) {
+        const lines = [];
+        const paras = String(text || "").split("\n");
+        for (const p of paras) {
+          if (!p) { lines.push(""); continue; }
+          const words = p.split(" ");
+          let line = "";
+          for (const word of words) {
+            const test = line ? line + " " + word : word;
+            if (ctx.measureText(test).width > maxW && line) {
+              lines.push(line);
+              line = word;
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+        }
+        return lines;
+      }
+
       document.getElementById("btnScrapSavePng")?.addEventListener("click", async () => {
         if (!scrapCanvas || !scrapBox) return;
+        try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+
         const r = scrapBox.getBoundingClientRect();
-        const w = Math.max(800, Math.round(r.width * 2));
-        const h = Math.max(600, Math.round(r.height * 2));
+        const w = Math.max(960, Math.round(r.width * 2));
+        const h = Math.max(720, Math.round(r.height * 2));
         const scaleX = w / Math.max(1, r.width);
         const scaleY = h / Math.max(1, r.height);
+        const washiScale = (Math.max(240, r.width) / 640) * scaleX;
+
         const out = document.createElement("canvas");
         out.width = w; out.height = h;
         const ctx = out.getContext("2d");
         ctx.fillStyle = "#FFFDFB";
         ctx.fillRect(0, 0, w, h);
 
+        // 1. Paper Background
         if (scrap.paper === "dot") {
           ctx.fillStyle = "rgba(107, 63, 82, 0.24)";
           const sp = 16 * scaleX;
@@ -26660,27 +28607,167 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           }
         }
 
+        // 2. Drawing Strokes Layer
         ctx.drawImage(scrapCanvas, 0, 0, w, h);
 
-        for (const it of scrap.items) {
-          await new Promise(resolve => {
-            const im = new Image();
-            im.onload = () => {
-              const iw = (it.baseW || 84) * (it.scale || 1) * scaleX;
-              const ih = iw * ((im.height || 1) / (im.width || 1));
-              const cx = (it.x / 100) * w;
-              const cy = (it.y / 100) * h;
+        // 3. All Placed Items Sorted Strictly by zIndex (ZERO selection handles!)
+        const sorted = [...scrap.items].map((it, idx) => normalizeItem(it, idx)).sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
+        for (const it of sorted) {
+          const cx = (it.x / 100) * w;
+          const cy = (it.y / 100) * h;
+
+          if (it.type === "washi") {
+            const wPx = Math.max(36, Math.round(it.length * washiScale));
+            const hPx = Math.max(14, Math.round(it.width * washiScale));
+            const pat = findWashiPattern(it.patternId);
+            const patImg = pat.src ? await loadImgSafe(pat.src) : null;
+            const pts = buildWashiEdgePoints(wPx, hPx, it.edgeStyle || "torn", it.seed || 4242);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(((it.angle || 0) * Math.PI) / 180);
+            ctx.globalAlpha = it.opacity ?? 0.9;
+            ctx.shadowColor = "rgba(0,0,0,0.09)";
+            ctx.shadowBlur = 4 * scaleX;
+            ctx.shadowOffsetY = 2 * scaleY;
+
+            ctx.beginPath();
+            pts.forEach((p, i) => {
+              const px = p[0] - wPx / 2;
+              const py = p[1] - hPx / 2;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.fillStyle = pat.solidColor || "#FADCE6";
+            ctx.fill();
+
+            ctx.shadowColor = "transparent";
+            ctx.clip();
+            if (patImg) {
+              const tileW = Math.max(24, hPx * (patImg.width / Math.max(1, patImg.height)));
               ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(((it.rot || 0) * Math.PI) / 180);
-              ctx.drawImage(im, -iw / 2, -ih / 2, iw, ih);
+              if (it.flipX) ctx.scale(-1, 1);
+              for (let tx = -wPx / 2 - tileW; tx < wPx / 2 + tileW; tx += tileW) {
+                ctx.drawImage(patImg, tx, -hPx / 2, tileW + 0.5, hPx);
+              }
               ctx.restore();
-              resolve();
-            };
-            im.onerror = () => resolve();
-            im.src = it.src;
-          });
+            }
+            ctx.fillStyle = "rgba(255,255,255,0.08)";
+            ctx.fillRect(-wPx / 2, -hPx / 2, wPx, hPx);
+            ctx.restore();
+          } else if (it.type === "frame") {
+            const frameImg = await loadImgSafe(it.src);
+            if (!frameImg) continue;
+            const iw = (it.baseW || 175) * (it.scale || 1) * scaleX;
+            const ih = iw / Math.max(0.25, it.aspectRatio || (frameImg.width / Math.max(1, frameImg.height)));
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            if (it.flipX) ctx.scale(-1, 1);
+
+            const openings = Array.isArray(it.openings) ? it.openings : [];
+            const slots = Array.isArray(it.slots) ? it.slots : [];
+            for (let oi = 0; oi < openings.length; oi++) {
+              const op = openings[oi];
+              const sl = slots[oi];
+              if (!sl || !sl.src) continue;
+              const slotImg = await loadImgSafe(sl.src);
+              if (!slotImg) continue;
+
+              const sx = -iw / 2 + op.x * iw;
+              const sy = -ih / 2 + op.y * ih;
+              const sw = Math.max(4, op.w * iw);
+              const sh = Math.max(4, op.h * ih);
+
+              const tmp = document.createElement("canvas");
+              tmp.width = Math.max(8, Math.round(sw));
+              tmp.height = Math.max(8, Math.round(sh));
+              const tctx = tmp.getContext("2d");
+
+              // Cover-fit photo with pan & zoom
+              const zm = sl.zoom || 1.05;
+              const imgAr = slotImg.width / Math.max(1, slotImg.height);
+              const boxAr = tmp.width / Math.max(1, tmp.height);
+              let dw = tmp.width, dh = tmp.height;
+              if (imgAr > boxAr) { dh = tmp.height * zm; dw = dh * imgAr; }
+              else { dw = tmp.width * zm; dh = dw / imgAr; }
+              const dx = (tmp.width - dw) / 2 + ((sl.panX || 0) / 100) * tmp.width;
+              const dy = (tmp.height - dh) / 2 + ((sl.panY || 0) / 100) * tmp.height;
+              tctx.drawImage(slotImg, dx, dy, dw, dh);
+
+              // Exact shape masking
+              if (op.maskSrc) {
+                const maskImg = await loadImgSafe(op.maskSrc);
+                if (maskImg) {
+                  tctx.globalCompositeOperation = "destination-in";
+                  tctx.drawImage(maskImg, 0, 0, tmp.width, tmp.height);
+                }
+              } else if (op.shape === "oval" || op.shape === "circle") {
+                tctx.globalCompositeOperation = "destination-in";
+                tctx.beginPath();
+                tctx.ellipse(tmp.width / 2, tmp.height / 2, tmp.width / 2, tmp.height / 2, 0, 0, Math.PI * 2);
+                tctx.fill();
+              }
+              ctx.drawImage(tmp, sx, sy, sw, sh);
+            }
+            // Draw transparent-hole Frame PNG/WebP cleanly OVER the clipped photos
+            ctx.drawImage(frameImg, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+          } else if (it.type === "mini_note") {
+            const noteImg = await loadImgSafe(it.src);
+            if (!noteImg) continue;
+            const iw = (it.baseW || 175) * (it.scale || 1) * scaleX;
+            const ih = iw / Math.max(0.25, it.aspectRatio || (noteImg.width / Math.max(1, noteImg.height)));
+            const sa = it.safeArea || { top: 16, right: 14, bottom: 14, left: 14 };
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            ctx.save();
+            if (it.flipX) ctx.scale(-1, 1);
+            ctx.drawImage(noteImg, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+
+            if (it.text) {
+              const bx = -iw / 2 + (sa.left / 100) * iw;
+              const by = -ih / 2 + (sa.top / 100) * ih;
+              const bw = Math.max(16, iw * (1 - (sa.left + sa.right) / 100));
+              const bh = Math.max(16, ih * (1 - (sa.top + sa.bottom) / 100));
+
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(bx, by, bw, bh);
+              ctx.clip();
+
+              const pxFont = Math.max(12, Math.round((it.fontSize || 16) * (it.scale || 1) * scaleX));
+              const lhPx = pxFont * (it.lineHeight || 1.3);
+              ctx.font = (it.italic ? "italic " : "") + (it.bold ? "700 " : "500 ") + pxFont + "px " + getFontCss(it.fontFamily || "Patrick Hand");
+              ctx.fillStyle = it.textColor || it.defaultTextColor || "#3A2D2D";
+              ctx.textBaseline = "top";
+              ctx.textAlign = it.align || "left";
+              const tx = it.align === "center" ? bx + bw / 2 : (it.align === "right" ? bx + bw : bx);
+              const lines = wrapCanvasLines(ctx, it.text, bw);
+              lines.forEach((ln, li) => {
+                ctx.fillText(ln, tx, by + li * lhPx);
+              });
+              ctx.restore();
+            }
+            ctx.restore();
+          } else {
+            const im = await loadImgSafe(it.src);
+            if (!im) continue;
+            const iw = (it.baseW || 96) * (it.scale || 1) * scaleX;
+            const ih = iw * ((im.height || 1) / Math.max(1, im.width || 1));
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            if (it.flipX) ctx.scale(-1, 1);
+            ctx.drawImage(im, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+          }
         }
+
         // Subtle Roselock date stamp at bottom-right
         ctx.fillStyle = "#946A7D";
         ctx.font = "bold " + Math.round(11 * scaleX) + "px monospace";
