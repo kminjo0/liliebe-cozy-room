@@ -7,4 +7,3 @@ crons = ["*/5 * * * *"]
 
 [[kv_namespaces]]
 binding = "ROSELOCK_PUSH"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
