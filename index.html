@@ -282,9 +282,9 @@
     @keyframes checkDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
     .svg-check-path { stroke-dasharray: 24; stroke-dashoffset: 0; animation: checkDraw 0.28s ease-out forwards; }
 
-    /* ================= ILLUSTRATED 3D PLANNER INTRO (COVER-FRONT.PNG + MID-OPEN SWING + DIVE-ZOOM TO LIVE 3D ROOM!) ================= */
+    /* ================= ILLUSTRATED 3D PLANNER INTRO (EXACT HEART TRACE + 60FPS GPU COVER SWING) ================= */
     #plannerIntroOverlay {
-      --book-w: min(94vw, calc((100dvh - 178px) * 0.75), 420px);
+      --book-w: min(94vw, calc((100dvh - 178px) * 0.7589), 420px);
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -302,23 +302,17 @@
       justify-content: center;
       padding-top: max(46px, calc(38px + env(safe-area-inset-top)));
       padding-bottom: max(8px, env(safe-area-inset-bottom));
-      background-color: #FFF1F5;
-      background-image:
-        radial-gradient(circle at 50% 45%, rgba(255, 253, 251, 0.56) 0%, transparent 64%),
-        linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
-        linear-gradient(0deg, var(--gingham-stripe) 50%, transparent 50%);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
-      transition: opacity 0.44s ease;
-      will-change: opacity;
+      background: transparent;
+      transition: opacity 260ms ease;
     }
     @media (min-width: 640px) {
       #plannerIntroOverlay {
-        --book-w: min(90vw, calc((100dvh - 182px) * 0.75), 720px);
+        --book-w: min(90vw, calc((100dvh - 182px) * 0.7589), 720px);
       }
     }
     @media (min-width: 1024px) and (orientation: landscape) {
       #plannerIntroOverlay {
-        --book-w: min(48vw, calc((100dvh - 182px) * 0.75), 560px);
+        --book-w: min(48vw, calc((100dvh - 182px) * 0.7589), 560px);
       }
     }
     #plannerIntroOverlay.dissolving {
@@ -327,18 +321,26 @@
     }
     #plannerIntroOverlay.hidden-intro {
       display: none !important;
+      pointer-events: none !important;
     }
-    /* Warm-cream/blush light wash veil blooming briefly over the dive-zoom peak */
-    #introLightWash {
+    /* Dedicated fading gingham backdrop so live 3D room underneath reveals directly with zero cream flash */
+    .intro-backdrop {
       position: absolute;
       inset: 0;
-      z-index: 32;
-      background: radial-gradient(circle at 54% 48%, rgba(255, 250, 244, 0.96) 0%, rgba(255, 244, 240, 0.92) 55%, rgba(255, 232, 240, 0.88) 100%);
-      opacity: 0;
+      z-index: 1;
+      background-color: #FFF1F5;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 253, 251, 0.52) 0%, transparent 64%),
+        linear-gradient(90deg, var(--gingham-stripe) 50%, transparent 50%),
+        linear-gradient(0deg, var(--gingham-stripe) 50%, transparent 50%);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      opacity: 1;
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
       pointer-events: none;
-      transition: opacity 0.28s ease-in-out;
     }
-    #introLightWash.bloom { opacity: 1; }
+    .intro-backdrop.fade-out { opacity: 0; }
+    .intro-backdrop.gpu-idle { will-change: auto; }
 
     .intro-top-lace {
       position: absolute;
@@ -356,7 +358,10 @@
       background-size: 240px 72px;
       pointer-events: none;
       z-index: 6;
+      opacity: 1;
+      transition: opacity 240ms ease;
     }
+    .intro-top-lace.fade-out { opacity: 0; }
     .intro-top-lace::after {
       content: "";
       position: absolute;
@@ -369,34 +374,28 @@
       background-repeat: repeat-x;
     }
 
-    /* 3D Perspective Stage (NO overflow:hidden on rotating 3D parents for Safari preserve-3d!) */
+    /* Exact aspect-locked 3D Cover Stage matching cover-front.png (793 x 1045) */
     .intro-book-scene {
       position: relative;
       width: var(--book-w);
-      aspect-ratio: 3 / 4;
-      perspective: 1800px;
-      -webkit-perspective: 1800px;
+      aspect-ratio: 793 / 1045;
       z-index: 10;
       flex-shrink: 0;
     }
     .intro-book-ground-shadow {
       position: absolute;
-      bottom: -18px;
+      bottom: -14px;
       left: 50%;
-      width: 92%;
-      height: 32px;
+      width: 90%;
+      height: 28px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(78, 42, 58, 0.26) 0%, rgba(107, 63, 82, 0.1) 54%, transparent 76%);
-      filter: blur(7px);
-      transition: transform 0.6s ease, opacity 0.45s ease;
+      background: radial-gradient(ellipse at center, rgba(78, 42, 58, 0.24) 0%, rgba(107, 63, 82, 0.08) 52%, transparent 74%);
+      transition: opacity 240ms ease;
       pointer-events: none;
       z-index: 1;
     }
-    .intro-book-scene.diving .intro-book-ground-shadow {
-      opacity: 0;
-      transform: translateX(-50%) scale(1.4);
-    }
+    .intro-book-ground-shadow.fade-out { opacity: 0; }
 
     /* Single Centered 3D Book Wrapper */
     .intro-book-3d {
@@ -405,142 +404,34 @@
       height: 100%;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transform: scale(1);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 2;
-      will-change: transform;
-    }
-    .intro-book-3d.book-lift {
-      transform: scale(1.03);
-    }
-    .intro-book-3d.dive-zoom {
-      transform: translate(8%, -3%) scale(2.85);
-      transition: transform 0.72s cubic-bezier(0.32, 0, 0.2, 1);
     }
 
-    /* SOFTLY GLOWING WARM-CREAM / PEACH LIGHT PORTAL INSIDE RIGHT SIDE OF OPENING BOOK (NO text/cards/buttons!) */
-    .intro-glow-portal {
+    /* SINGLE GPU-ACCELERATED FRONT COVER (transform & opacity ONLY — zero blur, zero duplicate layers!) */
+    .intro-front-cover {
       position: absolute;
-      left: 9%;
-      right: 4.5%;
-      top: 1.4%;
-      bottom: 7.5%;
-      border-radius: 8px 22px 22px 8px;
-      background: linear-gradient(145deg, #FAD0DF 0%, #F3B0C7 100%);
-      border: 2px solid var(--plum-frame);
-      padding: 8px 9px 9px 0;
-      transform: translateZ(0px);
-      box-shadow:
-        4px 4px 0 #F5EBE0,
-        5px 5px 0 rgba(107, 63, 82, 0.24),
-        0 14px 32px rgba(244, 141, 169, 0.26);
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      pointer-events: none;
-    }
-    .intro-book-3d.swinging .intro-glow-portal,
-    .intro-book-3d.dive-zoom .intro-glow-portal {
-      opacity: 1;
-    }
-    .intro-glow-surface {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 3px 15px 15px 3px;
-      background:
-        radial-gradient(ellipse at 32% 50%, rgba(255, 253, 245, 0.98) 0%, rgba(255, 241, 214, 0.94) 36%, rgba(255, 224, 232, 0.92) 72%, rgba(252, 206, 222, 0.92) 100%);
-      box-shadow:
-        inset 14px 0 28px rgba(255, 220, 150, 0.6),
-        inset 0 0 36px rgba(255, 255, 255, 0.85);
-      overflow: hidden;
-    }
-    /* Luminous Peach-Gold & Baby-Pink Fairy-Dust Beam Radiating Out of the Opening Seam! */
-    .intro-seam-beam {
-      position: absolute;
-      left: -20%;
-      top: -12%;
-      width: 130%;
-      height: 124%;
-      background:
-        radial-gradient(ellipse at 18% 50%, rgba(255, 252, 235, 0.95) 0%, rgba(255, 226, 170, 0.65) 28%, rgba(255, 186, 214, 0.34) 54%, transparent 78%);
-      opacity: 0;
-      transform: scale(0.75);
-      transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .intro-book-3d.swinging .intro-seam-beam,
-    .intro-book-3d.dive-zoom .intro-seam-beam {
-      opacity: 1;
-      transform: scale(1.18);
-    }
-
-    /* 2 STAGGERED CURVED WARM-CREAM RULED FLYLEAF SHEETS (+90ms & +180ms) */
-    @keyframes flyleafBend {
-      0% { opacity: 0; transform: translateX(-60%); }
-      35% { opacity: 0.95; }
-      75% { opacity: 0.85; }
-      100% { opacity: 0; transform: translateX(65%); }
-    }
-    .intro-flyleaf {
-      position: absolute;
-      left: 9%;
-      right: 5.5%;
-      top: 2.6%;
-      bottom: 8.8%;
-      border-radius: 3px 15px 15px 3px;
-      background-color: #FFFDF8;
-      background-image: repeating-linear-gradient(transparent, transparent 27px, #F3DCE4 27px, #F3DCE4 28.5px);
-      background-position: 0 38px;
-      border: 1.5px solid rgba(107, 63, 82, 0.22);
+      inset: 0;
       transform-origin: left center;
       -webkit-transform-origin: left center;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      pointer-events: none;
-      opacity: 0;
+      transform: perspective(1400px) rotateY(0deg);
+      opacity: 1;
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease-out;
       will-change: transform, opacity;
     }
-    .intro-flyleaf::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(105deg, transparent 0%, rgba(255,245,220,0.52) 45%, rgba(107,63,82,0.16) 76%, transparent 100%);
+    .intro-front-cover.swing-open {
+      transform: perspective(1400px) rotateY(-108deg);
+      pointer-events: none;
+    }
+    .intro-front-cover.cover-fade-out {
       opacity: 0;
       pointer-events: none;
     }
-    .intro-flyleaf-1 { transform: translateZ(2px) rotateY(0deg); }
-    .intro-flyleaf-2 { transform: translateZ(1px) rotateY(0deg); }
-    .intro-flyleaf-1.swing-open {
-      opacity: 0.96;
-      transform: translateZ(2px) rotateY(-105deg);
-      transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.09s, opacity 0.22s ease 0.05s;
-    }
-    .intro-flyleaf-1.swing-open::after { animation: flyleafBend 0.85s ease-in-out 0.09s both; }
-    .intro-flyleaf-2.swing-open {
-      opacity: 0.94;
-      transform: translateZ(1px) rotateY(-85deg);
-      transition: transform 0.86s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.22s ease 0.14s;
-    }
-    .intro-flyleaf-2.swing-open::after { animation: flyleafBend 0.85s ease-in-out 0.18s both; }
-
-    /* FLIPPING 3D FRONT COVER (Real ./cover-front.png with 3D Heart Crystal Gem!) */
-    .intro-front-cover {
-      position: absolute;
-      inset: 0;
-      transform-origin: 9% center;
-      -webkit-transform-origin: 9% center;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transform: translateZ(3px) rotateY(0deg);
-      transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .intro-front-cover.swing-open {
-      transform: translateZ(3px) rotateY(-125deg);
-      pointer-events: none;
+    .intro-front-cover.gpu-idle {
+      will-change: auto;
     }
     .intro-cover-face {
       position: absolute;
@@ -548,42 +439,15 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    /* Clean Soft Inside Back of Front Cover seen briefly while swinging past -90deg */
-    .intro-cover-inside {
-      position: absolute;
-      left: 9%;
-      right: 4.5%;
-      top: 1.4%;
-      bottom: 7.5%;
-      border-radius: 22px 8px 8px 22px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: rotateY(180deg);
-      background: linear-gradient(215deg, #FAD0DF 0%, #F4B3C9 100%);
-      border: 2px solid var(--plum-frame);
-      padding: 8px 0 9px 9px;
-      pointer-events: none;
-    }
-    .intro-cover-inside-liner {
-      width: 100%;
-      height: 100%;
-      border-radius: 15px 3px 3px 15px;
-      background-color: #FFF9FB;
-      background-image: radial-gradient(#E8C5D4 1.25px, transparent 1.25px);
-      background-size: 18px 18px;
-      border: 1.5px solid rgba(107, 63, 82, 0.18);
-      border-right: none;
-    }
     .intro-cover-img-wrap {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      filter: drop-shadow(0 16px 26px rgba(78, 42, 58, 0.22));
     }
     .intro-cover-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: fill;
       display: block;
       -webkit-user-drag: none;
       user-select: none;
@@ -598,7 +462,7 @@
       border-radius: 10px 24px 24px 10px;
       background: linear-gradient(148deg, #FFE4EE 0%, #FBBFD4 48%, #F29AB7 100%);
       border: 2.5px solid var(--plum-frame);
-      box-shadow: inset 0 3px 9px rgba(255,255,255,0.8), 0 12px 24px rgba(78,42,58,0.2);
+      box-shadow: inset 0 3px 9px rgba(255,255,255,0.8);
     }
 
     /* Subtle Periodic Diagonal Glossy Sheen clipped cleanly to the pink vinyl cover silhouette */
@@ -629,13 +493,29 @@
       pointer-events: none;
     }
 
-    /* Padlock Hitbox & Sparkle Charge Ring aligned directly over the illustrated heart padlock! */
-    @keyframes padlockPop {
-      0% { transform: scale(1) rotate(0deg); }
-      35% { transform: scale(1.16) rotate(-8deg); }
-      70% { transform: scale(1.06) rotate(6deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    /* GPU-only Diamond Heart Shimmer (0-250ms unlock pulse over pink diamond heart) */
+    @keyframes diamondShimmerBurst {
+      0% { opacity: 0; transform: scale(0.75); }
+      45% { opacity: 0.95; transform: scale(1.18); }
+      100% { opacity: 0; transform: scale(1.38); }
     }
+    .intro-diamond-shimmer {
+      position: absolute;
+      left: 35.5%;
+      top: 17.5%;
+      width: 32%;
+      height: 23.5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 253, 240, 0.95) 0%, rgba(255, 212, 232, 0.58) 42%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .intro-diamond-shimmer.is-shimmering {
+      animation: diamondShimmerBurst 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Padlock Clasp Hitbox & Gentle Slide-Aside on Unlock (0-250ms) */
     .padlock-hitbox {
       position: absolute;
       left: 70%;
@@ -652,48 +532,78 @@
       justify-content: center;
       z-index: 22;
       -webkit-tap-highlight-color: transparent;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .padlock-hitbox.pop-wobble { animation: padlockPop 0.34s ease-out; }
+    .padlock-hitbox.clasp-slide {
+      transform: translate3d(14px, -3px, 0) rotate(9deg);
+      opacity: 0;
+    }
     @keyframes sparkFlash {
-      0% { opacity: 0; transform: scale(0.35); }
-      45% { opacity: 1; transform: scale(1.3); }
-      100% { opacity: 0; transform: scale(1.7); }
+      0% { opacity: 0; transform: scale(0.4); }
+      45% { opacity: 0.95; transform: scale(1.22); }
+      100% { opacity: 0; transform: scale(1.55); }
     }
     .padlock-spark-ring {
       position: absolute;
-      inset: -12px;
+      inset: -10px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(255, 240, 175, 0.94) 0%, rgba(255, 182, 213, 0.58) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(255, 240, 175, 0.92) 0%, rgba(255, 182, 213, 0.52) 45%, transparent 72%);
       opacity: 0;
       pointer-events: none;
     }
-    .padlock-hitbox.pop-wobble .padlock-spark-ring { animation: sparkFlash 0.42s ease-out forwards; }
+    .padlock-hitbox.clasp-slide .padlock-spark-ring { animation: sparkFlash 250ms ease-out forwards; }
 
-    /* Lower Cover Transparent Heart Drawing Zone (Below Rose-Gold Medallion, Left of Padlock!) */
+    /* Heart Trace Guide Mounted Inside Cover Wrapper Directly Over Pink Diamond Heart (cx=51.45%, cy=29.25%) */
+    .heart-trace-box {
+      position: absolute;
+      left: 39.6%;
+      top: 21.1%;
+      width: 23.7%;
+      height: 16.3%;
+      pointer-events: none;
+      z-index: 14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Generous Heart Drawing Hit-Target Surrounding the Ornate Gold-and-Rose Medallion */
     .heart-draw-canvas {
       position: absolute;
-      left: 17%;
-      top: 50%;
-      width: 53%;
-      height: 36%;
+      left: 26%;
+      top: 10%;
+      width: 51%;
+      height: 39%;
       z-index: 16;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
     }
     @keyframes heartGuidePulse {
-      0%, 100% { opacity: 0.5; transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 245, 214, 0.72)); }
-      50% { opacity: 0.86; transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(255, 253, 242, 0.95)); }
+      0%, 100% { opacity: 0.62; transform: scale(1); }
+      50% { opacity: 0.96; transform: scale(1.03); }
     }
-    .heart-guide-svg { animation: heartGuidePulse 2.5s ease-in-out infinite; pointer-events: none; }
-    @keyframes wrongWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
-    .wiggle-err { animation: wrongWiggle 0.35s ease-in-out; }
+    .heart-guide-svg { animation: heartGuidePulse 2.4s ease-in-out infinite; pointer-events: none; }
+    @keyframes wrongWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .wiggle-err { animation: wrongWiggle 0.34s ease-in-out; }
 
-    /* Reduced Motion Override (Calm sparkle pulse + 450ms crossfade directly into live 3D room!) */
-    #plannerIntroOverlay.reduced-motion .intro-book-3d { transform: none !important; transition: opacity 0.45s ease; }
-    #plannerIntroOverlay.reduced-motion .intro-front-cover { transform: none !important; transition: opacity 0.45s ease; }
-    #plannerIntroOverlay.reduced-motion .intro-flyleaf { display: none; }
-    #plannerIntroOverlay.reduced-motion .cover-sheen { animation: none; opacity: 0; }
+    /* Live 3D Room Subtle Settle Animation (750-1150ms scale 0.97 -> 1, GPU transform only) */
+    #mainContentWrap.room-reveal-prep {
+      transform: scale(0.97);
+      will-change: transform;
+    }
+    #mainContentWrap.room-reveal-settle {
+      transform: scale(1);
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Reduced Motion / Battery Saver Override (Clean 260ms Direct Cross-Fade Straight Into Live Room!) */
+    #plannerIntroOverlay.reduced-motion { transition: opacity 260ms ease !important; }
+    #plannerIntroOverlay.reduced-motion .intro-front-cover { transform: none !important; transition: opacity 260ms ease !important; will-change: opacity; }
+    #plannerIntroOverlay.reduced-motion .intro-backdrop { transition: opacity 260ms ease !important; }
+    #plannerIntroOverlay.reduced-motion .cover-sheen,
+    #plannerIntroOverlay.reduced-motion .heart-guide-svg { animation: none !important; }
+    #plannerIntroOverlay.reduced-motion .cover-sheen { opacity: 0; }
 
     /* Spiral rings used by Plan -> Today Spiral Notebook */
     .spiral-ring {
@@ -1749,19 +1659,24 @@
       pointer-events: none;
     }
     @keyframes rlMarquee {
-      0%, 15% { transform: translateX(0); }
-      85%, 100% { transform: translateX(calc(-100% + 120px)); }
+      0%, 24% { transform: translateX(0); }
+      88%, 94% { transform: translateX(var(--rl-marquee-dist, 0px)); }
+      100% { transform: translateX(0); }
     }
     #rlMiniPlayer .rl-mp-title-wrap {
       overflow: hidden;
       white-space: nowrap;
+      text-align: left;
+      display: block;
     }
     #rlMiniPlayer .rl-mp-marquee {
       display: inline-block;
       white-space: nowrap;
+      transform: translateX(0);
     }
     #rlMiniPlayer .rl-mp-marquee.is-scrolling {
-      animation: rlMarquee 9s linear infinite alternate;
+      animation: rlMarquee var(--rl-marquee-dur, 9s) linear infinite;
+      will-change: transform;
     }
     #rlMiniPlayer .rl-mp-play {
       width: 34px;
@@ -1827,8 +1742,7 @@
     }
     #rlMiniPlayer .rl-mp-collapsed:active { cursor: grabbing; }
     #rlMiniPlayer.hidden,
-    #rlMiniPlayer .rl-mp-expanded.hidden,
-    #rlMiniPlayer .rl-mp-collapsed.hidden,
+    #rlMiniPlayer .hidden,
     #rlTimerPopover.hidden { display: none !important; }
     #rlTimerPopover {
       position: fixed;
@@ -1895,6 +1809,233 @@
       color: #4E2A3A;
       box-shadow: 0 10px 24px rgba(107, 63, 82, 0.12);
     }
+    /* ===== COZY SCRAPBOOK WALL CALENDAR (PLAN -> CALENDAR) ===== */
+    .cal-washi-strip {
+      height: 8px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FADCE6 0 10px,
+        #FFF8DE 10px 20px,
+        #E4F6EC 20px 30px,
+        #F2ECFA 30px 40px
+      );
+      border: 1px solid rgba(107, 63, 82, 0.14);
+      opacity: 0.94;
+    }
+    .cal-header-card {
+      background: #FFF6F9;
+      border: 1.5px solid rgba(107, 63, 82, 0.18);
+      border-radius: 18px;
+      padding: 10px 12px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #FFFDFB;
+      border: 1.5px solid rgba(107, 63, 82, 0.25);
+      color: #6B3F52;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.14);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .cal-nav-btn:hover { background: #FADCE6; }
+    .cal-nav-btn:active { transform: translateY(1px); box-shadow: none; }
+    .cal-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #FFFDFB;
+      border: 1.5px solid rgba(107, 63, 82, 0.25);
+      color: #6B3F52;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cal-pill-btn.is-active {
+      background: #F48DA9;
+      color: #FFFDFB;
+      border-color: #6B3F52;
+      box-shadow: 0 2px 0 #6B3F52;
+    }
+    .cal-stamp-tray {
+      background: #FFFDFB;
+      border: 1.5px dashed #E5C6D2;
+      border-radius: 16px;
+      padding: 8px 10px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .cal-stamp-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #FFF6F9;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .cal-stamp-btn.is-active {
+      background: #FADCE6;
+      border-color: #6B3F52;
+      transform: scale(1.06);
+      box-shadow: 0 2px 0 rgba(107, 63, 82, 0.22);
+    }
+    .cal-weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-weekday-pill {
+      text-align: center;
+      padding: 4px 2px;
+      border-radius: 999px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      background: #FFFDFB;
+      color: #8E6276;
+      border: 1px solid rgba(107, 63, 82, 0.1);
+    }
+    .cal-weekday-pill.is-weekend {
+      background: #FFF1F5;
+      color: #C95B82;
+      border-color: rgba(244, 141, 169, 0.35);
+    }
+    .cal-scrap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-day-tile {
+      position: relative;
+      min-height: clamp(60px, 8.2vw, 84px);
+      padding: 6px;
+      border-radius: 12px;
+      background: #FFFDFB;
+      border: 1.5px solid rgba(107, 63, 82, 0.11);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cal-day-tile.is-weekend { background: #FFF7FA; }
+    .cal-day-tile:hover { background: #FFF1F5; }
+    .cal-day-tile.is-selected {
+      background: #FADCE6;
+      border: 2px solid #6B3F52;
+      box-shadow: 0 4px 10px rgba(107, 63, 82, 0.16);
+      transform: translateY(-1px);
+    }
+    .cal-day-tile.is-out {
+      opacity: 0.22;
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+    .cal-day-num {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      color: #4E2A3A;
+    }
+    .cal-day-tile.is-weekend .cal-day-num { color: #B84C74; }
+    .cal-day-tile.is-selected .cal-day-num { color: #4E2A3A; }
+    @media (max-width: 480px) {
+      .cal-weekdays-row, .cal-scrap-grid { gap: 4px; }
+      .cal-day-tile { min-height: 54px; padding: 4px; border-radius: 10px; }
+      .cal-day-num { font-size: 11px; }
+      .cal-day-tile > div:first-child > span:nth-child(2) svg { width: 12px; height: 12px; }
+      #calMonthLabel { font-size: 15px !important; }
+    }
+    .cal-tile-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 7px;
+      min-width: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .cal-tile-pill.wide { width: 15px; }
+    .cal-agenda-card {
+      background: #FFFDFB;
+      border: 1.5px solid rgba(107, 63, 82, 0.18);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(107, 63, 82, 0.06);
+    }
+    .cal-sticky-card {
+      position: relative;
+      background-color: #FFF9E4;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(212, 163, 90, 0.22) 25px 26px);
+      border: 1.5px solid rgba(107, 63, 82, 0.2);
+      border-radius: 18px;
+      padding: 14px 12px 10px;
+      box-shadow: 0 4px 12px rgba(107, 63, 82, 0.07);
+    }
+    .cal-sticky-tape {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 58px;
+      height: 13px;
+      border-radius: 4px;
+      background: rgba(250, 220, 230, 0.88);
+      border: 1px solid rgba(107, 63, 82, 0.16);
+      pointer-events: none;
+    }
+    .cal-swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(107, 63, 82, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .cal-swatch-dot.is-active {
+      border-color: #6B3F52;
+      box-shadow: 0 0 0 2px #FFFDFB, 0 0 0 3.6px #6B3F52;
+      transform: scale(1.08);
+    }
+    .cal-recap-pill {
+      background: #FFFDFB;
+      border: 1.5px solid rgba(107, 63, 82, 0.14);
+      border-radius: 14px;
+      padding: 7px 9px;
+    }
+    #planSubCalendar input,
+    #planSubCalendar select,
+    #planSubCalendar textarea {
+      font-size: max(16px, 1rem);
+    }
     #creatorPrintRoot { display: none; }
     @media print {
       @page { size: A4; margin: 12mm; }
@@ -1907,14 +2048,15 @@
 <body class="pb-[136px] flex flex-col items-center">
 
   <!-- =========================================================================
-       Y2K 3D LOCKED PLANNER INTRO OVERLAY (REALISTIC 2-PAGE SPREAD + WORDLESS GEM COVER!)
+       Y2K 3D LOCKED PLANNER INTRO OVERLAY (EXACT HEART TRACE + 60FPS GPU COVER SWING)
        ========================================================================= -->
   <div id="plannerIntroOverlay" class="hidden-intro" role="dialog" aria-label="Planner Intro">
-    <div class="intro-top-lace"></div>
+    <div id="introBackdrop" class="intro-backdrop" aria-hidden="true"></div>
+    <div id="introTopLace" class="intro-top-lace"></div>
     <canvas id="introDustCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[18]"></canvas>
 
     <!-- Top-right frosted Skip > pill -->
-    <button id="btnIntroSkip" class="absolute top-3.5 right-3.5 z-[35] px-4 py-1.5 rounded-full bg-[#FFFDFB]/95 backdrop-blur-md text-[#4E2A3A] text-xs font-extrabold border-2 border-[#6B3F52] cursor-pointer shadow-md hover:bg-[#FFFDFB]" data-i18n="skip">
+    <button id="btnIntroSkip" class="absolute top-3.5 right-3.5 z-[35] px-4 py-1.5 rounded-full bg-[#FFFDFB]/95 text-[#4E2A3A] text-xs font-extrabold border-2 border-[#6B3F52] cursor-pointer shadow-md hover:bg-[#FFFDFB] transition-opacity duration-200" data-i18n="skip">
       Skip ›
     </button>
 
@@ -1923,28 +2065,14 @@
       ✦ Magic Charm Detected! ✦
     </div>
 
-    <!-- Warm-cream/blush light wash veil blooming briefly over the dive-zoom peak -->
-    <div id="introLightWash" aria-hidden="true"></div>
-
-    <!-- Single Centered Illustrated 3D Hardcover Book (./cover-front.png + Direct Mid-Open Swing -> Dive Into Live 3D Room!) -->
+    <!-- Single Centered Aspect-Locked Cover (793 x 1045) Directly Revealing Live 3D Room Underneath -->
     <div id="introBookScene" class="intro-book-scene">
-      <div class="intro-book-ground-shadow"></div>
+      <div id="introGroundShadow" class="intro-book-ground-shadow"></div>
       <div id="introBook3D" class="intro-book-3d">
-        <!-- Softly Glowing Warm-Cream / Peach Light Surface inside the Opening Book (NO text/cards/buttons!) -->
-        <div class="intro-glow-portal">
-          <div class="intro-glow-surface">
-            <div class="intro-seam-beam"></div>
-          </div>
-        </div>
-
-        <!-- 2 Staggered Curved Warm-Cream Ruled Flyleaf Sheets (+90ms & +180ms behind cover!) -->
-        <div id="introFlyleaf2" class="intro-flyleaf intro-flyleaf-2"></div>
-        <div id="introFlyleaf1" class="intro-flyleaf intro-flyleaf-1"></div>
-
-        <!-- FLIPPING 3D FRONT COVER -->
+        <!-- SINGLE FLIPPING 3D FRONT COVER -->
         <div id="introFrontCover" class="intro-front-cover">
           <div class="intro-cover-face">
-            <!-- Real Illustrated Red-Rose & 3D Heart-Gem Cover PNG (Fallback CSS Vinyl Card ONLY if PNG fails!) -->
+            <!-- Real Illustrated Red-Rose & 3D Heart-Gem Cover PNG (Exact 793x1045 Aspect Lock) -->
             <div class="intro-cover-img-wrap">
               <img id="introCoverImg" src="./cover-front.png?v=roselock2" alt="RoseLock — Liliebe's Cozy Planner Cover" draggable="false" class="intro-cover-img" />
             </div>
@@ -1955,26 +2083,29 @@
               <div class="cover-sheen"></div>
             </div>
 
-            <!-- Optional Cover Title Plaque (OFF by default — floats softly over medallion ONLY when Show Cover Title is ON!) -->
-            <div id="introTitleWrap" class="hidden absolute left-[20%] right-[17%] top-[19%] z-[12] rounded-[22px] bg-[#FFF8EB]/95 border-2 border-[#D4A35A] px-3 py-3 text-center space-y-1 shadow-md pointer-events-none">
+            <!-- GPU-Only Diamond Shimmer Pulse on Unlock (0-250ms) -->
+            <div id="introDiamondShimmer" class="intro-diamond-shimmer" aria-hidden="true"></div>
+
+            <!-- Optional Cover Title Plaque (OFF by default — floats softly below medallion when Show Cover Title is ON) -->
+            <div id="introTitleWrap" class="hidden absolute left-[20%] right-[17%] top-[54%] z-[12] rounded-[22px] bg-[#FFF8EB]/95 border-2 border-[#D4A35A] px-3 py-3 text-center space-y-1 shadow-md pointer-events-none">
               <div id="introCoverTitleTxt" class="font-title text-base sm:text-xl leading-tight text-[#4E2A3A] break-words">LILIEBE'S PLANNER</div>
               <div id="introCoverSubTxt" class="text-[10px] sm:text-xs font-bold text-[#946A7D]">✦ secret cozy life ✦</div>
             </div>
 
-            <!-- Faint Pulsing Dashed Cream-Pink Heart Outline Guide positioned cleanly over the blank lower-middle vinyl -->
-            <div id="introHeartGuideBox" class="absolute left-[18%] top-[52%] w-[51%] h-[33%] flex items-center justify-center pointer-events-none z-[14]">
-              <svg id="introHeartGuideSvg" viewBox="0 0 140 126" class="heart-guide-svg w-[64%] max-w-[156px] h-auto">
-                <path d="M70 108 C32 81 16 57 16 37 C16 20 30 11 45 11 C57 11 65 18 70 27 C75 18 83 11 95 11 C110 11 124 20 124 37 C124 57 108 81 70 108 Z"
-                  fill="rgba(255, 245, 224, 0.14)" stroke="#FFF7DC" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round"/>
-                <circle cx="22" cy="24" r="2.2" fill="#FFFDFB"/>
-                <circle cx="118" cy="28" r="2" fill="#FFE599"/>
-                <circle cx="34" cy="96" r="1.8" fill="#FFE599"/>
+            <!-- Dashed Heart Trace SVG Mounted Directly Over Pink Diamond Heart (cx=51.45%, cy=29.25%) -->
+            <div id="introHeartGuideBox" class="heart-trace-box">
+              <svg id="introHeartGuideSvg" data-heart-trace="true" viewBox="-6 -6 112 112" preserveAspectRatio="none" class="heart-guide-svg w-full h-full">
+                <path id="heart-trace" d="M50 100 C18 75 0 50 0 27 C0 9 14 0 28 0 C39 0 46 7 50 16 C54 7 61 0 72 0 C86 0 100 9 100 27 C100 50 82 75 50 100 Z"
+                  fill="rgba(255, 250, 236, 0.12)" stroke="#FFF9E6" stroke-width="4.2" stroke-dasharray="9 7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="14" cy="14" r="2.6" fill="#FFFDFB"/>
+                <circle cx="88" cy="16" r="2.4" fill="#FFE599"/>
+                <circle cx="24" cy="84" r="2.1" fill="#FFE599"/>
               </svg>
             </div>
 
-            <!-- DPR-Scaled Transparent Draw Heart Seal Canvas -->
+            <!-- Generous DPR-Scaled Heart Drawing Hit-Target Surrounding the Ornate Medallion -->
             <canvas id="heartSealCanvas" class="heart-draw-canvas"></canvas>
-            <button id="btnClearHeart" type="button" class="hidden absolute bottom-[12%] left-[52%] z-[20] px-2.5 py-0.5 rounded-full bg-[#FFFDFB]/95 text-[10px] font-extrabold text-[#6B3F52] border-0 cursor-pointer shadow-sm">Clear</button>
+            <button id="btnClearHeart" type="button" class="hidden absolute top-[49.5%] left-[51.5%] -translate-x-1/2 z-[20] px-2.5 py-0.5 rounded-full bg-[#FFFDFB]/95 text-[10px] font-extrabold text-[#6B3F52] border border-[#6B3F52]/25 cursor-pointer shadow-sm">Clear</button>
 
             <!-- Invisible Circular Hit Target + Sparkle Charge Ring aligned right over the illustrated Heart Padlock! -->
             <button id="btnIntroPadlock" type="button" class="padlock-hitbox" title="Hold padlock to unlock" aria-label="Hold padlock to unlock">
@@ -1984,11 +2115,6 @@
                 <circle id="introChargeCircle" cx="30" cy="30" r="25" fill="none" stroke="#FFE18D" stroke-width="4.8" stroke-dasharray="157.08" stroke-dashoffset="157.08" stroke-linecap="round"/>
               </svg>
             </button>
-          </div>
-
-          <!-- Clean Soft Inside Back of Front Cover seen briefly while swinging open -->
-          <div class="intro-cover-inside">
-            <div class="intro-cover-inside-liner"></div>
           </div>
         </div>
       </div>
@@ -2106,7 +2232,7 @@
   <!-- =========================================================================
        MAIN 4-TAB CONTENT CONTAINER
        ========================================================================= -->
-  <div class="w-full max-w-6xl px-2.5 sm:px-4 pt-4">
+  <div id="mainContentWrap" class="w-full max-w-6xl px-2.5 sm:px-4 pt-4">
 
     <!-- ===================== TAB 1: HOME ===================== -->
     <section id="tabPaneHome" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.42fr)_minmax(340px,0.95fr)] gap-3.5 items-start">
@@ -2114,7 +2240,7 @@
       <!-- Left Column: Hero Cozy Window Card (Kamar Cozy Liliebe ♡) -->
       <div class="cozy-card-crisp">
         <!-- Window Title Bar (3 pastel dots + title + Mint Pet Feed & Pink Dress Up pills) -->
-        <div class="bg-[#FCEEF2] px-3 py-2 flex items-center justify-between gap-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
+        <div id="heroRoomTitleBar" class="bg-[#FCEEF2] px-3 py-2 flex items-center justify-between gap-2" style="border-bottom: 1.5px dashed var(--dashed-line);">
           <div class="flex items-center gap-2 min-w-0">
             <div class="flex items-center gap-1 shrink-0">
               <span class="w-2.5 h-2.5 rounded-full bg-[#F48DA9]"></span>
@@ -2676,37 +2802,121 @@
               <div id="weekGrid" class="flex sm:grid sm:grid-cols-4 lg:grid-cols-7 gap-2.5 overflow-x-auto snap-x pb-1 no-scrollbar"></div>
             </div>
 
-            <!-- PLAN SUB-TAB 3: DESK CALENDAR (Inside Same Tactile Spiral Book Template!) -->
-            <div id="planSubCalendar" class="hidden book-single-pane space-y-3">
-              <div class="flex items-center justify-between bg-[#FCEEF2]/80 rounded-full px-3 py-1.5">
-                <button id="calPrevMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">◀</button>
-                <span id="calMonthLabel" class="font-title text-sm text-[#4E2A3A]">December 2026</span>
-                <button id="calNextMonth" class="soft-btn bg-[#FFFDFB] w-7 h-7 text-xs font-black">▶</button>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div class="sm:col-span-7 space-y-1.5">
-                  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-[#946A7D]">
-                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                  </div>
-                  <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
-                </div>
-                <div class="sm:col-span-5 bg-[#FCEEF2]/65 rounded-2xl p-3 space-y-2.5 flex flex-col justify-between">
-                  <div class="space-y-2">
-                    <div class="flex items-center justify-between pb-1" style="border-bottom:1.5px dashed var(--dashed-line);">
-                      <span id="calSelectedLabel" class="font-title text-xs text-[#4E2A3A]">Selected Date</span>
-                      <button id="btnOpenDayInBook" class="soft-btn butter px-2.5 py-0.5 text-[10px] font-extrabold">Open Page →</button>
+            <!-- PLAN SUB-TAB 3: COZY SCRAPBOOK WALL CALENDAR (Full-Page Binder Spread!) -->
+            <div id="planSubCalendar" class="hidden book-single-pane space-y-3.5">
+              <!-- 1. Cute Header Strip with Washi-Tape Accent -->
+              <div class="space-y-2">
+                <div class="cal-washi-strip" aria-hidden="true"></div>
+                <div class="cal-header-card flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" id="calPrevMonth" class="cal-nav-btn" aria-label="Previous month" title="Previous month">
+                      <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="min-w-0 px-1">
+                      <div id="calMonthLabel" class="font-title text-[17px] sm:text-[19px] leading-tight text-[#4E2A3A] truncate">December 2026</div>
+                      <div id="calMonthMeta" class="pixel-font text-[8.5px] tracking-wider text-[#946A7D] mt-0.5">31 DAYS · 2026</div>
                     </div>
-                    <div id="calDayEvents" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-                    <form id="calEventForm" class="space-y-2 pt-2" style="border-top:1.5px dashed var(--dashed-line);">
-                      <input id="calEventTitle" type="text" required placeholder="Add event title..." class="w-full text-xs font-semibold px-3 py-1.5 bg-[#FFFDFB] rounded-xl border-0 outline-none" />
-                      <div id="calColorSwatches" class="grid grid-cols-8 gap-1"></div>
-                      <button type="submit" class="w-full soft-btn pink py-1.5 text-[11px] font-extrabold">+ Add Event</button>
+                    <button type="button" id="calNextMonth" class="cal-nav-btn" aria-label="Next month" title="Next month">
+                      <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btnCalToday" class="cal-pill-btn">
+                      <svg viewBox="0 0 18 18" width="12" height="12" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 7.5h13M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="11.2" r="1.4" fill="#F48DA9"/></svg>
+                      <span data-i18n="dockToday">Today</span>
+                    </button>
+                    <button type="button" id="btnCalStampToggle" class="cal-pill-btn" aria-pressed="false">
+                      <svg viewBox="0 0 18 18" width="12" height="12" aria-hidden="true"><path d="M9 15.2C5.2 12.5 3 9.9 3 7.2A3.3 3.3 0 0 1 9 5.5a3.3 3.3 0 0 1 6 1.7c0 2.7-2.2 5.3-6 8Z" fill="#F48DA9" stroke="currentColor" stroke-width="1.4"/></svg>
+                      <span id="calStampToggleTxt">Stamp</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Optional Quick Stamp Mode Inline Tray (iPad + Apple Pencil Friendly) -->
+                <div id="calStampTray" class="hidden cal-stamp-tray space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="pixel-font text-[8.5px] text-[#6B3F52]" id="calStampHintTxt">STAMP MODE · TAP A DAY TO STAMP / REMOVE</span>
+                    <button type="button" id="btnCalStampDone" class="text-[10px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer px-1">Done</button>
+                  </div>
+                  <div id="calStampPalette" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+                </div>
+              </div>
+
+              <!-- 2. Full-Width Rounded Calendar Grid -->
+              <div class="space-y-1.5">
+                <div class="cal-weekdays-row">
+                  <span class="cal-weekday-pill is-weekend">SUN</span>
+                  <span class="cal-weekday-pill">MON</span>
+                  <span class="cal-weekday-pill">TUE</span>
+                  <span class="cal-weekday-pill">WED</span>
+                  <span class="cal-weekday-pill">THU</span>
+                  <span class="cal-weekday-pill">FRI</span>
+                  <span class="cal-weekday-pill is-weekend">SAT</span>
+                </div>
+                <div id="calendarGrid" class="cal-scrap-grid"></div>
+              </div>
+
+              <!-- 3. Bottom Two-Column Cards (Agenda Left + Sticky Monthly Notes & Recap Right) -->
+              <div class="grid grid-cols-1 min-[600px]:grid-cols-12 gap-3.5 items-start">
+                <!-- Left: Selected Day Agenda Card -->
+                <div class="min-[600px]:col-span-7 cal-agenda-card space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px dashed #E5C6D2;">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true" class="shrink-0 text-[#F48DA9]"><path d="M9 15.2C5.2 12.5 3 9.9 3 7.2A3.3 3.3 0 0 1 9 5.5a3.3 3.3 0 0 1 6 1.7c0 2.7-2.2 5.3-6 8Z" fill="currentColor" stroke="#6B3F52" stroke-width="1.3"/></svg>
+                      <span id="calSelectedLabel" class="font-title text-[15px] text-[#4E2A3A] truncate">Wed, 30 Dec</span>
+                    </div>
+                    <button type="button" id="btnOpenDayInBook" class="soft-btn butter px-3 py-1 text-[10.5px] font-extrabold shrink-0">Open Page →</button>
+                  </div>
+
+                  <!-- Full Untruncated Daily Highlight Strip -->
+                  <div id="calHighlightWrap" class="hidden rounded-xl bg-[#FFF6F9] border border-[#E5C6D2] px-3 py-2 space-y-0.5">
+                    <div class="pixel-font text-[8px] text-[#946A7D]" id="calHighlightLbl">TODAY'S HIGHLIGHT</div>
+                    <div id="calHighlightText" class="font-hand text-[16px] leading-snug text-[#4E2A3A] whitespace-pre-wrap break-words"></div>
+                  </div>
+
+                  <!-- Selected Day Items List -->
+                  <div id="calDayEvents" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+
+                  <!-- Collapsible + Add Event Button & Drawer -->
+                  <div class="pt-1.5" style="border-top: 1.5px dashed #E5C6D2;">
+                    <button type="button" id="btnCalToggleAdd" class="w-full py-2 px-3 rounded-xl border-2 border-[#6B3F52] bg-[#F48DA9] text-[#FFFDFB] font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_2px_0_#6B3F52] active:translate-y-0.5">
+                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      <span id="calToggleAddTxt">Add Event</span>
+                    </button>
+
+                    <form id="calEventForm" class="hidden mt-2.5 bg-[#FFF6F9] border border-[#E5C6D2] rounded-2xl p-2.5 space-y-2">
+                      <input id="calEventEditId" type="hidden" value="" />
+                      <input id="calEventTitle" type="text" required placeholder="Event title..." class="w-full font-semibold px-3 py-1.5 bg-[#FFFDFB] text-[#4E2A3A] rounded-xl border border-[#6B3F52]/20 outline-none" />
+                      <div class="grid grid-cols-2 gap-2">
+                        <input id="calEventTime" type="time" aria-label="Optional time" class="w-full font-semibold px-2.5 py-1.5 bg-[#FFFDFB] text-[#4E2A3A] rounded-xl border border-[#6B3F52]/20 outline-none" />
+                        <input id="calEventTag" type="text" maxlength="16" placeholder="Tag (Cozy, Work...)" class="w-full font-semibold px-2.5 py-1.5 bg-[#FFFDFB] text-[#4E2A3A] rounded-xl border border-[#6B3F52]/20 outline-none" />
+                      </div>
+                      <div id="calColorSwatches" class="flex flex-wrap items-center gap-2 py-0.5"></div>
+                      <div class="flex items-center gap-2">
+                        <button type="submit" id="btnCalSaveEv" class="flex-1 py-1.5 rounded-xl border-2 border-[#6B3F52] bg-[#F48DA9] text-[#FFFDFB] font-extrabold text-xs cursor-pointer shadow-[0_2px_0_#6B3F52]">Save Event</button>
+                        <button type="button" id="btnCalCancelEv" class="px-3 py-1.5 rounded-xl border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] font-extrabold text-xs cursor-pointer">Cancel</button>
+                      </div>
                     </form>
                   </div>
-                  <div class="pt-2" style="border-top:1.5px dashed var(--dashed-line);">
-                    <label class="block text-[10px] font-extrabold text-[#946A7D] mb-1">Monthly notes</label>
-                    <textarea id="calMonthNotes" rows="2" class="w-full text-xs font-semibold p-2 bg-[#FFFDFB] rounded-xl border-0 outline-none"></textarea>
+                </div>
+
+                <!-- Right: Monthly Notes Sticky Card + 2x2 Monthly Recap Pills -->
+                <div class="min-[600px]:col-span-5 space-y-3">
+                  <div class="cal-sticky-card space-y-1.5">
+                    <div class="cal-sticky-tape" aria-hidden="true"></div>
+                    <div class="flex items-center justify-between">
+                      <span class="flex items-center gap-1.5 font-title text-[13px] text-[#4E2A3A]">
+                        <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true" class="text-[#C8893C]"><path d="M3.5 14.5l.8-3.3L12.6 3a1.5 1.5 0 0 1 2.1 0l.3.3a1.5 1.5 0 0 1 0 2.1L6.8 13.7l-3.3.8Z" fill="#FFF8DE" stroke="#6B3F52" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                        <span id="calMonthlyNotesLbl">Monthly Notes</span>
+                      </span>
+                      <span class="pixel-font text-[8px] text-[#A27442]">MEMO</span>
+                    </div>
+                    <textarea id="calMonthNotes" rows="4" placeholder="Jot down monthly goals, birthdays, or cozy reminders..." class="w-full font-hand leading-[26px] px-1 py-0.5 bg-transparent text-[#4E2A3A] border-0 outline-none resize-y"></textarea>
                   </div>
+
+                  <!-- Compact 2x2 Monthly Recap Pills -->
+                  <div id="calMonthlyRecap" class="grid grid-cols-2 gap-2"></div>
                 </div>
               </div>
             </div>
@@ -6430,12 +6640,12 @@
 
       <!-- Dominant Center: Clipped Title + Artist + Whisper-Small Inline Timer Pill -->
       <div id="rlMpOpenModalZone" class="flex-1 min-w-0 cursor-pointer pr-0.5">
-        <div class="rl-mp-title-wrap">
+        <div id="rlMpTitleWrap" class="rl-mp-title-wrap">
           <span id="rlMpTitle" class="rl-mp-marquee font-title text-[12px] text-[#4E2A3A] leading-tight">Cozy Audio</span>
         </div>
         <div class="flex items-center gap-1 min-w-0 mt-0.5">
           <span id="rlMpArtist" class="text-[10px] font-bold text-[#946A7D] truncate min-w-0">Spotify</span>
-          <button type="button" id="rlMpTimerBadge" class="hidden rl-mp-timer-pill" title="Stop Timer">00:00</button>
+          <button type="button" id="rlMpTimerBadge" class="hidden rl-mp-timer-pill" title="Stop Timer"></button>
         </div>
       </div>
 
@@ -10081,90 +10291,431 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     ["prio1","prio2","prio3"].forEach((id,i) => document.getElementById(id).addEventListener("input", e => { state.priorities[i] = e.target.value; saveState(); }));
 
-    // CALENDAR: Desk Calendar Grid w/ Dashed Dividers, Hand-Drawn Strawberry Marker on Today & Dots for Notes/Drawings/Pets!
+    // CALENDAR: Cozy Scrapbook Wall Calendar (Full-Width Day Tiles + Stamp Mode + Agenda + Sticky Monthly Notes + 2x2 Recap!)
+    const CAL_STAMPS_LS = "roselock_calendar_stamps";
+    function readCalStamps() {
+      try { const o = JSON.parse(localStorage.getItem(CAL_STAMPS_LS) || "{}"); return (o && typeof o === "object") ? o : {}; }
+      catch { return {}; }
+    }
+    function writeCalStamps(map) {
+      try { localStorage.setItem(CAL_STAMPS_LS, JSON.stringify(map || {})); } catch {}
+    }
+    let calStamps = readCalStamps();
+    let calStampMode = false;
+    let calActiveStamp = "heart";
+    const CAL_STAMP_SVGS = {
+      heart: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17C5.8 14 3.2 11.2 3.2 8A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 6.8 2c0 3.2-2.6 6-6.8 9Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.4"/></svg>',
+      sparkle: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2.2l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+      coffee: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 7.5h9v5.2a3.8 3.8 0 0 1-3.8 3.8H7.8A3.8 3.8 0 0 1 4 12.7V7.5Z" fill="#F7E3CC" stroke="#6B3F52" stroke-width="1.4"/><path d="M13 8.8h1.8a1.9 1.9 0 0 1 0 3.8H13" fill="none" stroke="#6B3F52" stroke-width="1.4"/><path d="M6.8 5c0-1 .8-1.4.8-2.2M10 5c0-1 .8-1.4.8-2.2" fill="none" stroke="#F48DA9" stroke-width="1.3" stroke-linecap="round"/></svg>',
+      frog: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="6.2" cy="6.6" r="2.6" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.3"/><circle cx="13.8" cy="6.6" r="2.6" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.3"/><ellipse cx="10" cy="11.8" rx="6.6" ry="5" fill="#9BD9B4" stroke="#6B3F52" stroke-width="1.3"/><circle cx="6.2" cy="6.6" r="1" fill="#4E2A3A"/><circle cx="13.8" cy="6.6" r="1" fill="#4E2A3A"/><circle cx="6" cy="12.2" r="1.2" fill="#F48DA9" opacity="0.65"/><circle cx="14" cy="12.2" r="1.2" fill="#F48DA9" opacity="0.65"/><path d="M8.2 12.6q1.8 1.5 3.6 0" fill="none" stroke="#6B3F52" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      star: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2L10 14.3 5.4 16.8l.9-5.2L2.5 8l5.2-.8L10 2.5Z" fill="#FFF0A8" stroke="#6B3F52" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+      flower: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="5.2" r="2.7" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.2"/><circle cx="14.6" cy="8.6" r="2.7" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.2"/><circle cx="12.8" cy="13.8" r="2.7" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.2"/><circle cx="7.2" cy="13.8" r="2.7" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.2"/><circle cx="5.4" cy="8.6" r="2.7" fill="#FADCE6" stroke="#6B3F52" stroke-width="1.2"/><circle cx="10" cy="10" r="2.5" fill="#FFE18D" stroke="#6B3F52" stroke-width="1.2"/></svg>',
+      moon: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M14.8 13.4A6.5 6.5 0 0 1 6.6 5.2a6.6 6.6 0 1 0 8.2 8.2Z" fill="#DFD4FA" stroke="#6B3F52" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+      cake: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="3.5" y="9.5" width="13" height="6.8" rx="2" fill="#FFF6DC" stroke="#6B3F52" stroke-width="1.3"/><path d="M3.5 11.2c1.6 1.2 3.2-1.2 4.8 0s3.2-1.2 4.8 0 2.2-1 3.4 0" fill="none" stroke="#F48DA9" stroke-width="1.6" stroke-linecap="round"/><path d="M10 6v3.5" stroke="#6B3F52" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="4.6" r="1.4" fill="#F48DA9" stroke="#6B3F52" stroke-width="1"/></svg>'
+    };
+    const CAL_SVG_CHECK = '<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M3 7.4L5.8 10.2L11 4.2" fill="none" stroke="#FFFDFB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const CAL_SVG_SEL_HEART = '<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path d="M7 12.2C4 10 2.2 8 2.2 5.7A2.6 2.6 0 0 1 7 4.4 2.6 2.6 0 0 1 11.8 5.7c0 2.3-1.8 4.3-4.8 6.5Z" fill="#F48DA9" stroke="#6B3F52" stroke-width="1.1"/></svg>';
+    const CAL_SVG_EDIT = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 13l.8-3 7-7a1.3 1.3 0 0 1 1.9 0l.3.3a1.3 1.3 0 0 1 0 1.9l-7 7-3 .8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    const CAL_SVG_DEL = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
     let calYear = new Date().getFullYear(), calMonth = new Date().getMonth(), calSelectedDate = todayIso(), calColor = CAL_SWATCHES[0];
-    function renderSwatches() {
-      const box = document.getElementById("calColorSwatches"); box.innerHTML = "";
-      CAL_SWATCHES.forEach(c => {
-        const b = document.createElement("button"); b.type = "button";
-        b.className = "h-5 rounded-full border-0 cursor-pointer transition-transform " + (c===calColor ? "scale-110 ring-2 ring-[#6B3F52]" : "");
-        b.style.background = c; b.addEventListener("click", () => { calColor = c; renderSwatches(); }); box.appendChild(b);
+
+    function fmtWarmCalDate(iso) {
+      try {
+        const [y, m, d] = String(iso || todayIso()).split("-").map(Number);
+        const dt = new Date(y, (m || 1) - 1, d || 1);
+        return dt.toLocaleDateString(getActiveLocale(), { weekday: "short", day: "numeric", month: "short" });
+      } catch {
+        return iso;
+      }
+    }
+
+    function renderCalStampPalette() {
+      const box = document.getElementById("calStampPalette");
+      if (!box) return;
+      box.innerHTML = "";
+      Object.entries(CAL_STAMP_SVGS).forEach(([key, svg]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cal-stamp-btn" + (calActiveStamp === key ? " is-active" : "");
+        b.title = key;
+        b.setAttribute("aria-label", "Stamp " + key);
+        b.innerHTML = svg;
+        b.addEventListener("click", () => {
+          sfx.click();
+          calActiveStamp = key;
+          renderCalStampPalette();
+        });
+        box.appendChild(b);
       });
     }
+
+    function renderSwatches() {
+      const box = document.getElementById("calColorSwatches");
+      if (!box) return;
+      box.innerHTML = "";
+      CAL_SWATCHES.forEach(c => {
+        const active = c === calColor;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cal-swatch-dot" + (active ? " is-active" : "");
+        b.style.background = c;
+        b.setAttribute("aria-label", "Color " + c);
+        b.innerHTML = active ? CAL_SVG_CHECK : "";
+        b.addEventListener("click", () => {
+          calColor = c;
+          renderSwatches();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function openCalEventDrawer(editEv = null) {
+      const form = document.getElementById("calEventForm");
+      const btnToggle = document.getElementById("btnCalToggleAdd");
+      const idInp = document.getElementById("calEventEditId");
+      const titleInp = document.getElementById("calEventTitle");
+      const timeInp = document.getElementById("calEventTime");
+      const tagInp = document.getElementById("calEventTag");
+      const saveBtn = document.getElementById("btnCalSaveEv");
+      if (!form) return;
+      if (editEv) {
+        if (idInp) idInp.value = editEv.id || "";
+        if (titleInp) titleInp.value = editEv.title || "";
+        if (timeInp) timeInp.value = editEv.time || "";
+        if (tagInp) tagInp.value = editEv.tag || "";
+        calColor = editEv.color || CAL_SWATCHES[0];
+        if (saveBtn) saveBtn.textContent = state.lang === "id" ? "Simpan Perubahan" : "Update Event";
+      } else {
+        if (idInp) idInp.value = "";
+        if (titleInp) titleInp.value = "";
+        if (timeInp) timeInp.value = "";
+        if (tagInp) tagInp.value = "";
+        if (saveBtn) saveBtn.textContent = state.lang === "id" ? "Simpan Acara" : "Save Event";
+      }
+      renderSwatches();
+      form.classList.remove("hidden");
+      btnToggle?.classList.add("hidden");
+      setTimeout(() => titleInp?.focus(), 40);
+    }
+
+    function closeCalEventDrawer() {
+      document.getElementById("calEventForm")?.classList.add("hidden");
+      document.getElementById("btnCalToggleAdd")?.classList.remove("hidden");
+      const idInp = document.getElementById("calEventEditId");
+      if (idInp) idInp.value = "";
+    }
+
+    function getMedsLoggedCountOnDate(iso) {
+      try {
+        const logs = JSON.parse(localStorage.getItem("liliebe_med_logs") || "{}");
+        const day = logs && logs[iso];
+        if (!day || typeof day !== "object") return 0;
+        return Object.values(day).filter(v => v && v.status === "taken").length;
+      } catch { return 0; }
+    }
+
     function renderCalendar() {
-      const mNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      document.getElementById("calMonthLabel").textContent = mNames[calMonth] + " " + calYear;
-      document.getElementById("calMonthNotes").value = state.monthNotes || "";
-      const grid = document.getElementById("calendarGrid"); grid.innerHTML = "";
-      const first = new Date(calYear, calMonth, 1).getDay(), days = new Date(calYear, calMonth + 1, 0).getDate();
-      for (let i = 0; i < first; i++) grid.appendChild(document.createElement("div"));
+      const isId = state.lang === "id";
+      const mNamesEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const mNamesId = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      const days = new Date(calYear, calMonth + 1, 0).getDate();
+      const first = new Date(calYear, calMonth, 1).getDay();
       const tStr = todayIso();
+      calStamps = readCalStamps();
+
+      const lblEl = document.getElementById("calMonthLabel");
+      if (lblEl) lblEl.textContent = (isId ? mNamesId[calMonth] : mNamesEn[calMonth]) + " " + calYear;
+      const metaEl = document.getElementById("calMonthMeta");
+      if (metaEl) metaEl.textContent = days + (isId ? " HARI · " : " DAYS · ") + calYear;
+      const notesEl = document.getElementById("calMonthNotes");
+      if (notesEl && document.activeElement !== notesEl) notesEl.value = state.monthNotes || "";
+      const notesLbl = document.getElementById("calMonthlyNotesLbl");
+      if (notesLbl) notesLbl.textContent = isId ? "Catatan Bulanan" : "Monthly Notes";
+      const hlLbl = document.getElementById("calHighlightLbl");
+      if (hlLbl) hlLbl.textContent = isId ? "SOROTAN HARI INI" : "TODAY'S HIGHLIGHT";
+      const addTxt = document.getElementById("calToggleAddTxt");
+      if (addTxt) addTxt.textContent = isId ? "Tambah Acara" : "Add Event";
+      const stampTxt = document.getElementById("calStampToggleTxt");
+      if (stampTxt) stampTxt.textContent = isId ? "Stempel" : "Stamp";
+      const stampHint = document.getElementById("calStampHintTxt");
+      if (stampHint) stampHint.textContent = isId ? "MODE STEMPEL · TAP TANGGAL UNTUK TEMPEL / HAPUS" : "STAMP MODE · TAP A DAY TO STAMP / REMOVE";
+
+      document.getElementById("btnCalStampToggle")?.classList.toggle("is-active", calStampMode);
+      document.getElementById("btnCalStampToggle")?.setAttribute("aria-pressed", String(calStampMode));
+      document.getElementById("calStampTray")?.classList.toggle("hidden", !calStampMode);
+      if (calStampMode) renderCalStampPalette();
+
+      const grid = document.getElementById("calendarGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      for (let i = 0; i < first; i++) {
+        const sp = document.createElement("div");
+        sp.className = "cal-day-tile is-out";
+        grid.appendChild(sp);
+      }
+
+      let monthEventsCount = 0;
+      let monthLoggedDays = 0;
+      let monthStampsCount = 0;
+
       for (let d = 1; d <= days; d++) {
         const dt = new Date(calYear, calMonth, d);
-        const iso = calYear + "-" + String(calMonth+1).padStart(2,"0") + "-" + String(d).padStart(2,"0");
-        const evs = state.calEvents.filter(e => e.date === iso), petsDue = getPetsDueOnDate(dt, iso === tStr);
+        const dow = dt.getDay();
+        const isWeekend = dow === 0 || dow === 6;
+        const iso = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        const evs = state.calEvents.filter(e => e.date === iso);
+        const petsDue = getPetsDueOnDate(dt, iso === tStr);
         const specialEvs = typeof getSpecialEventsOnDate === "function" ? getSpecialEventsOnDate(iso) : [];
         const contentDue = typeof getContentPostsOnDate === "function" ? getContentPostsOnDate(iso) : [];
+        const medsCount = getMedsLoggedCountOnDate(iso);
         const hasNote = !!(state.dailyNotes[iso] && state.dailyNotes[iso].trim());
         const hasDraw = !!state.drawingDates[iso];
-        const cell = document.createElement("button"); cell.type = "button";
-        cell.className = "min-h-[46px] p-1 rounded-xl text-left flex flex-col justify-between cursor-pointer overflow-hidden relative " +
-          (iso===calSelectedDate ? "bg-[#F8BBD0]/65 ring-2 ring-[#6B3F52]" : "bg-[#FFFDF8] hover:bg-[#FCEEF2]/65");
-        cell.style.border = "1px dashed #F0D4DE";
-        const todayRing = iso === tStr
-          ? '<span class="relative inline-flex items-center justify-center w-5 h-5 text-[10px] font-black text-[#D94D7C]">' + d +
-            '<svg viewBox="0 0 24 24" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M12 2.5C18 2.2 22 6.8 21.5 12.5C21 18.2 16.5 22 11.2 21.5C5.5 21 2 16.8 2.6 11.2C3.2 5.6 7.5 2.8 12 2.5Z" fill="none" stroke="#F48DA9" stroke-width="2" stroke-linecap="round"/></svg></span>'
-          : '<span class="text-[10px] font-black text-[#4E2A3A]">' + d + '</span>';
-        const dots =
-          (hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-[#F48DA9]" title="Note"></span>' : '') +
-          (hasDraw ? '<span class="w-1.5 h-1.5 rounded-full bg-[#CFC0F5]" title="Drawing"></span>' : '') +
-          (petsDue.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#9BD9B4]" title="Pet Feed"></span>' : '') +
-          (evs.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FFE18D]" title="Event"></span>' : '') +
-          (specialEvs.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#E85D88]" title="Concert / Special Event"></span>' : '') +
-          (contentDue.length ? '<span class="w-1.5 h-1.5 rounded-full bg-[#9B7FE6]" title="Content Post"></span>' : '');
-        cell.innerHTML = '<div class="flex items-center justify-between">' + todayRing + '<span class="flex items-center">' + petsDue.slice(0,1).map(p=>uiIconHtml(getSpecies(p.species).uiIcon||"terrarium",11)).join("") + '</span></div>' +
-          '<div class="flex items-center gap-0.5 pt-1">' + dots + '</div>';
-        cell.addEventListener("click", () => { calSelectedDate = iso; renderCalendar(); });
+        const stampKey = calStamps[iso] && CAL_STAMP_SVGS[calStamps[iso]] ? calStamps[iso] : "";
+
+        monthEventsCount += evs.length + specialEvs.length;
+        if (stampKey) monthStampsCount++;
+        if (hasNote || hasDraw || evs.length || specialEvs.length || contentDue.length || medsCount > 0 || stampKey) monthLoggedDays++;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        const isSel = iso === calSelectedDate;
+        const isToday = iso === tStr;
+        cell.className = "cal-day-tile" + (isWeekend ? " is-weekend" : "") + (isSel ? " is-selected" : "") + (isToday ? " is-today" : "");
+        cell.dataset.calIso = iso;
+
+        const numHtml = isToday
+          ? '<span class="relative inline-flex items-center justify-center w-6 h-6 cal-day-num text-[#D94D7C]">' + d +
+            '<svg viewBox="0 0 24 24" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M12 2.2C18.2 2 22 6.8 21.6 12.6C21 18.4 16.4 22 11.2 21.6C5.4 21 2 16.8 2.6 11.2C3.2 5.6 7.4 2.4 12 2.2Z" fill="none" stroke="#F48DA9" stroke-width="2.1" stroke-linecap="round"/></svg></span>'
+          : '<span class="cal-day-num">' + d + '</span>';
+
+        const topRightHtml = stampKey
+          ? '<span class="inline-flex items-center justify-center shrink-0" title="' + esc(stampKey) + '">' + CAL_STAMP_SVGS[stampKey] + '</span>'
+          : (isSel ? '<span class="inline-flex items-center justify-center shrink-0">' + CAL_SVG_SEL_HEART + '</span>' : '');
+
+        // Build compact glanceable indicators (max 3 pastel pills + tiny +N overflow badge)
+        const pills = [];
+        evs.forEach(ev => pills.push({ color: ev.color || "#FFE18D", wide: true, label: ev.title }));
+        specialEvs.forEach(ev => pills.push({ color: "#F48DA9", wide: true, label: ev.title }));
+        contentDue.forEach(cp => pills.push({ color: "#B89FF0", wide: true, label: cp.title }));
+        if (petsDue.length) pills.push({ color: "#7ED6A7", wide: false, label: "Pets" });
+        if (medsCount > 0) pills.push({ color: "#8EC5F6", wide: false, label: "Meds" });
+        if (hasNote || hasDraw) pills.push({ color: "#F9B4C9", wide: false, label: "Note" });
+
+        const shown = pills.slice(0, 3);
+        const extra = pills.length - shown.length;
+        const pillsHtml = shown.map(p =>
+          '<span class="cal-tile-pill' + (p.wide ? ' wide' : '') + '" style="background:' + p.color + ';border:1px solid rgba(107,63,82,0.18);" title="' + esc(p.label) + '"></span>'
+        ).join("") + (extra > 0 ? '<span class="pixel-font text-[7.5px] text-[#6B3F52] leading-none">+' + extra + '</span>' : '');
+
+        cell.innerHTML =
+          '<div class="flex items-start justify-between gap-0.5 w-full">' + numHtml + topRightHtml + '</div>' +
+          '<div class="flex items-center flex-wrap gap-1 pt-1.5 w-full">' + pillsHtml + '</div>';
+
+        cell.addEventListener("click", () => {
+          sfx.click();
+          if (calStampMode) {
+            if (calStamps[iso] === calActiveStamp) delete calStamps[iso];
+            else calStamps[iso] = calActiveStamp;
+            writeCalStamps(calStamps);
+          }
+          calSelectedDate = iso;
+          renderCalendar();
+        });
         grid.appendChild(cell);
       }
-      document.getElementById("calSelectedLabel").textContent = calSelectedDate;
-      const list = document.getElementById("calDayEvents"); list.innerHTML = "";
-      const selPets = getPetsDueOnDate(new Date(calSelectedDate+"T00:00:00"), calSelectedDate === tStr), dayEvs = state.calEvents.filter(e => e.date === calSelectedDate);
-      const selSpecial = typeof getSpecialEventsOnDate === "function" ? getSpecialEventsOnDate(calSelectedDate) : [];
-      const selContent = typeof getContentPostsOnDate === "function" ? getContentPostsOnDate(calSelectedDate) : [];
-      if (state.dailyNotes[calSelectedDate]?.trim()) {
-        const nd = document.createElement("div"); nd.className = "text-[10.5px] px-2.5 py-1.5 rounded-xl bg-[#FFFDFB] font-hand text-sm text-[#4E2A3A] truncate";
-        nd.textContent = "✎ " + state.dailyNotes[calSelectedDate].trim();
-        list.appendChild(nd);
+
+      // Render Selected Day Agenda Card
+      const selLbl = document.getElementById("calSelectedLabel");
+      if (selLbl) selLbl.textContent = fmtWarmCalDate(calSelectedDate);
+
+      const hlWrap = document.getElementById("calHighlightWrap");
+      const hlText = document.getElementById("calHighlightText");
+      const noteVal = (state.dailyNotes[calSelectedDate] || "").trim();
+      if (hlWrap && hlText) {
+        if (noteVal) {
+          hlText.textContent = noteVal;
+          hlWrap.classList.remove("hidden");
+        } else {
+          hlText.textContent = "";
+          hlWrap.classList.add("hidden");
+        }
       }
-      selPets.forEach(p => { const d = document.createElement("div"); d.className = "text-[11px] px-2.5 py-1.5 rounded-xl bg-[#EDF8F1] font-bold flex items-center gap-1.5"; d.innerHTML = uiIconHtml(getSpecies(p.species).uiIcon||"terrarium", 14) + "<span>Feed " + esc(p.name) + "</span>"; list.appendChild(d); });
-      selSpecial.forEach(ev => {
-        const d = document.createElement("button"); d.type = "button";
-        d.className = "w-full flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-extrabold bg-[#FFD6E5] text-[#4E2A3A] border-0 cursor-pointer text-left";
-        d.innerHTML = '<span class="truncate">✦ ' + esc(ev.title) + (ev.venue ? ' · ' + esc(ev.venue) : '') + '</span><span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#FFFDFB] shrink-0">' + esc(ev.category || "Event") + '</span>';
-        d.addEventListener("click", () => switchPlanSub("events", true));
-        list.appendChild(d);
-      });
-      selContent.forEach(cp => {
-        const d = document.createElement("button"); d.type = "button";
-        d.className = "w-full flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-extrabold bg-[#F3EEFA] text-[#4E2A3A] border-0 cursor-pointer text-left";
-        d.innerHTML = '<span class="truncate">▶ ' + esc(cp.title) + (cp.brand ? ' · ' + esc(cp.brand) : '') + '</span><span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-full bg-[#FFFDFB] text-[#5D4285] shrink-0">' + esc(cp.platform || "Social") + '</span>';
-        d.addEventListener("click", () => switchPlanSub("content", true));
-        list.appendChild(d);
-      });
-      dayEvs.forEach(ev => { const d = document.createElement("div"); d.className = "flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-xl font-bold"; d.style.background = ev.color; d.innerHTML = '<span class="truncate">' + esc(ev.title) + '</span><button data-del-ev="' + ev.id + '" class="text-[10px] bg-transparent border-0 text-[#946A7D] cursor-pointer">✕</button>'; list.appendChild(d); });
-      if (!list.children.length) list.innerHTML = '<div class="text-[11px] font-semibold text-[#946A7D]">No notes or events on this day.</div>';
+
+      const list = document.getElementById("calDayEvents");
+      if (list) {
+        list.innerHTML = "";
+        const selPets = getPetsDueOnDate(new Date(calSelectedDate + "T00:00:00"), calSelectedDate === tStr);
+        const dayEvs = state.calEvents.filter(e => e.date === calSelectedDate);
+        const selSpecial = typeof getSpecialEventsOnDate === "function" ? getSpecialEventsOnDate(calSelectedDate) : [];
+        const selContent = typeof getContentPostsOnDate === "function" ? getContentPostsOnDate(calSelectedDate) : [];
+        const selMeds = getMedsLoggedCountOnDate(calSelectedDate);
+
+        dayEvs.forEach(ev => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-[#FFF6F9] border border-[#6B3F52]/12";
+          const metaParts = [];
+          if (ev.time) metaParts.push(ev.time);
+          if (ev.tag) metaParts.push(ev.tag);
+          row.innerHTML =
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="w-1.5 self-stretch rounded-full shrink-0" style="background:' + (ev.color || "#F48DA9") + ';border:1px solid rgba(107,63,82,0.2);"></span>' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-extrabold text-[#4E2A3A] break-words leading-snug">' + esc(ev.title) + '</div>' +
+                (metaParts.length ? '<div class="flex items-center gap-1 mt-0.5">' + metaParts.map(m => '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#6B3F52] border border-[#6B3F52]/15">' + esc(m) + '</span>').join("") + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<button type="button" data-edit-ev="' + esc(ev.id) + '" class="w-7 h-7 rounded-lg bg-[#FFFDFB] border border-[#6B3F52]/15 text-[#6B3F52] inline-flex items-center justify-center cursor-pointer" title="Edit">' + CAL_SVG_EDIT + '</button>' +
+              '<button type="button" data-del-ev="' + esc(ev.id) + '" class="w-7 h-7 rounded-lg bg-[#FFFDFB] border border-[#6B3F52]/15 text-[#946A7D] inline-flex items-center justify-center cursor-pointer" title="Delete">' + CAL_SVG_DEL + '</button>' +
+            '</div>';
+          list.appendChild(row);
+        });
+
+        selSpecial.forEach(ev => {
+          const d = document.createElement("button");
+          d.type = "button";
+          d.className = "w-full flex items-center justify-between gap-2 text-xs px-2.5 py-2 rounded-xl font-extrabold bg-[#FFE4EE] border border-[#6B3F52]/15 text-[#4E2A3A] cursor-pointer text-left";
+          d.innerHTML =
+            '<span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-5 rounded-full bg-[#F48DA9] shrink-0"></span><span class="break-words">' + esc(ev.title) + (ev.venue ? ' · ' + esc(ev.venue) : '') + '</span></span>' +
+            '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#6B3F52] shrink-0">' + esc(ev.category || "Event") + '</span>';
+          d.addEventListener("click", () => switchPlanSub("events", true));
+          list.appendChild(d);
+        });
+
+        selContent.forEach(cp => {
+          const d = document.createElement("button");
+          d.type = "button";
+          d.className = "w-full flex items-center justify-between gap-2 text-xs px-2.5 py-2 rounded-xl font-extrabold bg-[#F3EEFA] border border-[#6B3F52]/15 text-[#4E2A3A] cursor-pointer text-left";
+          d.innerHTML =
+            '<span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-5 rounded-full bg-[#9B7FE6] shrink-0"></span><span class="break-words">' + esc(cp.title) + (cp.brand ? ' · ' + esc(cp.brand) : '') + '</span></span>' +
+            '<span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#5D4285] shrink-0">' + esc(cp.platform || "Content") + '</span>';
+          d.addEventListener("click", () => switchPlanSub("content", true));
+          list.appendChild(d);
+        });
+
+        selPets.forEach(p => {
+          const d = document.createElement("div");
+          d.className = "flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-xl bg-[#EDF8F1] border border-[#6B3F52]/12 font-bold text-[#2D5A3E]";
+          d.innerHTML = '<span class="flex items-center gap-1.5">' + uiIconHtml(getSpecies(p.species).uiIcon || "terrarium", 14) + '<span>' + (isId ? "Jadwal makan " : "Feed ") + esc(p.name) + '</span></span><span class="pixel-font text-[8px] px-1.5 py-0.5 rounded-md bg-[#FFFDFB] text-[#2D5A3E]">PET</span>';
+          list.appendChild(d);
+        });
+
+        if (selMeds > 0) {
+          const d = document.createElement("div");
+          d.className = "flex items-center justify-between gap-2 text-xs px-2.5 py-1.5 rounded-xl bg-[#EBF4FF] border border-[#6B3F52]/12 font-bold text-[#355A82]";
+          d.innerHTML = '<span>' + (isId ? "Vitamin / Obat tercatat" : "Meds logged") + '</span><span class="pixel-font text-[8.5px] px-1.5 py-0.5 rounded-md bg-[#FFFDFB]">' + selMeds + 'x</span>';
+          list.appendChild(d);
+        }
+
+        if (!list.children.length && !noteVal) {
+          list.innerHTML = '<div class="text-xs font-semibold text-[#946A7D] py-2 text-center">' + (isId ? "Belum ada acara atau catatan di tanggal ini." : "No events or notes logged on this day yet.") + '</div>';
+        }
+      }
+
+      // Render Compact 2x2 Monthly Recap Pills (Events, Logged Days, Stamps, Next Countdown)
+      const recapEl = document.getElementById("calMonthlyRecap");
+      if (recapEl) {
+        const upcoming = [];
+        const tMs = Date.parse(tStr + "T00:00:00Z");
+        (state.calEvents || []).forEach(ev => {
+          if (ev.date && ev.date >= tStr) upcoming.push({ date: ev.date, title: ev.title });
+        });
+        try {
+          const spEvs = JSON.parse(localStorage.getItem("liliebe_events") || "[]");
+          if (Array.isArray(spEvs)) {
+            spEvs.forEach(ev => {
+              if (ev && ev.date && ev.date >= tStr && ev.status !== "Attended") upcoming.push({ date: ev.date, title: ev.title });
+            });
+          }
+        } catch {}
+        upcoming.sort((a, b) => a.date.localeCompare(b.date));
+        let nextVal = isId ? "Kosong" : "None";
+        let nextSub = isId ? "Belum ada jadwal" : "No upcoming";
+        if (upcoming.length) {
+          const nxt = upcoming[0];
+          const diff = Math.round((Date.parse(nxt.date + "T00:00:00Z") - tMs) / 86400000);
+          nextVal = diff === 0 ? (isId ? "HARI INI" : "TODAY") : ("D-" + diff);
+          nextSub = nxt.title || nxt.date;
+        }
+        const cells = [
+          { lbl: isId ? "ACARA" : "EVENTS", val: String(monthEventsCount), sub: isId ? "Bulan ini" : "This month", bg: "#FFF1F5" },
+          { lbl: isId ? "HARI AKTIF" : "LOGGED DAYS", val: monthLoggedDays + "/" + days, sub: isId ? "Tercatat" : "Days logged", bg: "#EDF8F1" },
+          { lbl: isId ? "STEMPEL" : "STAMPS", val: String(monthStampsCount), sub: isId ? "Tertempel" : "Stamped days", bg: "#FFF8DE" },
+          { lbl: isId ? "HITUNG MUNDUR" : "NEXT", val: nextVal, sub: nextSub, bg: "#F3EEFA" }
+        ];
+        recapEl.innerHTML = cells.map(c =>
+          '<div class="cal-recap-pill" style="background:' + c.bg + ';">' +
+            '<div class="pixel-font text-[7.5px] text-[#8E6276]">' + c.lbl + '</div>' +
+            '<div class="font-title text-[15px] text-[#4E2A3A] leading-tight mt-0.5 truncate">' + esc(c.val) + '</div>' +
+            '<div class="text-[10px] font-bold text-[#946A7D] truncate">' + esc(c.sub) + '</div>' +
+          '</div>'
+        ).join("");
+      }
     }
-    document.getElementById("calPrevMonth").addEventListener("click", () => { calMonth--; if (calMonth<0){calMonth=11;calYear--;} renderCalendar(); });
-    document.getElementById("calNextMonth").addEventListener("click", () => { calMonth++; if (calMonth>11){calMonth=0;calYear++;} renderCalendar(); });
-    document.getElementById("btnOpenDayInBook").addEventListener("click", () => { sfx.click(); switchPlanSub("today"); loadBookPage(calSelectedDate, "next"); });
-    document.getElementById("calEventForm").addEventListener("submit", e => {
-      e.preventDefault(); const title = document.getElementById("calEventTitle").value.trim(); if (!title) return;
-      state.calEvents.push({ id:"ce_" + Date.now(), date:calSelectedDate, title, color:calColor });
-      document.getElementById("calEventTitle").value = ""; sfx.click(); saveState(); renderCalendar(); renderWeek();
+
+    document.getElementById("calPrevMonth")?.addEventListener("click", () => { sfx.click(); calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+    document.getElementById("calNextMonth")?.addEventListener("click", () => { sfx.click(); calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+    document.getElementById("btnCalToday")?.addEventListener("click", () => {
+      sfx.click();
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      calSelectedDate = todayIso();
+      renderCalendar();
     });
-    document.getElementById("calDayEvents").addEventListener("click", e => { const id = e.target.closest("[data-del-ev]")?.dataset.delEv; if (id) { state.calEvents = state.calEvents.filter(x=>x.id!==id); saveState(); renderCalendar(); renderWeek(); } });
-    document.getElementById("calMonthNotes").addEventListener("input", e => { state.monthNotes = e.target.value; saveState(); });
+    document.getElementById("btnCalStampToggle")?.addEventListener("click", () => {
+      sfx.click();
+      calStampMode = !calStampMode;
+      renderCalendar();
+    });
+    document.getElementById("btnCalStampDone")?.addEventListener("click", () => {
+      sfx.click();
+      calStampMode = false;
+      renderCalendar();
+    });
+    document.getElementById("btnOpenDayInBook")?.addEventListener("click", () => { sfx.click(); switchPlanSub("today"); loadBookPage(calSelectedDate, "next"); });
+    document.getElementById("btnCalToggleAdd")?.addEventListener("click", () => { sfx.click(); openCalEventDrawer(null); });
+    document.getElementById("btnCalCancelEv")?.addEventListener("click", () => { sfx.click(); closeCalEventDrawer(); });
+    document.getElementById("calEventForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const title = (document.getElementById("calEventTitle")?.value || "").trim();
+      if (!title) return;
+      const time = (document.getElementById("calEventTime")?.value || "").trim();
+      const tag = (document.getElementById("calEventTag")?.value || "").trim();
+      const editId = (document.getElementById("calEventEditId")?.value || "").trim();
+      if (editId) {
+        const idx = state.calEvents.findIndex(x => x.id === editId);
+        if (idx >= 0) {
+          state.calEvents[idx] = { ...state.calEvents[idx], title, time, tag, color: calColor };
+        }
+      } else {
+        state.calEvents.push({ id: "ce_" + Date.now(), date: calSelectedDate, title, time, tag, color: calColor });
+      }
+      sfx.click();
+      saveState();
+      closeCalEventDrawer();
+      renderCalendar();
+      renderWeek();
+    });
+    document.getElementById("calDayEvents")?.addEventListener("click", e => {
+      const editId = e.target.closest("[data-edit-ev]")?.dataset.editEv;
+      if (editId) {
+        const ev = state.calEvents.find(x => x.id === editId);
+        if (ev) { sfx.click(); openCalEventDrawer(ev); }
+        return;
+      }
+      const delId = e.target.closest("[data-del-ev]")?.dataset.delEv;
+      if (delId) {
+        sfx.click();
+        state.calEvents = state.calEvents.filter(x => x.id !== delId);
+        saveState();
+        renderCalendar();
+        renderWeek();
+      }
+    });
+    document.getElementById("calMonthNotes")?.addEventListener("input", e => { state.monthNotes = e.target.value; saveState(); });
 
     // VISION: Tilted Polaroid Scrapbook Cards w/ Pastel Washi Tape!
     function renderVisionBoard() {
@@ -10989,7 +11540,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     function syncIntroCoverAppearance() {
       const ov = document.getElementById("plannerIntroOverlay");
-      if (ov) ov.classList.toggle("reduced-motion", !!state.book?.reducedMotion);
+      if (ov) ov.classList.toggle("reduced-motion", !!(state.book?.reducedMotion || state.lowPower || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)));
       const showTitle = !!state.intro.showCoverTitle;
       const ttl = document.getElementById("introTitleWrap");
       if (ttl) ttl.classList.toggle("hidden", !showTitle);
@@ -11487,15 +12038,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         bestDist = Math.min(bestDist, avgDist(res, tpl), avgDist(resRev, tpl));
       }
 
-      // Checkpoints boost when guide is ON (very forgiving for cozy iPad UX)
+      // Checkpoints boost when guide is ON (very forgiving for cozy iPad/Apple Pencil tracing over diamond)
       let guideBoost = 0;
       if (state.intro.showHeartGuide && heartCanvas) {
         const rect = heartCanvas.getBoundingClientRect();
-        const cx = rect.width * 0.5, cy = rect.height * 0.46;
-        const hitLeft = flat.some(p => p.x < cx - 10 && p.y < cy + 8);
-        const hitRight = flat.some(p => p.x > cx + 10 && p.y < cy + 8);
-        const hitBottom = flat.some(p => p.y > cy + 16);
-        if (hitLeft && hitRight && hitBottom) guideBoost = 0.085;
+        const cx = rect.width * 0.5, cy = rect.height * 0.49;
+        const hitLeft = flat.some(p => p.x < cx - 8 && p.y < cy + 8);
+        const hitRight = flat.some(p => p.x > cx + 8 && p.y < cy + 8);
+        const hitBottom = flat.some(p => p.y > cy + 12);
+        if (hitLeft && hitRight && hitBottom) guideBoost = 0.095;
       }
 
       // Endpoint closure check
@@ -11504,11 +12055,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const lastPt = lastSt[lastSt.length - 1];
       const diag = Math.hypot(rawNorm.w, rawNorm.h);
       const closeRatio = Math.hypot(firstPt.x - lastPt.x, firstPt.y - lastPt.y) / Math.max(1, diag);
-      const closureOk = introState.strokes.length >= 2 || closeRatio < 0.75;
+      const closureOk = introState.strokes.length >= 2 || closeRatio < 0.78;
 
       // Strictness 1 (very forgiving) .. 10 (precise)
       const strict = state.intro.heartStrictness || 3;
-      const maxAllowed = 0.44 - (strict - 1) * 0.022 + guideBoost;
+      const maxAllowed = 0.45 - (strict - 1) * 0.022 + guideBoost;
       if (bestDist <= maxAllowed && taperedOk && closureOk) {
         triggerIntroUnlock("heart");
       } else {
@@ -11808,7 +12359,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("btnSubmitPin")?.addEventListener("click", submitIntroPin);
     document.getElementById("introPinInput")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitIntroPin(); } });
 
-    // ---- SEAMLESS ~1.4s UNLOCK -> MID-OPEN SWING -> DIVE-ZOOM INTO LIVE 3D ROOM! ----
+    // ---- SMOOTH 60FPS GPU-ONLY BOOK OPENING (DIRECT REVEAL OF LIVE 3D ROOM, ZERO CREAM FLASH/GHOSTING!) ----
     let introHideTimer = null;
     let introCloseTimers = [];
     function clearIntroTimers() {
@@ -11829,14 +12380,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
       } catch {}
     }
-    function resetIntroAnimClasses() {
-      document.getElementById("btnIntroPadlock")?.classList.remove("pop-wobble");
-      document.getElementById("introFrontCover")?.classList.remove("swing-open");
-      document.getElementById("introFlyleaf1")?.classList.remove("swing-open");
-      document.getElementById("introFlyleaf2")?.classList.remove("swing-open");
-      document.getElementById("introBook3D")?.classList.remove("book-lift", "swinging", "dive-zoom");
-      document.getElementById("introBookScene")?.classList.remove("diving");
-      document.getElementById("introLightWash")?.classList.remove("bloom");
+    function isIntroReducedOrSaver() {
+      return !!(state.book?.reducedMotion || state.lowPower || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+    }
+    function resetIntroAnimClasses(setGpuIdle = false) {
+      const cover = document.getElementById("introFrontCover");
+      const bd = document.getElementById("introBackdrop");
+      const mainWrap = document.getElementById("mainContentWrap");
+      document.getElementById("btnIntroPadlock")?.classList.remove("clasp-slide", "wiggle-err");
+      document.getElementById("introDiamondShimmer")?.classList.remove("is-shimmering");
+      document.getElementById("introTopLace")?.classList.remove("fade-out");
+      document.getElementById("introGroundShadow")?.classList.remove("fade-out");
+      document.getElementById("btnIntroSkip")?.classList.remove("opacity-0", "pointer-events-none");
+      cover?.classList.remove("swing-open", "cover-fade-out");
+      bd?.classList.remove("fade-out");
+      if (setGpuIdle) {
+        cover?.classList.add("gpu-idle");
+        bd?.classList.add("gpu-idle");
+      } else {
+        cover?.classList.remove("gpu-idle");
+        bd?.classList.remove("gpu-idle");
+      }
+      mainWrap?.classList.remove("room-reveal-prep", "room-reveal-settle");
       document.getElementById("introBottomControls")?.classList.remove("opacity-0", "translate-y-2.5", "pointer-events-none");
     }
     function showInRoomWelcomeToast() {
@@ -11848,6 +12413,52 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         showToast(tr("questsWaiting", { n: waitQ }));
       }
     }
+    function spawnSparseRevealPetals() {
+      const c = document.getElementById("introDustCanvas");
+      if (!c) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const scene = document.getElementById("introBookScene");
+      const sr = scene ? scene.getBoundingClientRect() : null;
+      const cx = sr ? (sr.left + sr.width * 0.51) * dpr : c.width * 0.5;
+      const cy = sr ? (sr.top + sr.height * 0.29) * dpr : c.height * 0.35;
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
+        const spd = (1.8 + Math.random() * 3.8) * dpr;
+        const isPetal = i % 2 === 0;
+        introState.particles.push({
+          x: cx + (Math.random() - 0.5) * 30 * dpr,
+          y: cy + (Math.random() - 0.5) * 24 * dpr,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 0.6 * dpr,
+          r: (isPetal ? (4.6 + Math.random() * 2.6) : (2.6 + Math.random() * 2.4)) * dpr,
+          a: 0.9,
+          col: isPetal ? ["#DC3E62", "#EE5D7E", "#F48DA9"][i % 3] : ["#FFE599", "#FFFDFB"][i % 2],
+          shape: isPetal ? "petal" : "star",
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.1,
+          phase: Math.random() * 6,
+          burst: true,
+          swirl: true,
+          life: 1,
+          decay: 0.015
+        });
+      }
+    }
+
+    function finishIntroReveal(showWelcome = true) {
+      const ov = document.getElementById("plannerIntroOverlay");
+      introState.active = false;
+      cancelAnimationFrame(introState.dustRaf);
+      ov?.classList.add("hidden-intro");
+      ov?.classList.remove("dissolving");
+      document.body.classList.remove("intro-locked");
+      resetIntroAnimClasses(true);
+      if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
+      if (showWelcome) {
+        triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
+        showInRoomWelcomeToast();
+      }
+    }
 
     function triggerIntroUnlock(source = "heart") {
       if (introState.unlocked) return;
@@ -11857,78 +12468,61 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       stopHoldPadlock();
       clearHeartDrawing();
       ensureRoomPreRendered();
-
-      // Step 1 (0ms - 200ms): Unlock Spark + Clasp Pop + Joyful Lift
-      spawnIntroBurst();
-      playUnlockChimeSfx();
-      const pad = document.getElementById("btnIntroPadlock");
-      pad?.classList.remove("pop-wobble");
-      void pad?.offsetWidth;
-      pad?.classList.add("pop-wobble");
-      document.getElementById("introBook3D")?.classList.add("book-lift");
-      document.getElementById("introBottomControls")?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
       state.intro.lastShownDate = todayIso();
       saveState();
 
       const ov = document.getElementById("plannerIntroOverlay");
-      const reduced = !!state.book?.reducedMotion;
+      const reduced = isIntroReducedOrSaver();
+      ov?.classList.toggle("reduced-motion", reduced);
+
+      // Reduced Motion / Battery Saver: Clean 260ms direct cross-fade straight into live 3D room
       if (reduced) {
-        introCloseTimers.push(setTimeout(() => {
-          ov?.classList.add("dissolving");
-          document.body.classList.remove("intro-locked");
-        }, 180));
-        introHideTimer = setTimeout(() => {
-          introState.active = false;
-          cancelAnimationFrame(introState.dustRaf);
-          ov?.classList.add("hidden-intro");
-          ov?.classList.remove("dissolving");
-          resetIntroAnimClasses();
-          triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
-          showInRoomWelcomeToast();
-        }, 640);
+        playUnlockChimeSfx();
+        ov?.classList.add("dissolving");
+        document.body.classList.remove("intro-locked");
+        introHideTimer = setTimeout(() => finishIntroReveal(true), 270);
         return;
       }
 
-      // Step 2 (160ms - 1050ms): 3D Cover Swing (-125deg) + 2 Curved Flyleaf Sheets + Luminous Seam Fairy-Dust Stream
+      const cover = document.getElementById("introFrontCover");
+      const bd = document.getElementById("introBackdrop");
+      const pad = document.getElementById("btnIntroPadlock");
+      const shim = document.getElementById("introDiamondShimmer");
+      const mainWrap = document.getElementById("mainContentWrap");
+
+      // Beat 1 (0–250ms): Brief diamond shimmer + gently fade/slide frog padlock clasp aside + sparse petals
+      playUnlockChimeSfx();
+      cover?.classList.remove("gpu-idle");
+      bd?.classList.remove("gpu-idle");
+      shim?.classList.remove("is-shimmering");
+      void shim?.offsetWidth;
+      shim?.classList.add("is-shimmering");
+      pad?.classList.add("clasp-slide");
+      document.getElementById("introBottomControls")?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
+      document.getElementById("introTopLace")?.classList.add("fade-out");
+      document.getElementById("introGroundShadow")?.classList.add("fade-out");
+      document.getElementById("btnIntroSkip")?.classList.add("opacity-0", "pointer-events-none");
+      mainWrap?.classList.add("room-reveal-prep");
+      spawnSparseRevealPetals();
+
+      // Beat 2 (200–1050ms): Single front cover swings left (-108deg) directly revealing live 3D room beneath
       introCloseTimers.push(setTimeout(() => {
         playPageFlipSfx();
-        document.getElementById("introBook3D")?.classList.add("swinging");
-        document.getElementById("introFrontCover")?.classList.add("swing-open");
-        document.getElementById("introFlyleaf1")?.classList.add("swing-open");
-        document.getElementById("introFlyleaf2")?.classList.add("swing-open");
-        spawnSeamFairyStream();
-      }, 160));
-
-      // Step 3 (680ms - 1400ms): Dive / Zoom Straight Into the Live 3D Room!
-      introCloseTimers.push(setTimeout(() => {
         ensureRoomPreRendered();
-        document.getElementById("introBookScene")?.classList.add("diving");
-        document.getElementById("introBook3D")?.classList.remove("book-lift");
-        document.getElementById("introBook3D")?.classList.add("dive-zoom");
-      }, 680));
-
-      // Light wash veil bloom over zoom peak (~900ms - 1100ms)
-      introCloseTimers.push(setTimeout(() => {
-        document.getElementById("introLightWash")?.classList.add("bloom");
-      }, 900));
-
-      // Dissolve entire intro overlay to unveil full live 3D Cozy Room + lingering sparkles + welcoming wave!
-      introCloseTimers.push(setTimeout(() => {
-        ov?.classList.add("dissolving");
+        cover?.classList.add("swing-open");
+        bd?.classList.add("fade-out");
         document.body.classList.remove("intro-locked");
-        spawnRoomEntrySparkles();
-        triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
-        showInRoomWelcomeToast();
-      }, 1060));
+      }, 200));
 
-      // Clean hide after dissolve completes (~1.46s total)
-      introHideTimer = setTimeout(() => {
-        introState.active = false;
-        cancelAnimationFrame(introState.dustRaf);
-        ov?.classList.add("hidden-intro");
-        ov?.classList.remove("dissolving");
-        resetIntroAnimClasses();
-      }, 1480);
+      // Beat 3 (750–1150ms): Fade swung cover to opacity 0 while settling live room scale(0.97 -> 1)
+      introCloseTimers.push(setTimeout(() => {
+        cover?.classList.add("cover-fade-out");
+        mainWrap?.classList.remove("room-reveal-prep");
+        mainWrap?.classList.add("room-reveal-settle");
+      }, 750));
+
+      // Cleanup (1160ms): Hide cover (display:none; pointer-events:none) & clear will-change to save iPad GPU memory
+      introHideTimer = setTimeout(() => finishIntroReveal(true), 1160);
     }
 
     function enterRoomFromIntro(silent = false) {
@@ -11939,19 +12533,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const ov = document.getElementById("plannerIntroOverlay");
       if (!ov) return;
       if (!silent) sfx.click();
-      ov.classList.add("dissolving");
+      ov.classList.add("reduced-motion", "dissolving");
       document.body.classList.remove("intro-locked");
       introHideTimer = setTimeout(() => {
-        introState.active = false;
-        cancelAnimationFrame(introState.dustRaf);
-        ov.classList.add("hidden-intro");
-        ov.classList.remove("dissolving");
-        resetIntroAnimClasses();
-        triggerChibiTap((state.lang === "id" ? "Halo lagi, " : "Welcome back, ") + (state.userName || "Liliebe") + " ♡");
-      }, 450);
+        ov.classList.toggle("reduced-motion", isIntroReducedOrSaver());
+        finishIntroReveal(!silent);
+      }, 270);
     }
 
-    // Reverse 3D Book-Closing Animation (Room -> Mid-Open Book -> Swing Cover & Flyleaves Shut -> Padlock Snap!)
+    // Reverse 3D Book-Closing Animation (Room -> Single Front Cover Swings Shut)
     function closeBookToIntro() {
       const ov = document.getElementById("plannerIntroOverlay");
       if (!ov) return;
@@ -11963,52 +12553,48 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       introState.unlocked = true;
       clearHeartDrawing();
       setChargeRing(0);
-      resetIntroAnimClasses();
+      resetIntroAnimClasses(false);
       syncIntroCoverAppearance();
+      if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
 
       const cover = document.getElementById("introFrontCover");
-      const fl1 = document.getElementById("introFlyleaf1");
-      const fl2 = document.getElementById("introFlyleaf2");
-      const book = document.getElementById("introBook3D");
-      const pad = document.getElementById("btnIntroPadlock");
+      const bd = document.getElementById("introBackdrop");
       const ctrl = document.getElementById("introBottomControls");
       document.getElementById("introNfcPill")?.classList.add("hidden");
 
-      // Prepare mid-open state & fade smoothly in from the room
-      book?.classList.add("swinging");
-      cover?.classList.add("swing-open");
-      fl1?.classList.add("swing-open");
-      fl2?.classList.add("swing-open");
-      ctrl?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
+      if (isIntroReducedOrSaver()) {
+        ov.classList.add("reduced-motion", "dissolving");
+        ov.classList.remove("hidden-intro");
+        document.body.classList.add("intro-locked");
+        requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.remove("dissolving")));
+        introCloseTimers.push(setTimeout(() => {
+          introState.unlocked = false;
+          resizeHeartCanvas();
+        }, 280));
+        return;
+      }
 
-      ov.classList.add("dissolving");
-      ov.classList.remove("hidden-intro");
+      cover?.classList.add("swing-open", "cover-fade-out");
+      bd?.classList.add("fade-out");
+      ctrl?.classList.add("opacity-0", "translate-y-2.5", "pointer-events-none");
+      ov.classList.remove("hidden-intro", "dissolving");
       document.body.classList.add("intro-locked");
       startIntroDustLoop();
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          ov.classList.remove("dissolving");
+          playPageFlipSfx();
+          bd?.classList.remove("fade-out");
+          cover?.classList.remove("swing-open", "cover-fade-out");
         });
       });
 
-      // Swing cover & flyleaves smoothly shut with paper rustle SFX
       introCloseTimers.push(setTimeout(() => {
-        playPageFlipSfx();
-        fl2?.classList.remove("swing-open");
-        fl1?.classList.remove("swing-open");
-        cover?.classList.remove("swing-open");
-        book?.classList.remove("swinging");
-      }, 240));
-
-      // Lock snap sparkle + chime + reveal unlock controls
-      introCloseTimers.push(setTimeout(() => {
-        pad?.classList.add("pop-wobble");
         playLockClickSfx();
         ctrl?.classList.remove("opacity-0", "translate-y-2.5", "pointer-events-none");
         introState.unlocked = false;
         resizeHeartCanvas();
-      }, 1060));
+      }, 900));
     }
 
     function openPlannerIntro(isNfc = false) {
@@ -12019,12 +12605,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       introState.unlocked = false;
       clearHeartDrawing();
       setChargeRing(0);
-      resetIntroAnimClasses();
+      resetIntroAnimClasses(false);
       document.getElementById("introNfcPill")?.classList.toggle("hidden", !isNfc);
 
       syncIntroCoverAppearance();
+      ov.classList.toggle("reduced-motion", isIntroReducedOrSaver());
       ov.classList.remove("hidden-intro", "dissolving");
       document.body.classList.add("intro-locked");
+      if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
       requestAnimationFrame(() => { resizeHeartCanvas(); startIntroDustLoop(); });
 
       if (isNfc) {
@@ -14906,6 +15494,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     // 24. SETTINGS JSON EXPORT / IMPORT BACKUP + REMINDERS + AI PROXY URL
     // =========================================================================
+    if (typeof LS_KEYS === "object" && LS_KEYS) LS_KEYS.calendarStamps = "roselock_calendar_stamps";
     document.getElementById("btnExportBackup")?.addEventListener("click", () => {
       persistActiveAccountSnapshot();
       const payload = {
@@ -14955,6 +15544,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           if (typeof reloadLifestyleFromStorage === "function") reloadLifestyleFromStorage();
           if (typeof window.reloadAdhdFromStorage === "function") window.reloadAdhdFromStorage();
           applyTranslations(); renderHeaderStats(); renderPets(); renderHabits(); renderWaterUI(); renderEatModal(); renderFitModal(); renderDietPage(); renderAccountUI(); syncSettingsUI();
+          if (typeof renderCalendar === "function") renderCalendar();
           if (typeof renderReceipt === "function") renderReceipt();
           sfx.done(); showToast("Backup restored successfully! ♡");
         } catch {
@@ -21337,28 +21927,35 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (typeof window.syncFloatingMiniPlayer === "function") window.syncFloatingMiniPlayer();
     }
 
-    async function fetchSpPlaybackState() {
+    let spFetchInFlight = false;
+    async function fetchSpPlaybackState(force = false) {
       if (!hasSpPlaybackScope()) return;
-      const r = await spApiFetch("/me/player");
-      if (r.status === 204) {
-        spPlaybackState = null;
-        spLocalProgressMs = 0;
-        renderSpRemoteUI();
-        return;
-      }
-      if (r.ok && r.data) {
-        spPlaybackState = r.data;
-        spLocalProgressMs = Number(r.data.progress_ms) || 0;
-        if (r.data.device && r.data.device.id) {
-          spOAuth.selectedDeviceId = r.data.device.id;
-          if (!spDevices.some(d => d.id === r.data.device.id)) {
-            spDevices.unshift(r.data.device);
-            renderSpDevicesUI();
-          } else {
-            document.getElementById("spNoDeviceHint")?.classList.add("hidden");
-          }
+      if (spFetchInFlight && !force) return;
+      spFetchInFlight = true;
+      try {
+        const r = await spApiFetch("/me/player");
+        if (r.status === 204 || (r.ok && (!r.data || !r.data.item || !r.data.item.id))) {
+          spPlaybackState = null;
+          spLocalProgressMs = 0;
+          renderSpRemoteUI();
+          return;
         }
-        renderSpRemoteUI();
+        if (r.ok && r.data && r.data.item && r.data.item.id) {
+          spPlaybackState = r.data;
+          spLocalProgressMs = Number(r.data.progress_ms) || 0;
+          if (r.data.device && r.data.device.id) {
+            spOAuth.selectedDeviceId = r.data.device.id;
+            if (!spDevices.some(d => d.id === r.data.device.id)) {
+              spDevices.unshift(r.data.device);
+              renderSpDevicesUI();
+            } else {
+              document.getElementById("spNoDeviceHint")?.classList.add("hidden");
+            }
+          }
+          renderSpRemoteUI();
+        }
+      } finally {
+        spFetchInFlight = false;
       }
     }
 
@@ -21367,24 +21964,36 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (spProgressTickId) { clearInterval(spProgressTickId); spProgressTickId = null; }
     }
 
-    function startSpRemotePolling() {
-      stopSpRemotePolling();
-      if (!hasSpPlaybackScope()) return;
-      fetchSpDevices(true);
-      fetchSpPlaybackState();
-      spPollIntervalId = setInterval(() => {
-        const winOpen = document.getElementById("winAudioStudio")?.classList.contains("open");
-        const tabOn = !document.getElementById("audioPaneSpotify")?.classList.contains("hidden");
-        if (!winOpen || !tabOn) { stopSpRemotePolling(); return; }
-        if (!document.hidden) fetchSpPlaybackState();
-      }, 4500);
-      spProgressTickId = setInterval(() => {
-        if (spPlaybackState && spPlaybackState.is_playing && spPlaybackState.item) {
-          const dur = Number(spPlaybackState.item.duration_ms) || 0;
-          spLocalProgressMs = Math.min(dur, spLocalProgressMs + 1000);
-          updateSpRemoteProgressUI();
-        }
-      }, 1000);
+    function shouldKeepSpLivePolling() {
+      if (!hasSpPlaybackScope()) return false;
+      const winOpen = !!document.getElementById("winAudioStudio")?.classList.contains("open");
+      const playing = !!(spPlaybackState && spPlaybackState.is_playing);
+      const mpEl = document.getElementById("rlMiniPlayer");
+      const mpShown = !!(mpEl && !mpEl.classList.contains("hidden"));
+      return winOpen || playing || mpShown;
+    }
+
+    function startSpRemotePolling(immediate = true) {
+      if (!hasSpPlaybackScope()) { stopSpRemotePolling(); return; }
+      if (immediate) {
+        fetchSpDevices(true);
+        fetchSpPlaybackState(true);
+      }
+      if (!spPollIntervalId) {
+        spPollIntervalId = setInterval(() => {
+          if (!shouldKeepSpLivePolling()) { stopSpRemotePolling(); return; }
+          if (!document.hidden) fetchSpPlaybackState();
+        }, 3000);
+      }
+      if (!spProgressTickId) {
+        spProgressTickId = setInterval(() => {
+          if (spPlaybackState && spPlaybackState.is_playing && spPlaybackState.item) {
+            const dur = Number(spPlaybackState.item.duration_ms) || 0;
+            spLocalProgressMs = Math.min(dur, spLocalProgressMs + 1000);
+            updateSpRemoteProgressUI();
+          }
+        }, 1000);
+      }
     }
 
     function getPreferredSpDeviceId() {
@@ -21505,7 +22114,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
       if (res && res.ok) {
         sfx.click();
-        setTimeout(() => fetchSpPlaybackState(), 550);
+        setTimeout(() => fetchSpPlaybackState(true), 350);
+        setTimeout(() => fetchSpPlaybackState(true), 1100);
+        startSpRemotePolling(false);
       } else if (res && (res.status === 404 || /NO_ACTIVE_DEVICE/i.test(res.error || ""))) {
         document.getElementById("spNoDeviceHint")?.classList.remove("hidden");
         showToast(loc("Buka app Spotify sekali dulu biar device kebaca ♡", "Open Spotify app once so your device wakes up ♡"));
@@ -22431,17 +23042,30 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && audioTimer.active && audioTimer.running) {
-        tickSharedAudioTimer();
+      if (!document.hidden) {
+        if (audioTimer.active && audioTimer.running) tickSharedAudioTimer();
+        if (hasSpPlaybackScope()) {
+          fetchSpPlaybackState(true);
+          startSpRemotePolling(false);
+        }
       }
     });
 
     function getMiniPlayerTopBounds(elHeight) {
       const hdr = document.querySelector("header, .starry-header-band");
       const hdrBottom = hdr ? hdr.getBoundingClientRect().bottom : 96;
-      const minTop = Math.max(22, Math.round(hdrBottom) + 18);
       const vv = window.visualViewport;
       const viewH = vv ? vv.height : window.innerHeight;
+      let heroActionBottom = 0;
+      const heroBar = document.getElementById("heroRoomTitleBar") || document.getElementById("btnHeroPetFeed") || document.getElementById("btnHeroDressUp");
+      if (heroBar) {
+        const r = heroBar.getBoundingClientRect();
+        if (r && r.height > 0 && r.bottom > hdrBottom && r.bottom < viewH * 0.55) {
+          heroActionBottom = r.bottom;
+        }
+      }
+      // +18px clearance guarantees the protruding -11px (— | ×) corner-badge never touches Header or Pet Feed / Dress Up row
+      const minTop = Math.max(24, Math.round(hdrBottom) + 18, heroActionBottom > 0 ? Math.round(heroActionBottom) + 18 : 0);
       const dock = document.querySelector(".bottom-dock, nav.fixed");
       const dockH = dock ? dock.getBoundingClientRect().height : 84;
       const maxTop = Math.max(minTop, Math.round(viewH - dockH - (elHeight || 58) - 18));
@@ -22454,7 +23078,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const w = miniPlayerPos.collapsed ? 48 : Math.min(window.innerWidth * 0.88, 296);
       const h = miniPlayerPos.collapsed ? 48 : 58;
       const b = getMiniPlayerTopBounds(h);
-      const baseTop = (typeof miniPlayerPos.top === "number" && isFinite(miniPlayerPos.top)) ? miniPlayerPos.top : b.maxTop;
+      // Initial default spawn: lower along the right edge cleanly below Pet Feed / Dress Up and above bottom dock
+      const defaultTop = Math.round(b.minTop + (b.maxTop - b.minTop) * 0.78);
+      const baseTop = (typeof miniPlayerPos.top === "number" && isFinite(miniPlayerPos.top)) ? miniPlayerPos.top : defaultTop;
       const clampedTop = Math.max(b.minTop, Math.min(b.maxTop, baseTop));
       const leftPx = miniPlayerPos.side === "left" ? 12 : Math.max(12, Math.round(b.viewW - w - 12));
       mp.style.left = leftPx + "px";
@@ -22527,12 +23153,50 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       positionTimerPopover(anchorEl);
     }
 
+    let lastMpTrackKey = "";
+    let lastMpArtworkKey = "";
+
+    function refreshMiniPlayerMarquee(forceReset = false) {
+      const wrapEl = document.getElementById("rlMpTitleWrap");
+      const tEl = document.getElementById("rlMpTitle");
+      if (!wrapEl || !tEl) return;
+      if (forceReset) {
+        tEl.classList.remove("is-scrolling");
+        tEl.style.animation = "none";
+        tEl.style.removeProperty("--rl-marquee-dist");
+        tEl.style.removeProperty("--rl-marquee-dur");
+        void tEl.offsetWidth;
+        tEl.style.animation = "";
+      }
+      if (isSpMotionReduced() || miniPlayerPos.collapsed) {
+        tEl.classList.remove("is-scrolling");
+        return;
+      }
+      const overflowPx = Math.ceil(tEl.scrollWidth - wrapEl.clientWidth);
+      if (overflowPx > 2) {
+        // Pause ~2s at translateX(0) (24% of duration), then smooth linear scroll across exact overflow distance
+        const scrollSec = Math.max(3.6, overflowPx / 26);
+        const totalSec = Math.max(8.4, 2.0 + scrollSec + 1.2);
+        tEl.style.setProperty("--rl-marquee-dist", "-" + (overflowPx + 12) + "px");
+        tEl.style.setProperty("--rl-marquee-dur", totalSec.toFixed(2) + "s");
+        if (!tEl.classList.contains("is-scrolling")) {
+          tEl.style.animation = "none";
+          void tEl.offsetWidth;
+          tEl.style.animation = "";
+          tEl.classList.add("is-scrolling");
+        }
+      } else {
+        tEl.classList.remove("is-scrolling");
+      }
+    }
+
     function syncAllTimerAndMiniPlayerUI() {
       // 1. Update Full Modal Compact Stop Timer Strip
       const stEl = document.getElementById("spDeckTimerStatus");
       const dgEl = document.getElementById("spDeckTimerDigits");
       const opBtn = document.getElementById("btnSpDeckTimerOpen");
-      if (audioTimer.active) {
+      const timerActive = !!(audioTimer.active && audioTimer.remainingMs > 0);
+      if (timerActive) {
         const cd = fmtCountdownMmSs(audioTimer.remainingMs);
         if (stEl) stEl.textContent = (audioTimer.label || (audioTimer.endAction === "fade" ? "Silent Fade" : "Chime")) + (audioTimer.running ? "" : " (Paused)");
         if (dgEl) { dgEl.textContent = cd; dgEl.classList.remove("hidden"); }
@@ -22550,43 +23214,68 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const pop = document.getElementById("rlTimerPopover");
       if (pop && !pop.classList.contains("hidden")) renderTimerPopoverUI();
 
-      // 3. Determine Floating Mini Player Visibility & Content
+      // 3. Determine Floating Mini Player Visibility & Atomic Content
       const mp = document.getElementById("rlMiniPlayer");
       if (!mp) return;
       const modalOpen = !!document.getElementById("winAudioStudio")?.classList.contains("open");
       const introLocked = (() => {
-        const ov = document.getElementById("introOverlay");
-        return !!(ov && !ov.classList.contains("hidden"));
+        const ov = document.getElementById("plannerIntroOverlay");
+        return !!(ov && !ov.classList.contains("hidden-intro"));
       })();
-      const spPlaying = !!(spPlaybackState && spPlaybackState.is_playing);
+      const liveItem = (spPlaybackState && spPlaybackState.item && spPlaybackState.item.id) ? spPlaybackState.item : null;
+      const spPlaying = !!(liveItem && spPlaybackState.is_playing);
       const noiseOn = !!(focusAudio && focusAudio.mode && focusAudio.mode !== "off");
-      const shouldShow = !modalOpen && !introLocked && !mpHiddenForSession && (spPlaying || noiseOn || audioTimer.active);
+      const shouldShow = !modalOpen && !introLocked && !mpHiddenForSession && (spPlaying || noiseOn || timerActive);
       mp.classList.toggle("hidden", !shouldShow);
       if (!shouldShow) return;
+
+      if (spPlaying && hasSpPlaybackScope()) startSpRemotePolling(false);
 
       const expEl = document.getElementById("rlMpExpanded");
       const colEl = document.getElementById("rlMpCollapsed");
       expEl?.classList.toggle("hidden", !!miniPlayerPos.collapsed);
       colEl?.classList.toggle("hidden", !miniPlayerPos.collapsed);
 
-      const isSfxOnly = noiseOn && !spPlaying && !(spPlaybackState && spPlaybackState.item);
+      // Atomic snapshot from ONE single source (liveItem OR focusAudio OR idle fallback — NEVER mix cover & title!)
+      const isSfxOnly = noiseOn && !spPlaying && !liveItem;
       const noiseLabels = { brown: "Brown Noise", pink: "Pink Noise", rain: "Soft Rain", lofi: "Warm Hum" };
-      const titleStr = isSfxOnly
-        ? (noiseLabels[focusAudio.mode] || "Focus Noise")
-        : ((spPlaybackState && spPlaybackState.item && spPlaybackState.item.name) || (currentSpItem && currentSpItem.title) || "Spotify Player");
-      const artistStr = isSfxOnly
-        ? "Focus Noise & SFX"
-        : ((spPlaybackState && spPlaybackState.item && Array.isArray(spPlaybackState.item.artists) && spPlaybackState.item.artists.map(a => a.name).join(", ")) || (currentSpItem && displaySpCat(currentSpItem.cat)) || "Spotify");
-      const imgUrl = isSfxOnly ? "" : (
-        (spPlaybackState && spPlaybackState.item && spPlaybackState.item.album && spPlaybackState.item.album.images && spPlaybackState.item.album.images[0] && spPlaybackState.item.album.images[0].url)
-        || (currentSpItem && currentSpItem.cover) || ""
-      );
+      let trackId = "";
+      let titleStr = "";
+      let artistStr = "";
+      let imgUrl = "";
+      if (isSfxOnly) {
+        trackId = "sfx:" + focusAudio.mode;
+        titleStr = noiseLabels[focusAudio.mode] || "Focus Noise";
+        artistStr = "Focus Noise & SFX";
+        imgUrl = "";
+      } else if (liveItem) {
+        trackId = "sp:" + liveItem.id;
+        titleStr = liveItem.name || "Spotify";
+        artistStr = (Array.isArray(liveItem.artists) && liveItem.artists.length)
+          ? liveItem.artists.map(a => a.name).join(", ")
+          : ((liveItem.show && liveItem.show.name) || "Spotify");
+        const imgs = (liveItem.album && Array.isArray(liveItem.album.images) && liveItem.album.images.length)
+          ? liveItem.album.images
+          : (Array.isArray(liveItem.images) ? liveItem.images : []);
+        imgUrl = (imgs[0] && imgs[0].url) || (imgs[1] && imgs[1].url) || "";
+      } else {
+        trackId = "idle";
+        titleStr = "Spotify Player";
+        artistStr = "Spotify";
+        imgUrl = "";
+      }
 
-      const artHtml = isSfxOnly ? MP_SVG_WAVE : (imgUrl ? ('<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />') : MP_SVG_CD_SMALL);
-      const artW = document.getElementById("rlMpArtWrap");
-      const bubArt = document.getElementById("rlMpBubbleArt");
-      if (artW && artW.dataset.lastSrc !== artHtml) { artW.innerHTML = artHtml; artW.dataset.lastSrc = artHtml; }
-      if (bubArt && bubArt.dataset.lastSrc !== artHtml) { bubArt.innerHTML = artHtml; bubArt.dataset.lastSrc = artHtml; }
+      const trackKey = trackId + "|" + titleStr;
+      const trackChanged = trackKey !== lastMpTrackKey;
+      const artKey = trackId + "|" + imgUrl;
+      if (artKey !== lastMpArtworkKey) {
+        lastMpArtworkKey = artKey;
+        const artHtml = isSfxOnly ? MP_SVG_WAVE : (imgUrl ? ('<img src="' + esc(imgUrl) + '" alt="" class="w-full h-full object-cover" />') : MP_SVG_CD_SMALL);
+        const artW = document.getElementById("rlMpArtWrap");
+        const bubArt = document.getElementById("rlMpBubbleArt");
+        if (artW) artW.innerHTML = artHtml;
+        if (bubArt) bubArt.innerHTML = artHtml;
+      }
       document.getElementById("rlMpSpindle")?.classList.toggle("hidden", isSfxOnly);
 
       const spinOk = (spPlaying || noiseOn) && !isSpMotionReduced();
@@ -22594,20 +23283,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("rlMpBubbleDisc")?.classList.toggle("is-spinning", spinOk && !isSfxOnly);
 
       const tEl = document.getElementById("rlMpTitle");
-      if (tEl) {
+      if (tEl && trackChanged) {
+        lastMpTrackKey = trackKey;
         tEl.textContent = titleStr;
-        tEl.classList.toggle("is-scrolling", titleStr.length > 20 && !isSpMotionReduced());
       }
       const aEl = document.getElementById("rlMpArtist");
-      if (aEl) aEl.textContent = artistStr;
+      if (aEl && aEl.textContent !== artistStr) aEl.textContent = artistStr;
 
+      // Show countdown micro-badge ONLY when Stop Timer is running or paused (NEVER render 00:00 when idle!)
       const badge = document.getElementById("rlMpTimerBadge");
       const swBtn = document.getElementById("btnRlMpStopwatch");
-      if (audioTimer.active) {
+      if (timerActive) {
         if (badge) { badge.textContent = fmtCountdownMmSs(audioTimer.remainingMs); badge.classList.remove("hidden"); }
         swBtn?.classList.add("hidden");
       } else {
-        badge?.classList.add("hidden");
+        if (badge) { badge.textContent = ""; badge.classList.add("hidden"); }
         swBtn?.classList.remove("hidden");
       }
 
@@ -22619,22 +23309,30 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       const ring = document.getElementById("rlMpRingProg");
       if (ring) {
         const circ = 138.23;
-        const frac = (audioTimer.active && audioTimer.totalMs > 0) ? Math.max(0, Math.min(1, audioTimer.remainingMs / audioTimer.totalMs)) : 0;
+        const frac = (timerActive && audioTimer.totalMs > 0) ? Math.max(0, Math.min(1, audioTimer.remainingMs / audioTimer.totalMs)) : 0;
         ring.style.strokeDashoffset = String((circ * (1 - frac)).toFixed(2));
       }
       applyMiniPlayerPosition();
+      requestAnimationFrame(() => refreshMiniPlayerMarquee(trackChanged));
     }
     window.syncFloatingMiniPlayer = syncAllTimerAndMiniPlayerUI;
 
-    // Watch modal open/close & intro unlock so Mini Player hides cleanly when modal or intro is open
+    // Watch modal open/close & intro unlock so Mini Player hides cleanly and polls live immediately on close!
     try {
       const winAud = document.getElementById("winAudioStudio");
-      const introOv = document.getElementById("introOverlay");
+      const introOv = document.getElementById("plannerIntroOverlay");
+      let wasAudOpen = !!(winAud && winAud.classList.contains("open"));
       const mo = new MutationObserver(() => {
-        if (winAud && winAud.classList.contains("open")) {
+        const isAudOpen = !!(winAud && winAud.classList.contains("open"));
+        if (isAudOpen) {
           mpHiddenForSession = false;
           document.getElementById("rlTimerPopover")?.classList.add("hidden");
+        } else if (wasAudOpen && !isAudOpen && hasSpPlaybackScope()) {
+          // Immediately refresh live Spotify state when closing modal so Mini Player never shows stale track/cover
+          fetchSpPlaybackState(true);
+          startSpRemotePolling(false);
         }
+        wasAudOpen = isAudOpen;
         syncAllTimerAndMiniPlayerUI();
       });
       if (winAud) mo.observe(winAud, { attributes: true, attributeFilter: ["class"] });
@@ -24692,7 +25390,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           "liliebe_room_corner_mode",
           "liliebe_push_prefs",
           "liliebe_currency",
-          "liliebe_creator_enabled"
+          "liliebe_creator_enabled",
+          "roselock_calendar_stamps"
         ],
         wellness: [
           "liliebe_water_logs",
