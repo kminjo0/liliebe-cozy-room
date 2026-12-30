@@ -1,6 +1,7 @@
 // RoseLock Web Push Cloudflare Worker (Zero External Dependencies!)
 // Supports Apple Safari iOS/iPadOS 16.4+ PWA Push, Android Chrome, and Desktop Browsers.
 // Implements RFC 8292 (VAPID ES256) + RFC 8291 (aes128gcm) natively via Web Crypto API.
+// Auto-deployed from GitHub push-worker/ (v1.1)
 //
 // Bindings required in Cloudflare:
 // - KV Namespace: ROSELOCK_PUSH
