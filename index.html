@@ -16909,9 +16909,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     LS_KEYS_LIFE.pushPrefs = "liliebe_push_prefs";
     LS_KEYS.pushPrefs = "liliebe_push_prefs";
+    function getLocalPushDeviceId() {
+      const k = "liliebe_push_device_id";
+      let id = "";
+      try { id = localStorage.getItem(k) || ""; } catch {}
+      if (!id) {
+        id = "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        try { localStorage.setItem(k, id); } catch {}
+      }
+      return id;
+    }
     let pushPrefs = lsRead(LS_KEYS.pushPrefs, {
       workerUrl: "",
-      deviceId: "dev_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4),
       medsEnabled: true,
       petsEnabled: true,
       eventsEnabled: true,
@@ -16920,7 +16929,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       quietStart: "22:30",
       quietEnd: "07:00"
     });
-    if (!pushPrefs.deviceId) pushPrefs.deviceId = "dev_" + Math.random().toString(36).slice(2, 10);
     function savePushPrefs() { lsWrite(LS_KEYS.pushPrefs, pushPrefs); }
 
     function getPetNextDueIso(pet) {
@@ -17158,15 +17166,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       try {
         const reg = await ensureServiceWorker();
         if (!reg || !reg.pushManager) return false;
+        const keyRes = await fetch(base + "/vapid-public-key");
+        if (!keyRes.ok) throw new Error("Worker VAPID key missing");
+        const { publicKey } = await keyRes.json();
+        if (!publicKey) throw new Error("Empty VAPID public key");
+        const targetKeyBytes = urlBase64ToUint8Array(publicKey);
         let sub = await reg.pushManager.getSubscription();
+        if (sub && sub.options && sub.options.applicationServerKey) {
+          const curBytes = new Uint8Array(sub.options.applicationServerKey);
+          const sameKey = curBytes.length === targetKeyBytes.length && curBytes.every((v, i) => v === targetKeyBytes[i]);
+          if (!sameKey) {
+            try { await sub.unsubscribe(); } catch {}
+            sub = null;
+          }
+        }
         if (!sub) {
-          const keyRes = await fetch(base + "/vapid-public-key");
-          if (!keyRes.ok) throw new Error("Worker VAPID key missing");
-          const { publicKey } = await keyRes.json();
-          if (!publicKey) throw new Error("Empty VAPID public key");
           sub = await reg.pushManager.subscribe({
             userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(publicKey)
+            applicationServerKey: targetKeyBytes
           });
         }
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Jakarta";
@@ -17174,7 +17191,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            deviceId: pushPrefs.deviceId,
+            deviceId: getLocalPushDeviceId(),
             subscription: sub.toJSON(),
             timezone: tz,
             reminders: buildReminderSyncPayload()
@@ -17304,16 +17321,23 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     document.getElementById("btnTestNotif")?.addEventListener("click", async () => {
       sfx.click();
       const base = (pushPrefs.workerUrl || "").trim().replace(/\/+$/, "");
-      if (base && swReg && swReg.pushManager) {
+      if (base) {
         try {
-          const sub = await swReg.pushManager.getSubscription();
-          if (sub) {
-            const r = await fetch(base + "/test", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ subscription: sub.toJSON() })
-            });
-            if (r.ok) { showToast("Test Push terkirim ke Lock Screen! ♡"); return; }
+          const reg = await ensureServiceWorker();
+          if (reg && reg.pushManager) {
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub && typeof Notification !== "undefined" && Notification.permission === "granted") {
+              await syncRemindersToPushWorker(true);
+              sub = await reg.pushManager.getSubscription();
+            }
+            if (sub) {
+              const r = await fetch(base + "/test", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ subscription: sub.toJSON() })
+              });
+              if (r.ok) { showToast("Test Push terkirim ke Lock Screen! ♡"); return; }
+            }
           }
         } catch {}
       }
