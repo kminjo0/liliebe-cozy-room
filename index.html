@@ -1760,10 +1760,10 @@
     /* ===== SCRAPBOOK & DOODLE PAD + WRAPPED THERMAL RECEIPT ===== */
     .scrap-canvas-box {
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      min-height: 340px;
-      max-height: 540px;
+      width: min(100%, 620px);
+      margin-inline: auto;
+      aspect-ratio: 3 / 4;
+      min-height: 420px;
       border: 2px solid #6B3F52;
       border-radius: 18px;
       overflow: hidden;
@@ -1774,7 +1774,7 @@
       box-shadow: inset 0 2px 10px rgba(107, 63, 82, 0.06);
     }
     @media (min-width: 720px) {
-      .scrap-canvas-box { min-height: 440px; max-height: 600px; }
+      .scrap-canvas-box { min-height: 480px; }
     }
     .scrap-paper-cream { background: #FFFDFB; }
     .scrap-paper-dot {
@@ -2356,6 +2356,82 @@
       #creatorPrintRoot { display: block !important; position: static !important; width: 100% !important; color: #3A2230 !important; font-family: 'Quicksand', 'Nunito', sans-serif !important; }
     }
   </style>
+  <style id="roselock-enhancements">
+    /* ===== RoseLock enhancements: Routine edit/delete + Scrapbook dock/crop/book (additive) ===== */
+    #homeRoutinePane, #hubHabitList, #hubHabitAddForm { min-width: 0; max-width: 100%; }
+    #hubHabitList .notebook-row { min-width: 0; max-width: 100%; overflow: hidden; }
+    .rl-routine-row-main { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; min-width:0; max-width:100%; }
+    .rl-routine-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; min-width:0; max-width:100%; margin-left:auto; }
+    .rl-icon-btn { width:36px; height:36px; min-width:36px; border-radius:999px; border:1.5px solid rgba(107,63,82,.28); background:#FFFDFB; color:#6B3F52; font-size:14px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; flex-shrink:0; }
+    .rl-icon-btn:active { transform:scale(.94); }
+    .rl-icon-btn.is-danger { background:#FFE8EE; color:#B8325D; }
+    .rl-step-actions { display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:0; max-width:100%; }
+    .rl-step-actions button { min-height:36px; }
+    #hubHabitAddForm input, #hubHabitAddForm select { min-width:0; max-width:100%; }
+    #hubHabitInput { flex:1 1 150px; }
+    .rl-modal-backdrop { position:fixed; inset:0; z-index:10020; background:rgba(56,30,50,.45); display:flex; align-items:center; justify-content:center; padding:14px; }
+    .rl-modal-backdrop.hidden { display:none !important; }
+    .rl-modal-card { width:min(520px,100%); max-height:92vh; overflow:auto; background:#FFFDFB; border:2px solid #6B3F52; border-radius:22px; box-shadow:0 8px 0 rgba(107,63,82,.25),0 24px 50px rgba(56,30,50,.35); padding:16px; color:#4E2A3A; }
+    .rl-field { display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:800; color:#6B3F52; min-width:0; }
+    .rl-field input, .rl-field select, .rl-field textarea { width:100%; min-width:0; font-size:16px; font-weight:700; color:#4E2A3A; background:#FFF1F5; border:1.5px solid rgba(107,63,82,.25); border-radius:14px; padding:9px 11px; outline:none; }
+    .rl-undo-toast { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:10030; display:flex; align-items:center; gap:10px; max-width:calc(100vw - 24px); background:#4E2A3A; color:#FFFDFB; border:2px solid #FFFDFB; border-radius:999px; padding:8px 10px 8px 16px; box-shadow:0 12px 30px rgba(56,30,50,.4); font-size:12px; font-weight:800; }
+    .rl-undo-toast.hidden { display:none !important; }
+    .rl-undo-toast button { min-height:36px; padding:6px 14px; border-radius:999px; border:0; background:#F48DA9; color:#FFFDFB; font-weight:900; cursor:pointer; }
+    /* Scrapbook: docked action bar above drawer, not floating over canvas */
+    #scrapFloatBar.rl-docked-bar { position:relative; left:auto !important; top:auto !important; z-index:5; width:100%; max-width:100%; justify-content:center; flex-wrap:nowrap; overflow:visible; border-radius:18px; padding:6px; }
+    #scrapFloatBar .scrap-fbtn { min-height:36px; height:36px; padding:0 10px; }
+    .rl-more-wrap { position:relative; flex-shrink:0; }
+    .rl-more-pop { position:absolute; right:0; bottom:calc(100% + 8px); z-index:80; display:flex; flex-direction:column; gap:4px; min-width:150px; background:#FFFDFB; border:1.8px solid #6B3F52; border-radius:16px; padding:6px; box-shadow:0 14px 34px rgba(78,42,58,.28); }
+    .rl-more-pop.hidden { display:none !important; }
+    .rl-more-pop .scrap-fbtn { justify-content:flex-start; width:100%; }
+    .scrap-handle { width:34px; height:34px; }
+    .scrap-handle-resize { right:-17px; bottom:-17px; }
+    .scrap-handle-rotate { top:-44px; }
+    .scrap-handle-rotate::after { top:32px; height:12px; }
+    .scrap-handle-washi-l { left:-17px; }
+    .scrap-handle-washi-r { right:-17px; }
+    .scrap-drawer-tabs { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:3px; padding:5px; }
+    .scrap-dtab { min-width:0; padding:7px 2px; font-size:10px; gap:3px; }
+    .scrap-dtab span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+    @media (max-width:560px) { .scrap-dtab { font-size:9px; padding:7px 1px; } .scrap-dtab svg { display:none; } }
+    #scrapNoteTextInput { font-size:16px !important; line-height:1.45; }
+    body.rl-note-editing .scrap-layer-item.is-selected::after,
+    body.rl-note-editing .scrap-handle,
+    body.rl-note-editing #scrapFloatBar { display:none !important; }
+    #scrapNoteInspector.rl-kb-docked { position:fixed; left:10px; right:10px; z-index:10010; max-height:46vh; overflow:auto; margin:0; }
+    .scrap-tool-btn[aria-pressed="true"] { box-shadow:0 0 0 2px #FFFDFB,0 0 0 4px #F48DA9; }
+    /* Crop & Shape */
+    .rl-crop-stage { position:relative; width:100%; height:min(46vh,380px); background:repeating-conic-gradient(#FCEEF2 0% 25%,#FFFDFB 0% 50%) 0 0/22px 22px; border:1.8px solid #6B3F52; border-radius:18px; overflow:hidden; touch-action:none; }
+    .rl-crop-box { position:absolute; border:2px dashed #F48DA9; box-shadow:0 0 0 999px rgba(56,30,50,.38); cursor:move; touch-action:none; }
+    .rl-crop-box img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+    .rl-crop-corner { position:absolute; width:34px; height:34px; border-radius:999px; background:#FFFDFB; border:2px solid #6B3F52; z-index:3; touch-action:none; cursor:nwse-resize; }
+    .rl-chip-row { display:flex; flex-wrap:wrap; gap:5px; }
+    .rl-chip { min-height:36px; padding:6px 10px; border-radius:999px; border:1.5px solid rgba(107,63,82,.3); background:#FFF1F5; color:#6B3F52; font-size:10.5px; font-weight:900; cursor:pointer; }
+    .rl-chip.is-active { background:#F48DA9; color:#FFFDFB; border-color:#6B3F52; }
+    .rl-photo-cropwrap { position:relative; width:100%; height:100%; overflow:hidden; pointer-events:none; }
+    .rl-photo-cropwrap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+    /* Pages / Book / Video */
+    .rl-pages-bar { background:#FFFDFB; border:1.8px solid #6B3F52; border-radius:18px; padding:10px; box-shadow:0 3px 0 rgba(107,63,82,.14); }
+    .rl-pages-bar.hidden { display:none !important; }
+    .rl-thumb-strip { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; -webkit-overflow-scrolling:touch; }
+    .rl-page-thumb { flex:0 0 auto; width:74px; border:2px solid rgba(107,63,82,.25); border-radius:12px; background:#FFF1F5; padding:4px; cursor:pointer; color:#6B3F52; font-size:9px; font-weight:900; }
+    .rl-page-thumb.is-active { border-color:#F48DA9; box-shadow:0 0 0 2px #FADCE6; }
+    .rl-page-thumb canvas, .rl-page-thumb img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:#FFFDFB; display:block; }
+    .rl-book-backdrop { position:fixed; inset:0; z-index:10015; background:linear-gradient(90deg,rgba(250,220,230,.75) 50%,transparent 50%),linear-gradient(rgba(250,220,230,.75) 50%,transparent 50%),#FFF1F5; background-size:34px 34px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; }
+    .rl-book-backdrop.hidden { display:none !important; }
+    .rl-book-stage { position:relative; width:min(96vw,980px); height:min(72vh,640px); perspective:1600px; display:flex; align-items:center; justify-content:center; }
+    .rl-book-spread { position:relative; display:flex; height:100%; max-width:100%; filter:drop-shadow(0 24px 34px rgba(78,42,58,.35)); }
+    .rl-book-page { position:relative; height:100%; background:#FFFDFB; overflow:hidden; }
+    .rl-book-page canvas { width:100%; height:100%; display:block; }
+    .rl-book-leaf { position:absolute; top:0; height:100%; transform-origin:left center; transform-style:preserve-3d; transition:transform .72s cubic-bezier(.3,.7,.3,1); z-index:5; pointer-events:none; }
+    .rl-book-leaf canvas { width:100%; height:100%; display:block; backface-visibility:hidden; }
+    .rl-book-shadow { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,transparent 46%,rgba(78,42,58,.22) 50%,transparent 54%); z-index:4; }
+    .rl-spiral { position:absolute; top:0; bottom:0; width:18px; transform:translateX(-50%); z-index:6; background:radial-gradient(circle at 50% 12px,transparent 5px,#B493A3 5.5px,#B493A3 7px,transparent 7.5px); background-size:18px 34px; background-repeat:repeat-y; pointer-events:none; }
+    .rl-book-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .rl-book-controls button { min-height:40px; padding:8px 16px; border-radius:999px; border:1.8px solid #6B3F52; background:#FFFDFB; color:#6B3F52; font-weight:900; cursor:pointer; }
+    .rl-progress { width:100%; height:12px; border-radius:999px; background:#FCEEF2; overflow:hidden; border:1px solid rgba(107,63,82,.25); }
+    .rl-progress > div { height:100%; width:0%; background:#F48DA9; transition:width .2s; }
+  </style>
 </head>
 <body class="pb-[136px] flex flex-col items-center">
 
@@ -2859,7 +2935,7 @@
               <button id="btnRolloverTomorrow" type="button" class="soft-btn lav px-2.5 py-1 text-[9.5px] font-extrabold shrink-0" data-i18n="adhdRolloverBtn">Move to Tomorrow →</button>
             </div>
             <form id="hubHabitAddForm" class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top: 1.5px dashed var(--dashed-line);">
-              <input id="hubHabitInput" type="text" required placeholder="Add a routine (shower, workout, read)..." data-i18n-ph="routineAddPh" class="flex-1 min-w-[140px] text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
+              <input id="hubHabitInput" type="text" required placeholder="Add a routine (shower, workout, read)..." data-i18n-ph="routineAddPh" class="flex-1 min-w-0 text-xs font-semibold px-3 py-2 bg-[#FCEEF2]/80 rounded-full border-0 outline-none text-[#4E2A3A] placeholder-[#946A7D]" />
               <select id="hubHabitPeriod" title="Time block" class="text-[11px] font-extrabold px-2.5 py-2 bg-[#F3EEFA] rounded-full border-0 outline-none text-[#5D4285] shrink-0">
                 <option value="morning" data-i18n="periodMorning">Morning</option>
                 <option value="afternoon" selected data-i18n="periodAfternoon">Afternoon</option>
@@ -2880,6 +2956,62 @@
               <input id="hubHabitCustomMin" type="number" min="1" max="360" placeholder="min" class="hidden w-16 text-center text-xs font-extrabold px-2 py-2 bg-[#FFF6DC] rounded-full border-0 outline-none text-[#4E2A3A] shrink-0" />
               <button type="submit" class="soft-btn butter px-3.5 py-2 text-[11px] font-extrabold shrink-0" data-i18n="add">+ Add</button>
             </form>
+            <!-- Routine Edit modal (additive) -->
+            <div id="rlRoutineEditModal" class="rl-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit routine">
+              <div class="rl-modal-card space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-title text-[15px] text-[#4E2A3A]">Edit Routine ♡</div>
+                  <button type="button" id="rlRoutineEditClose" class="rl-icon-btn" aria-label="Close">✕</button>
+                </div>
+                <label class="rl-field">Title
+                  <input id="rlRoutineTitle" type="text" maxlength="90" />
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="rl-field">Time of day
+                    <select id="rlRoutinePeriod">
+                      <option value="morning">Morning</option>
+                      <option value="afternoon">Afternoon</option>
+                      <option value="evening">Evening</option>
+                    </select>
+                  </label>
+                  <label class="rl-field">XP reward
+                    <input id="rlRoutineXp" type="number" min="0" max="500" step="1" />
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="rl-field">Target time (optional)
+                    <input id="rlRoutineTargetTime" type="time" />
+                  </label>
+                  <label class="rl-field">Timer (minutes, 0 = none)
+                    <input id="rlRoutineMinutes" type="number" min="0" max="360" step="1" />
+                  </label>
+                </div>
+                <button type="button" id="rlRoutineNoTime" class="rl-chip">No Time</button>
+                <div class="flex gap-2 pt-1">
+                  <button type="button" id="rlRoutineEditCancel" class="soft-btn flex-1 px-3 py-2.5 text-[12px] font-extrabold">Cancel</button>
+                  <button type="button" id="rlRoutineEditSave" class="soft-btn pink flex-1 px-3 py-2.5 text-[12px] font-extrabold">Save ♡</button>
+                </div>
+              </div>
+            </div>
+            <div id="rlStepEditModal" class="rl-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit mini step">
+              <div class="rl-modal-card space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-title text-[15px] text-[#4E2A3A]">Edit Mini Step ♡</div>
+                  <button type="button" id="rlStepEditClose" class="rl-icon-btn" aria-label="Close">✕</button>
+                </div>
+                <label class="rl-field">Mini step
+                  <input id="rlStepTitle" type="text" maxlength="120" />
+                </label>
+                <div class="flex gap-2 pt-1">
+                  <button type="button" id="rlStepEditCancel" class="soft-btn flex-1 px-3 py-2.5 text-[12px] font-extrabold">Cancel</button>
+                  <button type="button" id="rlStepEditSave" class="soft-btn pink flex-1 px-3 py-2.5 text-[12px] font-extrabold">Save ♡</button>
+                </div>
+              </div>
+            </div>
+            <div id="rlUndoToast" class="rl-undo-toast hidden" role="status">
+              <span id="rlUndoText">Deleted</span>
+              <button type="button" id="rlUndoBtn">Undo</button>
+            </div>
           </div>
 
           <!-- PANE B: HOME RESET & CLEANING RADAR -->
@@ -4937,8 +5069,86 @@
                 <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n="scrapSavePng">Save Page PNG</span>
               </button>
+              <button type="button" id="rlBtnPages" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] text-[#6B3F52] text-[10.5px] font-extrabold cursor-pointer">▦ Pages</button>
+              <button type="button" id="rlBtnViewBook" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#F3EEFA] text-[#5D4285] text-[10.5px] font-extrabold cursor-pointer">View Book</button>
+              <button type="button" id="rlBtnExportVideo" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#FFF6DC] text-[#7A5724] text-[10.5px] font-extrabold cursor-pointer">Export Video</button>
+              <button type="button" id="rlBtnBackupExport" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#EDF8F1] text-[#2D5A3E] text-[10.5px] font-extrabold cursor-pointer" title="Download JSON backup of all scrapbook pages">Backup ⬇</button>
+              <label class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#EDF8F1] text-[#2D5A3E] text-[10.5px] font-extrabold cursor-pointer" title="Import JSON backup">
+                Import ⬆
+                <input id="rlBackupImportInput" type="file" accept="application/json,.json" class="hidden" />
+              </label>
             </div>
           </div>
+          <!-- Pages / Book / Backup bar (additive) -->
+          <div id="rlPagesBar" class="rl-pages-bar hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]">BOOK PAGES</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="rlBtnNewPage" class="rl-chip">+ New Page</button>
+                <button type="button" id="rlBtnDupPage" class="rl-chip">Duplicate</button>
+                <button type="button" id="rlBtnMovePageLeft" class="rl-chip" title="Move page left">← Move</button>
+                <button type="button" id="rlBtnMovePageRight" class="rl-chip" title="Move page right">Move →</button>
+                <button type="button" id="rlBtnDeletePage" class="rl-chip" style="background:#FFE8EE;color:#B8325D">Delete Page</button>
+              </div>
+            </div>
+            <div id="rlThumbStrip" class="rl-thumb-strip"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="rl-field">Front cover title
+                <input id="rlCoverTitle" type="text" maxlength="60" placeholder="My Cozy Scrapbook" />
+              </label>
+              <label class="rl-field">Subtitle / date range
+                <input id="rlCoverSubtitle" type="text" maxlength="80" placeholder="Jan – Jun 2027 ♡" />
+              </label>
+              <label class="rl-field">Cover theme
+                <select id="rlCoverTheme">
+                  <option value="roselock-signature">RoseLock Signature</option>
+                  <option value="cream-coquette">Cream Coquette</option>
+                  <option value="cherry-vintage">Cherry Vintage</option>
+                  <option value="dark-rose">Dark Rose</option>
+                </select>
+              </label>
+              <label class="rl-field">Cover photo / sticker badge
+                <input id="rlCoverPhotoInput" type="file" accept="image/*" />
+              </label>
+              <label class="rl-field">Back cover text
+                <input id="rlBackText" type="text" maxlength="90" placeholder="Thank you for flipping through ♡" />
+              </label>
+              <label class="rl-field">Journal title page
+                <input id="rlJournalTitle" type="text" maxlength="60" placeholder="Veve's Journal" />
+              </label>
+              <label class="rl-field">Desk mat pattern
+                <select id="rlDeskPattern">
+                  <option value="theme">Match theme</option>
+                  <option value="gingham">Gingham</option>
+                  <option value="tartan">Tartan / Plaid</option>
+                  <option value="dots">Polka dots</option>
+                  <option value="plain">Plain</option>
+                </select>
+              </label>
+              <label class="rl-field">Cover color (custom)
+                <input id="rlCoverColor" type="color" value="#D98CA6" />
+              </label>
+              <label class="rl-field">Index tab label for this page
+                <input id="rlPageTabLabel" type="text" maxlength="14" placeholder="Jan / Travel / ♡" />
+              </label>
+              <div class="space-y-2 pt-3">
+                <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                  <input id="rlBackEnabled" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Include back cover
+                </label>
+                <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                  <input id="rlStrapToggle" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Elastic closure strap
+                </label>
+                <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                  <input id="rlPenToggle" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Pen beside book
+                </label>
+                <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                  <input id="rlCoverColorUse" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" /> Use custom cover color
+                </label>
+              </div>
+            </div>
+            <div id="rlScrapSyncState" class="text-[10px] font-bold text-[#946A7D]">Scrapbook sync: local IndexedDB cache ♡</div>
+          </div>
+
 
           <!-- Apple Pencil Mode + Paper Style + Photo Import Row -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFF1F5]/85 rounded-2xl px-3 py-2 border border-[#6B3F52]/15">
@@ -4964,7 +5174,7 @@
           <div class="bg-[#FFFDFB] rounded-2xl p-2 space-y-1.5 border border-[#6B3F52]/18">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex items-center gap-1 flex-wrap">
-                <button type="button" data-scrap-tool="select" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Select</button>
+                <button type="button" data-scrap-tool="select" title="Select / Cursor" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Select/Cursor</button>
                 <button type="button" data-scrap-tool="pen" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">Pen</button>
                 <button type="button" data-scrap-tool="highlighter" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Highlighter</button>
                 <button type="button" data-scrap-tool="marker" class="scrap-tool-btn px-2.5 py-1 rounded-full border border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52] text-[10px] font-extrabold cursor-pointer">Marker</button>
@@ -5001,18 +5211,6 @@
             <div id="scrapOverlayStage" class="absolute inset-0 pointer-events-none"></div>
             <!-- Live Washi Draw-to-Lay Preview Ghost -->
             <div id="scrapWashiPreviewGhost" class="scrap-washi-preview-ghost hidden"></div>
-            <!-- Floating Contextual Action Bar (clamped inside canvas box) -->
-            <div id="scrapFloatBar" class="scrap-float-bar hidden no-scrollbar" role="toolbar" aria-label="Selected item actions">
-              <button type="button" id="btnScrapFloatEdit" class="scrap-fbtn is-primary hidden" title="Edit item">Edit</button>
-              <button type="button" id="btnScrapFloatLayerUp" class="scrap-fbtn" title="Bring Forward">Layer ↑</button>
-              <button type="button" id="btnScrapFloatLayerDown" class="scrap-fbtn" title="Send Backward">Layer ↓</button>
-              <button type="button" id="btnScrapFloatFront" class="scrap-fbtn" title="Bring to Front">Front</button>
-              <button type="button" id="btnScrapFloatBack" class="scrap-fbtn" title="Send to Back">Back</button>
-              <button type="button" id="btnScrapFloatFlip" class="scrap-fbtn" title="Flip Horizontally">Flip H</button>
-              <button type="button" id="btnScrapFloatDup" class="scrap-fbtn" title="Duplicate">Dup</button>
-              <button type="button" id="btnScrapFloatLock" class="scrap-fbtn" title="Lock or Unlock">Lock</button>
-              <button type="button" id="btnScrapFloatDel" class="scrap-fbtn is-danger" title="Delete">Del</button>
-            </div>
           </div>
 
           <!-- Hidden File Input for Frame Photo Slot Insertion -->
@@ -5051,6 +5249,7 @@
             <div class="flex items-center justify-between gap-2">
               <span class="pixel-font text-[9px] text-[#6B3F52]">MINI NOTE EDITOR &amp; FONT PICKER</span>
               <div class="flex items-center gap-1.5">
+                <button type="button" id="btnScrapNoteDone" class="px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">✓ Done</button>
                 <button type="button" id="btnScrapNoteStampDate" class="px-2.5 py-1 rounded-full border border-[#6B3F52]/30 bg-[#FADCE6] text-[#4E2A3A] text-[10px] font-extrabold cursor-pointer">Stamp Today's Date</button>
                 <button type="button" id="btnScrapNoteInspClose" class="w-6 h-6 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[11px] font-black cursor-pointer">×</button>
               </div>
@@ -5124,6 +5323,25 @@
             <div id="scrapWashiSwapStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
 
+          <!-- Docked Contextual Action Bar (above bottom drawer, never over canvas) -->
+          <div id="scrapFloatBar" class="scrap-float-bar rl-docked-bar hidden" role="toolbar" aria-label="Selected item actions">
+            <button type="button" id="btnScrapFloatEdit" class="scrap-fbtn is-primary hidden" title="Edit item">Edit</button>
+            <button type="button" id="btnScrapFloatCrop" class="scrap-fbtn is-primary hidden" title="Crop &amp; Shape">Crop</button>
+            <button type="button" id="btnScrapFloatLayerUp" class="scrap-fbtn" title="Bring Forward">Layer ↑</button>
+            <button type="button" id="btnScrapFloatLayerDown" class="scrap-fbtn" title="Send Backward">Layer ↓</button>
+            <button type="button" id="btnScrapFloatLock" class="scrap-fbtn" title="Lock or Unlock">Lock</button>
+            <button type="button" id="btnScrapFloatDel" class="scrap-fbtn is-danger" title="Delete">Del</button>
+            <span class="rl-more-wrap">
+              <button type="button" id="btnScrapFloatMore" class="scrap-fbtn" title="More actions" aria-haspopup="true">•••</button>
+              <span id="scrapFloatMorePop" class="rl-more-pop hidden">
+                <button type="button" id="btnScrapFloatFront" class="scrap-fbtn" title="Bring to Front">Front</button>
+                <button type="button" id="btnScrapFloatBack" class="scrap-fbtn" title="Send to Back">Back</button>
+                <button type="button" id="btnScrapFloatFlip" class="scrap-fbtn" title="Flip Horizontally">Flip H</button>
+                <button type="button" id="btnScrapFloatDup" class="scrap-fbtn" title="Duplicate">Duplicate</button>
+              </span>
+            </span>
+          </div>
+
           <!-- 4-Tab Collapsible Scrapbook Asset Drawer (Stickers | Frames | Mini Notes | Washi Tape) -->
           <div id="scrapAssetDrawer" class="scrap-drawer-shell">
             <div class="scrap-drawer-tabs" role="tablist" aria-label="Scrapbook asset categories">
@@ -5170,6 +5388,127 @@
             <div id="scrapRecentStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
         </div>
+
+          <!-- Crop & Shape modal (additive) -->
+          <div id="rlCropModal" class="rl-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Crop and shape photo">
+            <div class="rl-modal-card space-y-3" style="width:min(640px,100%)">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-title text-[15px] text-[#4E2A3A]">Crop &amp; Shape ♡</div>
+                <button type="button" id="rlCropClose" class="rl-icon-btn" aria-label="Close">✕</button>
+              </div>
+              <div id="rlCropStage" class="rl-crop-stage">
+                <div id="rlCropBox" class="rl-crop-box">
+                  <img id="rlCropImg" alt="" draggable="false" />
+                  <div class="rl-crop-corner" data-rl-corner="nw" style="left:-17px;top:-17px"></div>
+                  <div class="rl-crop-corner" data-rl-corner="ne" style="right:-17px;top:-17px"></div>
+                  <div class="rl-crop-corner" data-rl-corner="sw" style="left:-17px;bottom:-17px"></div>
+                  <div class="rl-crop-corner" data-rl-corner="se" style="right:-17px;bottom:-17px"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="pixel-font text-[8px] text-[#946A7D]">ASPECT</div>
+                <div id="rlCropAspects" class="rl-chip-row"></div>
+              </div>
+              <div class="space-y-1">
+                <div class="pixel-font text-[8px] text-[#946A7D]">SHAPE</div>
+                <div id="rlCropShapes" class="rl-chip-row"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="rl-field">Zoom <span id="rlCropZoomLbl">100%</span>
+                  <input id="rlCropZoom" type="range" min="100" max="300" value="100" class="accent-[#F48DA9]" />
+                </label>
+                <label class="rl-field">Corner radius <span id="rlCropRadiusLbl">16</span>
+                  <input id="rlCropRadius" type="range" min="0" max="80" value="16" class="accent-[#F48DA9]" />
+                </label>
+              </div>
+              <div class="space-y-1">
+                <div class="pixel-font text-[8px] text-[#946A7D]">BORDER</div>
+                <div id="rlCropBorders" class="rl-chip-row"></div>
+              </div>
+              <label class="rl-field">Border thickness <span id="rlCropBorderWLbl">4</span>
+                <input id="rlCropBorderW" type="range" min="0" max="16" value="4" class="accent-[#F48DA9]" />
+              </label>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" id="rlCropReset" class="soft-btn px-3 py-2.5 text-[12px] font-extrabold">Reset</button>
+                <button type="button" id="rlCropCancel" class="soft-btn flex-1 px-3 py-2.5 text-[12px] font-extrabold">Cancel</button>
+                <button type="button" id="rlCropApply" class="soft-btn pink flex-1 px-3 py-2.5 text-[12px] font-extrabold">Apply ♡</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flipbook View modal (additive) -->
+          <div id="rlBookModal" class="rl-book-backdrop hidden" role="dialog" aria-modal="true" aria-label="Flipbook preview">
+            <div class="rl-book-stage" id="rlBookStage">
+              <div class="rl-book-spread" id="rlBookSpread"></div>
+            </div>
+            <div class="rl-book-controls">
+              <button type="button" id="rlBookOpen">Open Journal ♡</button>
+              <button type="button" id="rlBookPrev">‹ Prev</button>
+              <span id="rlBookIndicator" class="text-[12px] font-black text-[#6B3F52]">Cover</span>
+              <button type="button" id="rlBookNext">Next ›</button>
+              <button type="button" id="rlBookZoom">1-Page Zoom</button>
+              <button type="button" id="rlBookClose">✕ Close</button>
+            </div>
+          </div>
+
+          <!-- Export Video modal (additive) -->
+          <div id="rlVideoModal" class="rl-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Export flipbook video">
+            <div class="rl-modal-card space-y-3" style="width:min(560px,100%)">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-title text-[15px] text-[#4E2A3A]">Export Flipbook Video ♡</div>
+                <button type="button" id="rlVideoClose" class="rl-icon-btn" aria-label="Close">✕</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="rl-field">Ratio
+                  <select id="rlVideoRatio">
+                    <option value="9:16" selected>9:16</option>
+                    <option value="4:5">4:5</option>
+                    <option value="1:1">1:1</option>
+                    <option value="4:3">4:3</option>
+                  </select>
+                </label>
+                <label class="rl-field">Page hold
+                  <select id="rlVideoHold">
+                    <option value="1.2">1.2s</option>
+                    <option value="2.0" selected>2.0s</option>
+                    <option value="3.0">3.0s</option>
+                  </select>
+                </label>
+                <label class="rl-field">Flip speed
+                  <select id="rlVideoFlip">
+                    <option value="snappy" selected>Snappy</option>
+                    <option value="cozy">Cozy</option>
+                  </select>
+                </label>
+                <div class="space-y-2 pt-4">
+                  <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                    <input id="rlVideoCovers" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Include Pen &amp; Cover Photos
+                  </label>
+                  <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                    <input id="rlVideoTabs" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Show Side Index Tabs
+                  </label>
+                  <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                    <input id="rlVideoLoop" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Loop Back to Closed Cover
+                  </label>
+                  <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
+                    <input id="rlVideoSound" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" /> Paper flip sound
+                  </label>
+                </div>
+              </div>
+              <div id="rlVideoProgressWrap" class="hidden space-y-1">
+                <div class="rl-progress"><div id="rlVideoProgressBar"></div></div>
+                <div id="rlVideoProgressText" class="text-[10px] font-bold text-[#946A7D]">Preparing pages…</div>
+              </div>
+              <video id="rlVideoPreview" class="hidden w-full rounded-2xl border border-[#6B3F52]/25" controls playsinline></video>
+              <div id="rlVideoFallback" class="hidden text-[11px] font-bold text-[#B8325D]"></div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="rlVideoStart" class="soft-btn pink flex-1 px-3 py-2.5 text-[12px] font-extrabold">Export Video</button>
+                <a id="rlVideoDownload" class="soft-btn butter hidden px-3 py-2.5 text-[12px] font-extrabold text-center" download>Download Video</a>
+                <button type="button" id="rlVideoShare" class="soft-btn hidden px-3 py-2.5 text-[12px] font-extrabold">Share</button>
+                <button type="button" id="rlVideoPngFallback" class="soft-btn hidden px-3 py-2.5 text-[12px] font-extrabold">Export PNG per Page instead</button>
+              </div>
+            </div>
+          </div>
 
         <div id="journalSubVision" class="hidden book-single-pane space-y-3">
           <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1.5px solid #F3C7D8;">
@@ -10561,15 +10900,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const hp = h.period || inferHabitPeriod(h.name);
           const pInfo = pTagMap[hp] || pTagMap.afternoon;
           return '<div class="notebook-row py-2.5">' +
-            '<div class="flex items-center justify-between gap-2">' +
+            '<div class="rl-routine-row-main">' +
               '<button type="button" data-hub-ht="' + h.id + '" class="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer bg-transparent border-0 p-0">' +
                 svgCheckCircle(h.done) +
                 '<div class="min-w-0 flex-1">' +
                   '<span class="block text-[13px] font-bold truncate ' + (h.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(h.name) + '</span>' +
                   (activeP === "all" ? '<span class="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold ' + pInfo.cls + '">' + pInfo.lbl + '</span>' : '') +
+                  (h.targetTime ? '<span class="inline-block mt-0.5 ml-1 px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold bg-[#EBF4FF] text-[#344966]">◷ ' + esc(h.targetTime) + '</span>' : '') +
                 '</div>' +
               '</button>' +
-              '<div class="flex items-center gap-1 shrink-0">' +
+              '<div class="rl-routine-actions">' +
                 stepBtn +
                 (mins > 0 && !h.done
                   ? '<button type="button" data-start-habit-timer="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9.5px] font-extrabold shrink-0" title="Mulai timer ' + mins + ' menit">▶ ' + mins + 'm</button>'
@@ -10578,6 +10918,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                   (h.done ? "bg-[#EDF8F1] text-[#2D5A3E]" : "bg-[#FFF6DC] text-[#7A5724]") + '">' +
                   (h.done ? "DONE" : uiIconHtml("coin", 12) + "+" + (h.xp || 15)) +
                 '</span>' +
+                '<button type="button" data-rl-routine-edit="' + h.id + '" class="rl-icon-btn" title="Edit routine" aria-label="Edit routine">✎</button>' +
+                '<button type="button" data-rl-routine-del="' + h.id + '" class="rl-icon-btn is-danger" title="Delete routine" aria-label="Delete routine">🗑</button>' +
               '</div>' +
             '</div>' +
             stepDrawer +
@@ -21006,7 +21348,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       return '<div class="mt-2 mb-1 rounded-2xl bg-[#FCEEF2]/55 p-2.5 space-y-2">' +
         '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
           '<span class="text-[10px] font-extrabold text-[#6B3F52]">' + loc("Langkah Mini (+5 XP tiap centang)", "Mini Steps (+5 XP each)") + '</span>' +
-          '<div class="flex items-center gap-1">' +
+          '<div class="rl-step-actions">' +
             '<button type="button" data-adhd-autosplit="' + h.id + '" class="soft-btn butter px-2 py-0.5 text-[9px] font-extrabold">' + loc("✦ Auto-Pecah", "✦ Auto-Split") + '</button>' +
             (isLight ? '' : '<button type="button" data-adhd-start5="' + h.id + '" class="soft-btn mint px-2 py-0.5 text-[9px] font-extrabold">▶ 5m</button>') +
             '<button type="button" data-adhd-open-spotify="' + h.id + '" class="soft-btn px-2 py-0.5 text-[9px] font-extrabold" style="background:#E6F8EE;color:#1F6644;" title="' + loc("Putar Spotify sambil kerjain ini ♡", "Play Spotify while doing this ♡") + '">♪ Spotify</button>' +
@@ -21015,17 +21357,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         '</div>' +
         (steps.length
           ? '<div class="space-y-1">' + steps.map(st =>
-              '<div class="flex items-center justify-between gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5">' +
+              '<div class="flex items-center justify-between gap-1.5 bg-[#FFFDFB] rounded-xl px-2.5 py-1.5 min-w-0 max-w-full flex-wrap">' +
                 '<button type="button" data-adhd-step-check="' + h.id + '|' + st.id + '" class="flex items-center gap-2 text-left flex-1 min-w-0 bg-transparent border-0 p-0 cursor-pointer">' +
                   '<span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[9px] font-black ' + (st.done ? "bg-[#9BD9B4] text-[#FFFDFB]" : "bg-[#FCEEF2] text-transparent") + '">✓</span>' +
                   '<span class="text-[11px] font-bold truncate ' + (st.done ? "line-through text-[#946A7D]" : "text-[#4E2A3A]") + '">' + esc(st.text) + '</span>' +
                 '</button>' +
-                '<button type="button" data-adhd-step-del="' + h.id + '|' + st.id + '" class="text-[10px] font-bold text-[#946A7D] bg-transparent border-0 px-1 cursor-pointer">✕</button>' +
+                '<button type="button" data-rl-step-edit="' + h.id + '|' + st.id + '" class="rl-icon-btn" style="width:36px;height:36px" title="Edit mini step" aria-label="Edit mini step">✎</button>' +
+                '<button type="button" data-adhd-step-del="' + h.id + '|' + st.id + '" class="rl-icon-btn is-danger" style="width:36px;height:36px" title="Delete mini step" aria-label="Delete mini step">✕</button>' +
               '</div>'
             ).join("") + '</div>'
           : '<div class="text-[10px] font-semibold text-[#946A7D]">' + loc('Tap <b>✦ Auto-Pecah</b> atau tulis langkah super kecil di bawah biar gampang mulai ♡', 'Tap <b>✦ Auto-Split</b> or type a tiny step below to make starting easy ♡') + '</div>') +
         '<div class="flex gap-1.5">' +
-          '<input type="text" data-adhd-step-input="' + h.id + '" placeholder="' + loc("Langkah mini (mis. buka laptop aja)...", "Tiny step (e.g. just open laptop)...") + '" class="flex-1 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />' +
+          '<input type="text" data-adhd-step-input="' + h.id + '" placeholder="' + loc("Langkah mini (mis. buka laptop aja)...", "Tiny step (e.g. just open laptop)...") + '" class="flex-1 min-w-0 text-xs font-semibold px-2.5 py-1.5 bg-[#FFFDFB] rounded-full border-0 outline-none text-[#4E2A3A]" />' +
           '<button type="button" data-adhd-step-add="' + h.id + '" class="soft-btn pink px-3 py-1 text-[10px] font-extrabold shrink-0">+</button>' +
         '</div>' +
       '</div>';
@@ -22071,8 +22414,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
     function saveSpOAuth() { adhdWrite(SPOTIFY_OAUTH_LS, spOAuth); }
     function spRedirectUri() {
-      try { return window.location.origin + window.location.pathname; }
-      catch { return "https://roselock.liliebeworld.my.id/"; }
+      try {
+        // Normalize /index.html -> / so the URI matches the Spotify Dashboard
+        // entry exactly (https://roselock.liliebeworld.my.id/) in Safari & PWA.
+        const path = window.location.pathname.endsWith("/index.html")
+          ? window.location.pathname.slice(0, -"index.html".length)
+          : window.location.pathname;
+        return window.location.origin + path;
+      } catch { return "https://roselock.liliebeworld.my.id/"; }
+    }
+    function spNeedsReconnectOnThisDevice() {
+      // Client ID syncs via cloud; OAuth tokens deliberately stay per-device.
+      return !!(spOAuth.clientId && !(spOAuth.accessToken && spOAuth.user));
     }
     function hasSpPlaybackScope() {
       return !!(spOAuth.accessToken && String(spOAuth.scopes || "").includes("user-modify-playback-state"));
@@ -22249,12 +22602,19 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
       } else {
         const manualCnt = spotifyPlaylists.length;
+        const needsReconnect = spNeedsReconnectOnThisDevice();
         if (titleEl) titleEl.textContent = "Spotify";
         if (subEl) {
-          subEl.textContent = manualCnt > 0
-            ? (manualCnt === 1 ? loc("1 playlist tersimpan ♡", "1 saved playlist ♡") : (manualCnt + loc(" playlist tersimpan ♡", " saved playlists ♡")))
-            : loc("Koleksi Spotify Kamu ♡", "Your Spotify Library ♡");
+          subEl.textContent = needsReconnect
+            ? loc("Spotify perlu connect sekali di perangkat ini ♡ (token tidak ikut sync demi keamanan — tap Reconnect, Client ID sudah tersinkron)", "Spotify needs a one-time reconnect on this device ♡ (tokens never sync for security — tap Reconnect, your Client ID is already synced)")
+            : (manualCnt > 0
+              ? (manualCnt === 1 ? loc("1 playlist tersimpan ♡", "1 saved playlist ♡") : (manualCnt + loc(" playlist tersimpan ♡", " saved playlists ♡")))
+              : loc("Koleksi Spotify Kamu ♡", "Your Spotify Library ♡"));
         }
+        const connLbl = btnConn ? btnConn.querySelector("span") : null;
+        if (connLbl) connLbl.textContent = needsReconnect
+          ? loc("Reconnect di perangkat ini", "Reconnect on this device")
+          : loc("Connect Spotify", "Connect Spotify");
         if (avWrap) avWrap.innerHTML = SP_SVG_AVATAR_FALLBACK;
         btnConn?.classList.remove("hidden");
         profilePill?.classList.add("hidden");
@@ -22825,6 +23185,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       if (typeof origReloadWithSpotify === "function") origReloadWithSpotify();
       const loadedSp = adhdRead(SPOTIFY_KEYS.spotifyPlaylists, []);
       spotifyPlaylists = Array.isArray(loadedSp) ? loadedSp : [];
+      // Pick up a cloud-synced Spotify Client ID (tokens stay per-device).
+      try {
+        const loadedOAuth = adhdRead(SPOTIFY_OAUTH_LS, {}) || {};
+        if (loadedOAuth.clientId && !spOAuth.clientId) spOAuth.clientId = loadedOAuth.clientId;
+        if (!spOAuth.accessToken && loadedOAuth.accessToken) spOAuth = Object.assign({}, spOAuth, loadedOAuth);
+      } catch {}
       renderSpotifyAccountUI();
       renderSpotifyLibrary();
     };
@@ -23064,6 +23430,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     });
     document.getElementById("btnSpConnectAcct")?.addEventListener("click", () => {
       sfx.click();
+      // One-tap reconnect on a second device: Client ID already synced.
+      if (spNeedsReconnectOnThisDevice()) {
+        const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone;
+        if (standalone) {
+          showToast(loc("Login Spotify akan terbuka di Safari — setelah selesai, kembali & tap Reconnect di app ini ya ♡", "Spotify login opens in Safari — afterwards return here and tap Reconnect in this app ♡"));
+        }
+        startSpotifyPkceLogin(spOAuth.clientId);
+        return;
+      }
       const box = document.getElementById("spClientSetupBox");
       if (!box) return;
       renderSpotifyAccountUI();
@@ -26051,6 +26426,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       let dirtyBuckets = new Set();
       let pushDebounceTimer = null;
       let isSyncBusy = false;
+      const cloudUserListeners = [];
+      // Bridge for additive modules (Scrapbook cross-device sync). Authenticated
+      // Firestore only; no tokens or credentials are exposed through this bridge.
+      window.__roselockCloudBridge = {
+        getUser: () => currentCloudUser,
+        getDb: () => fbDb,
+        getMod: () => fbMod,
+        deviceLabel: MY_DEVICE_LABEL,
+        onUser: cb => {
+          cloudUserListeners.push(cb);
+          if (currentCloudUser && fbDb && fbMod) { try { cb(currentCloudUser); } catch {} }
+        }
+      };
+      function notifyCloudUser(user) {
+        cloudUserListeners.forEach(cb => { try { cb(user); } catch {} });
+      }
 
       function handleFirestoreError(error, operationType, path) {
         const u = fbAuth ? fbAuth.currentUser : null;
@@ -26459,6 +26850,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             setDoc: fsM.setDoc,
             updateDoc: fsM.updateDoc,
             onSnapshot: fsM.onSnapshot,
+            deleteDoc: fsM.deleteDoc,
             serverTimestamp: fsM.serverTimestamp
           };
           fbApp = fbMod.initializeApp(ROSELOCK_FIREBASE_CONFIG);
@@ -26471,11 +26863,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             if (!user) {
               dirtyBuckets.clear();
               renderCloudSyncUI("offline");
+              notifyCloudUser(null);
               return;
             }
             renderCloudSyncUI("syncing");
             await runInitialOrManualSync(user, "smart");
             attachRealtimeSyncListener(user);
+            notifyCloudUser(user);
           });
           return true;
         } catch (err) {
@@ -26660,8 +27054,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         { id: "washi_solid_sky", name: "Cloud Sky", solidColor: "#9ECCF3", swatchColor: "#9ECCF3" }
       ];
 
-      const STICKER_CATS = ["All", "Recent", "Matcha", "Pink Y2K", "Vintage", "Mint Choco", "Sweet Lolita", "Ocean", "Angelic", "Paris", "Cherry", "Dark Rose", "Ephemera"];
-      const FRAME_SUBCATS = ["All", "Cameras", "Film & Polaroid", "Devices", "Windows", "Ornate & Vintage", "ID & Cards"];
+      const STICKER_CATS = ["All", "Recent", "Matcha", "Pink Y2K", "Vintage", "Mint Choco", "Sweet Lolita", "Ocean", "Angelic", "Paris", "Cherry", "Dark Rose", "Ephemera", "Pink Objects"];
+      const FRAME_SUBCATS = ["All", "Cameras", "Film & Polaroid", "Devices", "Windows", "Ornate & Vintage", "ID & Cards", "Retro Devices", "Pink Frames"];
       const NOTE_SUBCATS = ["All", "Blank", "Labeled", "Shaped"];
 
       const scrap = {
@@ -26803,7 +27197,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       async function loadScrapManifest() {
         if (scrap.manifestLoaded) return;
         try {
-          const res = await fetch("./assets/scrapbook/manifest.json?v=26", { cache: "no-cache" });
+          const res = await fetch("./assets/scrapbook/manifest.json?v=27", { cache: "no-cache" });
           if (res.ok) {
             const data = await res.json();
             if (data && typeof data === "object") {
@@ -26925,6 +27319,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.querySelectorAll(".scrap-tool-btn").forEach(x => {
           const on = !isWashiArmed && x.dataset.scrapTool === scrap.tool;
           x.className = "scrap-tool-btn px-2.5 py-1 rounded-full border text-[10px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFF1F5] text-[#6B3F52]");
+          x.setAttribute("aria-pressed", on ? "true" : "false");
         });
         if (scrapCanvas) {
           scrapCanvas.style.cursor = isWashiArmed ? "crosshair" : (scrap.tool === "select" ? "default" : "crosshair");
@@ -26944,6 +27339,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           }
           const rec = {
             date: scrap.date,
+            pageAspect: "3:4",
             paper: scrap.paper,
             strokeDataUrl: strokeUrl,
             items: scrap.items,
@@ -26952,6 +27348,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           await window.idbSetScrapbook(scrap.date, rec);
           if (st) st.textContent = locW("Tersimpan di IndexedDB ♡", "Saved in IndexedDB ♡");
           renderScrapRecentStrip();
+          if (typeof window.__rlOnScrapSaved === "function") window.__rlOnScrapSaved(rec);
         }, 500);
       }
 
@@ -26991,6 +27388,116 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           if (!it.seed) it.seed = Math.floor(1000 + Math.random() * 8999);
         }
         return it;
+      }
+
+      // ===== Crop & Shape helpers (additive, shared live/export/flipbook) =====
+      const RL_SHAPES = ["rectangle", "circle", "oval", "heart", "arch", "scallop", "star", "flower", "cloud"];
+      const RL_BORDER_STYLES = {
+        none: { label: "None", color: "transparent", dashed: false },
+        "soft-white": { label: "Soft White", color: "#FFFDFB", dashed: false },
+        "pastel-pink": { label: "Pastel Pink", color: "#F48DA9", dashed: false },
+        cocoa: { label: "Cocoa", color: "#6B3F52", dashed: false },
+        "dashed-stitch": { label: "Dashed Stitch", color: "#F48DA9", dashed: true }
+      };
+      function rlShapeClipCss(shape, cornerRadius) {
+        const r = Math.max(0, Math.min(80, cornerRadius || 0));
+        switch (shape) {
+          case "circle": case "oval": return "border-radius:50%;";
+          case "arch": return "border-radius:999px 999px " + r + "px " + r + "px;";
+          case "heart": return "clip-path:polygon(50% 96%,8% 62%,2% 38%,8% 16%,24% 5%,40% 8%,50% 20%,60% 8%,76% 5%,92% 16%,98% 38%,92% 62%);";
+          case "star": return "clip-path:polygon(50% 0%,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);";
+          case "flower": return "clip-path:polygon(50% 0%,63% 12%,82% 6%,86% 25%,100% 38%,91% 54%,100% 70%,84% 79%,82% 97%,64% 90%,50% 100%,36% 90%,18% 97%,16% 79%,0% 70%,9% 54%,0% 38%,14% 25%,18% 6%,37% 12%);";
+          case "cloud": return "clip-path:polygon(22% 88%,8% 80%,4% 64%,12% 50%,10% 34%,24% 24%,34% 10%,52% 8%,64% 18%,80% 14%,92% 28%,90% 46%,98% 60%,90% 78%,74% 88%);";
+          case "scallop": return "clip-path:polygon(6% 0%,18% 4%,30% 0%,42% 4%,54% 0%,66% 4%,78% 0%,90% 4%,100% 8%,96% 20%,100% 32%,96% 44%,100% 56%,96% 68%,100% 80%,94% 92%,82% 96%,70% 100%,58% 96%,46% 100%,34% 96%,22% 100%,10% 96%,0% 90%,4% 78%,0% 66%,4% 54%,0% 42%,4% 30%,0% 18%);";
+          default: return "border-radius:" + r + "px;";
+        }
+      }
+      function rlBorderCss(meta) {
+        if (!meta || !meta.borderStyle || meta.borderStyle === "none") return "";
+        const b = RL_BORDER_STYLES[meta.borderStyle] || RL_BORDER_STYLES["soft-white"];
+        const w = Math.max(0, meta.borderWidth || 0);
+        if (!w) return "";
+        const color = meta.borderColor || b.color;
+        const clipShape = ["heart", "star", "flower", "cloud", "scallop"].includes(meta.shape);
+        if (clipShape) return "filter:drop-shadow(0 0 " + Math.max(1, w / 2) + "px " + color + ") drop-shadow(0 2px 4px rgba(78,42,58,.18));";
+        return "border:" + w + "px " + (b.dashed ? "dashed" : "solid") + " " + color + ";box-sizing:border-box;";
+      }
+      function rlPhotoInnerHtml(it) {
+        const meta = it.cropMeta || null;
+        const src = esc(it.originalSrc || it.src);
+        if (!meta) {
+          return '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-full block pointer-events-none rounded-lg shadow-sm" style="object-fit:cover;' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />';
+        }
+        const zoom = Math.max(1, meta.zoom || 1);
+        const panX = meta.panX || 0, panY = meta.panY || 0;
+        return '<div class="rl-photo-cropwrap" style="' + rlShapeClipCss(meta.shape, meta.cornerRadius) + rlBorderCss(meta) + '">' +
+          '<img src="' + src + '" alt="" draggable="false" style="object-position:' + (50 + panX) + '% ' + (50 + panY) + '%;transform:scale(' + zoom + ')' + (it.flipX ? ' scaleX(-1)' : '') + ';" />' +
+        '</div>';
+      }
+      function rlShapePath(ctx, x, y, w, h, shape, cornerRadius) {
+        const r = Math.max(0, Math.min(80, cornerRadius || 0)) * (w / 200);
+        ctx.beginPath();
+        if (shape === "circle" || shape === "oval") {
+          ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+        } else if (shape === "arch") {
+          const rr = Math.min(w / 2, h / 2);
+          ctx.moveTo(x, y + h - r);
+          ctx.lineTo(x, y + rr);
+          ctx.arc(x + w / 2, y + rr, w / 2, Math.PI, 0);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.closePath();
+        } else if (["heart", "star", "flower", "cloud", "scallop"].includes(shape)) {
+          const pts = {
+            heart: [[50,96],[8,62],[2,38],[8,16],[24,5],[40,8],[50,20],[60,8],[76,5],[92,16],[98,38],[92,62]],
+            star: [[50,0],[62,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[38,35]],
+            flower: [[50,0],[63,12],[82,6],[86,25],[100,38],[91,54],[100,70],[84,79],[82,97],[64,90],[50,100],[36,90],[18,97],[16,79],[0,70],[9,54],[0,38],[14,25],[18,6],[37,12]],
+            cloud: [[22,88],[8,80],[4,64],[12,50],[10,34],[24,24],[34,10],[52,8],[64,18],[80,14],[92,28],[90,46],[98,60],[90,78],[74,88]],
+            scallop: [[6,0],[18,4],[30,0],[42,4],[54,0],[66,4],[78,0],[90,4],[100,8],[96,20],[100,32],[96,44],[100,56],[96,68],[100,80],[94,92],[82,96],[70,100],[58,96],[46,100],[34,96],[22,100],[10,96],[0,90],[4,78],[0,66],[4,54],[0,42],[4,30],[0,18]]
+          }[shape];
+          pts.forEach((pt, i) => {
+            const px = x + pt[0] / 100 * w, py = y + pt[1] / 100 * h;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+        } else if (ctx.roundRect) {
+          ctx.roundRect(x, y, w, h, r);
+        } else {
+          ctx.rect(x, y, w, h);
+        }
+      }
+      function rlDrawCroppedPhoto(ctx, img, x, y, w, h, meta, flipX) {
+        // Cover-fit source rect from aspect/zoom/pan, clipped to shape, optional border stroke.
+        const m = meta || {};
+        const zoom = Math.max(1, m.zoom || 1);
+        const panX = (m.panX || 0) / 100, panY = (m.panY || 0) / 100;
+        const boxAR = w / h, imgAR = img.naturalWidth / img.naturalHeight;
+        let sw, sh;
+        if (imgAR > boxAR) { sh = img.naturalHeight / zoom; sw = sh * boxAR; }
+        else { sw = img.naturalWidth / zoom; sh = sw / boxAR; }
+        let sx = (img.naturalWidth - sw) / 2 + panX * (img.naturalWidth - sw);
+        let sy = (img.naturalHeight - sh) / 2 + panY * (img.naturalHeight - sh);
+        sx = Math.max(0, Math.min(img.naturalWidth - sw, sx));
+        sy = Math.max(0, Math.min(img.naturalHeight - sh, sy));
+        ctx.save();
+        rlShapePath(ctx, x, y, w, h, m.shape || "rectangle", m.cornerRadius);
+        ctx.clip();
+        if (flipX) { ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.translate(-x, -y); }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        ctx.restore();
+        if (m.borderStyle && m.borderStyle !== "none" && (m.borderWidth || 0) > 0) {
+          const b = RL_BORDER_STYLES[m.borderStyle] || RL_BORDER_STYLES["soft-white"];
+          ctx.save();
+          rlShapePath(ctx, x, y, w, h, m.shape || "rectangle", m.cornerRadius);
+          ctx.lineWidth = m.borderWidth * (w / 200);
+          ctx.strokeStyle = m.borderColor || b.color;
+          if (b.dashed) ctx.setLineDash([ctx.lineWidth * 2.2, ctx.lineWidth * 1.6]);
+          ctx.stroke();
+          ctx.restore();
+        }
+        return { x: sx / img.naturalWidth, y: sy / img.naturalHeight, w: sw / img.naturalWidth, h: sh / img.naturalHeight };
       }
 
       function renderScrapOverlayItems() {
@@ -27052,8 +27559,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 const zm = (slot.zoom || 1.05);
                 const px = slot.panX || 0;
                 const py = slot.panY || 0;
-                return '<div class="scrap-frame-slot" style="' + slotStyle + '">' +
-                  '<img src="' + esc(slot.src) + '" alt="" draggable="false" class="scrap-frame-slot-img" style="transform:translate(calc(-50% + ' + px + '%), calc(-50% + ' + py + '%)) scale(' + zm + ');" />' +
+                const cropCss = slot.cropMeta ? (rlShapeClipCss(slot.cropMeta.shape, slot.cropMeta.cornerRadius) + rlBorderCss(slot.cropMeta)) : "";
+                return '<div class="scrap-frame-slot" style="' + slotStyle + cropCss + '">' +
+                  '<img src="' + esc(slot.originalSrc || slot.src) + '" alt="" draggable="false" class="scrap-frame-slot-img" style="transform:translate(calc(-50% + ' + px + '%), calc(-50% + ' + py + '%)) scale(' + zm + ');" />' +
                 '</div>';
               }
               return '<div class="scrap-frame-slot' + (sel ? ' is-empty-hint' : '') + '" style="' + slotStyle + '"></div>';
@@ -27086,11 +27594,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-full object-contain block pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />' +
                 '<div class="scrap-note-text" style="' + textStyle + '">' + displayTxt + '</div>' +
               '</div>';
+          } else if (it.type === "photo") {
+            const wPx = Math.round((it.baseW || 155) * (it.scale || 1));
+            const ar = Math.max(0.2, (it.cropMeta && it.cropMeta.aspectRatio) || it.aspectRatio || 1);
+            const hPx = Math.round(wPx / ar);
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
+            innerHtml = '<div class="relative w-full h-full pointer-events-none">' + rlPhotoInnerHtml(it) + '</div>';
           } else {
-            // Sticker or Photo
-            const wPx = Math.round((it.baseW || (it.type === "photo" ? 155 : 96)) * (it.scale || 1));
+            // Sticker
+            const wPx = Math.round((it.baseW || 96) * (it.scale || 1));
             boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
-            innerHtml = '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none' + (it.type === "photo" ? " rounded-lg shadow-sm" : "") + '" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />';
+            innerHtml = '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />';
           }
 
           let handlesHtml = "";
@@ -27140,20 +27654,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         const lockBtn = document.getElementById("btnScrapFloatLock");
         if (lockBtn) lockBtn.textContent = it.locked ? "Unlock" : "Lock";
-
+        const cropBtn = document.getElementById("btnScrapFloatCrop");
+        if (cropBtn) {
+          const slotPhoto = it.type === "frame" && it.slots && it.slots[scrap.activeFrameSlot] && it.slots[scrap.activeFrameSlot].src;
+          cropBtn.classList.toggle("hidden", !(it.type === "photo" || slotPhoto));
+        }
+        // Docked above the bottom drawer — never floats over the canvas/neighbors.
+        scrapFloatBar.style.left = "";
+        scrapFloatBar.style.top = "";
         scrapFloatBar.classList.remove("hidden");
-        const boxR = scrapBox.getBoundingClientRect();
-        const barW = Math.min(boxR.width - 16, scrapFloatBar.offsetWidth || 280);
-        const barH = scrapFloatBar.offsetHeight || 36;
-        const cx = (it.x / 100) * boxR.width;
-        const cy = (it.y / 100) * boxR.height;
-        const left = Math.max(8, Math.min(boxR.width - barW - 8, cx - barW / 2));
-        // Place neatly above or below item, clamped strictly inside box
-        let top = cy - 78;
-        if (top < 8) top = Math.min(boxR.height - barH - 8, cy + 56);
-        top = Math.max(8, Math.min(boxR.height - barH - 8, top));
-        scrapFloatBar.style.left = Math.round(left) + "px";
-        scrapFloatBar.style.top = Math.round(top) + "px";
       }
 
       // -----------------------------------------------------------------------
@@ -27685,6 +28194,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             id: "ph_" + Date.now(),
             type: "photo",
             src: outUrl,
+            originalSrc: outUrl,
             aspectRatio: ar,
             x: pos.x,
             y: pos.y,
@@ -27717,7 +28227,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!it || it.type !== "frame") return;
         compressImageFile(f, 840, outUrl => {
           if (!Array.isArray(it.slots)) it.slots = [];
-          it.slots[scrap.activeFrameSlot] = { src: outUrl, zoom: 1.06, panX: 0, panY: 0 };
+          it.slots[scrap.activeFrameSlot] = { src: outUrl, originalSrc: outUrl, zoom: 1.06, panX: 0, panY: 0 };
           pushScrapUndo();
           renderScrapOverlayItems();
           syncInspectors();
@@ -27755,6 +28265,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
         scrap.selectedId = id;
         if (it.type !== scrap.activeInspector) scrap.activeInspector = "";
+        // Strict Draw vs Select/Edit: grabbing any object pauses the brush.
+        if (scrap.tool !== "select" || scrap.washiDrawMode) {
+          scrap.tool = "select";
+          scrap.washiDrawMode = false;
+          scrap.drawing = false;
+          const chkW = document.getElementById("chkScrapWashiDrawMode");
+          if (chkW) chkW.checked = false;
+          syncToolButtons();
+        }
+        if (isDoubleTap && it.type === "photo" && typeof window.__rlOpenCrop === "function") {
+          renderScrapOverlayItems();
+          syncInspectors();
+          window.__rlOpenCrop();
+          return;
+        }
 
         if (isDoubleTap && it.type === "mini_note") {
           scrap.activeInspector = "mini_note";
@@ -28259,7 +28784,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       scrapCanvas?.addEventListener("pointerdown", e => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
 
-        // Deselect cleanly when tapping empty canvas
+        // Deselect cleanly when tapping empty canvas (commits Mini Note editing)
+        if (typeof window.__rlCommitNoteEdit === "function") window.__rlCommitNoteEdit();
         if (scrap.selectedId) {
           scrap.selectedId = "";
           scrap.activeInspector = "";
@@ -28403,7 +28929,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       async function loadScrapbookDate(dateIso) {
         scrap.date = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
         const di = document.getElementById("scrapDateInput");
-        if (di) di.value = scrap.date;
+        if (di) di.value = /^\d{4}-\d{2}-\d{2}$/.test(scrap.date) ? scrap.date : "";
         resizeScrapCanvas(false);
         scrap.selectedId = "";
         scrap.activeInspector = "";
@@ -28524,8 +29050,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         d.setDate(d.getDate() + deltaDays);
         return d.toISOString().slice(0, 10);
       }
-      document.getElementById("btnScrapPrevDay")?.addEventListener("click", () => { sfx.click(); loadScrapbookDate(shiftIsoDate(scrap.date, -1)); });
-      document.getElementById("btnScrapNextDay")?.addEventListener("click", () => { sfx.click(); loadScrapbookDate(shiftIsoDate(scrap.date, 1)); });
+      document.getElementById("btnScrapPrevDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, -1)); });
+      document.getElementById("btnScrapNextDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, 1)); });
       document.getElementById("scrapDateInput")?.addEventListener("change", e => { if (e.target.value) loadScrapbookDate(e.target.value); });
       document.getElementById("scrapRecentStrip")?.addEventListener("click", e => {
         const d = e.target.closest("[data-scrap-jump]")?.dataset.scrapJump;
@@ -28539,9 +29065,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return new Promise(resolve => {
           if (!src) return resolve(null);
           const im = new Image();
+          let settled = false;
+          const done = v => { if (!settled) { settled = true; resolve(v); } };
+          setTimeout(() => done(null), 6000);
           im.crossOrigin = "anonymous";
-          im.onload = () => resolve(im);
-          im.onerror = () => resolve(null);
+          im.onload = () => done(im);
+          im.onerror = () => done(null);
           im.src = src;
         });
       }
@@ -28672,7 +29201,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               const op = openings[oi];
               const sl = slots[oi];
               if (!sl || !sl.src) continue;
-              const slotImg = await loadImgSafe(sl.src);
+              const slotImg = await loadImgSafe(sl.originalSrc || sl.src);
               if (!slotImg) continue;
 
               const sx = -iw / 2 + op.x * iw;
@@ -28709,7 +29238,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 tctx.ellipse(tmp.width / 2, tmp.height / 2, tmp.width / 2, tmp.height / 2, 0, 0, Math.PI * 2);
                 tctx.fill();
               }
-              ctx.drawImage(tmp, sx, sy, sw, sh);
+              if (sl.cropMeta) {
+                const shaped = document.createElement("canvas");
+                shaped.width = tmp.width; shaped.height = tmp.height;
+                const sctx = shaped.getContext("2d");
+                rlShapePath(sctx, 0, 0, shaped.width, shaped.height, sl.cropMeta.shape || "rectangle", sl.cropMeta.cornerRadius);
+                sctx.clip();
+                sctx.drawImage(tmp, 0, 0);
+                if (sl.cropMeta.borderStyle && sl.cropMeta.borderStyle !== "none" && (sl.cropMeta.borderWidth || 0) > 0) {
+                  const bb = RL_BORDER_STYLES[sl.cropMeta.borderStyle] || RL_BORDER_STYLES["soft-white"];
+                  rlShapePath(sctx, 0, 0, shaped.width, shaped.height, sl.cropMeta.shape || "rectangle", sl.cropMeta.cornerRadius);
+                  sctx.lineWidth = sl.cropMeta.borderWidth * (sw / 200);
+                  sctx.strokeStyle = sl.cropMeta.borderColor || bb.color;
+                  if (bb.dashed) sctx.setLineDash([sctx.lineWidth * 2.2, sctx.lineWidth * 1.6]);
+                  sctx.stroke();
+                }
+                ctx.drawImage(shaped, sx, sy, sw, sh);
+              } else {
+                ctx.drawImage(tmp, sx, sy, sw, sh);
+              }
             }
             // Draw transparent-hole Frame PNG/WebP cleanly OVER the clipped photos
             ctx.drawImage(frameImg, -iw / 2, -ih / 2, iw, ih);
@@ -28754,6 +29301,19 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               ctx.restore();
             }
             ctx.restore();
+          } else if (it.type === "photo") {
+            const im = await loadImgSafe(it.originalSrc || it.src);
+            if (!im) continue;
+            const iw = (it.baseW || 155) * (it.scale || 1) * scaleX;
+            const ar = Math.max(0.2, (it.cropMeta && it.cropMeta.aspectRatio) || it.aspectRatio || (im.width / Math.max(1, im.height)));
+            const ih = iw / ar;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            rlDrawCroppedPhoto(ctx, im, -iw / 2, -ih / 2, iw, ih,
+              it.cropMeta || { shape: "rectangle", cornerRadius: 10, zoom: 1, panX: 0, panY: 0, borderStyle: "none", borderWidth: 0 },
+              it.flipX);
+            ctx.restore();
           } else {
             const im = await loadImgSafe(it.src);
             if (!im) continue;
@@ -28777,6 +29337,1589 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const ok = await shareOrDownloadCanvasPng(out, "roselock-scrapbook-" + scrap.date + ".png", "RoseLock Scrapbook " + scrap.date);
         if (ok) { sfx.done(); showToast(locW("Halaman Scrapbook tersimpan PNG ♡", "Scrapbook page saved as PNG ♡")); }
       });
+
+      // =====================================================================
+      // ADDITIVE: Hardcover Journal Book / Crop / Flipbook / Video / Sync
+      // (existing date pages in IndexedDB remain the source of truth)
+      // =====================================================================
+      const RL_BOOK_KEY = "roselock_scrapbook_book_v1";
+      const RL_THEMES = {
+        "roselock-signature": { label: "RoseLock Signature", cover: "#D98CA6", coverDark: "#B96B88", lining: "#FCEEF2", mat: "#FFF1F5", matStripe: "rgba(244,141,169,.35)", matPattern: "gingham", pen: "#D9A05B", penName: "rose-gold", strap: "#6B3F52", titleColor: "#FFFDFB" },
+        "cherry-vintage": { label: "Cherry Vintage", cover: "#7A1F2E", coverDark: "#571523", lining: "#F7E8D8", mat: "#F3EAD8", matStripe: "rgba(90,120,80,.4)", matPattern: "tartan", pen: "#B08D3E", penName: "antique brass", strap: "#2E2A26", titleColor: "#F7E8D8" },
+        "dark-rose": { label: "Dark Rose", cover: "#2B2329", coverDark: "#171216", lining: "#3A2A33", mat: "#33302F", matStripe: "rgba(180,140,160,.28)", matPattern: "tartan", pen: "#C0C4CC", penName: "silver", strap: "#0E0B0D", titleColor: "#E8C9D4" },
+        "cream-coquette": { label: "Cream Coquette", cover: "#F1E4D0", coverDark: "#DCC7A8", lining: "#FFF6E8", mat: "#F7EFE0", matStripe: "rgba(210,180,140,.45)", matPattern: "gingham", pen: "#D9B36A", penName: "pearl/gold", strap: "#B98A5E", titleColor: "#6B4A3A" }
+      };
+      function rlDefaultBook() {
+        return {
+          version: 1,
+          updatedAt: 0,
+          order: [],
+          tabs: {},
+          cover: { title: "My Cozy Scrapbook", subtitle: "", journalTitle: "", theme: "roselock-signature", photoSrc: "", deskPattern: "theme", coverColor: "#D98CA6", useCustomCoverColor: false, strap: true, pen: true },
+          back: { enabled: true, text: "Thank you for flipping through ♡" }
+        };
+      }
+      let rlBook = (() => {
+        try {
+          const raw = JSON.parse(localStorage.getItem(RL_BOOK_KEY) || "null");
+          const d = rlDefaultBook();
+          if (!raw || typeof raw !== "object") return d;
+          return {
+            version: 1,
+            updatedAt: raw.updatedAt || 0,
+            order: Array.isArray(raw.order) ? raw.order.filter(x => typeof x === "string") : [],
+            tabs: (raw.tabs && typeof raw.tabs === "object") ? raw.tabs : {},
+            cover: Object.assign({}, d.cover, raw.cover || {}),
+            back: Object.assign({}, d.back, raw.back || {})
+          };
+        } catch { return rlDefaultBook(); }
+      })();
+      function rlTheme() { return RL_THEMES[rlBook.cover.theme] || RL_THEMES["roselock-signature"]; }
+      function rlCoverColor() { return rlBook.cover.useCustomCoverColor && rlBook.cover.coverColor ? rlBook.cover.coverColor : rlTheme().cover; }
+      function rlSaveBook(pushSync) {
+        rlBook.updatedAt = Date.now();
+        try { localStorage.setItem(RL_BOOK_KEY, JSON.stringify(rlBook)); } catch {}
+        if (pushSync !== false && typeof window.__rlPushBookSync === "function") window.__rlPushBookSync();
+      }
+      function rlIsEmptyRec(rec) {
+        if (!rec) return true;
+        const items = Array.isArray(rec.items) ? rec.items : [];
+        return items.length === 0 && !rec.strokeDataUrl;
+      }
+      async function rlAllPageIds() {
+        let dates = [];
+        try { if (typeof window.idbListScrapbookDates === "function") dates = await window.idbListScrapbookDates(); } catch {}
+        const set = new Set([...(rlBook.order || []), ...dates, scrap.date]);
+        const ordered = (rlBook.order || []).filter(id => set.has(id));
+        const rest = [...set].filter(id => !ordered.includes(id)).sort();
+        return [...ordered, ...rest];
+      }
+      async function rlLoadRec(id) {
+        if (id === scrap.date) {
+          let strokeUrl = "";
+          try { strokeUrl = scrapCanvas ? scrapCanvas.toDataURL("image/webp", 0.84) : ""; } catch {}
+          return { date: id, paper: scrap.paper, strokeDataUrl: strokeUrl, items: cloneItems(scrap.items), updatedAt: Date.now() };
+        }
+        try {
+          if (typeof window.idbGetScrapbook === "function") {
+            const rec = await window.idbGetScrapbook(id);
+            if (rec) return rec;
+          }
+        } catch {}
+        return { date: id, paper: "cream", strokeDataUrl: "", items: [], updatedAt: 0 };
+      }
+      async function rlSaveRec(id, rec) {
+        if (typeof window.idbSetScrapbook === "function") await window.idbSetScrapbook(id, rec);
+      }
+      function rlPageLabel(id, idx) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(id)) return id;
+        return "Page " + (idx + 1);
+      }
+
+      // Faithful offscreen page renderer (paper, strokes, items, crop/shape,
+      // frames, mini-note fonts, washi) — zero selection UI. Page = 4:3.
+      async function rlRenderPageCanvas(rec, W, H) {
+        W = W || 960; H = H || Math.round(W * 4 / 3); // portrait journal page 3:4
+        try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+        const out = document.createElement("canvas");
+        out.width = W; out.height = H;
+        const ctx = out.getContext("2d");
+        const scaleX = W / 640, scaleY = H / 853;
+        ctx.fillStyle = "#FFFDFB"; ctx.fillRect(0, 0, W, H);
+        const paper = (rec && rec.paper) || "cream";
+        if (paper === "dot") {
+          ctx.fillStyle = "rgba(107,63,82,0.24)";
+          const sp = 16 * scaleX;
+          for (let y = sp; y < H; y += sp) for (let x = sp; x < W; x += sp) { ctx.beginPath(); ctx.arc(x, y, 1.3 * scaleX, 0, Math.PI * 2); ctx.fill(); }
+        } else if (paper === "gingham") {
+          ctx.fillStyle = "rgba(250,220,230,0.45)";
+          const sz = 24 * scaleX;
+          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+        } else if (paper === "lined") {
+          ctx.strokeStyle = "rgba(229,198,210,0.72)"; ctx.lineWidth = 1.5 * scaleY;
+          const step = 26 * scaleY;
+          for (let y = step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        }
+        if (rec && rec.strokeDataUrl) {
+          const strokeImg = await loadImgSafe(rec.strokeDataUrl);
+          if (strokeImg) ctx.drawImage(strokeImg, 0, 0, W, H);
+        }
+        const items = (rec && Array.isArray(rec.items)) ? rec.items : [];
+        const sorted = [...items].map((it, i) => normalizeItem(JSON.parse(JSON.stringify(it)), i)).sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
+        const washiScale = scaleX;
+        for (const it of sorted) {
+          const cx = (it.x / 100) * W, cy = (it.y / 100) * H;
+          if (it.type === "washi") {
+            const wPx = Math.max(36, Math.round(it.length * washiScale));
+            const hPx = Math.max(14, Math.round(it.width * washiScale));
+            const pat = findWashiPattern(it.patternId);
+            const patImg = pat.src ? await loadImgSafe(pat.src) : null;
+            const pts = buildWashiEdgePoints(wPx, hPx, it.edgeStyle || "torn", it.seed || 4242);
+            ctx.save();
+            ctx.translate(cx, cy); ctx.rotate(((it.angle || 0) * Math.PI) / 180);
+            ctx.globalAlpha = it.opacity ?? 0.9;
+            ctx.beginPath();
+            pts.forEach((pt, i) => { const px = pt[0] - wPx / 2, py = pt[1] - hPx / 2; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+            ctx.closePath();
+            ctx.fillStyle = pat.solidColor || "#FADCE6"; ctx.fill(); ctx.clip();
+            if (patImg) {
+              const tileW = Math.max(24, hPx * (patImg.width / Math.max(1, patImg.height)));
+              ctx.save(); if (it.flipX) ctx.scale(-1, 1);
+              for (let tx = -wPx / 2 - tileW; tx < wPx / 2 + tileW; tx += tileW) ctx.drawImage(patImg, tx, -hPx / 2, tileW + 0.5, hPx);
+              ctx.restore();
+            }
+            ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(-wPx / 2, -hPx / 2, wPx, hPx);
+            ctx.restore();
+          } else if (it.type === "frame") {
+            const frameImg = await loadImgSafe(it.src);
+            if (!frameImg) continue;
+            const iw = (it.baseW || 175) * (it.scale || 1) * scaleX;
+            const ih = iw / Math.max(0.25, it.aspectRatio || (frameImg.width / Math.max(1, frameImg.height)));
+            ctx.save();
+            ctx.translate(cx, cy); ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            if (it.flipX) ctx.scale(-1, 1);
+            const openings = Array.isArray(it.openings) ? it.openings : [];
+            const slots = Array.isArray(it.slots) ? it.slots : [];
+            for (let oi = 0; oi < openings.length; oi++) {
+              const op = openings[oi], sl = slots[oi];
+              if (!sl || !sl.src) continue;
+              const slotImg = await loadImgSafe(sl.originalSrc || sl.src);
+              if (!slotImg) continue;
+              const sx = -iw / 2 + op.x * iw, sy = -ih / 2 + op.y * ih;
+              const sw = Math.max(4, op.w * iw), sh = Math.max(4, op.h * ih);
+              const tmp = document.createElement("canvas");
+              tmp.width = Math.max(8, Math.round(sw)); tmp.height = Math.max(8, Math.round(sh));
+              const tctx = tmp.getContext("2d");
+              const zm = sl.zoom || 1.05;
+              const imgAr = slotImg.width / Math.max(1, slotImg.height);
+              const boxAr = tmp.width / Math.max(1, tmp.height);
+              let dw = tmp.width, dh = tmp.height;
+              if (imgAr > boxAr) { dh = tmp.height * zm; dw = dh * imgAr; } else { dw = tmp.width * zm; dh = dw / imgAr; }
+              const dx = (tmp.width - dw) / 2 + ((sl.panX || 0) / 100) * tmp.width;
+              const dy = (tmp.height - dh) / 2 + ((sl.panY || 0) / 100) * tmp.height;
+              tctx.drawImage(slotImg, dx, dy, dw, dh);
+              if (op.maskSrc) {
+                const maskImg = await loadImgSafe(op.maskSrc);
+                if (maskImg) { tctx.globalCompositeOperation = "destination-in"; tctx.drawImage(maskImg, 0, 0, tmp.width, tmp.height); }
+              } else if (op.shape === "oval" || op.shape === "circle") {
+                tctx.globalCompositeOperation = "destination-in";
+                tctx.beginPath(); tctx.ellipse(tmp.width / 2, tmp.height / 2, tmp.width / 2, tmp.height / 2, 0, 0, Math.PI * 2); tctx.fill();
+              }
+              if (sl.cropMeta) {
+                const shaped = document.createElement("canvas");
+                shaped.width = tmp.width; shaped.height = tmp.height;
+                const sctx = shaped.getContext("2d");
+                rlShapePath(sctx, 0, 0, shaped.width, shaped.height, sl.cropMeta.shape || "rectangle", sl.cropMeta.cornerRadius);
+                sctx.clip(); sctx.drawImage(tmp, 0, 0);
+                if (sl.cropMeta.borderStyle && sl.cropMeta.borderStyle !== "none" && (sl.cropMeta.borderWidth || 0) > 0) {
+                  const bb = RL_BORDER_STYLES[sl.cropMeta.borderStyle] || RL_BORDER_STYLES["soft-white"];
+                  rlShapePath(sctx, 0, 0, shaped.width, shaped.height, sl.cropMeta.shape || "rectangle", sl.cropMeta.cornerRadius);
+                  sctx.lineWidth = sl.cropMeta.borderWidth * (sw / 200);
+                  sctx.strokeStyle = sl.cropMeta.borderColor || bb.color;
+                  if (bb.dashed) sctx.setLineDash([sctx.lineWidth * 2.2, sctx.lineWidth * 1.6]);
+                  sctx.stroke();
+                }
+                ctx.drawImage(shaped, sx, sy, sw, sh);
+              } else {
+                ctx.drawImage(tmp, sx, sy, sw, sh);
+              }
+            }
+            ctx.drawImage(frameImg, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+          } else if (it.type === "mini_note") {
+            const noteImg = await loadImgSafe(it.src);
+            if (!noteImg) continue;
+            const iw = (it.baseW || 175) * (it.scale || 1) * scaleX;
+            const ih = iw / Math.max(0.25, it.aspectRatio || (noteImg.width / Math.max(1, noteImg.height)));
+            const sa = it.safeArea || { top: 16, right: 14, bottom: 14, left: 14 };
+            ctx.save();
+            ctx.translate(cx, cy); ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            ctx.save(); if (it.flipX) ctx.scale(-1, 1);
+            ctx.drawImage(noteImg, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+            if (it.text) {
+              const bx = -iw / 2 + (sa.left / 100) * iw;
+              const by = -ih / 2 + (sa.top / 100) * ih;
+              const bw = Math.max(16, iw * (1 - (sa.left + sa.right) / 100));
+              const bh = Math.max(16, ih * (1 - (sa.top + sa.bottom) / 100));
+              ctx.save();
+              ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+              const pxFont = Math.max(12, Math.round((it.fontSize || 16) * (it.scale || 1) * scaleX));
+              const lhPx = pxFont * (it.lineHeight || 1.3);
+              ctx.font = (it.italic ? "italic " : "") + (it.bold ? "700 " : "500 ") + pxFont + "px " + getFontCss(it.fontFamily || "Patrick Hand");
+              ctx.fillStyle = it.textColor || it.defaultTextColor || "#3A2D2D";
+              ctx.textBaseline = "top";
+              ctx.textAlign = it.align || "left";
+              const tx = it.align === "center" ? bx + bw / 2 : (it.align === "right" ? bx + bw : bx);
+              wrapCanvasLines(ctx, it.text, bw).forEach((ln, li) => ctx.fillText(ln, tx, by + li * lhPx));
+              ctx.restore();
+            }
+            ctx.restore();
+          } else if (it.type === "photo") {
+            const im = await loadImgSafe(it.originalSrc || it.src);
+            if (!im) continue;
+            const iw = (it.baseW || 155) * (it.scale || 1) * scaleX;
+            const ar = Math.max(0.2, (it.cropMeta && it.cropMeta.aspectRatio) || it.aspectRatio || (im.width / Math.max(1, im.height)));
+            const ih = iw / ar;
+            ctx.save();
+            ctx.translate(cx, cy); ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            rlDrawCroppedPhoto(ctx, im, -iw / 2, -ih / 2, iw, ih,
+              it.cropMeta || { shape: "rectangle", cornerRadius: 10, zoom: 1, panX: 0, panY: 0, borderStyle: "none", borderWidth: 0 }, it.flipX);
+            ctx.restore();
+          } else {
+            const im = await loadImgSafe(it.src);
+            if (!im) continue;
+            const iw = (it.baseW || 96) * (it.scale || 1) * scaleX;
+            const ih = iw * ((im.height || 1) / Math.max(1, im.width || 1));
+            ctx.save();
+            ctx.translate(cx, cy); ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+            if (it.flipX) ctx.scale(-1, 1);
+            ctx.drawImage(im, -iw / 2, -ih / 2, iw, ih);
+            ctx.restore();
+          }
+        }
+        return out;
+      }
+
+      function rlWrapCentered(ctx, text, cx, y, maxW, lineH) {
+        const lines = wrapCanvasLines(ctx, text, maxW);
+        lines.forEach((ln, i) => ctx.fillText(ln, cx, y + i * lineH));
+        return y + lines.length * lineH;
+      }
+      async function rlRenderCoverCanvas(W, H, opts) {
+        opts = opts || {};
+        try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+        const t = rlTheme();
+        const out = document.createElement("canvas"); out.width = W; out.height = H;
+        const ctx = out.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, rlCoverColor()); grad.addColorStop(1, t.coverDark);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        // subtle leather grain
+        ctx.globalAlpha = 0.06; ctx.fillStyle = "#000";
+        for (let i = 0; i < 900; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "rgba(255,253,251,.55)"; ctx.lineWidth = Math.max(2, W * 0.004);
+        ctx.strokeRect(W * 0.045, H * 0.045, W * 0.91, H * 0.91);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = t.titleColor;
+        ctx.font = "700 " + Math.round(W * 0.085) + "px 'Cormorant Garamond', serif";
+        let y = rlWrapCentered(ctx, rlBook.cover.title || "My Cozy Scrapbook", W / 2, H * 0.20, W * 0.8, W * 0.1);
+        if (rlBook.cover.subtitle) {
+          ctx.font = "500 " + Math.round(W * 0.04) + "px 'Quicksand', sans-serif";
+          ctx.globalAlpha = 0.9;
+          rlWrapCentered(ctx, rlBook.cover.subtitle, W / 2, y + H * 0.03, W * 0.8, W * 0.055);
+          ctx.globalAlpha = 1;
+        }
+        if (opts.includePhoto !== false && rlBook.cover.photoSrc) {
+          const im = await loadImgSafe(rlBook.cover.photoSrc);
+          if (im) {
+            const pw = W * 0.42, ph = pw * 0.78, px = W / 2 - pw / 2, py = H * 0.42;
+            ctx.save();
+            ctx.translate(W / 2, py + ph / 2); ctx.rotate(-0.035); ctx.translate(-W / 2, -(py + ph / 2));
+            ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+            ctx.fillStyle = "#FFFDFB"; ctx.fillRect(px - 8, py - 8, pw + 16, ph + 30);
+            ctx.shadowColor = "transparent";
+            rlDrawCroppedPhoto(ctx, im, px, py, pw, ph, { shape: "rectangle", cornerRadius: 4, zoom: 1, panX: 0, panY: 0, borderStyle: "none", borderWidth: 0 }, false);
+            // tiny metal binder clip
+            ctx.fillStyle = "#3A3A3A"; ctx.fillRect(W / 2 - W * 0.055, py - H * 0.028, W * 0.11, H * 0.032);
+            ctx.strokeStyle = "#C0C4CC"; ctx.lineWidth = Math.max(2, W * 0.005);
+            ctx.beginPath(); ctx.arc(W / 2, py - H * 0.036, W * 0.035, Math.PI, 0); ctx.stroke();
+            ctx.restore();
+          }
+        }
+        if (rlBook.cover.strap) {
+          ctx.fillStyle = t.strap;
+          ctx.fillRect(W * 0.88, 0, Math.max(6, W * 0.018), H);
+          ctx.fillStyle = "rgba(255,255,255,.18)";
+          ctx.fillRect(W * 0.88, 0, Math.max(2, W * 0.005), H);
+        }
+        ctx.font = "700 " + Math.round(W * 0.032) + "px 'Quicksand', sans-serif";
+        ctx.fillStyle = t.titleColor; ctx.globalAlpha = 0.85;
+        ctx.fillText("RoseLock ♡", W / 2, H * 0.93);
+        ctx.globalAlpha = 1;
+        return out;
+      }
+      async function rlRenderInsideCoverCanvas(W, H) {
+        const t = rlTheme();
+        const out = document.createElement("canvas"); out.width = W; out.height = H;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = t.lining; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(244,141,169,.16)";
+        const sz = W * 0.06;
+        for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+        for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+        // pocket
+        ctx.fillStyle = "rgba(255,253,251,.75)";
+        ctx.strokeStyle = "rgba(107,63,82,.35)"; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+        const pw = W * 0.72, ph = H * 0.34, px = W * 0.14, py = H * 0.56;
+        ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        if (rlBook.cover.photoSrc) {
+          const im = await loadImgSafe(rlBook.cover.photoSrc);
+          if (im) {
+            ctx.save();
+            ctx.translate(W / 2, py + ph * 0.18); ctx.rotate(0.04); ctx.translate(-W / 2, -(py + ph * 0.18));
+            ctx.fillStyle = "#FFFDFB"; ctx.fillRect(W * 0.30, py - H * 0.20, W * 0.40, H * 0.30);
+            rlDrawCroppedPhoto(ctx, im, W * 0.315, py - H * 0.185, W * 0.37, H * 0.24, { shape: "rectangle", cornerRadius: 3, zoom: 1, panX: 0, panY: 0, borderStyle: "none", borderWidth: 0 }, false);
+            ctx.fillStyle = "#3A3A3A"; ctx.fillRect(W / 2 - W * 0.05, py - H * 0.225, W * 0.10, H * 0.03);
+            ctx.restore();
+          }
+        }
+        ctx.textAlign = "center"; ctx.fillStyle = "#6B3F52";
+        ctx.font = "700 " + Math.round(W * 0.045) + "px 'Caveat', cursive";
+        ctx.fillText("little keepsakes ♡", W / 2, H * 0.16);
+        return out;
+      }
+      async function rlRenderTitleCanvas(W, H) {
+        try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+        const out = document.createElement("canvas"); out.width = W; out.height = H;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#FFFDF8"; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(244,141,169,.5)"; ctx.lineWidth = 2;
+        ctx.strokeRect(W * 0.07, H * 0.07, W * 0.86, H * 0.86);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#4E2A3A";
+        ctx.font = "700 " + Math.round(W * 0.09) + "px 'Cormorant Garamond', serif";
+        const title = rlBook.cover.journalTitle || ((typeof state === "object" && state.userName) ? state.userName + "'s Journal" : "My Journal");
+        rlWrapCentered(ctx, title, W / 2, H * 0.40, W * 0.78, W * 0.11);
+        ctx.font = "500 " + Math.round(W * 0.04) + "px 'Quicksand', sans-serif";
+        ctx.fillStyle = "#946A7D";
+        if (rlBook.cover.subtitle) ctx.fillText(rlBook.cover.subtitle, W / 2, H * 0.58);
+        ctx.fillText("✿ ♡ ✿", W / 2, H * 0.68);
+        return out;
+      }
+      async function rlRenderBackCanvas(W, H) {
+        const t = rlTheme();
+        const out = document.createElement("canvas"); out.width = W; out.height = H;
+        const ctx = out.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, t.coverDark); grad.addColorStop(1, rlCoverColor());
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        if (rlBook.cover.strap) { ctx.fillStyle = t.strap; ctx.fillRect(W * 0.10, 0, Math.max(6, W * 0.018), H); }
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = t.titleColor;
+        ctx.font = "500 " + Math.round(W * 0.045) + "px 'Caveat', cursive";
+        rlWrapCentered(ctx, rlBook.back.text || "", W / 2, H * 0.44, W * 0.78, W * 0.065);
+        ctx.font = "700 " + Math.round(W * 0.032) + "px 'Quicksand', sans-serif";
+        ctx.globalAlpha = 0.85;
+        ctx.fillText("RoseLock ♡", W / 2, H * 0.90);
+        ctx.globalAlpha = 1;
+        return out;
+      }
+      function rlDeskPatternName() {
+        return rlBook.cover.deskPattern && rlBook.cover.deskPattern !== "theme" ? rlBook.cover.deskPattern : rlTheme().matPattern;
+      }
+      function rlDrawDeskMat(ctx, W, H) {
+        const t = rlTheme();
+        ctx.fillStyle = t.mat; ctx.fillRect(0, 0, W, H);
+        const pat = rlDeskPatternName();
+        ctx.fillStyle = t.matStripe;
+        if (pat === "gingham") {
+          const sz = Math.max(18, W * 0.035);
+          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+        } else if (pat === "tartan") {
+          const sz = Math.max(26, W * 0.055);
+          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+          ctx.globalAlpha = 0.75;
+          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(255,253,251,.35)";
+          for (let x = sz; x < W; x += sz * 2) ctx.fillRect(x, 0, 3, H);
+        } else if (pat === "dots") {
+          const sp = Math.max(26, W * 0.05);
+          for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) { ctx.beginPath(); ctx.arc(x, y, sp * 0.14, 0, Math.PI * 2); ctx.fill(); }
+        }
+      }
+      function rlDrawPen(ctx, x, y, len, angle, alpha) {
+        const t = rlTheme();
+        ctx.save();
+        ctx.globalAlpha = alpha == null ? 1 : alpha;
+        ctx.translate(x, y); ctx.rotate(angle || 0);
+        ctx.shadowColor = "rgba(56,30,50,.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+        const w = Math.max(10, len * 0.055);
+        ctx.fillStyle = t.pen;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-w / 2, -len / 2, w, len * 0.86, w / 2); else ctx.rect(-w / 2, -len / 2, w, len * 0.86);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.fillStyle = "rgba(255,253,251,.55)";
+        ctx.fillRect(-w / 2 + 2, -len / 2 + 4, Math.max(2, w * 0.22), len * 0.8);
+        ctx.fillStyle = "#4E2A3A";
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, len * 0.36); ctx.lineTo(w / 2, len * 0.36); ctx.lineTo(0, len / 2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(56,30,50,.55)";
+        ctx.fillRect(-w / 2, -len * 0.30, w, Math.max(3, len * 0.02));
+        ctx.restore();
+      }
+
+      // ---- Crop & Shape modal ----
+      const RL_ASPECTS = [["Free", 0], ["1:1", 1], ["4:5", 4 / 5], ["3:4", 3 / 4], ["2:3", 2 / 3], ["9:16", 9 / 16], ["4:3", 4 / 3], ["16:9", 16 / 9]];
+      let rlCropTarget = null; // {kind:'photo',item} | {kind:'slot',item,slotIndex}
+      let rlCropDraft = null;
+      function rlDefaultCropMeta(ar) {
+        return { aspectRatio: ar || 1, shape: "rectangle", cornerRadius: 16, zoom: 1, panX: 0, panY: 0, cropRect: { x: 0, y: 0, w: 1, h: 1 }, borderStyle: "none", borderColor: "", borderWidth: 4 };
+      }
+      function rlCropLayoutBox() {
+        const stage = document.getElementById("rlCropStage");
+        const box = document.getElementById("rlCropBox");
+        if (!stage || !box || !rlCropDraft) return;
+        const sw = stage.clientWidth, sh = stage.clientHeight;
+        const ar = Math.max(0.2, rlCropDraft.aspectRatio || 1);
+        let bw = Math.min(sw * 0.86, sh * 0.86 * ar);
+        let bh = bw / ar;
+        if (bh > sh * 0.86) { bh = sh * 0.86; bw = bh * ar; }
+        box.style.width = bw + "px"; box.style.height = bh + "px";
+        box.style.left = ((sw - bw) / 2) + "px"; box.style.top = ((sh - bh) / 2) + "px";
+        const img = document.getElementById("rlCropImg");
+        img.style.objectPosition = (50 + (rlCropDraft.panX || 0)) + "% " + (50 + (rlCropDraft.panY || 0)) + "%";
+        img.style.transform = "scale(" + Math.max(1, rlCropDraft.zoom || 1) + ")";
+        box.style.clipPath = "";
+        box.style.borderRadius = "";
+        const clip = rlShapeClipCss(rlCropDraft.shape, rlCropDraft.cornerRadius);
+        clip.split(";").forEach(part => {
+          const [k, v] = part.split(":");
+          if (k && v) box.style[k.trim() === "clip-path" ? "clipPath" : "borderRadius"] = v.trim();
+        });
+        document.querySelectorAll("#rlCropAspects .rl-chip").forEach(c => {
+          const v = parseFloat(c.dataset.rlAspect || "0");
+          c.classList.toggle("is-active", v === 0 ? !!rlCropDraft.freeAspect : Math.abs(v - ar) < 0.01);
+        });
+        document.querySelectorAll("#rlCropShapes .rl-chip").forEach(c => c.classList.toggle("is-active", c.dataset.rlShape === rlCropDraft.shape));
+        document.querySelectorAll("#rlCropBorders .rl-chip").forEach(c => c.classList.toggle("is-active", c.dataset.rlBorder === rlCropDraft.borderStyle));
+        const z = document.getElementById("rlCropZoom"); if (z) z.value = Math.round((rlCropDraft.zoom || 1) * 100);
+        const zl = document.getElementById("rlCropZoomLbl"); if (zl) zl.textContent = Math.round((rlCropDraft.zoom || 1) * 100) + "%";
+        const r = document.getElementById("rlCropRadius"); if (r) r.value = rlCropDraft.cornerRadius || 0;
+        const rl2 = document.getElementById("rlCropRadiusLbl"); if (rl2) rl2.textContent = String(rlCropDraft.cornerRadius || 0);
+        const bwEl = document.getElementById("rlCropBorderW"); if (bwEl) bwEl.value = rlCropDraft.borderWidth || 0;
+        const bwl = document.getElementById("rlCropBorderWLbl"); if (bwl) bwl.textContent = String(rlCropDraft.borderWidth || 0);
+      }
+      function rlOpenCrop() {
+        const it = getSelectedItem();
+        if (!it) return;
+        let src = "", existing = null, ar = 1;
+        if (it.type === "photo") {
+          rlCropTarget = { kind: "photo", item: it };
+          if (!it.originalSrc) it.originalSrc = it.src;
+          src = it.originalSrc; existing = it.cropMeta; ar = (existing && existing.aspectRatio) || it.aspectRatio || 1;
+        } else if (it.type === "frame") {
+          const slot = it.slots && it.slots[scrap.activeFrameSlot];
+          if (!slot || !slot.src) { showToast(locW("Insert foto ke frame dulu ya ♡", "Insert a photo into the frame first ♡")); return; }
+          rlCropTarget = { kind: "slot", item: it, slotIndex: scrap.activeFrameSlot };
+          if (!slot.originalSrc) slot.originalSrc = slot.src;
+          src = slot.originalSrc; existing = slot.cropMeta;
+          const op = (it.openings || [])[scrap.activeFrameSlot];
+          ar = (existing && existing.aspectRatio) || (op ? (op.w / Math.max(0.01, op.h)) * ((it.aspectRatio || 1)) : 1);
+          if (!existing) {
+            existing = rlDefaultCropMeta(ar);
+            existing.zoom = slot.zoom || 1;
+            existing.panX = slot.panX || 0; existing.panY = slot.panY || 0;
+          }
+        } else return;
+        rlCropDraft = Object.assign(rlDefaultCropMeta(ar), existing ? JSON.parse(JSON.stringify(existing)) : {});
+        if (!rlCropDraft.cropRect) rlCropDraft.cropRect = { x: 0, y: 0, w: 1, h: 1 };
+        const img = document.getElementById("rlCropImg");
+        img.src = src;
+        document.getElementById("rlCropModal").classList.remove("hidden");
+        requestAnimationFrame(rlCropLayoutBox);
+      }
+      window.__rlOpenCrop = rlOpenCrop;
+      function rlCloseCrop() {
+        document.getElementById("rlCropModal").classList.add("hidden");
+        rlCropTarget = null; rlCropDraft = null;
+      }
+      (function initCropModal() {
+        const aspectsEl = document.getElementById("rlCropAspects");
+        const shapesEl = document.getElementById("rlCropShapes");
+        const bordersEl = document.getElementById("rlCropBorders");
+        if (!aspectsEl) return;
+        aspectsEl.innerHTML = RL_ASPECTS.map(([label, v]) => '<button type="button" class="rl-chip" data-rl-aspect="' + v + '">' + label + '</button>').join("");
+        shapesEl.innerHTML = RL_SHAPES.map(sh => '<button type="button" class="rl-chip" data-rl-shape="' + sh + '">' + (sh === "scallop" ? "Scallop/Stamp" : sh[0].toUpperCase() + sh.slice(1)) + '</button>').join("");
+        bordersEl.innerHTML = Object.keys(RL_BORDER_STYLES).map(k => '<button type="button" class="rl-chip" data-rl-border="' + k + '">' + RL_BORDER_STYLES[k].label + '</button>').join("");
+        aspectsEl.addEventListener("click", e => {
+          const c = e.target.closest("[data-rl-aspect]"); if (!c || !rlCropDraft) return;
+          const v = parseFloat(c.dataset.rlAspect);
+          rlCropDraft.freeAspect = v === 0;
+          if (v > 0) rlCropDraft.aspectRatio = v;
+          rlCropLayoutBox();
+        });
+        shapesEl.addEventListener("click", e => {
+          const c = e.target.closest("[data-rl-shape]"); if (!c || !rlCropDraft) return;
+          rlCropDraft.shape = c.dataset.rlShape;
+          if (c.dataset.rlShape === "circle") { rlCropDraft.aspectRatio = 1; rlCropDraft.freeAspect = false; }
+          rlCropLayoutBox();
+        });
+        bordersEl.addEventListener("click", e => {
+          const c = e.target.closest("[data-rl-border]"); if (!c || !rlCropDraft) return;
+          rlCropDraft.borderStyle = c.dataset.rlBorder;
+          rlCropDraft.borderColor = RL_BORDER_STYLES[c.dataset.rlBorder].color;
+          rlCropLayoutBox();
+        });
+        document.getElementById("rlCropZoom").addEventListener("input", e => { if (rlCropDraft) { rlCropDraft.zoom = Math.max(1, parseInt(e.target.value, 10) / 100); rlCropLayoutBox(); } });
+        document.getElementById("rlCropRadius").addEventListener("input", e => { if (rlCropDraft) { rlCropDraft.cornerRadius = parseInt(e.target.value, 10); rlCropLayoutBox(); } });
+        document.getElementById("rlCropBorderW").addEventListener("input", e => { if (rlCropDraft) { rlCropDraft.borderWidth = parseInt(e.target.value, 10); rlCropLayoutBox(); } });
+        document.getElementById("btnScrapFloatCrop")?.addEventListener("click", rlOpenCrop);
+        document.getElementById("rlCropClose").addEventListener("click", rlCloseCrop);
+        document.getElementById("rlCropCancel").addEventListener("click", rlCloseCrop);
+        document.getElementById("rlCropModal").addEventListener("click", e => { if (e.target === e.currentTarget) rlCloseCrop(); });
+        document.getElementById("rlCropReset").addEventListener("click", () => {
+          if (!rlCropTarget) return;
+          const it = rlCropTarget.item;
+          const ar = rlCropTarget.kind === "photo" ? (it.aspectRatio || 1) : rlCropDraft.aspectRatio;
+          rlCropDraft = rlDefaultCropMeta(ar);
+          rlCropLayoutBox();
+        });
+        document.getElementById("rlCropApply").addEventListener("click", () => {
+          if (!rlCropTarget || !rlCropDraft) { rlCloseCrop(); return; }
+          const meta = JSON.parse(JSON.stringify(rlCropDraft));
+          delete meta.freeAspect;
+          // Derive normalized cropRect from aspect/zoom/pan against original image.
+          const img = document.getElementById("rlCropImg");
+          if (img.naturalWidth && img.naturalHeight) {
+            const boxAR = meta.aspectRatio, imgAR = img.naturalWidth / img.naturalHeight;
+            let sw, sh;
+            if (imgAR > boxAR) { sh = img.naturalHeight / meta.zoom; sw = sh * boxAR; }
+            else { sw = img.naturalWidth / meta.zoom; sh = sw / boxAR; }
+            let sx = (img.naturalWidth - sw) / 2 + (meta.panX / 100) * (img.naturalWidth - sw);
+            let sy = (img.naturalHeight - sh) / 2 + (meta.panY / 100) * (img.naturalHeight - sh);
+            sx = Math.max(0, Math.min(img.naturalWidth - sw, sx));
+            sy = Math.max(0, Math.min(img.naturalHeight - sh, sy));
+            meta.cropRect = { x: sx / img.naturalWidth, y: sy / img.naturalHeight, w: sw / img.naturalWidth, h: sh / img.naturalHeight };
+          }
+          pushScrapUndo();
+          if (rlCropTarget.kind === "photo") {
+            rlCropTarget.item.cropMeta = meta;
+            if (!rlCropTarget.item.originalSrc) rlCropTarget.item.originalSrc = rlCropTarget.item.src;
+          } else {
+            const slot = rlCropTarget.item.slots[rlCropTarget.slotIndex];
+            slot.cropMeta = meta;
+            slot.zoom = meta.zoom; slot.panX = meta.panX; slot.panY = meta.panY;
+            if (!slot.originalSrc) slot.originalSrc = slot.src;
+          }
+          rlCloseCrop();
+          renderScrapOverlayItems();
+          syncInspectors();
+          scheduleScrapSave();
+          showToast(locW("Crop & shape tersimpan ♡", "Crop & shape saved ♡"));
+        });
+        // Drag crop box to pan, drag corners to resize (Free) / adjust aspect.
+        const stage = document.getElementById("rlCropStage");
+        const box = document.getElementById("rlCropBox");
+        let drag = null;
+        box.addEventListener("pointerdown", e => {
+          if (!rlCropDraft) return;
+          const corner = e.target.closest("[data-rl-corner]");
+          drag = {
+            mode: corner ? "corner" : "pan",
+            corner: corner ? corner.dataset.rlCorner : "",
+            x0: e.clientX, y0: e.clientY,
+            panX: rlCropDraft.panX || 0, panY: rlCropDraft.panY || 0,
+            ar: rlCropDraft.aspectRatio || 1,
+            bw: box.clientWidth, bh: box.clientHeight
+          };
+          try { box.setPointerCapture(e.pointerId); } catch {}
+          e.preventDefault();
+        });
+        box.addEventListener("pointermove", e => {
+          if (!drag || !rlCropDraft) return;
+          const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+          if (drag.mode === "pan") {
+            rlCropDraft.panX = Math.max(-50, Math.min(50, drag.panX - dx / Math.max(1, drag.bw) * 100));
+            rlCropDraft.panY = Math.max(-50, Math.min(50, drag.panY - dy / Math.max(1, drag.bh) * 100));
+          } else {
+            const sx = drag.corner.includes("e") ? 1 : -1;
+            const sy = drag.corner.includes("s") ? 1 : -1;
+            const nw = Math.max(50, drag.bw + sx * dx);
+            const nh = Math.max(50, drag.bh + sy * dy);
+            rlCropDraft.aspectRatio = Math.max(0.2, Math.min(5, nw / nh));
+            rlCropDraft.freeAspect = true;
+          }
+          rlCropLayoutBox();
+        });
+        const endDrag = () => { drag = null; };
+        box.addEventListener("pointerup", endDrag);
+        box.addEventListener("pointercancel", endDrag);
+        stage.addEventListener("wheel", e => {
+          if (!rlCropDraft) return;
+          e.preventDefault();
+          rlCropDraft.zoom = Math.max(1, Math.min(3, (rlCropDraft.zoom || 1) + (e.deltaY < 0 ? 0.08 : -0.08)));
+          rlCropLayoutBox();
+        }, { passive: false });
+      })();
+
+      // ---- More (•••) popover ----
+      (function initMorePop() {
+        const btn = document.getElementById("btnScrapFloatMore");
+        const pop = document.getElementById("scrapFloatMorePop");
+        if (!btn || !pop) return;
+        btn.addEventListener("click", e => { e.stopPropagation(); pop.classList.toggle("hidden"); });
+        pop.addEventListener("click", () => pop.classList.add("hidden"));
+        document.addEventListener("click", e => { if (!e.target.closest(".rl-more-wrap")) pop.classList.add("hidden"); });
+      })();
+
+      // ---- Mini Note editing: hide selection chrome, dock above keyboard ----
+      (function initNoteEditingDock() {
+        const ta = document.getElementById("scrapNoteTextInput");
+        const insp = document.getElementById("scrapNoteInspector");
+        if (!ta || !insp) return;
+        function positionDock() {
+          const vv = window.visualViewport;
+          if (!document.body.classList.contains("rl-note-editing")) return;
+          const kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+          insp.classList.add("rl-kb-docked");
+          insp.style.bottom = (kb + 10) + "px";
+          if (scrapBox) {
+            const r = scrapBox.getBoundingClientRect();
+            const visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+            if (r.bottom > visibleBottom - insp.offsetHeight - 16) {
+              window.scrollBy({ top: r.bottom - (visibleBottom - insp.offsetHeight - 16), behavior: "smooth" });
+            }
+          }
+        }
+        function commit() {
+          document.body.classList.remove("rl-note-editing");
+          insp.classList.remove("rl-kb-docked");
+          insp.style.bottom = "";
+          if (document.activeElement === ta) ta.blur();
+          scheduleScrapSave();
+        }
+        window.__rlCommitNoteEdit = commit;
+        ta.addEventListener("focus", () => {
+          document.body.classList.add("rl-note-editing");
+          setTimeout(positionDock, 60);
+        });
+        ta.addEventListener("blur", () => setTimeout(() => {
+          if (document.activeElement !== ta && !insp.contains(document.activeElement)) commit();
+        }, 120));
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", positionDock);
+          window.visualViewport.addEventListener("scroll", positionDock);
+        }
+        document.getElementById("btnScrapNoteDone")?.addEventListener("click", () => {
+          pushScrapUndo();
+          commit();
+          scrap.activeInspector = "";
+          syncInspectors();
+          renderScrapOverlayItems();
+        });
+      })();
+
+      // ---- Pages bar / book settings ----
+      async function rlRenderPagesBar() {
+        const strip = document.getElementById("rlThumbStrip");
+        if (!strip) return;
+        const ids = await rlAllPageIds();
+        if (!rlBook.order.length) { rlBook.order = ids; rlSaveBook(false); }
+        // Spread thumbnails: pair pages left/right.
+        const spreads = [];
+        for (let i = 0; i < ids.length; i += 2) spreads.push(ids.slice(i, i + 2));
+        strip.innerHTML = "";
+        for (let si = 0; si < spreads.length; si++) {
+          const pair = spreads[si];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rl-page-thumb" + (pair.includes(scrap.date) ? " is-active" : "");
+          btn.style.width = "118px";
+          const label = pair.map(id => rlPageLabel(id, ids.indexOf(id))).join(" · ");
+          const tabLabel = pair.map(id => rlBook.tabs[id]).filter(Boolean).join(" / ");
+          btn.innerHTML = '<span style="display:flex;gap:2px"></span><span>' + esc(label) + (tabLabel ? " ♡ " + esc(tabLabel) : "") + '</span>';
+          const holder = btn.querySelector("span");
+          for (const id of pair) {
+            const rec = await rlLoadRec(id);
+            const c = await rlRenderPageCanvas(rec, 240, 320);
+            c.style.width = pair.length > 1 ? "50%" : "100%";
+            holder.appendChild(c);
+          }
+          btn.addEventListener("click", () => loadScrapbookDate(pair[0]));
+          strip.appendChild(btn);
+        }
+        const tabInp = document.getElementById("rlPageTabLabel");
+        if (tabInp && document.activeElement !== tabInp) tabInp.value = rlBook.tabs[scrap.date] || "";
+      }
+      function rlSyncBookInputs() {
+        const set = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v == null ? "" : v; };
+        set("rlCoverTitle", rlBook.cover.title);
+        set("rlCoverSubtitle", rlBook.cover.subtitle);
+        set("rlJournalTitle", rlBook.cover.journalTitle);
+        set("rlCoverTheme", rlBook.cover.theme);
+        set("rlDeskPattern", rlBook.cover.deskPattern);
+        set("rlCoverColor", rlBook.cover.coverColor);
+        set("rlBackText", rlBook.back.text);
+        const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+        chk("rlBackEnabled", rlBook.back.enabled);
+        chk("rlStrapToggle", rlBook.cover.strap);
+        chk("rlPenToggle", rlBook.cover.pen);
+        chk("rlCoverColorUse", rlBook.cover.useCustomCoverColor);
+      }
+      (function initPagesBar() {
+        const bar = document.getElementById("rlPagesBar");
+        document.getElementById("rlBtnPages")?.addEventListener("click", async () => {
+          bar.classList.toggle("hidden");
+          rlSyncBookInputs();
+          if (!bar.classList.contains("hidden")) await rlRenderPagesBar();
+        });
+        const bindText = (id, apply) => document.getElementById(id)?.addEventListener("input", e => { apply(e.target.value); rlSaveBook(); });
+        bindText("rlCoverTitle", v => rlBook.cover.title = v);
+        bindText("rlCoverSubtitle", v => rlBook.cover.subtitle = v);
+        bindText("rlJournalTitle", v => rlBook.cover.journalTitle = v);
+        bindText("rlBackText", v => rlBook.back.text = v);
+        bindText("rlPageTabLabel", v => { if (v.trim()) rlBook.tabs[scrap.date] = v.trim(); else delete rlBook.tabs[scrap.date]; });
+        document.getElementById("rlCoverTheme")?.addEventListener("change", e => { rlBook.cover.theme = e.target.value; rlSaveBook(); });
+        document.getElementById("rlDeskPattern")?.addEventListener("change", e => { rlBook.cover.deskPattern = e.target.value; rlSaveBook(); });
+        document.getElementById("rlCoverColor")?.addEventListener("input", e => { rlBook.cover.coverColor = e.target.value; rlSaveBook(); });
+        const bindChk = (id, apply) => document.getElementById(id)?.addEventListener("change", e => { apply(e.target.checked); rlSaveBook(); });
+        bindChk("rlBackEnabled", v => rlBook.back.enabled = v);
+        bindChk("rlStrapToggle", v => rlBook.cover.strap = v);
+        bindChk("rlPenToggle", v => rlBook.cover.pen = v);
+        bindChk("rlCoverColorUse", v => rlBook.cover.useCustomCoverColor = v);
+        document.getElementById("rlCoverPhotoInput")?.addEventListener("change", e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          compressImageFile(f, 640, outUrl => {
+            rlBook.cover.photoSrc = outUrl;
+            rlSaveBook();
+            showToast(locW("Foto cover tersimpan ♡", "Cover photo saved ♡"));
+          });
+          e.target.value = "";
+        });
+        document.getElementById("rlBtnNewPage")?.addEventListener("click", async () => {
+          const ids = await rlAllPageIds();
+          const id = "page_" + new Date().toISOString().slice(0, 10) + "_" + Math.random().toString(36).slice(2, 7);
+          await rlSaveRec(id, { date: id, paper: "cream", strokeDataUrl: "", items: [], updatedAt: Date.now() });
+          rlBook.order = [...ids, id];
+          rlSaveBook();
+          await loadScrapbookDate(id);
+          await rlRenderPagesBar();
+        });
+        document.getElementById("rlBtnDupPage")?.addEventListener("click", async () => {
+          const ids = await rlAllPageIds();
+          const rec = await rlLoadRec(scrap.date);
+          const id = "page_" + new Date().toISOString().slice(0, 10) + "_" + Math.random().toString(36).slice(2, 7);
+          const copy = JSON.parse(JSON.stringify(rec));
+          copy.date = id; copy.updatedAt = Date.now();
+          await rlSaveRec(id, copy);
+          const at = ids.indexOf(scrap.date);
+          rlBook.order = [...ids.slice(0, at + 1), id, ...ids.slice(at + 1)];
+          if (rlBook.tabs[scrap.date]) rlBook.tabs[id] = rlBook.tabs[scrap.date];
+          rlSaveBook();
+          if (typeof window.__rlPushPageSync === "function") window.__rlPushPageSync(copy);
+          await rlRenderPagesBar();
+          showToast(locW("Halaman diduplikat ♡", "Page duplicated ♡"));
+        });
+        const move = async dir => {
+          const ids = await rlAllPageIds();
+          const i = ids.indexOf(scrap.date);
+          const j = i + dir;
+          if (i < 0 || j < 0 || j >= ids.length) return;
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+          rlBook.order = ids;
+          rlSaveBook();
+          await rlRenderPagesBar();
+        };
+        document.getElementById("rlBtnMovePageLeft")?.addEventListener("click", () => move(-1));
+        document.getElementById("rlBtnMovePageRight")?.addEventListener("click", () => move(1));
+        document.getElementById("rlBtnDeletePage")?.addEventListener("click", async () => {
+          const ids = await rlAllPageIds();
+          if (ids.length <= 1) { showToast(locW("Minimal 1 halaman ya ♡", "Keep at least 1 page ♡")); return; }
+          const id = scrap.date;
+          const rec = await rlLoadRec(id);
+          const idx = ids.indexOf(id);
+          const tab = rlBook.tabs[id];
+          if (typeof window.idbDelScrapbook === "function") await window.idbDelScrapbook(id);
+          rlBook.order = ids.filter(x => x !== id);
+          delete rlBook.tabs[id];
+          rlSaveBook();
+          const nextId = rlBook.order[Math.min(idx, rlBook.order.length - 1)];
+          await loadScrapbookDate(nextId);
+          await rlRenderPagesBar();
+          if (typeof window.__rlShowUndo === "function") {
+            window.__rlShowUndo("Page deleted ♡", async () => {
+              await rlSaveRec(id, rec);
+              rlBook.order = [...rlBook.order.slice(0, idx), id, ...rlBook.order.slice(idx)];
+              if (tab) rlBook.tabs[id] = tab;
+              rlSaveBook();
+              await loadScrapbookDate(id);
+              await rlRenderPagesBar();
+            });
+          }
+        });
+      })();
+
+      // ---- Hardcover Flipbook View ----
+      // Spread model: 0 = closed cover, 1 = inside-cover + title,
+      // 2.. = inner page pairs, last = closed back cover (if enabled).
+      let rlBookState = null;
+      async function rlBuildBookPages(pageW, opts) {
+        opts = opts || {};
+        const ids = await rlAllPageIds();
+        const pageH = Math.round(pageW * 4 / 3);
+        const pages = [];
+        for (const id of ids) {
+          const rec = await rlLoadRec(id);
+          pages.push({ id, canvas: await rlRenderPageCanvas(rec, pageW, pageH) });
+        }
+        const cover = await rlRenderCoverCanvas(pageW, pageH, { includePhoto: opts.includePhoto });
+        const inside = await rlRenderInsideCoverCanvas(pageW, pageH);
+        const title = await rlRenderTitleCanvas(pageW, pageH);
+        const back = rlBook.back.enabled ? await rlRenderBackCanvas(pageW, pageH) : null;
+        const spreads = [{ kind: "closed", label: "Cover" }, { kind: "title", label: "Inside Cover · Title" }];
+        for (let i = 0; i < pages.length; i += 2) {
+          const pair = pages.slice(i, i + 2);
+          const nums = pair.map(p => ids.indexOf(p.id) + 1);
+          spreads.push({ kind: "pages", pair, label: nums.length > 1 ? nums[0] + "–" + nums[1] : String(nums[0]) });
+        }
+        if (back) spreads.push({ kind: "back", label: "Back Cover" });
+        return { ids, pages, cover, inside, title, back, spreads, pageW, pageH };
+      }
+      function rlSpreadCanvases(book, spread) {
+        if (spread.kind === "closed") return { left: null, right: book.cover };
+        if (spread.kind === "title") return { left: book.inside, right: book.title };
+        if (spread.kind === "back") return { left: book.back, right: null };
+        return { left: spread.pair[0] ? spread.pair[0].canvas : null, right: spread.pair[1] ? spread.pair[1].canvas : null };
+      }
+      function rlCloneCanvas(src) {
+        if (!src) return null;
+        const c = document.createElement("canvas");
+        c.width = src.width; c.height = src.height;
+        c.getContext("2d").drawImage(src, 0, 0);
+        c.style.width = "100%"; c.style.height = "100%"; c.style.display = "block";
+        return c;
+      }
+      function rlRenderBookView() {
+        const st = rlBookState;
+        if (!st) return;
+        const spreadEl = document.getElementById("rlBookSpread");
+        const stage = document.getElementById("rlBookStage");
+        const modal = document.getElementById("rlBookModal");
+        const t = rlTheme();
+        // Desk mat background
+        const pat = rlDeskPatternName();
+        modal.style.backgroundColor = t.mat;
+        if (pat === "gingham") {
+          modal.style.backgroundImage = "linear-gradient(90deg," + t.matStripe + " 50%,transparent 50%),linear-gradient(" + t.matStripe + " 50%,transparent 50%)";
+          modal.style.backgroundSize = "36px 36px";
+        } else if (pat === "tartan") {
+          modal.style.backgroundImage = "repeating-linear-gradient(90deg," + t.matStripe + " 0 34px,transparent 34px 68px),repeating-linear-gradient(0deg," + t.matStripe + " 0 34px,transparent 34px 68px)";
+          modal.style.backgroundSize = "auto";
+        } else if (pat === "dots") {
+          modal.style.backgroundImage = "radial-gradient(circle," + t.matStripe + " 5px,transparent 6px)";
+          modal.style.backgroundSize = "42px 42px";
+        } else {
+          modal.style.backgroundImage = "none";
+        }
+        const spread = st.book.spreads[st.index];
+        const { left, right } = rlSpreadCanvases(st.book, spread);
+        const total = st.book.spreads.length;
+        const progress = total <= 1 ? 0 : st.index / (total - 1);
+        const closed = spread.kind === "closed" || spread.kind === "back";
+        const stageW = stage.clientWidth || Math.min(window.innerWidth * 0.96, 980);
+        const stageH = stage.clientHeight || window.innerHeight * 0.72;
+        const pageAR = 3 / 4; // portrait journal page
+        let pageH = Math.min(stageH, (closed ? stageW * 0.62 : stageW / 2) / pageAR);
+        let pageW = pageH * pageAR;
+        if (st.zoom1 && !closed) { pageW = Math.min(stageW * 0.94, stageH * pageAR); pageH = pageW / pageAR; }
+        spreadEl.innerHTML = "";
+        spreadEl.style.width = (closed || st.zoom1 ? pageW : pageW * 2) + "px";
+        spreadEl.style.height = pageH + "px";
+        spreadEl.style.position = "relative";
+        // Hardcover edge framing + paper stack thickness
+        const coverEdge = Math.max(5, pageW * 0.016);
+        const leftStack = closed ? 3 : Math.round(2 + progress * 10);
+        const rightStack = closed ? 8 : Math.round(2 + (1 - progress) * 10);
+        const frame = document.createElement("div");
+        frame.style.cssText = "position:absolute;inset:-" + coverEdge + "px;background:" + rlCoverColor() + ";border-radius:10px;box-shadow:0 26px 44px rgba(56,30,50,.38),inset 0 0 0 2px rgba(0,0,0,.12);";
+        spreadEl.appendChild(frame);
+        const stackL = document.createElement("div");
+        stackL.style.cssText = "position:absolute;left:-" + leftStack + "px;top:3px;bottom:3px;width:" + leftStack + "px;background:repeating-linear-gradient(90deg,#FFFDFB 0 1px,#E8D8DE 1px 2px);border-radius:3px 0 0 3px;";
+        const stackR = document.createElement("div");
+        stackR.style.cssText = "position:absolute;right:-" + rightStack + "px;top:3px;bottom:3px;width:" + rightStack + "px;background:repeating-linear-gradient(90deg,#E8D8DE 0 1px,#FFFDFB 1px 2px);border-radius:0 3px 3px 0;";
+        spreadEl.appendChild(stackL); spreadEl.appendChild(stackR);
+        const mkPage = (canvas, side) => {
+          const d = document.createElement("div");
+          d.className = "rl-book-page";
+          d.style.cssText = "position:absolute;top:0;width:" + pageW + "px;height:" + pageH + "px;" +
+            (closed || st.zoom1 ? "left:0;" : (side === "left" ? "left:0;" : "left:" + pageW + "px;")) +
+            "border-radius:" + (side === "left" && !closed ? "8px 2px 2px 8px" : "2px 8px 8px 2px") + ";overflow:hidden;background:#FFFDF8;";
+          if (canvas) d.appendChild(rlCloneCanvas(canvas));
+          else d.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#C9A7B5;font-weight:900">♡</div>';
+          return d;
+        };
+        if (closed) {
+          spreadEl.appendChild(mkPage(spread.kind === "closed" ? right : left, "right"));
+          if (rlBook.cover.pen && spread.kind === "closed") {
+            const pen = document.createElement("canvas");
+            pen.width = 60; pen.height = Math.round(pageH * 0.92);
+            pen.style.cssText = "position:absolute;right:-" + Math.round(pageW * 0.20) + "px;top:4%;height:92%;transform:rotate(7deg);filter:drop-shadow(0 10px 12px rgba(56,30,50,.3));transition:opacity .5s,transform .5s;";
+            pen.id = "rlBookPen";
+            rlDrawPen(pen.getContext("2d"), 30, pen.height / 2, pen.height * 0.96, 0, 1);
+            spreadEl.appendChild(pen);
+          }
+        } else if (st.zoom1) {
+          spreadEl.appendChild(mkPage(st.zoomSide === "left" ? (left || right) : (right || left), "right"));
+        } else {
+          spreadEl.appendChild(mkPage(left, "left"));
+          spreadEl.appendChild(mkPage(right, "right"));
+          const gutter = document.createElement("div");
+          gutter.style.cssText = "position:absolute;left:50%;top:0;bottom:0;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(78,42,58,.20) 46%,rgba(78,42,58,.34) 50%,rgba(78,42,58,.20) 54%,transparent);pointer-events:none;z-index:3;";
+          spreadEl.appendChild(gutter);
+          // Index tabs peeking on outer edges
+          const tabColors = ["#FADCE6", "#D8EAD3", "#FFF0C2", "#DCE9F7", "#EADCF7", "#FFE3D3"];
+          st.book.ids.forEach((id, i) => {
+            const label = rlBook.tabs[id];
+            if (!label) return;
+            const spreadIdx = 2 + Math.floor(i / 2);
+            const onRight = spreadIdx > st.index;
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.textContent = label;
+            tab.title = "Jump to " + label;
+            const topPct = 10 + (i % 6) * 14;
+            tab.style.cssText = "position:absolute;top:" + topPct + "%;" + (onRight ? "right:-30px;border-radius:0 9px 9px 0;" : "left:-30px;border-radius:9px 0 0 9px;") +
+              "width:34px;min-height:44px;padding:5px 2px;border:1.5px solid rgba(107,63,82,.35);background:" + tabColors[i % tabColors.length] +
+              ";color:#6B3F52;font-size:9px;font-weight:900;writing-mode:vertical-rl;cursor:pointer;z-index:2;";
+            tab.addEventListener("click", ev => { ev.stopPropagation(); rlBookGoTo(spreadIdx); });
+            spreadEl.appendChild(tab);
+          });
+        }
+        document.getElementById("rlBookIndicator").textContent = spread.label + "  ·  " + (st.index + 1) + " / " + total;
+        document.getElementById("rlBookOpen").style.display = spread.kind === "closed" ? "" : "none";
+        document.getElementById("rlBookZoom").textContent = st.zoom1 ? "2-Page Spread" : "1-Page Zoom";
+      }
+      function rlBookTurnTo(nextIndex) {
+        const st = rlBookState;
+        if (!st || st.turning) return;
+        const total = st.book.spreads.length;
+        nextIndex = Math.max(0, Math.min(total - 1, nextIndex));
+        if (nextIndex === st.index) return;
+        const forward = nextIndex > st.index;
+        const cur = st.book.spreads[st.index];
+        const nxt = st.book.spreads[nextIndex];
+        // Closed -> open: cover swings leftward, pen slides/fades out.
+        if (cur.kind === "closed" && forward) {
+          st.turning = true;
+          const pen = document.getElementById("rlBookPen");
+          if (pen) { pen.style.opacity = "0"; pen.style.transform = "rotate(7deg) translateX(46px)"; }
+          const spreadEl = document.getElementById("rlBookSpread");
+          const leaf = document.createElement("div");
+          const w = spreadEl.clientWidth, h = spreadEl.clientHeight;
+          leaf.style.cssText = "position:absolute;left:0;top:0;width:" + w + "px;height:" + h + "px;transform-origin:left center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.3,1);z-index:8;pointer-events:none;";
+          const front = rlCloneCanvas(st.book.cover);
+          front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:2px 10px 10px 2px;";
+          const backFace = rlCloneCanvas(st.book.inside);
+          backFace.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);border-radius:10px 2px 2px 10px;";
+          leaf.appendChild(front); leaf.appendChild(backFace);
+          spreadEl.appendChild(leaf);
+          requestAnimationFrame(() => { leaf.style.transform = "rotateY(-180deg)"; });
+          setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 780);
+          return;
+        }
+        if (st.zoom1 || cur.kind === "back" || nxt.kind === "closed" || nxt.kind === "back") {
+          st.index = nextIndex;
+          rlRenderBookView();
+          return;
+        }
+        // Double-sided page turn across the spine.
+        st.turning = true;
+        const spreadEl = document.getElementById("rlBookSpread");
+        const pageW = spreadEl.clientWidth / 2, pageH = spreadEl.clientHeight;
+        const curC = rlSpreadCanvases(st.book, cur);
+        const nxtC = rlSpreadCanvases(st.book, nxt);
+        const leaf = document.createElement("div");
+        leaf.style.cssText = "position:absolute;top:0;height:" + pageH + "px;width:" + pageW + "px;z-index:8;pointer-events:none;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.7,.3,1);" +
+          (forward ? "left:50%;transform-origin:left center;" : "left:0;transform-origin:right center;");
+        const frontSrc = forward ? curC.right : curC.left;
+        const backSrc = forward ? nxtC.left : nxtC.right;
+        const front = rlCloneCanvas(frontSrc) || document.createElement("canvas");
+        front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;background:#FFFDF8;";
+        const backFace = rlCloneCanvas(backSrc) || document.createElement("canvas");
+        backFace.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);background:#FFFDF8;";
+        const shade = document.createElement("div");
+        shade.style.cssText = "position:absolute;inset:0;background:linear-gradient(90deg,rgba(78,42,58,.28),transparent 55%);opacity:0;transition:opacity .62s;pointer-events:none;";
+        leaf.appendChild(front); leaf.appendChild(backFace); leaf.appendChild(shade);
+        spreadEl.appendChild(leaf);
+        requestAnimationFrame(() => {
+          leaf.style.transform = "rotateY(" + (forward ? -180 : 180) + "deg)";
+          shade.style.opacity = "1";
+        });
+        setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 650);
+      }
+      function rlBookGoTo(i) { rlBookTurnTo(i); }
+      (function initBookView() {
+        document.getElementById("rlBtnViewBook")?.addEventListener("click", async () => {
+          const modal = document.getElementById("rlBookModal");
+          modal.classList.remove("hidden");
+          document.getElementById("rlBookIndicator").textContent = "Preparing journal…";
+          const book = await rlBuildBookPages(840);
+          rlBookState = { book, index: 0, turning: false, zoom1: window.innerWidth < 560 ? false : false, zoomSide: "right" };
+          rlRenderBookView();
+        });
+        document.getElementById("rlBookClose")?.addEventListener("click", () => {
+          document.getElementById("rlBookModal").classList.add("hidden");
+          rlBookState = null;
+        });
+        document.getElementById("rlBookOpen")?.addEventListener("click", () => rlBookTurnTo(1));
+        document.getElementById("rlBookNext")?.addEventListener("click", () => { if (rlBookState) rlBookTurnTo(rlBookState.index + 1); });
+        document.getElementById("rlBookPrev")?.addEventListener("click", () => { if (rlBookState) rlBookTurnTo(rlBookState.index - 1); });
+        document.getElementById("rlBookZoom")?.addEventListener("click", () => {
+          if (!rlBookState) return;
+          rlBookState.zoom1 = !rlBookState.zoom1;
+          rlRenderBookView();
+        });
+        const stage = document.getElementById("rlBookStage");
+        let touchX = null;
+        stage.addEventListener("pointerdown", e => { touchX = e.clientX; });
+        stage.addEventListener("pointerup", e => {
+          if (!rlBookState || touchX == null) return;
+          const dx = e.clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 48) { rlBookTurnTo(rlBookState.index + (dx < 0 ? 1 : -1)); return; }
+          const r = stage.getBoundingClientRect();
+          const rel = (e.clientX - r.left) / Math.max(1, r.width);
+          if (rel > 0.72) rlBookTurnTo(rlBookState.index + 1);
+          else if (rel < 0.28) rlBookTurnTo(rlBookState.index - 1);
+          else if (rlBookState.book.spreads[rlBookState.index].kind === "closed") rlBookTurnTo(1);
+        });
+        window.addEventListener("resize", () => { if (rlBookState) rlRenderBookView(); });
+      })();
+
+      // ---- Export Video (canvas + MediaRecorder, 100% client-side) ----
+      let rlVideoBlobUrl = "";
+      let rlVideoFile = null;
+      function rlPickVideoMime() {
+        if (typeof MediaRecorder === "undefined") return "";
+        const candidates = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+        for (const m of candidates) {
+          try { if (MediaRecorder.isTypeSupported(m)) return m; } catch {}
+        }
+        return "";
+      }
+      function rlEaseInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+      function rlDrawBookFrame(ctx, W, H, book, frame) {
+        // frame: {spreadIndex, turn:0..1|null, turnFrom, coverOpen:0..1|null, closing:0..1|null, penAlpha, showTabs}
+        rlDrawDeskMat(ctx, W, H);
+        const t = rlTheme();
+        const spreads = book.spreads;
+        const spread = spreads[frame.spreadIndex];
+        const closedKind = spread.kind === "closed" || spread.kind === "back";
+        const opening = frame.coverOpen != null;
+        const closing = frame.closing != null;
+        // Book geometry: spread centered; closed book narrower + pen beside.
+        const maxBookW = W * 0.96, maxBookH = H * 0.86;
+        let pageH = Math.min(maxBookH, (maxBookW / 2) / (3 / 4));
+        let pageW = pageH * 3 / 4;
+        let bookW = pageW * 2;
+        let cx = W / 2;
+        if (closedKind && !opening && !closing) {
+          pageH = Math.min(maxBookH, (W * 0.62) / (3 / 4));
+          pageW = pageH * 3 / 4;
+          bookW = pageW;
+          cx = W * 0.46;
+        }
+        const x0 = cx - bookW / 2, y0 = H / 2 - pageH / 2;
+        const progress = spreads.length <= 1 ? 0 : frame.spreadIndex / (spreads.length - 1);
+        // Contact shadow + hardcover edge
+        ctx.save();
+        ctx.shadowColor = "rgba(56,30,50,.42)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 22;
+        ctx.fillStyle = rlCoverColor();
+        const edge = Math.max(6, pageW * 0.018);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x0 - edge, y0 - edge, bookW + edge * 2, pageH + edge * 2, 14); else ctx.rect(x0 - edge, y0 - edge, bookW + edge * 2, pageH + edge * 2);
+        ctx.fill();
+        ctx.restore();
+        // Paper stack thickness lines
+        const leftStack = closedKind ? 3 : 2 + progress * 12;
+        const rightStack = closedKind ? 9 : 2 + (1 - progress) * 12;
+        ctx.fillStyle = "#FFFDFB";
+        ctx.fillRect(x0 - leftStack, y0 + 3, leftStack, pageH - 6);
+        ctx.fillRect(x0 + bookW, y0 + 3, rightStack, pageH - 6);
+        ctx.strokeStyle = "rgba(160,130,145,.6)"; ctx.lineWidth = 1;
+        for (let i = 1; i < leftStack; i += 2) { ctx.beginPath(); ctx.moveTo(x0 - i, y0 + 3); ctx.lineTo(x0 - i, y0 + pageH - 3); ctx.stroke(); }
+        for (let i = 1; i < rightStack; i += 2) { ctx.beginPath(); ctx.moveTo(x0 + bookW + i, y0 + 3); ctx.lineTo(x0 + bookW + i, y0 + pageH - 3); ctx.stroke(); }
+        const drawPage = (canvas, px) => {
+          ctx.fillStyle = "#FFFDF8"; ctx.fillRect(px, y0, pageW, pageH);
+          if (canvas) ctx.drawImage(canvas, px, y0, pageW, pageH);
+        };
+        const drawTabs = () => {
+          if (!frame.showTabs || closedKind) return;
+          const tabColors = ["#FADCE6", "#D8EAD3", "#FFF0C2", "#DCE9F7", "#EADCF7", "#FFE3D3"];
+          book.ids.forEach((id, i) => {
+            const label = rlBook.tabs[id];
+            if (!label) return;
+            const spreadIdx = 2 + Math.floor(i / 2);
+            const onRight = spreadIdx > frame.spreadIndex;
+            const tw = Math.max(16, pageW * 0.045), th = pageH * 0.16;
+            const tx = onRight ? x0 + bookW + rightStack : x0 - leftStack - tw;
+            const ty = y0 + pageH * (0.10 + (i % 6) * 0.14);
+            ctx.fillStyle = tabColors[i % tabColors.length];
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(tx, ty, tw, th, 6); else ctx.rect(tx, ty, tw, th);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(107,63,82,.35)"; ctx.stroke();
+            ctx.save();
+            ctx.translate(tx + tw / 2, ty + th / 2); ctx.rotate(Math.PI / 2);
+            ctx.fillStyle = "#6B3F52"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.font = "900 " + Math.max(9, tw * 0.42) + "px 'Nunito', sans-serif";
+            ctx.fillText(label, 0, 0);
+            ctx.restore();
+          });
+        };
+        if (opening || closing) {
+          // Spread underneath (inside+title when opening; last spread when closing to back/cover)
+          const under = opening ? spreads[1] : spreads[frame.spreadIndex];
+          const uc = rlSpreadCanvases(book, under);
+          drawPage(uc.left, x0); drawPage(uc.right, x0 + pageW);
+          const p = opening ? frame.coverOpen : frame.closing;
+          const ang = opening ? p * Math.PI : (1 - p) * Math.PI;
+          const leafW = Math.abs(Math.cos(ang)) * pageW;
+          const leafCanvas = opening
+            ? (p < 0.5 ? book.cover : book.inside)
+            : (p < 0.5 ? (book.back || book.cover) : uc.left);
+          const leafX = opening
+            ? (p < 0.5 ? cx : cx - leafW)
+            : (p < 0.5 ? cx - leafW : cx);
+          if (leafW > 2 && leafCanvas) {
+            ctx.save();
+            ctx.shadowColor = "rgba(56,30,50,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetX = opening ? -10 : 10;
+            ctx.drawImage(leafCanvas, leafX, y0, leafW, pageH);
+            ctx.restore();
+            const grad = ctx.createLinearGradient(leafX, 0, leafX + leafW, 0);
+            grad.addColorStop(0, "rgba(78,42,58,.30)"); grad.addColorStop(0.5, "rgba(255,255,255,.18)"); grad.addColorStop(1, "rgba(78,42,58,.12)");
+            ctx.fillStyle = grad; ctx.fillRect(leafX, y0, leafW, pageH);
+          }
+        } else if (closedKind) {
+          drawPage(spread.kind === "closed" ? book.cover : book.back, x0);
+        } else {
+          const c = rlSpreadCanvases(book, spread);
+          drawPage(c.left, x0); drawPage(c.right, x0 + pageW);
+          if (frame.turn != null && frame.turnFrom != null) {
+            const from = spreads[frame.turnFrom];
+            const fc = rlSpreadCanvases(book, from);
+            const forward = frame.spreadIndex > frame.turnFrom;
+            const p = frame.turn;
+            const ang = p * Math.PI;
+            const leafW = Math.abs(Math.cos(ang)) * pageW;
+            const leafCanvas = forward ? (p < 0.5 ? fc.right : c.left) : (p < 0.5 ? fc.left : c.right);
+            const leafX = forward ? (p < 0.5 ? cx : cx - leafW) : (p < 0.5 ? cx - leafW : cx);
+            if (leafW > 2 && leafCanvas) {
+              ctx.save();
+              ctx.shadowColor = "rgba(56,30,50,.32)"; ctx.shadowBlur = 22; ctx.shadowOffsetX = forward ? -12 : 12;
+              ctx.drawImage(leafCanvas, leafX, y0, leafW, pageH);
+              ctx.restore();
+              const grad = ctx.createLinearGradient(leafX, 0, leafX + leafW, 0);
+              grad.addColorStop(0, "rgba(78,42,58,.26)"); grad.addColorStop(0.45, "rgba(255,255,255,.20)"); grad.addColorStop(1, "rgba(78,42,58,.10)");
+              ctx.fillStyle = grad; ctx.fillRect(leafX, y0, leafW, pageH);
+            }
+          }
+          // Spine gutter
+          const gutter = ctx.createLinearGradient(cx - pageW * 0.05, 0, cx + pageW * 0.05, 0);
+          gutter.addColorStop(0, "rgba(78,42,58,0)"); gutter.addColorStop(0.5, "rgba(78,42,58,.30)"); gutter.addColorStop(1, "rgba(78,42,58,0)");
+          ctx.fillStyle = gutter; ctx.fillRect(cx - pageW * 0.05, y0, pageW * 0.10, pageH);
+        }
+        drawTabs();
+        if (frame.penAlpha > 0 && rlBook.cover.pen) {
+          const penX = closedKind && !opening && !closing ? x0 + bookW + pageW * 0.16 : W * 0.93;
+          rlDrawPen(ctx, penX + (frame.penSlide || 0), H / 2, pageH * 0.92, 0.05, frame.penAlpha);
+        }
+      }
+      (function initVideoExport() {
+        const modal = document.getElementById("rlVideoModal");
+        document.getElementById("rlBtnExportVideo")?.addEventListener("click", () => {
+          modal.classList.remove("hidden");
+          const mime = rlPickVideoMime();
+          const fb = document.getElementById("rlVideoFallback");
+          const pngBtn = document.getElementById("rlVideoPngFallback");
+          if (!mime) {
+            fb.textContent = locW("Browser ini belum mendukung rekam video (MediaRecorder). Kamu tetap bisa export PNG per halaman ♡", "This browser does not support video recording (MediaRecorder). You can still export PNG per page ♡");
+            fb.classList.remove("hidden");
+            pngBtn.classList.remove("hidden");
+          } else {
+            fb.classList.add("hidden");
+            pngBtn.classList.add("hidden");
+          }
+        });
+        document.getElementById("rlVideoClose")?.addEventListener("click", () => modal.classList.add("hidden"));
+        modal.addEventListener("click", e => { if (e.target === e.currentTarget) modal.classList.add("hidden"); });
+        document.getElementById("rlVideoPngFallback")?.addEventListener("click", async () => {
+          const ids = await rlAllPageIds();
+          for (const id of ids) {
+            const rec = await rlLoadRec(id);
+            const c = await rlRenderPageCanvas(rec, 1200, 1600);
+            const a = document.createElement("a");
+            a.href = c.toDataURL("image/png");
+            a.download = "roselock-journal-page-" + id + ".png";
+            a.click();
+            await new Promise(r => setTimeout(r, 350));
+          }
+        });
+        document.getElementById("rlVideoShare")?.addEventListener("click", async () => {
+          if (rlVideoFile && navigator.share && navigator.canShare && navigator.canShare({ files: [rlVideoFile] })) {
+            try { await navigator.share({ files: [rlVideoFile], title: "RoseLock Journal" }); } catch {}
+          }
+        });
+        document.getElementById("rlVideoStart")?.addEventListener("click", async () => {
+          const mime = rlPickVideoMime();
+          const fb = document.getElementById("rlVideoFallback");
+          if (!mime) {
+            fb.textContent = locW("MediaRecorder tidak didukung di browser ini — pakai Export PNG per Page ya ♡", "MediaRecorder is not supported here — use Export PNG per Page ♡");
+            fb.classList.remove("hidden");
+            document.getElementById("rlVideoPngFallback").classList.remove("hidden");
+            return;
+          }
+          const ratio = document.getElementById("rlVideoRatio").value;
+          const holdSec = parseFloat(document.getElementById("rlVideoHold").value) || 2.0;
+          const flipKind = document.getElementById("rlVideoFlip").value;
+          const includePenPhotos = document.getElementById("rlVideoCovers").checked;
+          const showTabs = document.getElementById("rlVideoTabs").checked;
+          const loopClose = document.getElementById("rlVideoLoop").checked;
+          const soundOn = document.getElementById("rlVideoSound").checked;
+          const dims = { "9:16": [720, 1280], "4:5": [864, 1080], "1:1": [960, 960], "4:3": [1152, 864] }[ratio] || [720, 1280];
+          const W = dims[0], H = dims[1];
+          const progWrap = document.getElementById("rlVideoProgressWrap");
+          const progBar = document.getElementById("rlVideoProgressBar");
+          const progText = document.getElementById("rlVideoProgressText");
+          const startBtn = document.getElementById("rlVideoStart");
+          progWrap.classList.remove("hidden");
+          startBtn.disabled = true;
+          progText.textContent = "Preparing pages…";
+          progBar.style.width = "4%";
+          try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            const book = await rlBuildBookPages(900, { includePhoto: includePenPhotos });
+            const spreads = book.spreads;
+            // Timeline segments
+            const flipSec = flipKind === "snappy" ? 0.55 : 0.85;
+            const segments = [];
+            segments.push({ type: "intro", dur: 1.5, spreadIndex: 0 });
+            segments.push({ type: "open", dur: 0.75, spreadIndex: 1 });
+            segments.push({ type: "hold", dur: holdSec, spreadIndex: 1 });
+            for (let i = 2; i < spreads.length; i++) {
+              if (spreads[i].kind === "back") {
+                segments.push({ type: "close", dur: 0.85, spreadIndex: i });
+                segments.push({ type: "hold", dur: Math.max(1.0, holdSec * 0.7), spreadIndex: i });
+              } else {
+                segments.push({ type: "turn", dur: flipSec, spreadIndex: i, turnFrom: i - 1 });
+                segments.push({ type: "hold", dur: holdSec, spreadIndex: i });
+              }
+            }
+            if (loopClose && spreads[spreads.length - 1].kind !== "closed") {
+              segments.push({ type: "loopclose", dur: 1.0, spreadIndex: 0 });
+              segments.push({ type: "hold", dur: 0.8, spreadIndex: 0 });
+            }
+            const totalDur = segments.reduce((a, s) => a + s.dur, 0);
+            const canvas = document.createElement("canvas");
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext("2d");
+            const stream = canvas.captureStream(30);
+            let audioCtx = null, audioDest = null;
+            if (soundOn) {
+              try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                audioDest = audioCtx.createMediaStreamDestination();
+                audioDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+              } catch {}
+            }
+            const whoosh = () => {
+              if (!audioCtx || !audioDest) return;
+              try {
+                const dur = 0.32;
+                const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+                const data = buf.getChannelData(0);
+                for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / data.length);
+                const src = audioCtx.createBufferSource(); src.buffer = buf;
+                const filt = audioCtx.createBiquadFilter(); filt.type = "bandpass"; filt.frequency.value = 1400; filt.Q.value = 0.8;
+                const gain = audioCtx.createGain(); gain.gain.value = 0.16;
+                src.connect(filt); filt.connect(gain); gain.connect(audioDest);
+                src.start();
+              } catch {}
+            };
+            const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+            const chunks = [];
+            recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+            const done = new Promise(resolve => { recorder.onstop = resolve; });
+            recorder.start(200);
+            const t0 = performance.now();
+            let lastSegIdx = -1;
+            await new Promise(resolve => {
+              const tick = now => {
+                const elapsed = (now - t0) / 1000;
+                if (elapsed >= totalDur) { resolve(); return; }
+                let acc = 0, seg = segments[segments.length - 1], segIdx = segments.length - 1, segT = 1;
+                for (let i = 0; i < segments.length; i++) {
+                  if (elapsed < acc + segments[i].dur) { seg = segments[i]; segIdx = i; segT = (elapsed - acc) / segments[i].dur; break; }
+                  acc += segments[i].dur;
+                }
+                if (segIdx !== lastSegIdx) {
+                  lastSegIdx = segIdx;
+                  if (seg.type === "turn" || seg.type === "open" || seg.type === "close" || seg.type === "loopclose") whoosh();
+                  const spreadNo = Math.min(spreads.length, seg.spreadIndex + 1);
+                  progText.textContent = "Rendering spread " + spreadNo + " of " + spreads.length + "…";
+                }
+                progBar.style.width = Math.round(4 + 94 * elapsed / totalDur) + "%";
+                const eased = rlEaseInOut(Math.max(0, Math.min(1, segT)));
+                const frame = { spreadIndex: seg.spreadIndex, turn: null, turnFrom: null, coverOpen: null, closing: null, penAlpha: 0, penSlide: 0, showTabs };
+                if (seg.type === "intro") {
+                  frame.penAlpha = includePenPhotos ? 1 : 0;
+                } else if (seg.type === "open") {
+                  frame.coverOpen = eased;
+                  frame.penAlpha = includePenPhotos ? 1 - eased : 0;
+                  frame.penSlide = eased * W * 0.08;
+                } else if (seg.type === "turn") {
+                  frame.turn = eased; frame.turnFrom = seg.turnFrom;
+                } else if (seg.type === "close") {
+                  frame.closing = eased; frame.spreadIndex = seg.spreadIndex - 1;
+                } else if (seg.type === "loopclose") {
+                  frame.closing = eased; frame.spreadIndex = 1;
+                  frame.penAlpha = includePenPhotos ? eased : 0;
+                  frame.penSlide = (1 - eased) * W * 0.08;
+                } else if (seg.spreadIndex === 0) {
+                  frame.penAlpha = includePenPhotos ? 1 : 0;
+                }
+                rlDrawBookFrame(ctx, W, H, book, frame);
+                requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            });
+            recorder.stop();
+            await done;
+            if (audioCtx) { try { audioCtx.close(); } catch {} }
+            const ext = mime.includes("mp4") ? "mp4" : "webm";
+            const blob = new Blob(chunks, { type: mime.split(";")[0] });
+            if (rlVideoBlobUrl) URL.revokeObjectURL(rlVideoBlobUrl);
+            rlVideoBlobUrl = URL.createObjectURL(blob);
+            const fname = "roselock-journal-" + new Date().toISOString().slice(0, 10) + "." + ext;
+            rlVideoFile = new File([blob], fname, { type: blob.type });
+            const preview = document.getElementById("rlVideoPreview");
+            preview.src = rlVideoBlobUrl;
+            preview.classList.remove("hidden");
+            const dl = document.getElementById("rlVideoDownload");
+            dl.href = rlVideoBlobUrl;
+            dl.download = fname;
+            dl.classList.remove("hidden");
+            const shareBtn = document.getElementById("rlVideoShare");
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [rlVideoFile] })) shareBtn.classList.remove("hidden");
+            progBar.style.width = "100%";
+            progText.textContent = "Done ♡ " + fname;
+            showToast(locW("Video flipbook siap ♡", "Flipbook video ready ♡"));
+          } catch (err) {
+            console.warn("Flipbook video export failed", err);
+            fb.textContent = locW("Export video gagal di browser ini — coba lagi atau pakai PNG per halaman ♡", "Video export failed in this browser — try again or use PNG per page ♡");
+            fb.classList.remove("hidden");
+            document.getElementById("rlVideoPngFallback").classList.remove("hidden");
+          } finally {
+            startBtn.disabled = false;
+          }
+        });
+      })();
+
+      // ---- JSON Backup Export / Import (move iPad pages to iPhone safely) ----
+      async function rlCollectBackup() {
+        const ids = await rlAllPageIds();
+        const pages = {};
+        for (const id of ids) pages[id] = await rlLoadRec(id);
+        return { app: "roselock-scrapbook", version: 1, exportedAt: new Date().toISOString(), book: rlBook, pages };
+      }
+      async function rlMergeBackupData(data) {
+        // Safe merge: per-page updatedAt wins; empty incoming never overwrites
+        // an existing non-empty page; book by updatedAt.
+        let applied = 0, skipped = 0;
+        const pages = (data && data.pages && typeof data.pages === "object") ? data.pages : {};
+        for (const id of Object.keys(pages)) {
+          const incoming = pages[id];
+          if (!incoming || typeof incoming !== "object") { skipped++; continue; }
+          const local = await rlLoadRec(id);
+          const localExists = !rlIsEmptyRec(local) || (local.updatedAt || 0) > 0;
+          if (rlIsEmptyRec(incoming) && !rlIsEmptyRec(local)) { skipped++; continue; }
+          if (localExists && (incoming.updatedAt || 0) <= (local.updatedAt || 0) && id !== scrap.date) { skipped++; continue; }
+          if (id === scrap.date && !rlIsEmptyRec(local) && (incoming.updatedAt || 0) <= (local.updatedAt || 0)) { skipped++; continue; }
+          const rec = Object.assign({}, incoming, { date: id });
+          await rlSaveRec(id, rec);
+          applied++;
+          if (id === scrap.date) await loadScrapbookDate(id);
+        }
+        if (data && data.book && typeof data.book === "object") {
+          if ((data.book.updatedAt || 0) > (rlBook.updatedAt || 0) || rlBook.updatedAt === 0) {
+            const d = rlDefaultBook();
+            rlBook = {
+              version: 1,
+              updatedAt: data.book.updatedAt || Date.now(),
+              order: Array.isArray(data.book.order) ? data.book.order : rlBook.order,
+              tabs: (data.book.tabs && typeof data.book.tabs === "object") ? data.book.tabs : {},
+              cover: Object.assign({}, d.cover, data.book.cover || {}),
+              back: Object.assign({}, d.back, data.book.back || {})
+            };
+            try { localStorage.setItem(RL_BOOK_KEY, JSON.stringify(rlBook)); } catch {}
+            rlSyncBookInputs();
+          }
+          // Union order: keep local-only pages appended, never drop pages.
+          const ids = await rlAllPageIds();
+          const missing = ids.filter(id => !rlBook.order.includes(id));
+          if (missing.length) { rlBook.order = [...rlBook.order, ...missing]; rlSaveBook(false); }
+        }
+        return { applied, skipped };
+      }
+      (function initBackup() {
+        document.getElementById("rlBtnBackupExport")?.addEventListener("click", async () => {
+          const data = await rlCollectBackup();
+          const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "roselock-scrapbook-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast(locW("Backup Scrapbook terunduh ♡", "Scrapbook backup downloaded ♡"));
+        });
+        document.getElementById("rlBackupImportInput")?.addEventListener("change", async e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            const text = await f.text();
+            const data = JSON.parse(text);
+            if (!data || data.app !== "roselock-scrapbook") throw new Error("bad backup");
+            const res = await rlMergeBackupData(data);
+            await rlRenderPagesBar();
+            showToast(locW("Import selesai: " + res.applied + " halaman masuk, " + res.skipped + " dilewati (lebih lama/kosong) ♡",
+              "Import done: " + res.applied + " pages applied, " + res.skipped + " skipped (older/empty) ♡"));
+          } catch {
+            showToast(locW("File backup tidak valid ya ♡", "That backup file is not valid ♡"));
+          }
+          e.target.value = "";
+        });
+      })();
+
+      // ---- Scrapbook cross-device sync via existing Firebase/Firestore ----
+      // IndexedDB stays the fast local cache. Each page = one doc in
+      // users/{uid}/scrapbook_pages/{pageId} (+ __partN docs if payload is
+      // large, + __book for cover/theme/order/tabs). Per-page updatedAt merge;
+      // empty state from a new device NEVER overwrites existing pages.
+      const RL_SYNC_CHUNK = 600000;
+      let rlSyncUser = null;
+      let rlSyncUnsub = null;
+      let rlSyncPushTimer = null;
+      const rlSyncPendingPages = new Map();
+      function rlSyncStatus(msg) {
+        const el = document.getElementById("rlScrapSyncState");
+        if (el) el.textContent = "Scrapbook sync: " + msg;
+      }
+      function rlSyncDocId(id) { return String(id).replace(/[^a-zA-Z0-9_-]/g, "_"); }
+      async function rlPushSyncDoc(docKey, payloadObj, updatedAt) {
+        const bridge = window.__roselockCloudBridge;
+        if (!bridge || !rlSyncUser) return false;
+        const db = bridge.getDb(), mod = bridge.getMod();
+        if (!db || !mod) return false;
+        const json = JSON.stringify(payloadObj);
+        const parts = Math.max(1, Math.ceil(json.length / RL_SYNC_CHUNK));
+        const base = { ownerId: rlSyncUser.uid, pageId: docKey, parts, clientUpdatedAt: updatedAt || Date.now(), deviceLabel: bridge.deviceLabel, updatedAt: mod.serverTimestamp() };
+        for (let i = 0; i < parts; i++) {
+          const ref = mod.doc(db, "users", rlSyncUser.uid, "scrapbook_pages", rlSyncDocId(docKey) + (parts > 1 ? "__part" + i : ""));
+          await mod.setDoc(ref, Object.assign({}, base, { partIndex: i, payloadJson: json.slice(i * RL_SYNC_CHUNK, (i + 1) * RL_SYNC_CHUNK) }));
+        }
+        return true;
+      }
+      async function rlFlushSyncPush() {
+        if (!rlSyncUser) return;
+        const entries = [...rlSyncPendingPages.entries()];
+        rlSyncPendingPages.clear();
+        for (const [id, rec] of entries) {
+          try {
+            if (rlIsEmptyRec(rec)) continue; // never push empty over remote
+            await rlPushSyncDoc(id, rec, rec.updatedAt || Date.now());
+          } catch (err) { console.warn("Scrapbook sync push failed", id, err); }
+        }
+        if (entries.length) rlSyncStatus(locW("tersinkron ke cloud ♡", "synced to cloud ♡"));
+      }
+      window.__rlPushPageSync = rec => {
+        if (!rec || !rec.date) return;
+        rlSyncPendingPages.set(rec.date, rec);
+        clearTimeout(rlSyncPushTimer);
+        rlSyncPushTimer = setTimeout(rlFlushSyncPush, 1200);
+      };
+      window.__rlOnScrapSaved = rec => { window.__rlPushPageSync(rec); };
+      window.__rlPushBookSync = () => {
+        clearTimeout(rlSyncPushTimer);
+        rlSyncPushTimer = setTimeout(async () => {
+          await rlFlushSyncPush();
+          try { await rlPushSyncDoc("__book", rlBook, rlBook.updatedAt || Date.now()); } catch {}
+        }, 1200);
+      };
+      async function rlPullScrapSync(user) {
+        const bridge = window.__roselockCloudBridge;
+        const db = bridge.getDb(), mod = bridge.getMod();
+        if (!db || !mod || !user) return;
+        rlSyncStatus(locW("memeriksa cloud…", "checking cloud…"));
+        const snap = await mod.getDocs(mod.collection(db, "users", user.uid, "scrapbook_pages"));
+        const groups = new Map();
+        snap.forEach(d => {
+          const data = d.data();
+          if (!data || !data.pageId) return;
+          if (!groups.has(data.pageId)) groups.set(data.pageId, []);
+          groups.get(data.pageId).push(data);
+        });
+        const remotePages = {};
+        let remoteBook = null;
+        for (const [pageId, docs] of groups.entries()) {
+          docs.sort((a, b) => (a.partIndex || 0) - (b.partIndex || 0));
+          const json = docs.map(d => d.payloadJson || "").join("");
+          try {
+            const parsed = JSON.parse(json);
+            if (pageId === "__book") remoteBook = parsed;
+            else remotePages[pageId] = parsed;
+          } catch {}
+        }
+        const localIds = await rlAllPageIds();
+        const localNonEmpty = [];
+        for (const id of localIds) {
+          const rec = await rlLoadRec(id);
+          if (!rlIsEmptyRec(rec)) localNonEmpty.push(rec);
+        }
+        // Merge remote -> local (safe: newer per page, empty never overwrites).
+        const res = await rlMergeBackupData({ app: "roselock-scrapbook", book: remoteBook, pages: remotePages });
+        // Push local pages that are newer than / missing from remote (migration
+        // of existing iPad data). Empty local pages are never pushed.
+        let pushed = 0;
+        for (const rec of localNonEmpty) {
+          const remote = remotePages[rec.date];
+          if (!remote || (rec.updatedAt || 0) > (remote.updatedAt || 0)) {
+            try { await rlPushSyncDoc(rec.date, rec, rec.updatedAt || Date.now()); pushed++; } catch {}
+          }
+        }
+        if (!remoteBook || (rlBook.updatedAt || 0) > (remoteBook.updatedAt || 0)) {
+          try { await rlPushSyncDoc("__book", rlBook, rlBook.updatedAt || Date.now()); } catch {}
+        }
+        rlSyncStatus(locW("tersinkron ♡ (" + res.applied + " masuk, " + pushed + " terkirim)", "synced ♡ (" + res.applied + " pulled, " + pushed + " pushed)"));
+        await rlRenderPagesBar();
+        renderScrapRecentStrip();
+      }
+      (function initScrapSync() {
+        const bridge = window.__roselockCloudBridge;
+        if (!bridge) { rlSyncStatus(locW("IndexedDB lokal (login Cloud Sync untuk sync antar device)", "local IndexedDB (sign in to Cloud Sync for cross-device)")); return; }
+        bridge.onUser(user => {
+          rlSyncUser = user || null;
+          if (rlSyncUnsub) { try { rlSyncUnsub(); } catch {} rlSyncUnsub = null; }
+          if (!user) {
+            rlSyncStatus(locW("IndexedDB lokal — login Cloud Sync biar Scrapbook ikut ke iPhone ♡", "local IndexedDB — sign in to Cloud Sync so Scrapbook follows to iPhone ♡"));
+            return;
+          }
+          rlPullScrapSync(user).catch(err => {
+            console.warn("Scrapbook sync pull failed", err);
+            rlSyncStatus(locW("sync belum jalan (cek Firestore rules) — Backup Export/Import tetap bisa dipakai ♡", "sync not active yet (check Firestore rules) — Backup Export/Import still works ♡"));
+          });
+          // Realtime: re-pull (safe merge) when another device writes.
+          try {
+            const db = bridge.getDb(), mod = bridge.getMod();
+            if (db && mod) {
+              let first = true;
+              let debounce = null;
+              rlSyncUnsub = mod.onSnapshot(mod.collection(db, "users", user.uid, "scrapbook_pages"), () => {
+                if (first) { first = false; return; }
+                clearTimeout(debounce);
+                debounce = setTimeout(() => rlPullScrapSync(user).catch(() => {}), 1500);
+              }, () => {});
+            }
+          } catch {}
+        });
+      })();
 
       // -----------------------------------------------------------------------
       // B. WEEKLY / MONTHLY "WRAPPED" RECEIPT + 2X HIGH-DPI PNG EXPORT
@@ -29184,6 +31327,158 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
 
     // =========================================================================
+    // ===== RoseLock enhancement: Routine Edit/Delete/Undo + Mini Step edit (additive) =====
+    (function initRoutineEditDelete() {
+      const $id = x => document.getElementById(x);
+      let editingRoutineId = null;
+      let editingStepRef = null;
+      let undoTimer = null;
+      let undoAction = null;
+      function showUndo(text, action) {
+        const toast = $id("rlUndoToast");
+        if (!toast) return;
+        $id("rlUndoText").textContent = text;
+        undoAction = action;
+        toast.classList.remove("hidden");
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(() => { toast.classList.add("hidden"); undoAction = null; }, 5000);
+      }
+      window.__rlShowUndo = showUndo;
+      const undoBtn = $id("rlUndoBtn");
+      if (undoBtn) undoBtn.addEventListener("click", () => {
+        clearTimeout(undoTimer);
+        $id("rlUndoToast").classList.add("hidden");
+        const fn = undoAction; undoAction = null;
+        if (fn) fn();
+      });
+      function refreshRoutine() {
+        saveState();
+        renderHabits();
+        if (typeof renderBookQuests === "function") renderBookQuests();
+        if (typeof renderStats === "function") renderStats();
+        if (typeof renderQuestPill === "function") renderQuestPill();
+      }
+      function openRoutineEdit(id) {
+        const h = state.habits.find(x => x.id === id);
+        if (!h) return;
+        editingRoutineId = id;
+        $id("rlRoutineTitle").value = h.name || "";
+        $id("rlRoutinePeriod").value = ["morning", "afternoon", "evening"].includes(h.period) ? h.period : "afternoon";
+        $id("rlRoutineXp").value = (h.xp != null ? h.xp : 15);
+        $id("rlRoutineTargetTime").value = h.targetTime || "";
+        $id("rlRoutineMinutes").value = h.minutes || 0;
+        $id("rlRoutineEditModal").classList.remove("hidden");
+        setTimeout(() => { try { $id("rlRoutineTitle").focus({ preventScroll: true }); } catch {} }, 60);
+      }
+      function closeRoutineEdit() { editingRoutineId = null; $id("rlRoutineEditModal").classList.add("hidden"); }
+      function deleteRoutine(id) {
+        const idx = state.habits.findIndex(x => x.id === id);
+        if (idx < 0) return;
+        const removed = state.habits[idx];
+        let removedSteps = null;
+        try {
+          if (typeof adhdMicroSteps === "object" && adhdMicroSteps[id]) {
+            removedSteps = JSON.parse(JSON.stringify(adhdMicroSteps[id]));
+            delete adhdMicroSteps[id];
+            adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+          }
+        } catch {}
+        state.habits.splice(idx, 1);
+        refreshRoutine();
+        showUndo("Routine deleted ♡", () => {
+          state.habits.splice(Math.min(idx, state.habits.length), 0, removed);
+          try {
+            if (removedSteps) { adhdMicroSteps[id] = removedSteps; adhdWrite(ADHD_KEYS.steps, adhdMicroSteps); }
+          } catch {}
+          refreshRoutine();
+        });
+      }
+      function openStepEdit(habitId, stepId) {
+        let step = null;
+        try { step = (adhdMicroSteps[habitId] || []).find(x => x.id === stepId); } catch {}
+        if (!step) return;
+        editingStepRef = { habitId, stepId };
+        $id("rlStepTitle").value = step.text || "";
+        $id("rlStepEditModal").classList.remove("hidden");
+        setTimeout(() => { try { $id("rlStepTitle").focus({ preventScroll: true }); } catch {} }, 60);
+      }
+      function closeStepEdit() { editingStepRef = null; $id("rlStepEditModal").classList.add("hidden"); }
+      function deleteStep(habitId, stepId) {
+        let list = null, idx = -1, removed = null;
+        try {
+          list = adhdMicroSteps[habitId] || [];
+          idx = list.findIndex(x => x.id === stepId);
+          if (idx < 0) return;
+          removed = list[idx];
+          list.splice(idx, 1);
+          adhdMicroSteps[habitId] = list;
+          adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+        } catch { return; }
+        renderHabits();
+        showUndo("Mini step deleted ♡", () => {
+          try {
+            const cur = adhdMicroSteps[habitId] || [];
+            cur.splice(Math.min(idx, cur.length), 0, removed);
+            adhdMicroSteps[habitId] = cur;
+            adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+          } catch {}
+          renderHabits();
+        });
+      }
+      // Capture phase: intercept our buttons (and existing Mini Step delete) before other hub handlers.
+      document.addEventListener("click", e => {
+        const editBtn = e.target.closest("[data-rl-routine-edit]");
+        const delBtn = e.target.closest("[data-rl-routine-del]");
+        const stepEditBtn = e.target.closest("[data-rl-step-edit]");
+        const stepDelBtn = e.target.closest("[data-adhd-step-del]");
+        if (editBtn) { e.preventDefault(); e.stopPropagation(); openRoutineEdit(editBtn.getAttribute("data-rl-routine-edit")); }
+        else if (delBtn) { e.preventDefault(); e.stopPropagation(); deleteRoutine(delBtn.getAttribute("data-rl-routine-del")); }
+        else if (stepEditBtn) {
+          e.preventDefault(); e.stopPropagation();
+          const [hid, sid] = stepEditBtn.getAttribute("data-rl-step-edit").split("|");
+          openStepEdit(hid, sid);
+        } else if (stepDelBtn && stepDelBtn.closest("#hubHabitList")) {
+          e.preventDefault(); e.stopPropagation();
+          const [hid, sid] = stepDelBtn.getAttribute("data-adhd-step-del").split("|");
+          deleteStep(hid, sid);
+        }
+      }, true);
+      $id("rlRoutineEditClose").addEventListener("click", closeRoutineEdit);
+      $id("rlRoutineEditCancel").addEventListener("click", closeRoutineEdit);
+      $id("rlRoutineEditModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeRoutineEdit(); });
+      $id("rlRoutineNoTime").addEventListener("click", () => { $id("rlRoutineTargetTime").value = ""; });
+      $id("rlRoutineEditSave").addEventListener("click", () => {
+        const h = state.habits.find(x => x.id === editingRoutineId);
+        if (!h) { closeRoutineEdit(); return; }
+        const title = $id("rlRoutineTitle").value.trim();
+        if (title) h.name = title;
+        h.period = $id("rlRoutinePeriod").value;
+        const xp = parseInt($id("rlRoutineXp").value, 10);
+        h.xp = Number.isFinite(xp) ? Math.max(0, Math.min(500, xp)) : (h.xp || 15);
+        h.targetTime = $id("rlRoutineTargetTime").value || "";
+        const mins = parseInt($id("rlRoutineMinutes").value, 10);
+        h.minutes = Number.isFinite(mins) ? Math.max(0, Math.min(360, mins)) : (h.minutes || 0);
+        closeRoutineEdit();
+        refreshRoutine();
+      });
+      $id("rlStepEditClose").addEventListener("click", closeStepEdit);
+      $id("rlStepEditCancel").addEventListener("click", closeStepEdit);
+      $id("rlStepEditModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeStepEdit(); });
+      $id("rlStepEditSave").addEventListener("click", () => {
+        if (!editingStepRef) { closeStepEdit(); return; }
+        const title = $id("rlStepTitle").value.trim();
+        try {
+          const step = (adhdMicroSteps[editingStepRef.habitId] || []).find(x => x.id === editingStepRef.stepId);
+          if (step && title) {
+            step.text = title;
+            adhdWrite(ADHD_KEYS.steps, adhdMicroSteps);
+          }
+        } catch {}
+        closeStepEdit();
+        renderHabits();
+      });
+    })();
+
     // 17. BOOT (Hydrate icons, restore IndexedDB, init 3D Room, Wellness, Account & Intro!)
     // =========================================================================
     hydrateStaticIconSlots();
