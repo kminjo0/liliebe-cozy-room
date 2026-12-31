@@ -31,6 +31,15 @@ rules_version = '2';
 //   create: owner only (valid bucketId, ownerId == userId, bucketId == path, schema validated);
 //   update: owner only (valid bucketId, schema validated, ownerId & bucketId immutable);
 //   delete: owner only.
+// - Subcollection /users/{userId}/scrapbook_pages/{pageDocId}:
+//   fields: ownerId: string (required, immutable, == userId, size <= 128),
+//           pageId: string (required, immutable, size 1..128; "__book" = book settings),
+//           partIndex: number (required, 0..999), parts: number (required, 1..1000),
+//           payloadJson: string (required, size <= 650000; chunked when larger),
+//           clientUpdatedAt: number (required, >= 0),
+//           deviceLabel: string (optional, size <= 80),
+//           updatedAt: timestamp (required)
+//   get, list, delete: owner only; create/update: owner only, schema validated.
 // - All other paths: denied by default.
 
 service cloud.firestore {
@@ -102,6 +111,30 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidScrapbookPage(data, userId) {
+      return data.keys().hasAll(['ownerId', 'pageId', 'partIndex', 'parts', 'payloadJson', 'clientUpdatedAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'pageId', 'partIndex', 'parts', 'payloadJson', 'clientUpdatedAt', 'deviceLabel', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() > 0
+        && data.ownerId.size() <= 128
+        && data.pageId is string
+        && data.pageId.size() > 0
+        && data.pageId.size() <= 128
+        && data.partIndex is number
+        && data.partIndex >= 0
+        && data.partIndex <= 999
+        && data.parts is number
+        && data.parts >= 1
+        && data.parts <= 1000
+        && data.payloadJson is string
+        && data.payloadJson.size() <= 650000
+        && data.clientUpdatedAt is number
+        && data.clientUpdatedAt >= 0
+        && (!('deviceLabel' in data) || (data.deviceLabel is string && data.deviceLabel.size() <= 80))
+        && data.updatedAt is timestamp;
+    }
+
     match /users/{userId} {
       allow get, delete: if isOwner(userId);
       allow list: if false;
@@ -109,6 +142,15 @@ service cloud.firestore {
       allow update: if isOwner(userId)
         && isValidUser(request.resource.data, userId)
         && areImmutableFieldsUnchanged(['uid', 'createdAt']);
+
+      match /scrapbook_pages/{pageDocId} {
+        allow get, list, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidScrapbookPage(request.resource.data, userId);
+        allow update: if isOwner(userId)
+          && isValidScrapbookPage(request.resource.data, userId)
+          && areImmutableFieldsUnchanged(['ownerId', 'pageId']);
+      }
 
       match /sync_buckets/{bucketId} {
         allow get, list, delete: if isOwner(userId);
