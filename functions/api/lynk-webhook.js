@@ -10,7 +10,7 @@ export async function onRequestPost({request,env}){
   const sig=request.headers.get('X-Lynk-Signature')||'';
   const expect=await sha256hex(String(md.grandTotal??d.grandTotal??'')+String(md.refId??d.refId??'')+String(body.message_id??d.message_id??'')+(env.LYNK_MERCHANT_KEY||''));
   // signature check softened: log mismatch but continue (test phase)
-  let email=md.customerEmail||md.email||d.customer_email||d.email||md.customer_email||md.buyerEmail||md.buyer_email; if(!email){const m=JSON.stringify(body).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g); email=(m||[]).find(e=>!e.includes('liliebeworld')&&!e.includes('lynk'))}
+  let email=(md.customer&&md.customer.email)||md.customerEmail||md.email||d.customer_email||d.email||md.customer_email||md.buyerEmail||md.buyer_email; if(!email){const m=JSON.stringify(body).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g); email=(m||[]).find(e=>!e.includes('liliebeworld')&&!e.includes('lynk'))}
   const code=genCode(), hash=await sha256hex(code.replace(/-/g,''));
   // store license in Firestore (REST, api key; rules must allow create by webhook doc shape)
   const pid=env.FIREBASE_PROJECT_ID||'curious-team-13zd3';
