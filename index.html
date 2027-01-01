@@ -2371,9 +2371,9 @@
     .rl-step-actions button { min-height:36px; }
     #hubHabitAddForm input, #hubHabitAddForm select { min-width:0; max-width:100%; }
     #hubHabitInput { flex:1 1 150px; }
-    .rl-modal-backdrop { position:fixed; inset:0; z-index:10020; background:rgba(56,30,50,.45); display:flex; align-items:center; justify-content:center; padding:14px; }
-    .rl-modal-backdrop.hidden { display:none !important; }
-    .rl-modal-card { width:min(520px,100%); max-height:92vh; overflow:auto; background:#FFFDFB; border:2px solid #6B3F52; border-radius:22px; box-shadow:0 8px 0 rgba(107,63,82,.25),0 24px 50px rgba(56,30,50,.35); padding:16px; color:#4E2A3A; }
+    .rl-modal-backdrop { position:fixed; inset:0; z-index:10020; height:100dvh; box-sizing:border-box; background:rgba(56,30,50,.45); display:flex; align-items:center; justify-content:center; padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px)); overflow:hidden; }
+    .rl-modal-backdrop.hidden { display:none !important; pointer-events:none !important; }
+    .rl-modal-card { width:min(520px,100%); max-height:100%; overflow:auto; background:#FFFDFB; border:2px solid #6B3F52; border-radius:22px; box-shadow:0 8px 0 rgba(107,63,82,.25),0 24px 50px rgba(56,30,50,.35); padding:16px; color:#4E2A3A; }
     .rl-field { display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:800; color:#6B3F52; min-width:0; }
     .rl-field input, .rl-field select, .rl-field textarea { width:100%; min-width:0; font-size:16px; font-weight:700; color:#4E2A3A; background:#FFF1F5; border:1.5px solid rgba(107,63,82,.25); border-radius:14px; padding:9px 11px; outline:none; }
     .rl-undo-toast { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:10030; display:flex; align-items:center; gap:10px; max-width:calc(100vw - 24px); background:#4E2A3A; color:#FFFDFB; border:2px solid #FFFDFB; border-radius:999px; padding:8px 10px 8px 16px; box-shadow:0 12px 30px rgba(56,30,50,.4); font-size:12px; font-weight:800; }
@@ -2419,9 +2419,9 @@
     .rl-page-thumb { flex:0 0 auto; width:74px; border:2px solid rgba(107,63,82,.25); border-radius:12px; background:#FFF1F5; padding:4px; cursor:pointer; color:#6B3F52; font-size:9px; font-weight:900; }
     .rl-page-thumb.is-active { border-color:#F48DA9; box-shadow:0 0 0 2px #FADCE6; }
     .rl-page-thumb canvas, .rl-page-thumb img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; background:#FFFDFB; display:block; }
-    .rl-book-backdrop { position:fixed; inset:0; z-index:10015; background:linear-gradient(90deg,rgba(250,220,230,.75) 50%,transparent 50%),linear-gradient(rgba(250,220,230,.75) 50%,transparent 50%),#FFF1F5; background-size:34px 34px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; }
-    .rl-book-backdrop.hidden { display:none !important; }
-    .rl-book-stage { position:relative; width:min(98vw,1120px); height:min(79vh,780px); perspective:1600px; display:flex; align-items:center; justify-content:center; }
+    .rl-book-backdrop { position:fixed; inset:0; z-index:10015; height:100dvh; box-sizing:border-box; background:linear-gradient(90deg,rgba(250,220,230,.75) 50%,transparent 50%),linear-gradient(rgba(250,220,230,.75) 50%,transparent 50%),#FFF1F5; background-size:34px 34px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px)); overflow:hidden; }
+    .rl-book-backdrop.hidden { display:none !important; pointer-events:none !important; }
+    .rl-book-stage { position:relative; flex:1 1 auto; min-height:0; width:min(98vw,1120px); max-height:780px; perspective:1600px; display:flex; align-items:center; justify-content:center; }
     .rl-book-spread { position:relative; display:flex; height:100%; max-width:100%; filter:drop-shadow(0 24px 34px rgba(78,42,58,.35)); }
     .rl-book-page { position:relative; height:100%; background:#FFFDFB; overflow:hidden; }
     .rl-book-page canvas { width:100%; height:100%; display:block; }
@@ -2429,7 +2429,7 @@
     .rl-book-leaf canvas { width:100%; height:100%; display:block; backface-visibility:hidden; }
     .rl-book-shadow { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,transparent 46%,rgba(78,42,58,.22) 50%,transparent 54%); z-index:4; }
     .rl-spiral { position:absolute; top:0; bottom:0; width:18px; transform:translateX(-50%); z-index:6; background:radial-gradient(circle at 50% 12px,transparent 5px,#B493A3 5.5px,#B493A3 7px,transparent 7.5px); background-size:18px 34px; background-repeat:repeat-y; pointer-events:none; }
-    .rl-book-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; padding-bottom:env(safe-area-inset-bottom,0px); max-width:96vw; }
+    .rl-book-controls { flex:0 0 auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; max-width:100%; }
     .rl-book-controls button { min-height:40px; padding:8px 16px; border-radius:999px; border:1.8px solid #6B3F52; background:#FFFDFB; color:#6B3F52; font-weight:900; cursor:pointer; }
     .rl-progress { width:100%; height:12px; border-radius:999px; background:#FCEEF2; overflow:hidden; border:1px solid rgba(107,63,82,.25); }
     .rl-progress > div { height:100%; width:0%; background:#F48DA9; transition:width .2s; }
@@ -11726,6 +11726,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     // =========================================================================
     let activeMainTab = "home", activePlanSub = "today", activePetsSub = "care", activeJournalSub = "habits";
     function switchMainTab(tab, sub = null) {
+      // Switching tabs always closes the scrapbook book/export overlays
+      // cleanly first, so no invisible backdrop can block the nav.
+      if (window.__rlCloseBookOverlays &&
+          ["rlBookModal", "rlVideoModal"].some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains("hidden");
+          })) window.__rlCloseBookOverlays();
       activeMainTab = tab;
       document.getElementById("tabPaneHome").classList.toggle("hidden", tab !== "home");
       document.getElementById("tabPanePlan").classList.toggle("hidden", tab !== "plan");
@@ -11820,6 +11827,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
     const JOURNAL_SUB_ORDER = ["habits", "savings", "stock", "scrapbook", "vision", "stats", "receipt"];
     function switchJournalSub(sub, animateFlip = true) {
+      if (sub !== "scrapbook" && window.__rlCloseBookOverlays &&
+          ["rlBookModal", "rlVideoModal"].some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains("hidden");
+          })) window.__rlCloseBookOverlays();
       const prevSub = activeJournalSub;
       activeJournalSub = sub;
       const paneMap = {
@@ -30452,17 +30464,60 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         return out;
       }
       async function rlRenderBackCanvas(W, H) {
+        try { if (window.__rlEnsureFonts) await window.__rlEnsureFonts(); if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
         const t = rlTheme();
         const out = document.createElement("canvas"); out.width = W; out.height = H;
         const ctx = out.getContext("2d");
+        const useArt = !!(t.art && !rlBook.cover.useCustomCoverColor);
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, t.coverDark); grad.addColorStop(1, rlCoverColor());
+        grad.addColorStop(0, rlCoverColor()); grad.addColorStop(1, t.coverDark);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-        ctx.globalAlpha = 0.06; ctx.fillStyle = "#000";
-        for (let i = 0; i < 900; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = "rgba(232,201,138,.55)"; ctx.lineWidth = Math.max(1.5, W * 0.003);
-        ctx.strokeRect(W * 0.058, H * 0.058, W * 0.884, H * 0.884);
+        if (useArt) {
+          // Same theme art as the front cover, with the centre medallion
+          // covered by a plain themed panel so the back keeps the ornate
+          // filigree border but reads as a back cover, not a second front.
+          const artImg = await loadImgSafe(t.art);
+          if (artImg) {
+            ctx.drawImage(artImg, 0, 0, W, H);
+            // Oval plaque over the front medallion: themed gradient, accent
+            // rings, motif in the middle. Border art + small RoseLock from
+            // the cover art stay visible, so it matches the front theme.
+            const cxp = W / 2, cyp = H * 0.46, rx = W * 0.225, ry = H * 0.205;
+            const plaque = ctx.createLinearGradient(cxp - rx, cyp - ry, cxp + rx, cyp + ry);
+            plaque.addColorStop(0, rlCoverColor()); plaque.addColorStop(1, t.coverDark);
+            ctx.save();
+            ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = W * 0.02; ctx.shadowOffsetY = H * 0.008;
+            ctx.beginPath(); ctx.ellipse(cxp, cyp, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fillStyle = plaque; ctx.fill();
+            ctx.restore();
+            ctx.beginPath(); ctx.ellipse(cxp, cyp, rx, ry, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = t.accent; ctx.globalAlpha = 0.9;
+            ctx.lineWidth = Math.max(2, W * 0.005); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(cxp, cyp, rx * 0.92, ry * 0.92, 0, 0, Math.PI * 2);
+            ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1.2, W * 0.0025); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        } else {
+          ctx.globalAlpha = 0.06; ctx.fillStyle = "#000";
+          for (let i = 0; i < 900; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = Math.max(2, W * 0.005);
+          ctx.strokeRect(W * 0.04, H * 0.04, W * 0.92, H * 0.92);
+          ctx.strokeStyle = t.accent; ctx.globalAlpha = 0.8;
+          ctx.lineWidth = Math.max(1.5, W * 0.003);
+          ctx.strokeRect(W * 0.058, H * 0.058, W * 0.884, H * 0.884);
+          ctx.globalAlpha = 1;
+        }
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = Math.round(W * 0.085) + "px serif";
+        ctx.fillText(t.motif, W / 2, H * 0.46);
+        if (!useArt) {
+          ctx.fillStyle = t.titleColor;
+          ctx.font = "600 " + Math.round(W * 0.034) + "px 'Cormorant Garamond', serif";
+          ctx.globalAlpha = 0.92;
+          ctx.fillText("RoseLock", W / 2, H * 0.845);
+          ctx.globalAlpha = 1;
+        }
         return out;
       }
       function rlDeskPatternName() {
@@ -31060,6 +31115,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         let pageW = pageH * pageAR;
         if (st.zoom1 && !closed) { pageW = Math.min(stageW * 0.94, stageH * pageAR); pageH = pageW / pageAR; }
         spreadEl.innerHTML = "";
+        spreadEl.style.transform = "";
+        spreadEl.style.transition = "";
         spreadEl.style.width = (closed || st.zoom1 ? pageW : pageW * 2) + "px";
         spreadEl.style.height = pageH + "px";
         spreadEl.style.position = "relative";
@@ -31087,7 +31144,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         };
         if (closed) {
           spreadEl.appendChild(mkPage(spread.kind === "closed" ? right : left, "right"));
-          if (rlBook.cover.pen && spread.kind === "closed") {
+          if (rlBook.cover.pen) {
             const pen = document.createElement("canvas");
             pen.width = 60; pen.height = Math.round(pageH * 0.92);
             pen.style.cssText = "position:absolute;right:-" + Math.round(pageW * 0.20) + "px;top:4%;height:92%;transform:rotate(7deg);filter:drop-shadow(0 10px 12px rgba(56,30,50,.3));transition:opacity .5s,transform .5s;";
@@ -31135,23 +31192,82 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const forward = nextIndex > st.index;
         const cur = st.book.spreads[st.index];
         const nxt = st.book.spreads[nextIndex];
-        // Closed -> open: cover swings leftward, pen slides/fades out.
-        if (cur.kind === "closed" && forward) {
-          st.turning = true;
-          const pen = document.getElementById("rlBookPen");
-          if (pen) { pen.style.opacity = "0"; pen.style.transform = "rotate(7deg) translateX(46px)"; }
-          const spreadEl = document.getElementById("rlBookSpread");
+        const spreadEl = document.getElementById("rlBookSpread");
+        const stage = document.getElementById("rlBookStage");
+        // Page widths in spread vs closed pose, for smooth rescale/recentre.
+        const stageW = stage.clientWidth || Math.min(window.innerWidth * 0.96, 980);
+        const stageH = stage.clientHeight || window.innerHeight * 0.72;
+        const spreadPageW = Math.min(stageH * 0.985, (stageW * 0.495) / 0.75) * 0.75;
+        const closedPageW = Math.min(stageH * 0.985, (stageW * 0.8) / 0.75) * 0.75;
+        const mkLeaf = (frontCanvas, backCanvas, leftPx, w, h, origin) => {
           const leaf = document.createElement("div");
-          const w = spreadEl.clientWidth, h = spreadEl.clientHeight;
-          leaf.style.cssText = "position:absolute;left:0;top:0;width:" + w + "px;height:" + h + "px;transform-origin:left center;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.3,1);z-index:8;pointer-events:none;";
-          const front = rlCloneCanvas(st.book.cover);
-          front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:2px 10px 10px 2px;";
-          const backFace = rlCloneCanvas(st.book.inside);
-          backFace.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);border-radius:10px 2px 2px 10px;";
+          leaf.style.cssText = "position:absolute;left:" + leftPx + "px;top:0;width:" + w + "px;height:" + h +
+            "px;transform-origin:" + origin + " center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.3,.7,.3,1);z-index:8;pointer-events:none;";
+          const front = rlCloneCanvas(frontCanvas);
+          front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:2px 10px 10px 2px;background:#FFFDF8;";
+          const backFace = rlCloneCanvas(backCanvas);
+          backFace.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);border-radius:10px 2px 2px 10px;background:#FFFDF8;";
           leaf.appendChild(front); leaf.appendChild(backFace);
           spreadEl.appendChild(leaf);
-          requestAnimationFrame(() => { leaf.style.transform = "rotateY(-180deg)"; });
-          setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 780);
+          return leaf;
+        };
+        const fadePen = show => {
+          const pen = document.getElementById("rlBookPen");
+          if (pen && !show) { pen.style.opacity = "0"; pen.style.transform = "rotate(7deg) translateX(46px)"; }
+          if (show && rlBook.cover.pen && !pen) {
+            const h = spreadEl.clientHeight;
+            const p = document.createElement("canvas");
+            p.width = 60; p.height = Math.round(h * 0.92);
+            p.style.cssText = "position:absolute;right:-" + Math.round(spreadEl.clientWidth * 0.10) +
+              "px;top:4%;height:92%;transform:rotate(7deg) translateX(46px);opacity:0;filter:drop-shadow(0 10px 12px rgba(56,30,50,.3));transition:opacity .82s,transform .82s;z-index:9;";
+            p.id = "rlBookPen";
+            rlDrawPen(p.getContext("2d"), 30, p.height / 2, p.height * 0.96, 0, 1);
+            spreadEl.appendChild(p);
+            requestAnimationFrame(() => { p.style.opacity = "1"; p.style.transform = "rotate(7deg)"; });
+          }
+        };
+        const swing = (leaf, deg, spreadTransform) => {
+          st.turning = true;
+          spreadEl.style.transition = "transform .82s cubic-bezier(.3,.7,.3,1)";
+          requestAnimationFrame(() => {
+            leaf.style.transform = "rotateY(" + deg + "deg)";
+            if (spreadTransform) spreadEl.style.transform = spreadTransform;
+          });
+          setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 850);
+        };
+        // Closed front cover -> open: cover swings left, book rescales to spread.
+        if (cur.kind === "closed" && forward) {
+          fadePen(false);
+          const w = spreadEl.clientWidth, h = spreadEl.clientHeight;
+          const leaf = mkLeaf(st.book.cover, st.book.inside, 0, w, h, "left");
+          swing(leaf, -180, "scale(" + (spreadPageW / closedPageW) + ")");
+          return;
+        }
+        // Title spread -> closed front cover: inside cover swings right.
+        if (nxt.kind === "closed" && cur.kind === "title") {
+          const pageW = spreadEl.clientWidth / 2, h = spreadEl.clientHeight;
+          const leaf = mkLeaf(st.book.inside, st.book.cover, 0, pageW, h, "right");
+          const s = closedPageW / spreadPageW;
+          fadePen(true);
+          swing(leaf, 180, "translateX(" + (-s * pageW / 2) + "px) scale(" + s + ")");
+          return;
+        }
+        // Closing spread -> back cover: inside back cover swings left over
+        // the closing page, printed back cover landing on top, recentred.
+        if (nxt.kind === "back" && cur.kind === "closing") {
+          const pageW = spreadEl.clientWidth / 2, h = spreadEl.clientHeight;
+          const leaf = mkLeaf(st.book.backInside, st.book.back, pageW, pageW, h, "left");
+          const s = closedPageW / spreadPageW;
+          fadePen(true);
+          swing(leaf, -180, "translateX(" + (s * pageW / 2) + "px) scale(" + s + ")");
+          return;
+        }
+        // Back cover -> closing spread: reverse swing.
+        if (cur.kind === "back" && nxt.kind === "closing") {
+          fadePen(false);
+          const w = spreadEl.clientWidth, h = spreadEl.clientHeight;
+          const leaf = mkLeaf(st.book.back, st.book.backInside, 0, w, h, "right");
+          swing(leaf, 180, "scale(" + (spreadPageW / closedPageW) + ")");
           return;
         }
         if (st.zoom1 || cur.kind === "back" || nxt.kind === "closed" || nxt.kind === "back") {
@@ -31161,7 +31277,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         // Double-sided page turn across the spine.
         st.turning = true;
-        const spreadEl = document.getElementById("rlBookSpread");
         const pageW = spreadEl.clientWidth / 2, pageH = spreadEl.clientHeight;
         const curC = rlSpreadCanvases(st.book, cur);
         const nxtC = rlSpreadCanvases(st.book, nxt);
@@ -31186,28 +31301,58 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
       function rlBookGoTo(i) { rlBookTurnTo(i); }
       (function initBookView() {
+        // Portal the book/export modals to <body>: they live inside the
+        // journal scrapbook pane, whose ancestors (hidden panes, transforms)
+        // can trap a fixed overlay, cover the nav, or push Close off-screen.
+        ["rlBookModal", "rlVideoModal"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+        });
+        let rlPrevBodyOverflow = null;
+        const rlLockScroll = () => {
+          if (rlPrevBodyOverflow == null) rlPrevBodyOverflow = document.body.style.overflow || "";
+          document.body.style.overflow = "hidden";
+        };
+        const rlUnlockScroll = () => {
+          if (rlPrevBodyOverflow != null) {
+            document.body.style.overflow = rlPrevBodyOverflow;
+            rlPrevBodyOverflow = null;
+          }
+          document.body.style.pointerEvents = "";
+          document.documentElement.style.pointerEvents = "";
+        };
+        // Single close path: hides both overlays, stops the 3D loop/tween,
+        // restores scroll + pointer events so nav tabs work again.
+        const rlCloseBookOverlays = () => {
+          ["rlBookModal", "rlVideoModal"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) { el.classList.add("hidden"); el.style.pointerEvents = ""; }
+          });
+          rlBookState = null;
+          rlBook3DStop();
+          rlUnlockScroll();
+        };
+        window.__rlCloseBookOverlays = rlCloseBookOverlays;
+        window.__rlLockBookScroll = rlLockScroll;
         document.getElementById("rlBtnViewBook")?.addEventListener("click", async () => {
           const modal = document.getElementById("rlBookModal");
           modal.classList.remove("hidden");
+          modal.style.pointerEvents = "";
+          rlLockScroll();
           document.getElementById("rlBookIndicator").textContent = "Preparing journal…";
           rlBook3DStop();
           const book = await rlBuildBookPages(840);
-          rlBookState = { book, index: 0, turning: false, zoom1: window.innerWidth < 560 ? false : false, zoomSide: "right" };
+          if (modal.classList.contains("hidden")) return; // closed while preparing
+          rlBookState = { book, index: 0, turning: false, zoom1: false, zoomSide: "right" };
           rlRenderBookView();
           if (book.pages.length === 0) {
             document.getElementById("rlBookIndicator").textContent = "No pages in this date range ♡ — clear the filter in Book Pages";
             showToast(locW("Tidak ada halaman di rentang tanggal ini ♡", "No pages in this date range ♡"));
           }
         });
-        document.getElementById("rlBookClose")?.addEventListener("click", () => {
-          document.getElementById("rlBookModal").classList.add("hidden");
-          rlBookState = null;
-          rlBook3DStop();
-        });
+        document.getElementById("rlBookClose")?.addEventListener("click", rlCloseBookOverlays);
         const rlCloseBookToEditor = async pageId => {
-          document.getElementById("rlBookModal").classList.add("hidden");
-          rlBookState = null;
-          rlBook3DStop();
+          rlCloseBookOverlays();
           if (pageId && typeof loadScrapbookDate === "function") await loadScrapbookDate(pageId);
           document.getElementById("scrapCanvasBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
         };
@@ -31456,29 +31601,52 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           new THREE.MeshBasicMaterial({ map: rlMakeCanvasTex(THREE, gutC, renderer), transparent: true, depthWrite: false }));
         gutter.position.z = 0.035; bookGroup.add(gutter);
 
-        // Front cover on a spine hinge (board + printed front + lining back)
-        function mkCover(frontCanvas, insideCanvas) {
+        // Cover on a spine hinge (board + printed outside + lining inside).
+        // Front cover: outside faces up when closed, lining underneath.
+        // Back cover (opts.back): the hinge sits on the right half of the
+        // open spread, so the lining faces up and the printed back cover is
+        // underneath; swinging it left over the closing page brings the
+        // printed side up, upright and unmirrored.
+        function mkCover(frontCanvas, insideCanvas, opts) {
+          const isBack = !!(opts && opts.back);
           const hinge = new THREE.Group();
+          const mats = [];
+          const boardMat = leatherMat.clone(); mats.push(boardMat);
           const board = new THREE.Mesh(
             new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW + 0.045, PH + 0.06, 0.05),
               { depth: 0.05, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 2 }),
-            leatherMat);
+            boardMat);
           board.position.set(PW / 2, 0, 0);
           board.castShadow = true; board.receiveShadow = true;
           hinge.add(board);
-          const front = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035),
-            new THREE.MeshStandardMaterial({ map: pageTexture(frontCanvas), roughness: 0.58, metalness: 0.05 }));
-          front.position.set(PW / 2, 0, 0.066);
-          hinge.add(front);
-          if (insideCanvas) {
-            const inside = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035),
-              new THREE.MeshStandardMaterial({ map: pageTexture(insideCanvas), roughness: 0.85 }));
-            inside.rotation.y = Math.PI;
-            inside.position.set(PW / 2, 0, -0.002);
-            hinge.add(inside);
+          const mkFace = (canvas, z, flip, rough) => {
+            if (!canvas) return;
+            const mat = new THREE.MeshStandardMaterial({ map: pageTexture(canvas), roughness: rough, metalness: 0.04 });
+            mats.push(mat);
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035), mat);
+            if (flip) m.rotation.y = Math.PI;
+            m.position.set(PW / 2, 0, z);
+            m.receiveShadow = true;
+            hinge.add(m);
+          };
+          if (isBack) {
+            mkFace(insideCanvas, 0.066, false, 0.85);   // inside back cover, up while open
+            mkFace(frontCanvas, -0.002, true, 0.58);    // printed back cover, underneath
+          } else {
+            mkFace(frontCanvas, 0.066, false, 0.58);
+            mkFace(insideCanvas, -0.002, true, 0.85);
           }
+          hinge.userData.mats = mats;
           bookGroup.add(hinge);
           return hinge;
+        }
+        function setHingeOpacity(hinge, alpha) {
+          if (!hinge) return;
+          hinge.userData.mats.forEach(m => {
+            m.transparent = alpha < 0.999;
+            m.opacity = alpha;
+            m.depthWrite = alpha >= 0.999;
+          });
         }
         const coverHinge = mkCover(book.cover, book.inside);
         coverHinge.position.z = 0.045;
@@ -31496,8 +31664,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           clipGroup.position.set(PW / 2, PH * 0.17, 0.105);
           coverHinge.add(clipGroup);
         }
-        // Back cover (closed end state) — separate hinge shown at the end
-        const backHinge = book.back ? mkCover(book.back, null) : null;
+        // Back cover hinge: lining up on the right half, printed back
+        // underneath; it swings left over the closing page to close.
+        const backHinge = book.back ? mkCover(book.back, book.backInside, { back: true }) : null;
         if (backHinge) { backHinge.visible = false; backHinge.position.z = 0.045; }
 
         // Turning leaf: bending plane, double-sided textures
@@ -31606,74 +31775,149 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const dW = (needW / 2) / (Math.tan(vFov) * aspect);
           return Math.max(dH, dW) * 1.015;
         }
-        // frame: same shape as rlDrawBookFrame frames + {zoom1, zoomSide}
+        // frame: same shape as rlDrawBookFrame frames + {zoom1, zoomSide, loopFlip}
         function setFrame(frame) {
           const spreads = book.spreads;
           const spread = spreads[Math.max(0, Math.min(spreads.length - 1, frame.spreadIndex))];
           const opening = frame.coverOpen != null;
           const closing = frame.closing != null;
+          const loopFlip = frame.loopFlip != null;
           const total = spreads.length;
           const progress = total <= 1 ? 0 : frame.spreadIndex / (total - 1);
-          const closedKind = (spread.kind === "closed" || spread.kind === "back") && !opening && !closing;
+          const closedKind = (spread.kind === "closed" || spread.kind === "back") && !opening && !closing && !loopFlip;
+          const lerp = (a, b, p) => a + (b - a) * p;
+          // Closing direction: to the back cover (from the closing spread)
+          // or back to the front cover (from the title spread / loop).
+          const nextSpread = spreads[Math.min(total - 1, frame.spreadIndex + 1)];
+          const toBack = closing && frame.closingTo
+            ? frame.closingTo === "back"
+            : !!(closing && backHinge && nextSpread && nextSpread.kind === "back" && frame.spreadIndex > 1);
+          // 0 = open spread framing, 1 = closed-book framing. Interpolated
+          // through opening/closing so the camera never jumps in size.
+          let closedAmt = closedKind ? 1 : 0;
+          if (opening) closedAmt = 1 - frame.coverOpen;
+          else if (closing) closedAmt = frame.closing;
+          else if (loopFlip) closedAmt = backHinge ? 1 : frame.loopFlip;
           // Underlying spread
           let under = spread;
           if (opening) under = spreads[1];
-          else if (closing && frame.spreadIndex > 0 && spreads[frame.spreadIndex].kind !== "back") under = spreads[frame.spreadIndex];
+          else if (closing && spread.kind !== "back") under = spread;
           const uc = rlSpreadCanvases(book, under);
-          const showPages = !closedKind;
+          const showPages = !closedKind && !loopFlip;
           pageL.visible = showPages && !!uc.left;
           pageR.visible = showPages && !!uc.right;
           if (showPages) { setPage(pageL, uc.left); setPage(pageR, uc.right); }
-          blockL.visible = blockR.visible = backBoard.visible = showPages || closing || opening;
+          blockL.visible = blockR.visible = backBoard.visible = true;
+          blockL.position.x = -PW / 2; blockR.position.x = PW / 2;
+          blockL.rotation.y = 0; blockR.rotation.y = 0;
           gutter.visible = showPages;
           const lt = 0.35 + progress * 1.15, rt = 0.35 + (1 - progress) * 1.15;
           blockL.scale.z = lt; blockL.position.z = -0.02 - 0.045 * lt;
           blockR.scale.z = rt; blockR.position.z = -0.02 - 0.045 * rt;
+          backBoard.scale.x = 1; backBoard.position.x = 0;
           // Covers
           coverHinge.visible = false;
-          if (backHinge) backHinge.visible = false;
+          coverHinge.position.x = 0; coverHinge.rotation.y = 0;
+          setHingeOpacity(coverHinge, 1);
+          if (backHinge) {
+            backHinge.visible = false;
+            backHinge.position.x = 0; backHinge.rotation.y = 0;
+            setHingeOpacity(backHinge, 1);
+          }
           leaf.visible = false;
           let bookX = 0;
-          if (spread.kind === "closed" && !opening && !closing) {
+          let bookCenterX = 0; // world x of the (closed) book centre, for the pen
+          let swingLift = 0;
+          if (loopFlip) {
+            // Loop ending: crossfade the closed back cover into the closed
+            // front cover in place (same centre, pen already beside it),
+            // with a gentle lift so it reads as the book being flipped over.
+            const p = frame.loopFlip;
+            swingLift = Math.sin(p * Math.PI) * 0.10;
+            bookX = 0; bookCenterX = 0.12;
+            blockL.visible = false; gutter.visible = false;
+            blockR.visible = true; blockR.scale.z = 1.5;
+            blockR.position.set(0.12, 0, -0.075);
+            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = 0.12;
+            if (backHinge) {
+              backHinge.visible = p < 0.999;
+              backHinge.rotation.y = -Math.PI;
+              backHinge.position.x = PW / 2 + 0.12;
+              setHingeOpacity(backHinge, 1 - p);
+            } else {
+              // No back cover: fade the front cover in over the last spread.
+              pageL.visible = p < 0.6 && !!uc.left;
+              pageR.visible = p < 0.6 && !!uc.right;
+              if (pageL.visible) setPage(pageL, uc.left);
+              if (pageR.visible) setPage(pageR, uc.right);
+              bookX = (-PW / 2 + 0.12) * p;
+              blockR.position.x = lerp(PW / 2, PW / 2, p);
+              backBoard.scale.x = lerp(1, 0.515, p);
+              backBoard.position.x = (PW / 2) * p;
+            }
+            coverHinge.visible = p > 0.001;
+            coverHinge.rotation.y = 0;
+            coverHinge.position.x = backHinge ? (-PW / 2 + 0.12) : 0;
+            setHingeOpacity(coverHinge, p);
+          } else if (spread.kind === "closed" && !opening && !closing) {
             coverHinge.visible = true;
             coverHinge.rotation.y = 0;
-            bookX = -PW / 2 + 0.12;
-            blockL.visible = blockR.visible = backBoard.visible = false;
+            bookX = -PW / 2 + 0.12; bookCenterX = 0.12;
+            blockL.visible = false; gutter.visible = false;
             // closed paper block under cover
             blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, -0.075);
             backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = PW / 2;
           } else if (opening) {
             const p = frame.coverOpen;
+            swingLift = Math.sin(p * Math.PI) * 0.07;
             coverHinge.visible = true;
             coverHinge.rotation.y = -p * Math.PI;
             bookX = (-PW / 2 + 0.12) * (1 - p);
+            bookCenterX = 0.12 * (1 - p);
             backBoard.scale.x = 0.515 + 0.485 * p; backBoard.position.x = (PW / 2) * (1 - p);
-          } else if (closing) {
+            blockR.scale.z = lerp(1.5, rt, p); blockR.position.z = -0.02 - 0.045 * blockR.scale.z;
+            if (p < 0.02) { pageL.visible = false; gutter.visible = false; }
+          } else if (closing && toBack && backHinge) {
+            // Back cover swings left over the closing page on its spine
+            // hinge (lining up first, printed back cover landing on top),
+            // while the whole book recentres smoothly to the closed pose.
             const p = frame.closing;
-            const toBack = spreads[Math.min(total - 1, frame.spreadIndex + 1)] &&
-              spreads[Math.min(total - 1, frame.spreadIndex + 1)].kind === "back" && frame.spreadIndex > 1;
-            if (toBack && backHinge) {
-              // Right-side pages + back board swing over to the left, then settle centered.
-              backHinge.visible = true;
-              backHinge.rotation.y = -p * Math.PI;
-              bookX = (-PW / 2 + 0.12) * p;
-              backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
-              if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
-            } else {
-              coverHinge.visible = true;
-              coverHinge.rotation.y = -(1 - p) * Math.PI;
-              bookX = (-PW / 2 + 0.12) * p;
-              backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
-              if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
-            }
+            swingLift = Math.sin(p * Math.PI) * 0.07;
+            backHinge.visible = true;
+            backHinge.rotation.y = -p * Math.PI;
+            bookX = (PW / 2 + 0.12) * p;
+            bookCenterX = 0.12 * p;
+            // The hinge board replaces the right paper block + right page.
+            blockR.visible = false;
+            pageR.visible = false;
+            gutter.visible = p < 0.85;
+            // Left page stack becomes the closed book's page block.
+            blockL.scale.z = lerp(lt, 1.5, p);
+            blockL.position.z = -0.02 - 0.045 * blockL.scale.z;
+            if (p > 0.98) { pageL.visible = false; gutter.visible = false; }
+            backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = -(PW / 2) * p;
+          } else if (closing) {
+            // Front cover swings right over the title page, in reverse of
+            // the opening animation.
+            const p = frame.closing;
+            swingLift = Math.sin(p * Math.PI) * 0.07;
+            coverHinge.visible = true;
+            coverHinge.rotation.y = -(1 - p) * Math.PI;
+            bookX = (-PW / 2 + 0.12) * p;
+            bookCenterX = 0.12 * p;
+            backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
+            blockR.scale.z = lerp(rt, 1.5, p); blockR.position.z = -0.02 - 0.045 * blockR.scale.z;
+            if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
           } else if (spread.kind === "back") {
-            if (backHinge) { backHinge.visible = true; backHinge.rotation.y = 0; }
-            bookX = -PW / 2 + 0.12;
-            blockL.visible = false; gutter.visible = false;
-            blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, -0.075);
-            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = PW / 2;
+            // Closed on the back cover: hinge fully swung over, printed
+            // side up, book centred exactly like the closed front cover.
+            if (backHinge) { backHinge.visible = true; backHinge.rotation.y = -Math.PI; }
+            bookX = PW / 2 + 0.12; bookCenterX = 0.12;
+            blockR.visible = false; gutter.visible = false;
+            pageL.visible = pageR.visible = false;
+            blockL.visible = true; blockL.scale.z = 1.5; blockL.position.set(-PW / 2, 0, -0.075);
+            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = -PW / 2;
           } else {
-            backBoard.scale.x = 1; backBoard.position.x = 0;
             if (frame.turn != null && frame.turnFrom != null) {
               const from = spreads[frame.turnFrom];
               const fc = rlSpreadCanvases(book, from);
@@ -31691,38 +31935,38 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               if (!forward && p < 0.5) pageL.visible = false;
             }
           }
-          if (!closedKind && !opening && !closing && spread.kind !== "back") {
-            backBoard.scale.x = 1; backBoard.position.x = 0;
-          }
           bookGroup.position.x = bookX;
-          bookGroup.rotation.set(-0.07 + (orbit.rx || 0), (orbit.ry || 0), closedKind ? -0.015 : -0.006);
+          bookGroup.rotation.set(
+            -0.07 + (orbit.rx || 0) - swingLift * 0.35,
+            (orbit.ry || 0),
+            lerp(-0.006, -0.015, closedAmt));
           bookGroup.position.y = 0.02;
           // Lift clear of the desk plane at any tilt so corners never sink/clip.
-          const lift = 0.12 + Math.abs(Math.sin(orbit.rx || 0)) * 1.05 +
-            Math.abs(Math.sin(orbit.ry || 0)) * (closedKind ? 0.85 : 1.6);
+          const lift = 0.12 + swingLift + Math.abs(Math.sin(orbit.rx || 0)) * 1.05 +
+            Math.abs(Math.sin(orbit.ry || 0)) * (closedAmt > 0.5 ? 0.85 : 1.6);
           bookGroup.position.z = lift;
-          // Pen
+          // Pen returns beside the closed book (front or back cover alike).
           const penAlpha = (frame.penAlpha == null ? 0 : frame.penAlpha);
           penGroup.visible = penAlpha > 0.01 && rlBook.cover.pen && opts.includePhoto !== false;
           if (penGroup.visible) {
             penMats.forEach(m => { m.opacity = penAlpha; });
-            penGroup.position.x = bookX + PW + 0.34 + (frame.penSlide3D || 0);
+            penGroup.position.x = bookCenterX + PW / 2 + 0.34 + (frame.penSlide3D || 0);
             penGroup.position.y = -0.02;
             penGroup.position.z = 0.10 + Math.abs(Math.sin(orbit.rx || 0)) * 0.9;
           }
           // Tabs shift sides with progress
           tabMeshes.forEach(m => {
             const onRight = m.userData.spreadIdx > frame.spreadIndex;
-            m.visible = showPages && !closing;
+            m.visible = showPages && !closing && !opening;
             m.position.set(onRight ? PW + 0.045 : -PW - 0.045,
               PH * (0.34 - (m.userData.tabIndex % 6) * 0.135), -0.03);
           });
-          // Camera fit
+          // Camera fit, interpolated between spread and closed framing.
           const aspect = camera.aspect;
-          let needW = closedKind ? PW + 1.3 : PW * 2 + 0.62;
+          let needW = lerp(PW * 2 + 0.62, PW + 1.3, closedAmt);
           let needH = PH + 0.52;
-          let targetX = closedKind ? 0.18 : 0;
-          if (frame.zoom1 && !closedKind) {
+          let targetX = lerp(0, 0.18, closedAmt);
+          if (frame.zoom1 && closedAmt < 0.5) {
             needW = PW + 0.34; needH = PH + 0.4;
             targetX = frame.zoomSide === "left" ? -PW / 2 : PW / 2;
           }
@@ -31764,7 +32008,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const spread = st.book.spreads[st.index];
         return Object.assign({
           spreadIndex: st.index, turn: null, turnFrom: null, coverOpen: null, closing: null,
-          penAlpha: spread.kind === "closed" ? 1 : 0, penSlide3D: 0, showTabs: true,
+          penAlpha: (spread.kind === "closed" || spread.kind === "back") ? 1 : 0, penSlide3D: 0, showTabs: true,
           zoom1: st.zoom1, zoomSide: st.zoomSide
         }, extra || {});
       }
@@ -31893,13 +32137,20 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         } else if (nxt.kind === "closed") {
           rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
-              spreadIndex: from, closing: p, penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
+              spreadIndex: from, closing: p, closingTo: "front", penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
+        } else if (cur.kind === "back" && nxt.kind === "closing") {
+          // Reopen from the back cover: reverse of the closing swing.
+          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+            apply: p => rlBook3D.setFrame(rlBookFrameForState({
+              spreadIndex: nextIndex, closing: 1 - p, closingTo: "back",
+              penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
         } else if (cur.kind === "back") {
           finish();
         } else if (nxt.kind === "back") {
-          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
-              spreadIndex: from, closing: p, penAlpha: 0 })) };
+              spreadIndex: from, closing: p, closingTo: "back",
+              penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
         } else if (Math.abs(nextIndex - from) === 1 && !st.zoom1) {
           rlBook3DTween = { t0: performance.now(), dur: 640, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
@@ -31922,27 +32173,38 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
       function rlEaseInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function rlDrawBookFrame(ctx, W, H, book, frame) {
-        // frame: {spreadIndex, turn:0..1|null, turnFrom, coverOpen:0..1|null, closing:0..1|null, penAlpha, showTabs}
+        // frame: {spreadIndex, turn, turnFrom, coverOpen, closing, closingTo,
+        //         loopFlip, penAlpha, penSlide, showTabs}
         rlDrawDeskMat(ctx, W, H);
-        const t = rlTheme();
         const spreads = book.spreads;
-        const spread = spreads[frame.spreadIndex];
-        const closedKind = spread.kind === "closed" || spread.kind === "back";
+        const spread = spreads[Math.max(0, Math.min(spreads.length - 1, frame.spreadIndex))];
         const opening = frame.coverOpen != null;
         const closing = frame.closing != null;
-        // Book geometry: spread centered; closed book narrower + pen beside.
+        const loopFlip = frame.loopFlip != null;
+        const closedKind = (spread.kind === "closed" || spread.kind === "back") && !opening && !closing && !loopFlip;
+        const toBack = closing && (frame.closingTo ? frame.closingTo === "back"
+          : !!(book.back && spread.kind === "closing"));
+        const lerp = (a, b, p) => a + (b - a) * p;
+        // Geometry interpolated between open-spread and closed-book poses so
+        // opening/closing never jumps in size or position.
+        let closedAmt = closedKind ? 1 : 0;
+        if (opening) closedAmt = 1 - frame.coverOpen;
+        else if (closing) closedAmt = frame.closing;
+        else if (loopFlip) closedAmt = book.back ? 1 : frame.loopFlip;
         const maxBookW = W * 0.985, maxBookH = H * 0.94;
-        let pageH = Math.min(maxBookH, (maxBookW / 2) / (3 / 4));
-        let pageW = pageH * 3 / 4;
-        let bookW = pageW * 2;
-        let cx = W / 2;
-        if (closedKind && !opening && !closing) {
-          pageH = Math.min(maxBookH, (W * 0.74) / (3 / 4));
-          pageW = pageH * 3 / 4;
-          bookW = pageW;
-          cx = W * 0.46;
-        }
+        const spreadPageH = Math.min(maxBookH, (maxBookW / 2) / (3 / 4));
+        const closedPageH = Math.min(maxBookH, (W * 0.74) / (3 / 4));
+        const pageH = lerp(spreadPageH, closedPageH, closedAmt);
+        const pageW = pageH * 3 / 4;
+        const bookW = pageW * lerp(2, 1, closedAmt);
+        const cx = lerp(W / 2, W * 0.46, closedAmt); // book centre
         const x0 = cx - bookW / 2, y0 = H / 2 - pageH / 2;
+        // Spine x: centre of the spread; left edge of the closed front
+        // cover; right edge of the closed back cover.
+        let spineX = cx;
+        if (opening || (closing && !toBack)) spineX = lerp(W * 0.46 - pageW / 2, W / 2, opening ? frame.coverOpen : 1 - frame.closing);
+        else if (closing && toBack) spineX = lerp(W / 2, W * 0.46 + pageW / 2, frame.closing);
+        else if (closedKind) spineX = spread.kind === "back" ? cx + pageW / 2 : cx - pageW / 2;
         const progress = spreads.length <= 1 ? 0 : frame.spreadIndex / (spreads.length - 1);
         // Contact shadow + hardcover edge
         ctx.save();
@@ -31953,21 +32215,34 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (ctx.roundRect) ctx.roundRect(x0 - edge, y0 - edge, bookW + edge * 2, pageH + edge * 2, 14); else ctx.rect(x0 - edge, y0 - edge, bookW + edge * 2, pageH + edge * 2);
         ctx.fill();
         ctx.restore();
-        // Paper stack thickness lines
-        const leftStack = closedKind ? 3 : 2 + progress * 12;
-        const rightStack = closedKind ? 9 : 2 + (1 - progress) * 12;
+        // Paper stack thickness lines (fade out on the closing side)
+        const leftStack = lerp(2 + progress * 12, 3, closedAmt);
+        const rightStack = lerp(2 + (1 - progress) * 12, 9, closedAmt);
         ctx.fillStyle = "#FFFDFB";
         ctx.fillRect(x0 - leftStack, y0 + 3, leftStack, pageH - 6);
         ctx.fillRect(x0 + bookW, y0 + 3, rightStack, pageH - 6);
         ctx.strokeStyle = "rgba(160,130,145,.6)"; ctx.lineWidth = 1;
         for (let i = 1; i < leftStack; i += 2) { ctx.beginPath(); ctx.moveTo(x0 - i, y0 + 3); ctx.lineTo(x0 - i, y0 + pageH - 3); ctx.stroke(); }
         for (let i = 1; i < rightStack; i += 2) { ctx.beginPath(); ctx.moveTo(x0 + bookW + i, y0 + 3); ctx.lineTo(x0 + bookW + i, y0 + pageH - 3); ctx.stroke(); }
-        const drawPage = (canvas, px) => {
+        const drawPage = (canvas, px, alpha) => {
+          ctx.save();
+          if (alpha != null) ctx.globalAlpha = alpha;
           ctx.fillStyle = "#FFFDF8"; ctx.fillRect(px, y0, pageW, pageH);
           if (canvas) ctx.drawImage(canvas, px, y0, pageW, pageH);
+          ctx.restore();
+        };
+        const drawLeaf = (canvas, leafX, leafW, shadowDir) => {
+          if (leafW <= 2 || !canvas) return;
+          ctx.save();
+          ctx.shadowColor = "rgba(56,30,50,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetX = shadowDir;
+          ctx.drawImage(canvas, leafX, y0, leafW, pageH);
+          ctx.restore();
+          const grad = ctx.createLinearGradient(leafX, 0, leafX + leafW, 0);
+          grad.addColorStop(0, "rgba(78,42,58,.30)"); grad.addColorStop(0.5, "rgba(255,255,255,.18)"); grad.addColorStop(1, "rgba(78,42,58,.12)");
+          ctx.fillStyle = grad; ctx.fillRect(leafX, y0, leafW, pageH);
         };
         const drawTabs = () => {
-          if (!frame.showTabs || closedKind) return;
+          if (!frame.showTabs || closedAmt > 0.4) return;
           const tabColors = ["#FADCE6", "#D8EAD3", "#FFF0C2", "#DCE9F7", "#EADCF7", "#FFE3D3"];
           book.ids.forEach((id, i) => {
             const label = rlBook.tabs[id];
@@ -31990,28 +32265,37 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             ctx.restore();
           });
         };
-        if (opening || closing) {
-          // Spread underneath (inside+title when opening; last spread when closing to back/cover)
-          const under = opening ? spreads[1] : spreads[frame.spreadIndex];
+        if (loopFlip) {
+          // Crossfade closed back cover -> closed front cover in place.
+          const p = frame.loopFlip;
+          if (book.back) {
+            if (p < 0.999) drawPage(book.back, x0, 1 - p);
+            if (p > 0.001) drawPage(book.cover, x0, p);
+          } else {
+            const uc = rlSpreadCanvases(book, spread);
+            if (p < 0.6) { drawPage(uc.left, spineX - pageW); drawPage(uc.right, spineX); }
+            if (p > 0.001) drawPage(book.cover, x0, p);
+          }
+        } else if (opening || closing) {
+          const under = opening ? spreads[1] : spread;
           const uc = rlSpreadCanvases(book, under);
-          drawPage(uc.left, x0); drawPage(uc.right, x0 + pageW);
           const p = opening ? frame.coverOpen : frame.closing;
-          const ang = opening ? p * Math.PI : (1 - p) * Math.PI;
-          const leafW = Math.abs(Math.cos(ang)) * pageW;
-          const leafCanvas = opening
-            ? (p < 0.5 ? book.cover : book.inside)
-            : (p < 0.5 ? (book.back || book.cover) : uc.left);
-          const leafX = opening
-            ? (p < 0.5 ? cx : cx - leafW)
-            : (p < 0.5 ? cx - leafW : cx);
-          if (leafW > 2 && leafCanvas) {
-            ctx.save();
-            ctx.shadowColor = "rgba(56,30,50,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetX = opening ? -10 : 10;
-            ctx.drawImage(leafCanvas, leafX, y0, leafW, pageH);
-            ctx.restore();
-            const grad = ctx.createLinearGradient(leafX, 0, leafX + leafW, 0);
-            grad.addColorStop(0, "rgba(78,42,58,.30)"); grad.addColorStop(0.5, "rgba(255,255,255,.18)"); grad.addColorStop(1, "rgba(78,42,58,.12)");
-            ctx.fillStyle = grad; ctx.fillRect(leafX, y0, leafW, pageH);
+          if (closing && toBack) {
+            // Closing page stays on the left; the back cover (inside first,
+            // printed back after the midpoint) swings left over it.
+            drawPage(uc.left, spineX - pageW);
+            const leafW = Math.abs(Math.cos(p * Math.PI)) * pageW;
+            const leafCanvas = p < 0.5 ? book.backInside : book.back;
+            drawLeaf(leafCanvas, p < 0.5 ? spineX : spineX - leafW, leafW, -10);
+          } else {
+            // Front cover: opening swings it left (front -> inside);
+            // closing to front swings it right (inside -> front).
+            drawPage(uc.right, spineX);
+            if (opening && p > 0.02) drawPage(uc.left, spineX - pageW);
+            const q = opening ? p : 1 - p; // 0 closed, 1 open
+            const leafW = Math.abs(Math.cos(q * Math.PI)) * pageW;
+            const leafCanvas = q < 0.5 ? book.cover : book.inside;
+            drawLeaf(leafCanvas, q < 0.5 ? spineX : spineX - leafW, leafW, opening ? -10 : 10);
           }
         } else if (closedKind) {
           drawPage(spread.kind === "closed" ? book.cover : book.back, x0);
@@ -32023,19 +32307,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             const fc = rlSpreadCanvases(book, from);
             const forward = frame.spreadIndex > frame.turnFrom;
             const p = frame.turn;
-            const ang = p * Math.PI;
-            const leafW = Math.abs(Math.cos(ang)) * pageW;
+            const leafW = Math.abs(Math.cos(p * Math.PI)) * pageW;
             const leafCanvas = forward ? (p < 0.5 ? fc.right : c.left) : (p < 0.5 ? fc.left : c.right);
             const leafX = forward ? (p < 0.5 ? cx : cx - leafW) : (p < 0.5 ? cx - leafW : cx);
-            if (leafW > 2 && leafCanvas) {
-              ctx.save();
-              ctx.shadowColor = "rgba(56,30,50,.32)"; ctx.shadowBlur = 22; ctx.shadowOffsetX = forward ? -12 : 12;
-              ctx.drawImage(leafCanvas, leafX, y0, leafW, pageH);
-              ctx.restore();
-              const grad = ctx.createLinearGradient(leafX, 0, leafX + leafW, 0);
-              grad.addColorStop(0, "rgba(78,42,58,.26)"); grad.addColorStop(0.45, "rgba(255,255,255,.20)"); grad.addColorStop(1, "rgba(78,42,58,.10)");
-              ctx.fillStyle = grad; ctx.fillRect(leafX, y0, leafW, pageH);
-            }
+            drawLeaf(leafCanvas, leafX, leafW, forward ? -12 : 12);
           }
           // Spine gutter
           const gutter = ctx.createLinearGradient(cx - pageW * 0.05, 0, cx + pageW * 0.05, 0);
@@ -32044,14 +32319,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         drawTabs();
         if (frame.penAlpha > 0 && rlBook.cover.pen) {
-          const penX = closedKind && !opening && !closing ? x0 + bookW + pageW * 0.16 : W * 0.93;
-          rlDrawPen(ctx, penX + (frame.penSlide || 0), H / 2, pageH * 0.92, 0.05, frame.penAlpha);
+          const penX = cx + bookW / 2 + pageW * 0.16 + (frame.penSlide || 0);
+          rlDrawPen(ctx, penX, H / 2, pageH * 0.92, 0.05, frame.penAlpha);
         }
       }
       (function initVideoExport() {
         const modal = document.getElementById("rlVideoModal");
         document.getElementById("rlBtnExportVideo")?.addEventListener("click", () => {
           modal.classList.remove("hidden");
+          modal.style.pointerEvents = "";
+          if (window.__rlLockBookScroll) window.__rlLockBookScroll();
           const mime = rlPickVideoMime();
           const fb = document.getElementById("rlVideoFallback");
           const pngBtn = document.getElementById("rlVideoPngFallback");
@@ -32064,8 +32341,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             pngBtn.classList.add("hidden");
           }
         });
-        document.getElementById("rlVideoClose")?.addEventListener("click", () => modal.classList.add("hidden"));
-        modal.addEventListener("click", e => { if (e.target === e.currentTarget) modal.classList.add("hidden"); });
+        const closeVideo = () => {
+          if (window.__rlCloseBookOverlays) window.__rlCloseBookOverlays();
+          else modal.classList.add("hidden");
+        };
+        document.getElementById("rlVideoClose")?.addEventListener("click", closeVideo);
+        modal.addEventListener("click", e => { if (e.target === e.currentTarget) closeVideo(); });
         document.getElementById("rlVideoPngFallback")?.addEventListener("click", async () => {
           const ids = await rlFilteredPageIds();
           for (const id of ids) {
@@ -32127,7 +32408,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             segments.push({ type: "hold", dur: holdSec, spreadIndex: 1 });
             for (let i = 2; i < spreads.length; i++) {
               if (spreads[i].kind === "back") {
-                segments.push({ type: "close", dur: 0.85, spreadIndex: i });
+                segments.push({ type: "close", dur: 1.0, spreadIndex: i });
                 segments.push({ type: "hold", dur: Math.max(1.0, holdSec * 0.7), spreadIndex: i });
               } else {
                 segments.push({ type: "turn", dur: flipSec, spreadIndex: i, turnFrom: i - 1 });
@@ -32204,12 +32485,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 } else if (seg.type === "turn") {
                   frame.turn = eased; frame.turnFrom = seg.turnFrom;
                 } else if (seg.type === "close") {
-                  frame.closing = eased; frame.spreadIndex = seg.spreadIndex - 1;
-                } else if (seg.type === "loopclose") {
-                  frame.closing = eased; frame.spreadIndex = 1;
+                  frame.closing = eased; frame.closingTo = "back";
+                  frame.spreadIndex = seg.spreadIndex - 1;
                   frame.penAlpha = includePenPhotos ? eased : 0;
                   frame.penSlide = (1 - eased) * W * 0.08;
-                } else if (seg.spreadIndex === 0) {
+                } else if (seg.type === "loopclose") {
+                  // Flip the closed book over from back cover to front cover
+                  // in place, matching the intro frame for a clean loop.
+                  frame.loopFlip = eased;
+                  frame.spreadIndex = spreads.length - 1;
+                  frame.penAlpha = includePenPhotos ? 1 : 0;
+                  frame.penSlide = 0;
+                } else if (seg.spreadIndex === 0 || spreads[seg.spreadIndex].kind === "back") {
                   frame.penAlpha = includePenPhotos ? 1 : 0;
                 }
                 if (book3d) {
@@ -32389,13 +32676,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           .rl-side-rail{display:flex;flex-direction:column;gap:6px;padding:6px 4px;border:1.8px solid #6B3F52;border-radius:16px;background:#FFF1F5;box-shadow:0 3px 0 rgba(107,63,82,.14);align-self:flex-start;position:sticky;top:8px}
           .rl-rail-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:8px 2px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,253,251,.85);color:#6B3F52;font-size:8.5px;font-weight:900;cursor:pointer;touch-action:manipulation;line-height:1.1}
           .rl-rail-btn.is-active{background:#F48DA9;color:#FFFDFB;border-color:#6B3F52;box-shadow:0 2px 0 #6B3F52}
-          .rl-side-panel{position:fixed;top:0;right:0;bottom:0;width:min(348px,88vw);z-index:10010;border-radius:20px 0 0 20px;transform:translateX(105%);transition:transform .32s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-18px 0 44px rgba(78,42,58,.32)}
+          .rl-side-panel{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(348px,calc(100vw - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));box-sizing:border-box;z-index:10010;border-radius:20px;transform:translateX(calc(105% + 16px));transition:transform .32s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;overflow:hidden;box-shadow:-18px 0 44px rgba(78,42,58,.32)}
           .rl-side-panel.is-open{transform:translateX(0)}
-          .rl-side-panel #scrapDrawerBody{flex:1;overflow-y:auto;min-height:0}
+          .rl-side-panel #scrapDrawerBody{flex:1 1 auto;overflow-y:auto;min-height:0;min-width:0}
           .rl-side-panel .scrap-thumb-grid,.rl-side-panel .scrap-washi-grid{max-height:none}
-          .rl-side-panel .scrap-drawer-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-          .rl-panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#FFF1F5;border-bottom:1.5px dashed #E5C6D2;font-weight:900;color:#6B3F52;font-size:12px}
-          .rl-panel-close{width:30px;height:30px;border-radius:999px;border:1.5px solid #6B3F52;background:#FFFDFB;color:#6B3F52;font-weight:900;cursor:pointer}
+          .rl-side-panel .scrap-drawer-tabs{flex:0 0 auto;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
+          .rl-side-panel .scrap-dtab{min-width:0}
+          .rl-side-panel .scrap-dtab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .rl-side-panel #scrapDrawerFilters{min-width:0;flex:1 1 auto}
+          .rl-panel-head{flex:0 0 auto;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 14px;background:#FFF1F5;border-bottom:1.5px dashed #E5C6D2;font-weight:900;color:#6B3F52;font-size:13px}
+          .rl-panel-head #rlPanelTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          .rl-panel-close{flex:0 0 auto;width:40px;height:40px;border-radius:999px;border:1.8px solid #6B3F52;background:#F48DA9;color:#FFFDFB;font-size:16px;font-weight:900;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 #6B3F52}
           #rlBgSection{padding:12px;overflow-y:auto}
           .rl-side-panel .hidden{display:none !important}
           #rlBgSection #rlPaperBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
