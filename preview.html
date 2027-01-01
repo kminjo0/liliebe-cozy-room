@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RoseLock ♡ Cozy Planner, 3D Room & Scrapbook by Liliebe Studio</title>
+<title>RoseLock  Cozy Planner, 3D Room & Scrapbook by Liliebe Studio</title>
 <meta name="description" content="RoseLock — planner, cozy 3D room, pet care, dan scrapbook album aesthetic dalam satu web app. By Veve, Liliebe Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0}
   :root{--plum:#4E2A3A;--cocoa:#6B3F52;--pink:#F48DA9;--rose:#E86D98;--blush:#FFF1F5;--cream:#FFF8EE;--matcha:#B7D3A8}
@@ -47,7 +48,7 @@
   .feature p{font-size:15px;font-weight:600;color:#946A7D;line-height:1.65}
   .feature ul{list-style:none;margin-top:14px;display:grid;gap:9px}
   .feature li{font-size:14px;font-weight:800;color:var(--cocoa);padding-left:26px;position:relative}
-  .feature li::before{content:"♡";position:absolute;left:2px;color:var(--rose);font-weight:900}
+  .feature li::before{content:"";position:absolute;left:2px;color:var(--rose);font-weight:900}
   .mock{background:#FFFDFB;border:2px solid var(--cocoa);border-radius:26px;box-shadow:0 7px 0 rgba(107,63,82,.2);padding:18px;position:relative;overflow:hidden}
   .mock img{width:100%;border-radius:16px;display:block}
   .mock .bar{display:flex;gap:6px;margin-bottom:12px}
@@ -88,35 +89,78 @@
   footer{text-align:center;font-size:12.5px;font-weight:800;color:#B07E93;margin-top:42px;line-height:1.9}
   footer a{color:var(--rose);text-decoration:none}
   @media(max-width:720px){.hero-grid,.feature{grid-template-columns:1fr}.feature.rev .f-text{order:0}.covers{grid-template-columns:repeat(2,1fr)}}
+
+  body{font-family:Quicksand,ui-rounded,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  h1 .pink{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;letter-spacing:0}
+  .badge,.chip,.btn,.stat,.card,.step,.faq details,.mock,.shot,.covers img{border:1.5px solid #EBC3CE;box-shadow:0 8px 22px rgba(155,92,108,.14)}
+  .btn{box-shadow:0 8px 22px rgba(155,92,108,.18)}
+  .btn.primary{background:linear-gradient(180deg,#F29AB2,#E47D99);color:#fff;border-color:#E8A9BB;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(228,125,153,.35)}
+  .btn.ghost{background:rgba(255,252,250,.92);border-color:#EBC3CE;color:#6B454C}
+  .chip{display:flex;align-items:center;gap:9px;justify-content:center;padding:8px 14px 8px 8px}
+  .chip .ic{width:34px;height:34px;border-radius:50%;background:#FFE8F0;display:grid;place-items:center;flex:none;overflow:hidden}
+  .chip .ic img{width:30px;height:30px;object-fit:contain}
+  .card .ico img{width:64px;height:64px;object-fit:contain}
+  .float img{width:54px;height:auto}
+  .hero-glow{position:relative}
+  .hero-glow::before{content:"";position:absolute;inset:-40px -20px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.85),transparent 65%);z-index:-1}
+  .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .slide{scroll-snap-align:center;flex:0 0 min(88%,560px);background:#FFFDFB;border:1.5px solid #EBC3CE;border-radius:28px;box-shadow:0 8px 22px rgba(155,92,108,.14);padding:12px}
+  .slide img{width:100%;height:340px;object-fit:cover;object-position:top;border-radius:20px;display:block}
+  .slide figcaption{font-weight:700;color:#8E5A68;font-size:13.5px;text-align:center;padding:11px 4px 3px}
+  .dots{display:flex;gap:7px;justify-content:center}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#EBC3CE;display:block}
+  .dots i.on{background:#E47D99}
+  @media(max-width:767px){
+    .hero-glow{text-align:center}
+    .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .chip{height:100%}
+    .cta{justify-content:center}
+    .hero-sub{margin:0 auto}
+  }
+  @media(min-width:900px){
+    .hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+    .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="float" style="top:26px;right:8%">🍓</span>
-  <span class="float" style="top:210px;right:2%;animation-delay:.7s">🎀</span>
-  <span class="float" style="top:120px;right:22%;animation-delay:1.3s;font-size:22px">✨</span>
+  <span class="float" style="top:22px;right:6%"><img src="./assets/preview/icons/ribbon.svg" alt=""></span>
+  <span class="float" style="top:300px;right:1%;animation-delay:.8s"><img src="./assets/preview/icons/ticket.svg" alt="" style="width:72px"></span>
+  
+  
+  
 
-  <span class="badge">🎀 by Liliebe Studio · @liliebestudio</span>
-  <h1>Semua hari manismu,<br>satu <span class="pink">RoseLock</span> ♡</h1>
+  <div class="hero-top"><div class="hero-glow">
+  <span class="badge">by Liliebe Studio · @liliebestudio</span>
+  <h1>Semua hari manismu,<br>satu <span class="pink">RoseLock</span> <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E47D99" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg></h1>
   <p class="hero-sub">Planner, cozy 3D room, pet care, dan scrapbook album aesthetic — dalam satu web app lucu yang sync antar iPad, iPhone, dan desktop.</p>
   <div class="chips">
-    <span class="chip">🏠 3D Room lucu</span>
-    <span class="chip">📖 Scrapbook aesthetic</span>
-    <span class="chip">☁️ Sync antar device</span>
-    <span class="chip">📱 Bisa di HP & iPad</span>
+    <span class="chip"><span class="ic"><img src="./assets/preview/icons/room.svg" alt=""></span>3D Room lucu</span>
+    <span class="chip"><span class="ic"><img src="./assets/preview/icons/scrapbook.svg" alt=""></span>Scrapbook aesthetic</span>
+    <span class="chip"><span class="ic"><img src="./assets/preview/icons/sync.svg" alt=""></span>Sync antar device</span>
+    <span class="chip"><span class="ic"><img src="./assets/preview/icons/devices.svg" alt=""></span>Bisa di HP & iPad</span>
   </div>
   <div class="cta">
-    <a class="btn primary" id="buyBtn" href="#" target="_blank" rel="noopener">Beli di Lynk ♡</a>
+    <a class="btn primary" id="buyBtn" href="#" target="_blank" rel="noopener">Beli di Lynk</a>
     <a class="btn ghost" href="./">Sudah punya kode? Masuk</a>
   </div>
   <p class="note">Sekali beli, akses selamanya pakai akun Google kamu. Tanpa install, langsung dari browser.</p>
-
-  <div class="hero-grid">
-    <div class="shot"><img src="./assets/preview/editor.svg" alt="Editor scrapbook RoseLock dua halaman"><span class="tag">📖 Scrapbook editor</span></div>
-    <div class="shot"><img src="./assets/preview/book.svg" alt="Album scrapbook 3D RoseLock"><span class="tag">✨ Album 3D di atas meja</span></div>
   </div>
 
-  <div class="marquee"><span class="track">3D Room ♡ Scrapbook Album ♡ Routine + XP ♡ Pet Care ♡ Dress Up Chibi ♡ Vision Board ♡ Habits ♡ Content Planner ♡ Pomodoro ♡ Savings ♡ OOTD ♡ Export Video ♡&nbsp;</span><span class="track">3D Room ♡ Scrapbook Album ♡ Routine + XP ♡ Pet Care ♡ Dress Up Chibi ♡ Vision Board ♡ Habits ♡ Content Planner ♡ Pomodoro ♡ Savings ♡ OOTD ♡ Export Video ♡&nbsp;</span></div>
+  <div>
+    <div class="carousel" id="showcase">
+      <figure class="slide"><img src="./assets/preview/room-shot.svg" alt="Cozy 3D room RoseLock"><figcaption>Planner & 3D Room</figcaption></figure>
+      <figure class="slide"><img src="./assets/preview/editor.svg" alt="Editor scrapbook RoseLock"><figcaption>Scrapbook aesthetic</figcaption></figure>
+      <figure class="slide"><img src="./assets/preview/lock-shot.svg" alt="Album hardcover RoseLock"><figcaption>Hardcover Journal</figcaption></figure>
+    </div>
+    <div class="dots" id="showcaseDots"><i class="on"></i><i></i><i></i></div>
+  </div>
+  </div>
+
+  <div class="marquee"><span class="track">3D Room  Scrapbook Album  Routine + XP  Pet Care  Dress Up Chibi  Vision Board  Habits  Content Planner  Pomodoro  Savings  OOTD  Export Video &nbsp;</span><span class="track">3D Room  Scrapbook Album  Routine + XP  Pet Care  Dress Up Chibi  Vision Board  Habits  Content Planner  Pomodoro  Savings  OOTD  Export Video &nbsp;</span></div>
 
   <h2>Hidup berserakan di 5 aplikasi?</h2>
   <p class="lead">Planner di satu app, foto di galeri, catatan pet di notes, OOTD di folder lain. Di RoseLock semuanya jadi satu tempat yang cozy — dan lucu dilihat tiap hari.</p>
@@ -127,11 +171,11 @@
     <div class="stat"><b>4</b><span>tema sampul album</span></div>
   </div>
 
-  <h2>Paling sering dipakai ♡</h2>
+  <h2>Paling sering dipakai </h2>
 
   <div class="feature">
     <div class="f-text">
-      <div class="f-kicker">🏠 Cozy 3D Room</div>
+      <div class="f-kicker"><img src="./assets/preview/icons/room.svg" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:-7px"> Cozy 3D Room</div>
       <h3>Kamar 3D lucu yang hidup bareng harimu</h3>
       <p>Bukan planner kaku — kamu punya kamar clay miniature 3D dengan karakter chibi yang bisa didandani. Selesaikan routine, dapat XP, naik level, buka chest hadiah.</p>
       <ul>
@@ -142,16 +186,16 @@
       </ul>
     </div>
     <div class="mock room-mock">
-      <div class="big">🛋️🧸🪴</div>
-      <div><span class="lvl">🎀 Level 12</span><span class="lvl">⭐ 1.240 XP</span><span class="lvl">🔥 Streak 9 hari</span></div>
+      <img src="./assets/preview/icons/room.svg" alt="3D room RoseLock" style="width:190px;max-width:70%">
+      <div><span class="lvl"> Level 12</span><span class="lvl">1.240 XP</span><span class="lvl">Streak 9 hari</span></div>
       <div class="xpbar"><i></i></div>
-      <p style="font-size:12px;font-weight:800;color:#946A7D">Sedikit lagi naik level ♡</p>
+      <p style="font-size:12px;font-weight:800;color:#946A7D">Sedikit lagi naik level </p>
     </div>
   </div>
 
   <div class="feature rev">
     <div class="f-text">
-      <div class="f-kicker">📖 Scrapbook Album</div>
+      <div class="f-kicker"><img src="./assets/preview/icons/scrapbook.svg" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:-7px"> Scrapbook Album</div>
       <h3>Scrapbook aesthetic, jadi album 3D beneran</h3>
       <p>Edit spread dua halaman per tanggal kayak buku fisik, tempel foto dan stiker, lalu flip albumnya dalam 3D di atas meja — dan export jadi video buat dibagikan.</p>
       <ul>
@@ -167,7 +211,7 @@
 
   <div class="feature">
     <div class="f-text">
-      <div class="f-kicker">🗓️ Planner & Routine</div>
+      <div class="f-kicker"><img src="./assets/preview/icons/planner.svg" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:-7px"> Planner & Routine</div>
       <h3>Hari rapi, tanpa terasa kayak kerja</h3>
       <p>Routine pagi sampai malam dipecah jadi mini steps kecil yang gampang dicentang. Tiap selesai dapat XP buat kamarmu.</p>
       <ul>
@@ -184,14 +228,14 @@
         <div class="row done"><span class="box">✓</span>Pilates 20 menit<span class="xp">+20 XP</span></div>
         <div class="row"><span class="box"></span>Foto produk buat konten<span class="xp">+15 XP</span></div>
         <div class="row"><span class="box"></span>Feed gecko & frog<span class="xp">+10 XP</span></div>
-        <div class="row"><span class="box"></span>Scrapbook hari ini ♡<span class="xp">+20 XP</span></div>
+        <div class="row"><span class="box"></span>Scrapbook hari ini <span class="xp">+20 XP</span></div>
       </div>
     </div>
   </div>
 
   <div class="feature rev">
     <div class="f-text">
-      <div class="f-kicker">🐸 Pets & Closet</div>
+      <div class="f-kicker"><img src="./assets/preview/icons/pets.svg" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:-7px"> Pets & Closet</div>
       <h3>Pet terawat, outfit tercatat</h3>
       <p>Catat jadwal makan dan perawatan pet beneranmu — gecko, frog, tarantula, kucing — plus simpan OOTD dan katalog lemari digitalmu.</p>
       <ul>
@@ -202,13 +246,13 @@
       </ul>
     </div>
     <div class="mock room-mock">
-      <div class="big">🦎🐸🐱</div>
+      <div class="big"><img src="./assets/preview/icons/pets.svg" alt="" style="width:26px;height:26px;object-fit:contain;vertical-align:-7px"></div>
       <div><span class="lvl">Lily · sudah makan ✓</span><span class="lvl">Liebe · misting ✓</span><span class="lvl">Lulu · molt kemarin</span></div>
-      <p style="font-size:12px;font-weight:800;color:#946A7D;margin-top:8px">Semua pet aman dan kenyang ♡</p>
+      <p style="font-size:12px;font-weight:800;color:#946A7D;margin-top:8px">Semua pet aman dan kenyang </p>
     </div>
   </div>
 
-  <h2>4 tema sampul, satu set matching 🎀</h2>
+  <h2>4 tema sampul, satu set matching </h2>
   <p class="lead">Pilih sampul favoritmu — halaman pertama dan penutup albumnya ikut menyesuaikan tema, kayak buku beneran.</p>
   <div class="covers">
     <figure><img src="./assets/scrapbook/covers/cover_cream_coquette.svg" alt="Sampul Cream Coquette"><figcaption>Cream Coquette</figcaption></figure>
@@ -217,14 +261,14 @@
     <figure><img src="./assets/scrapbook/covers/cover_roselock_signature.svg" alt="Sampul RoseLock Signature"><figcaption>RoseLock Signature</figcaption></figure>
   </div>
 
-  <h2>Masih banyak lagi ✨</h2>
+  <h2>Masih banyak lagi </h2>
   <div class="bento">
-    <div class="card"><div class="ico">🌱</div><h3>Habits & Streak</h3><p>Tracker kebiasaan harian yang bikin nagih buat konsisten.</p></div>
-    <div class="card"><div class="ico">💰</div><h3>Savings & Stock</h3><p>Catat tabungan dan stok jualanmu dalam satu tempat.</p></div>
-    <div class="card"><div class="ico">🎯</div><h3>Vision Board</h3><p>Papan impian visual buat goals tahun ini.</p></div>
-    <div class="card"><div class="ico">🧾</div><h3>Stats & Receipt</h3><p>Statistik mingguan dan struk rangkuman harimu yang lucu.</p></div>
-    <div class="card"><div class="ico">☁️</div><h3>Sync Antar Device</h3><p>Login Google sekali, semua data nyambung di iPad, iPhone, desktop.</p></div>
-    <div class="card"><div class="ico">🔒</div><h3>Datamu Milikmu</h3><p>Tersimpan di akun Google kamu sendiri, cuma kamu yang bisa lihat.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/planner.svg" alt=""></div><h3>Habits & Streak</h3><p>Tracker kebiasaan harian yang bikin nagih buat konsisten.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/savings.svg" alt=""></div><h3>Savings & Stock</h3><p>Catat tabungan dan stok jualanmu dalam satu tempat.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/stats.svg" alt=""></div><h3>Vision Board</h3><p>Papan impian visual buat goals tahun ini.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/ticket.svg" alt=""></div><h3>Stats & Receipt</h3><p>Statistik mingguan dan struk rangkuman harimu yang lucu.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/sync.svg" alt=""></div><h3>Sync Antar Device</h3><p>Login Google sekali, semua data nyambung di iPad, iPhone, desktop.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/journal.svg" alt=""></div><h3>Datamu Milikmu</h3><p>Tersimpan di akun Google kamu sendiri, cuma kamu yang bisa lihat.</p></div>
   </div>
 
   <h2>Mulai 3 langkah</h2>
@@ -244,16 +288,16 @@
   </div>
 
   <div class="final">
-    <h2>Bikin harimu lebih cozy hari ini 🎀</h2>
+    <h2>Bikin harimu lebih cozy hari ini </h2>
     <p>Beli di Lynk, aktivasi sekali, dan RoseLock jadi milikmu selamanya.</p>
     <div class="cta">
-      <a class="btn primary" id="buyBtn2" href="#" target="_blank" rel="noopener">Beli RoseLock di Lynk ♡</a>
+      <a class="btn primary" id="buyBtn2" href="#" target="_blank" rel="noopener">Beli RoseLock di Lynk </a>
       <a class="btn ghost" href="https://wa.me/6285890143143?text=Halo%20admin%20Liliebe%20Studio%2C%20aku%20mau%20tanya%20soal%20RoseLock%20%F0%9F%8E%80" target="_blank" rel="noopener">Chat admin</a>
     </div>
   </div>
 
   <footer>
-    RoseLock by Liliebe Studio 🎀 dibuat dengan cinta oleh Veve ♡<br>
+    RoseLock by Liliebe Studio  dibuat dengan cinta oleh Veve <br>
     WhatsApp admin <a href="https://wa.me/6285890143143" target="_blank" rel="noopener">+62 858-9014-3143</a> · <a href="mailto:Hello@liliebeworld.my.id">Hello@liliebeworld.my.id</a>
   </footer>
 </div>
@@ -262,6 +306,8 @@
   var LYNK_URL = "https://lynk.id/liliebestudio";
   document.getElementById("buyBtn").href = LYNK_URL;
   document.getElementById("buyBtn2").href = LYNK_URL;
+var sc=document.getElementById("showcase"),dots=document.querySelectorAll("#showcaseDots i");
+  if(sc){sc.addEventListener("scroll",function(){var i=Math.round(sc.scrollLeft/(sc.scrollWidth/3));dots.forEach(function(d,j){d.className=j===i?"on":"";});},{passive:true});}
 </script>
 </body>
 </html>
