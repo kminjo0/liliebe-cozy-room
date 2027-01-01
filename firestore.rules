@@ -164,6 +164,30 @@ service cloud.firestore {
       }
     }
 
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == 'vevekim18@gmail.com';
+    }
+
+    match /licenses/{licenseHash} {
+      allow get: if isAuthenticated();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isAuthenticated()
+          && resource.data.usedBy == null
+          && request.resource.data.usedBy == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedEmail', 'usedAt']));
+    }
+
+    match /users/{userId}/entitlement/{docId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        || (isOwner(userId)
+          && request.resource.data.active == true
+          && getAfter(/databases/$(database)/documents/licenses/$(request.resource.data.licenseHash)).data.usedBy == userId);
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
