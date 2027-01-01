@@ -27600,9 +27600,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         } else if (d.motif === "lined") {
           ctx.strokeStyle = d.c1; ctx.lineWidth = 1.5 * u;
           const step = 26 * u;
+          // Soft horizontal lines only — no vertical margin line.
           for (let y = step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-          ctx.strokeStyle = "rgba(240,150,175,.5)";
-          ctx.beginPath(); ctx.moveTo(34 * u, 0); ctx.lineTo(34 * u, H); ctx.stroke();
         } else if (d.motif === "grid") {
           ctx.strokeStyle = d.c1; ctx.lineWidth = 1.1 * u;
           const step = 22 * u;
@@ -30056,7 +30055,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           g.forEach(id => {
             if (used.has(id)) return;
             const base = id.replace(/__r$/, "");
-            if (id.endsWith("__r") && g.includes(base) && !used.has(base)) {
+            if (id.endsWith("__r") && !used.has(base)) {
+              // Right-side page (with or without its left partner in
+              // storage): always pair as [left, right] in that order.
               paired.push(base, id); used.add(base); used.add(id); return;
             }
             let right = null;
@@ -31044,10 +31045,19 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         opts = opts || {};
         const ids = await rlFilteredPageIds();
         const pageH = Math.round(pageW * 4 / 3);
+        const recs = [];
+        for (let pi = 0; pi < ids.length; pi++) recs.push(await rlLoadRec(ids[pi]));
+        // Same-date spread pairing: a blank partner side inherits the
+        // content side's paper (either direction) so it never reads as a
+        // stark white void next to a decorated page.
+        for (let pi = 0; pi + 1 < recs.length; pi += 2) {
+          const a = recs[pi], b = recs[pi + 1];
+          if (rlIsEmptyRec(a) && !rlIsEmptyRec(b)) a.paper = b.paper || a.paper;
+          if (rlIsEmptyRec(b) && !rlIsEmptyRec(a)) b.paper = a.paper || b.paper;
+        }
         const pages = [];
         for (let pi = 0; pi < ids.length; pi++) {
-          const rec = await rlLoadRec(ids[pi]);
-          if (rlIsEmptyRec(rec) && pi % 2 === 1 && pages[pi - 1]) rec.paper = pages[pi - 1].paper || rec.paper;
+          const rec = recs[pi];
           pages.push({ id: ids[pi], paper: rec.paper, canvas: await rlRenderPageCanvas(rec, pageW, pageH) });
         }
         const cover = await rlRenderCoverCanvas(pageW, pageH, { includePhoto: opts.includePhoto });
@@ -31122,8 +31132,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         spreadEl.style.position = "relative";
         // Hardcover edge framing + paper stack thickness
         const coverEdge = Math.max(5, pageW * 0.016);
-        const leftStack = closed ? 3 : Math.round(2 + progress * 10);
-        const rightStack = closed ? 8 : Math.round(2 + (1 - progress) * 10);
+        const leftStack = closed ? 0 : Math.round(2 + progress * 10);
+        const rightStack = closed ? 4 : Math.round(2 + (1 - progress) * 10);
         const frame = document.createElement("div");
         frame.style.cssText = "position:absolute;inset:-" + coverEdge + "px;background:" + rlCoverColor() + ";border-radius:10px;box-shadow:0 26px 44px rgba(56,30,50,.38),inset 0 0 0 2px rgba(0,0,0,.12);";
         spreadEl.appendChild(frame);
@@ -31202,7 +31212,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const mkLeaf = (frontCanvas, backCanvas, leftPx, w, h, origin) => {
           const leaf = document.createElement("div");
           leaf.style.cssText = "position:absolute;left:" + leftPx + "px;top:0;width:" + w + "px;height:" + h +
-            "px;transform-origin:" + origin + " center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.3,.7,.3,1);z-index:8;pointer-events:none;";
+            "px;transform-origin:" + origin + " center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.42,0,.18,1);z-index:8;pointer-events:none;";
           const front = rlCloneCanvas(frontCanvas);
           front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;border-radius:2px 10px 10px 2px;background:#FFFDF8;";
           const backFace = rlCloneCanvas(backCanvas);
@@ -31228,12 +31238,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         };
         const swing = (leaf, deg, spreadTransform) => {
           st.turning = true;
-          spreadEl.style.transition = "transform .82s cubic-bezier(.3,.7,.3,1)";
+          spreadEl.style.transition = "transform .9s cubic-bezier(.42,0,.18,1)";
           requestAnimationFrame(() => {
             leaf.style.transform = "rotateY(" + deg + "deg)";
             if (spreadTransform) spreadEl.style.transform = spreadTransform;
           });
-          setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 850);
+          setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 930);
         };
         // Closed front cover -> open: cover swings left, book rescales to spread.
         if (cur.kind === "closed" && forward) {
@@ -31281,23 +31291,29 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const curC = rlSpreadCanvases(st.book, cur);
         const nxtC = rlSpreadCanvases(st.book, nxt);
         const leaf = document.createElement("div");
-        leaf.style.cssText = "position:absolute;top:0;height:" + pageH + "px;width:" + pageW + "px;z-index:8;pointer-events:none;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.3,.7,.3,1);" +
+        leaf.style.cssText = "position:absolute;top:0;height:" + pageH + "px;width:" + pageW + "px;z-index:8;pointer-events:none;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.42,0,.18,1);" +
           (forward ? "left:50%;transform-origin:left center;" : "left:0;transform-origin:right center;");
         const frontSrc = forward ? curC.right : curC.left;
         const backSrc = forward ? nxtC.left : nxtC.right;
+        // Revealed side shows the next spread under the lifting leaf;
+        // landing side keeps current until the leaf settles.
+        const underPages = spreadEl.querySelectorAll(".rl-book-page");
+        const revealEl = underPages[forward ? 1 : 0];
+        const revealSrc = forward ? nxtC.right : nxtC.left;
+        if (revealEl && revealSrc) { revealEl.innerHTML = ""; revealEl.appendChild(rlCloneCanvas(revealSrc)); }
         const front = rlCloneCanvas(frontSrc) || document.createElement("canvas");
         front.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;background:#FFFDF8;";
         const backFace = rlCloneCanvas(backSrc) || document.createElement("canvas");
         backFace.style.cssText = "position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg);background:#FFFDF8;";
         const shade = document.createElement("div");
-        shade.style.cssText = "position:absolute;inset:0;background:linear-gradient(90deg,rgba(78,42,58,.28),transparent 55%);opacity:0;transition:opacity .62s;pointer-events:none;";
+        shade.style.cssText = "position:absolute;inset:0;background:linear-gradient(90deg,rgba(78,42,58,.28),transparent 55%);opacity:0;transition:opacity .72s;pointer-events:none;";
         leaf.appendChild(front); leaf.appendChild(backFace); leaf.appendChild(shade);
         spreadEl.appendChild(leaf);
         requestAnimationFrame(() => {
           leaf.style.transform = "rotateY(" + (forward ? -180 : 180) + "deg)";
           shade.style.opacity = "1";
         });
-        setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 650);
+        setTimeout(() => { st.index = nextIndex; st.turning = false; rlRenderBookView(); }, 750);
       }
       function rlBookGoTo(i) { rlBookTurnTo(i); }
       (function initBookView() {
@@ -31559,7 +31575,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           for (let i = 0; i < pos.count; i++) {
             const x = pos.getX(i); // -PW/2..PW/2, spine at side edge
             const u = side === "left" ? (PW / 2 - x) / PW : (x + PW / 2) / PW; // 0 spine -> 1 outer
-            pos.setZ(i, 0.028 * Math.sin(Math.min(1, u) * Math.PI * 0.72) - 0.012 * Math.exp(-u * 9));
+            pos.setZ(i, -0.002 + 0.024 * Math.sin(Math.min(1, u) * Math.PI * 0.72) - 0.008 * Math.exp(-u * 9));
           }
           geo.computeVertexNormals();
           return geo;
@@ -31574,7 +31590,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         // Paper blocks (thickness shifts with progress)
         function mkBlock(side) {
-          const geo = new THREE.BoxGeometry(PW - 0.015, PH - 0.02, 0.09);
+          const geo = new THREE.BoxGeometry(PW - 0.02, PH - 0.03, 0.09);
           const mats = [edgeMat, edgeMat, edgeMat, edgeMat, paperMat, leatherMat];
           const m = new THREE.Mesh(geo, mats);
           m.position.set(side === "left" ? -PW / 2 : PW / 2, 0, -0.055);
@@ -31583,13 +31599,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           return m;
         }
         const blockL = mkBlock("left"), blockR = mkBlock("right");
-        // Back board under the paper block, peeking out as hardcover edge
-        const backBoard = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW * 2 + 0.07, PH + 0.07, 0.055),
-            { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }),
-          leatherMat);
-        backBoard.position.z = -0.155; backBoard.castShadow = true; backBoard.receiveShadow = true;
-        bookGroup.add(backBoard);
+        // Hardcover boards: ONE page-width each, under the left/right paper
+        // blocks. (A single full-spread board used to peek out offset
+        // behind the closed cover like an extra page.) Footprint matches
+        // the cover board so the closed book reads as one clean slab.
+        function mkBoard(x) {
+          const m = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW + 0.03, PH + 0.04, 0.05),
+              { depth: 0.04, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2 }),
+            leatherMat);
+          m.position.set(x, 0, -0.145); m.castShadow = true; m.receiveShadow = true;
+          bookGroup.add(m);
+          return m;
+        }
+        const frontBoard = mkBoard(-PW / 2);
+        const backBoard = mkBoard(PW / 2);
         const pageL = mkStaticPage("left"), pageR = mkStaticPage("right");
         // Gutter shadow
         const gutC = document.createElement("canvas"); gutC.width = 128; gutC.height = 16;
@@ -31599,7 +31623,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         gutCtx.fillStyle = gg; gutCtx.fillRect(0, 0, 128, 16);
         const gutter = new THREE.Mesh(new THREE.PlaneGeometry(0.24, PH),
           new THREE.MeshBasicMaterial({ map: rlMakeCanvasTex(THREE, gutC, renderer), transparent: true, depthWrite: false }));
-        gutter.position.z = 0.035; bookGroup.add(gutter);
+        gutter.position.z = 0.02; bookGroup.add(gutter);
 
         // Cover on a spine hinge (board + printed outside + lining inside).
         // Front cover: outside faces up when closed, lining underneath.
@@ -31613,7 +31637,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const mats = [];
           const boardMat = leatherMat.clone(); mats.push(boardMat);
           const board = new THREE.Mesh(
-            new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW + 0.045, PH + 0.06, 0.05),
+            new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW + 0.03, PH + 0.04, 0.05),
               { depth: 0.05, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 2 }),
             boardMat);
           board.position.set(PW / 2, 0, 0);
@@ -31623,17 +31647,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             if (!canvas) return;
             const mat = new THREE.MeshStandardMaterial({ map: pageTexture(canvas), roughness: rough, metalness: 0.04 });
             mats.push(mat);
-            const m = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035), mat);
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
             if (flip) m.rotation.y = Math.PI;
             m.position.set(PW / 2, 0, z);
             m.receiveShadow = true;
             hinge.add(m);
           };
           if (isBack) {
-            mkFace(insideCanvas, 0.066, false, 0.85);   // inside back cover, up while open
+            mkFace(insideCanvas, 0.052, false, 0.85);   // inside back cover, up while open
             mkFace(frontCanvas, -0.002, true, 0.58);    // printed back cover, underneath
           } else {
-            mkFace(frontCanvas, 0.066, false, 0.58);
+            mkFace(frontCanvas, 0.052, false, 0.58);
             mkFace(insideCanvas, -0.002, true, 0.85);
           }
           hinge.userData.mats = mats;
@@ -31649,7 +31673,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           });
         }
         const coverHinge = mkCover(book.cover, book.inside);
-        coverHinge.position.z = 0.045;
+        coverHinge.position.z = -0.01;
         // Binder clip + clipped cluster accent on the cover
         const clipGroup = new THREE.Group();
         if (opts.includePhoto !== false && rlBook.cover.photoSrc) {
@@ -31661,13 +31685,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             const wire = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.0075, 8, 18, Math.PI), wireMat);
             wire.position.set(dx, 0.045, 0.01); wire.castShadow = true; clipGroup.add(wire);
           });
-          clipGroup.position.set(PW / 2, PH * 0.17, 0.105);
+          clipGroup.position.set(PW / 2, PH * 0.17, 0.07);
           coverHinge.add(clipGroup);
         }
         // Back cover hinge: lining up on the right half, printed back
         // underneath; it swings left over the closing page to close.
         const backHinge = book.back ? mkCover(book.back, book.backInside, { back: true }) : null;
-        if (backHinge) { backHinge.visible = false; backHinge.position.z = 0.045; }
+        if (backHinge) { backHinge.visible = false; backHinge.position.z = -0.01; }
 
         // Turning leaf: bending plane, double-sided textures
         const leafSegs = 36;
@@ -31687,7 +31711,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         leafFront.castShadow = true; leafBack.castShadow = true;
         const leaf = new THREE.Group();
         leaf.add(leafFront); leaf.add(leafBack);
-        leaf.position.z = 0.045; leaf.visible = false;
+        leaf.position.z = 0.012; leaf.visible = false;
         bookGroup.add(leaf);
         const leafBase = [];
         { const p = leafFront.geometry.attributes.position;
@@ -31765,8 +31789,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         function setPage(mesh, canvas) {
           mesh.visible = !!canvas;
-          if (canvas) { mesh.material.map = texFor(canvas); mesh.material.needsUpdate = true; }
+          if (canvas) {
+            const tx = texFor(canvas);
+            if (mesh.material.map !== tx) { mesh.material.map = tx; mesh.material.needsUpdate = true; }
+          }
         }
+        // Preload/upload every page texture up front so opening and flips
+        // never flash blank while a texture uploads mid-animation.
+        [book.cover, book.inside, book.title, book.back, book.closing, book.backInside]
+          .concat((book.pages || []).map(pg => pg.canvas))
+          .forEach(c => { if (c && renderer.initTexture) { try { renderer.initTexture(texFor(c)); } catch {} } });
         let camDist = 7.4, camX = 0, camY = -0.35;
         const orbit = { rx: 0, ry: 0 };
         function fitCamera(needW, needH, aspect) {
@@ -31807,14 +31839,17 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           pageL.visible = showPages && !!uc.left;
           pageR.visible = showPages && !!uc.right;
           if (showPages) { setPage(pageL, uc.left); setPage(pageR, uc.right); }
-          blockL.visible = blockR.visible = backBoard.visible = true;
+          blockL.visible = blockR.visible = true;
+          frontBoard.visible = backBoard.visible = true;
+          frontBoard.position.x = -PW / 2; backBoard.position.x = PW / 2;
           blockL.position.x = -PW / 2; blockR.position.x = PW / 2;
           blockL.rotation.y = 0; blockR.rotation.y = 0;
           gutter.visible = showPages;
+          gutter.material.opacity = 1;
           const lt = 0.35 + progress * 1.15, rt = 0.35 + (1 - progress) * 1.15;
-          blockL.scale.z = lt; blockL.position.z = -0.02 - 0.045 * lt;
-          blockR.scale.z = rt; blockR.position.z = -0.02 - 0.045 * rt;
-          backBoard.scale.x = 1; backBoard.position.x = 0;
+          const blockZ = sc => -0.005 - 0.045 * sc; // block top stays at -0.005
+          blockL.scale.z = lt; blockL.position.z = blockZ(lt);
+          blockR.scale.z = rt; blockR.position.z = blockZ(rt);
           // Covers
           coverHinge.visible = false;
           coverHinge.position.x = 0; coverHinge.rotation.y = 0;
@@ -31836,9 +31871,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             swingLift = Math.sin(p * Math.PI) * 0.10;
             bookX = 0; bookCenterX = 0.12;
             blockL.visible = false; gutter.visible = false;
+            frontBoard.visible = false;
             blockR.visible = true; blockR.scale.z = 1.5;
-            blockR.position.set(0.12, 0, -0.075);
-            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = 0.12;
+            blockR.position.set(0.12, 0, blockZ(1.5));
+            backBoard.visible = true; backBoard.position.x = 0.12;
             if (backHinge) {
               backHinge.visible = p < 0.999;
               backHinge.rotation.y = -Math.PI;
@@ -31851,9 +31887,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               if (pageL.visible) setPage(pageL, uc.left);
               if (pageR.visible) setPage(pageR, uc.right);
               bookX = (-PW / 2 + 0.12) * p;
-              blockR.position.x = lerp(PW / 2, PW / 2, p);
-              backBoard.scale.x = lerp(1, 0.515, p);
-              backBoard.position.x = (PW / 2) * p;
+              blockR.position.x = PW / 2;
+              backBoard.position.x = PW / 2;
             }
             coverHinge.visible = p > 0.001;
             coverHinge.rotation.y = 0;
@@ -31864,9 +31899,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             coverHinge.rotation.y = 0;
             bookX = -PW / 2 + 0.12; bookCenterX = 0.12;
             blockL.visible = false; gutter.visible = false;
-            // closed paper block under cover
-            blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, -0.075);
-            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = PW / 2;
+            frontBoard.visible = false;
+            // closed paper block + back board aligned exactly under cover
+            blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, blockZ(1.5));
+            backBoard.visible = true; backBoard.position.x = PW / 2;
           } else if (opening) {
             const p = frame.coverOpen;
             swingLift = Math.sin(p * Math.PI) * 0.07;
@@ -31874,9 +31910,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             coverHinge.rotation.y = -p * Math.PI;
             bookX = (-PW / 2 + 0.12) * (1 - p);
             bookCenterX = 0.12 * (1 - p);
-            backBoard.scale.x = 0.515 + 0.485 * p; backBoard.position.x = (PW / 2) * (1 - p);
-            blockR.scale.z = lerp(1.5, rt, p); blockR.position.z = -0.02 - 0.045 * blockR.scale.z;
-            if (p < 0.02) { pageL.visible = false; gutter.visible = false; }
+            // Left side is the swinging cover itself: no static left page,
+            // block, or board beside/behind the closed cover. The title
+            // page waits under the cover and is revealed by the swing.
+            frontBoard.visible = false;
+            pageL.visible = false; blockL.visible = false;
+            gutter.visible = p > 0.55;
+            gutter.material.opacity = Math.max(0, Math.min(1, (p - 0.55) / 0.35));
+            backBoard.position.x = PW / 2;
+            blockR.scale.z = lerp(1.5, rt, p); blockR.position.z = blockZ(blockR.scale.z);
           } else if (closing && toBack && backHinge) {
             // Back cover swings left over the closing page on its spine
             // hinge (lining up first, printed back cover landing on top),
@@ -31893,9 +31935,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             gutter.visible = p < 0.85;
             // Left page stack becomes the closed book's page block.
             blockL.scale.z = lerp(lt, 1.5, p);
-            blockL.position.z = -0.02 - 0.045 * blockL.scale.z;
+            blockL.position.z = blockZ(blockL.scale.z);
+            gutter.material.opacity = Math.max(0, 1 - p / 0.7);
             if (p > 0.98) { pageL.visible = false; gutter.visible = false; }
-            backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = -(PW / 2) * p;
+            // Back board travels under the closing spread to the closed pose.
+            backBoard.position.x = lerp(PW / 2, -PW / 2, p);
           } else if (closing) {
             // Front cover swings right over the title page, in reverse of
             // the opening animation.
@@ -31905,18 +31949,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             coverHinge.rotation.y = -(1 - p) * Math.PI;
             bookX = (-PW / 2 + 0.12) * p;
             bookCenterX = 0.12 * p;
-            backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
-            blockR.scale.z = lerp(rt, 1.5, p); blockR.position.z = -0.02 - 0.045 * blockR.scale.z;
-            if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
+            // Reverse of opening: the swinging cover IS the left side.
+            frontBoard.visible = false;
+            pageL.visible = false; blockL.visible = false;
+            gutter.material.opacity = Math.max(0, 1 - p / 0.45);
+            gutter.visible = p < 0.45;
+            backBoard.position.x = PW / 2;
+            blockR.scale.z = lerp(rt, 1.5, p); blockR.position.z = blockZ(blockR.scale.z);
+            if (p > 0.98) { pageR.visible = false; }
           } else if (spread.kind === "back") {
             // Closed on the back cover: hinge fully swung over, printed
             // side up, book centred exactly like the closed front cover.
             if (backHinge) { backHinge.visible = true; backHinge.rotation.y = -Math.PI; }
             bookX = PW / 2 + 0.12; bookCenterX = 0.12;
             blockR.visible = false; gutter.visible = false;
+            frontBoard.visible = false;
             pageL.visible = pageR.visible = false;
-            blockL.visible = true; blockL.scale.z = 1.5; blockL.position.set(-PW / 2, 0, -0.075);
-            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = -PW / 2;
+            blockL.visible = true; blockL.scale.z = 1.5; blockL.position.set(-PW / 2, 0, blockZ(1.5));
+            backBoard.visible = true; backBoard.position.x = -PW / 2;
           } else {
             if (frame.turn != null && frame.turnFrom != null) {
               const from = spreads[frame.turnFrom];
@@ -31929,16 +31979,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               leafFront.material.map = texFor(frontC); leafFront.material.needsUpdate = true;
               leafBack.material.map = texFor(backC); leafBack.material.needsUpdate = true;
               const angle = forward ? p * Math.PI : (1 - p) * Math.PI;
-              deformLeaf(angle, 0.55 * Math.sin(Math.PI * p));
-              // Hide the static page the leaf is covering at the extremes
-              if (forward && p < 0.5) pageR.visible = false;
-              if (!forward && p < 0.5) pageL.visible = false;
+              deformLeaf(angle, 0.7 * Math.sin(Math.PI * p));
+              const shade = 1 - 0.13 * Math.sin(Math.PI * p);
+              leafFront.material.color.setScalar(shade);
+              leafBack.material.color.setScalar(shade);
+              gutter.material.opacity = 0.75 + 0.25 * Math.sin(Math.PI * p);
+              // Static sides: the side the leaf leaves reveals the NEXT
+              // spread; the side it lands on keeps the CURRENT spread
+              // until the leaf (carrying that page) settles on it. This
+              // stops content jumping at flip start/end.
+              if (forward) { setPage(pageL, fc.left); setPage(pageR, uc.right); }
+              else { setPage(pageL, uc.left); setPage(pageR, fc.right); }
             }
           }
           bookGroup.position.x = bookX;
+          const sway = (opening || closing) ? Math.sin((opening ? frame.coverOpen : frame.closing) * Math.PI) * 0.035
+            : (frame.turn != null ? Math.sin(frame.turn * Math.PI) * 0.02 : 0);
           bookGroup.rotation.set(
             -0.07 + (orbit.rx || 0) - swingLift * 0.35,
-            (orbit.ry || 0),
+            (orbit.ry || 0) + sway,
             lerp(-0.006, -0.015, closedAmt));
           bookGroup.position.y = 0.02;
           // Lift clear of the desk plane at any tilt so corners never sink/clip.
@@ -32131,16 +32190,16 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         st.turning = true;
         const finish = () => { st.index = nextIndex; st.turning = false; rlRenderBookView(); };
         if (cur.kind === "closed" && nextIndex > from) {
-          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: from, coverOpen: p, penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
         } else if (nxt.kind === "closed") {
-          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: from, closing: p, closingTo: "front", penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
         } else if (cur.kind === "back" && nxt.kind === "closing") {
           // Reopen from the back cover: reverse of the closing swing.
-          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: nextIndex, closing: 1 - p, closingTo: "back",
               penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
@@ -32152,7 +32211,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               spreadIndex: from, closing: p, closingTo: "back",
               penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
         } else if (Math.abs(nextIndex - from) === 1 && !st.zoom1) {
-          rlBook3DTween = { t0: performance.now(), dur: 640, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 720, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: nextIndex, turn: p, turnFrom: from, penAlpha: 0 })) };
         } else {
@@ -32171,7 +32230,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         return "";
       }
-      function rlEaseInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+      function rlEaseInOut(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
       function rlDrawBookFrame(ctx, W, H, book, frame) {
         // frame: {spreadIndex, turn, turnFrom, coverOpen, closing, closingTo,
         //         loopFlip, penAlpha, penSlide, showTabs}
@@ -32291,7 +32350,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             // Front cover: opening swings it left (front -> inside);
             // closing to front swings it right (inside -> front).
             drawPage(uc.right, spineX);
-            if (opening && p > 0.02) drawPage(uc.left, spineX - pageW);
+            // Inside cover appears only as the swinging cover uncovers
+            // the left half (the leaf itself carries it before that).
+            const q0 = opening ? p : 1 - p;
+            if (q0 > 0.5) drawPage(uc.left, spineX - pageW);
             const q = opening ? p : 1 - p; // 0 closed, 1 open
             const leafW = Math.abs(Math.cos(q * Math.PI)) * pageW;
             const leafCanvas = q < 0.5 ? book.cover : book.inside;
@@ -32301,16 +32363,20 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           drawPage(spread.kind === "closed" ? book.cover : book.back, x0);
         } else {
           const c = rlSpreadCanvases(book, spread);
-          drawPage(c.left, x0); drawPage(c.right, x0 + pageW);
           if (frame.turn != null && frame.turnFrom != null) {
             const from = spreads[frame.turnFrom];
             const fc = rlSpreadCanvases(book, from);
             const forward = frame.spreadIndex > frame.turnFrom;
+            // Reveal order matches 3D: leaving side = next, landing = current.
+            drawPage(forward ? fc.left : c.left, x0);
+            drawPage(forward ? c.right : fc.right, x0 + pageW);
             const p = frame.turn;
             const leafW = Math.abs(Math.cos(p * Math.PI)) * pageW;
             const leafCanvas = forward ? (p < 0.5 ? fc.right : c.left) : (p < 0.5 ? fc.left : c.right);
             const leafX = forward ? (p < 0.5 ? cx : cx - leafW) : (p < 0.5 ? cx - leafW : cx);
             drawLeaf(leafCanvas, leafX, leafW, forward ? -12 : 12);
+          } else {
+            drawPage(c.left, x0); drawPage(c.right, x0 + pageW);
           }
           // Spine gutter
           const gutter = ctx.createLinearGradient(cx - pageW * 0.05, 0, cx + pageW * 0.05, 0);
@@ -32401,10 +32467,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             const book = await rlBuildBookPages(900, { includePhoto: includePenPhotos });
             const spreads = book.spreads;
             // Timeline segments
-            const flipSec = flipKind === "snappy" ? 0.55 : 0.85;
+            const flipSec = flipKind === "snappy" ? 0.6 : 0.85;
             const segments = [];
             segments.push({ type: "intro", dur: 1.5, spreadIndex: 0 });
-            segments.push({ type: "open", dur: 0.75, spreadIndex: 1 });
+            segments.push({ type: "open", dur: 0.9, spreadIndex: 1 });
             segments.push({ type: "hold", dur: holdSec, spreadIndex: 1 });
             for (let i = 2; i < spreads.length; i++) {
               if (spreads[i].kind === "back") {
