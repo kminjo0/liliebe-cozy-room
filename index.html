@@ -284,7 +284,7 @@
 
     /* ================= ILLUSTRATED 3D PLANNER INTRO (EXACT HEART TRACE + 60FPS GPU COVER SWING) ================= */
     #plannerIntroOverlay {
-      --book-w: min(94vw, calc((100dvh - 178px) * 0.7589), 420px);
+      --book-w: min(92vw, calc((100dvh - 240px) * 0.7589), 420px);
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -300,14 +300,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: max(46px, calc(38px + env(safe-area-inset-top)));
+      padding-top: max(64px, calc(56px + env(safe-area-inset-top)));
       padding-bottom: max(8px, env(safe-area-inset-bottom));
       background: transparent;
       transition: opacity 260ms ease;
     }
     @media (min-width: 640px) {
       #plannerIntroOverlay {
-        --book-w: min(90vw, calc((100dvh - 182px) * 0.7589), 720px);
+        --book-w: min(86vw, calc((100dvh - 250px) * 0.7589), 620px);
       }
     }
     @media (min-width: 1024px) and (orientation: landscape) {
