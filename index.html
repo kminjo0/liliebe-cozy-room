@@ -1760,10 +1760,10 @@
     /* ===== SCRAPBOOK & DOODLE PAD + WRAPPED THERMAL RECEIPT ===== */
     .scrap-canvas-box {
       position: relative;
-      width: min(100%, 620px);
+      width: min(100%, 1040px);
       margin-inline: auto;
-      aspect-ratio: 3 / 4;
-      min-height: 420px;
+      aspect-ratio: 3 / 2;
+      min-height: 0;
       border: 2px solid #6B3F52;
       border-radius: 18px;
       overflow: hidden;
@@ -1773,9 +1773,11 @@
       user-select: none;
       box-shadow: inset 0 2px 10px rgba(107, 63, 82, 0.06);
     }
-    @media (min-width: 720px) {
-      .scrap-canvas-box { min-height: 480px; }
-    }
+    .scrap-paper-half { position:absolute; top:0; bottom:0; width:50%; background-size:148px 148px; pointer-events:none; }
+    .scrap-paper-half.left { left:0; } .scrap-paper-half.right { right:0; }
+    .scrap-spread-gutter { position:absolute; left:50%; top:0; bottom:0; width:36px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(78,42,58,.16) 42%,rgba(78,42,58,.30) 50%,rgba(78,42,58,.16) 58%,transparent); pointer-events:none; z-index:2; }
+    .scrap-side-chip { position:absolute; top:8px; z-index:3; padding:3px 10px; border-radius:999px; border:1.5px solid rgba(107,63,82,.35); background:rgba(255,253,251,.88); color:#6B3F52; font-size:9.5px; font-weight:900; cursor:pointer; }
+    .scrap-side-chip.is-active { background:#F48DA9; color:#FFFDFB; border-color:#6B3F52; }
     .scrap-paper-cream { background: #FFFDFB; }
     .scrap-paper-dot {
       background-color: #FFFDFB;
@@ -2416,10 +2418,10 @@
     .rl-thumb-strip { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; -webkit-overflow-scrolling:touch; }
     .rl-page-thumb { flex:0 0 auto; width:74px; border:2px solid rgba(107,63,82,.25); border-radius:12px; background:#FFF1F5; padding:4px; cursor:pointer; color:#6B3F52; font-size:9px; font-weight:900; }
     .rl-page-thumb.is-active { border-color:#F48DA9; box-shadow:0 0 0 2px #FADCE6; }
-    .rl-page-thumb canvas, .rl-page-thumb img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:#FFFDFB; display:block; }
+    .rl-page-thumb canvas, .rl-page-thumb img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; background:#FFFDFB; display:block; }
     .rl-book-backdrop { position:fixed; inset:0; z-index:10015; background:linear-gradient(90deg,rgba(250,220,230,.75) 50%,transparent 50%),linear-gradient(rgba(250,220,230,.75) 50%,transparent 50%),#FFF1F5; background-size:34px 34px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; }
     .rl-book-backdrop.hidden { display:none !important; }
-    .rl-book-stage { position:relative; width:min(96vw,980px); height:min(72vh,640px); perspective:1600px; display:flex; align-items:center; justify-content:center; }
+    .rl-book-stage { position:relative; width:min(98vw,1120px); height:min(79vh,780px); perspective:1600px; display:flex; align-items:center; justify-content:center; }
     .rl-book-spread { position:relative; display:flex; height:100%; max-width:100%; filter:drop-shadow(0 24px 34px rgba(78,42,58,.35)); }
     .rl-book-page { position:relative; height:100%; background:#FFFDFB; overflow:hidden; }
     .rl-book-page canvas { width:100%; height:100%; display:block; }
@@ -5067,8 +5069,9 @@
               <button type="button" id="btnScrapNextDay" class="w-7 h-7 rounded-full border border-[#6B3F52]/25 bg-[#FFF1F5] text-[#6B3F52] font-black text-xs cursor-pointer" aria-label="Next day">›</button>
               <button type="button" id="btnScrapSavePng" class="px-3 py-1.5 rounded-full border-2 border-[#6B3F52] bg-[#F48DA9] text-white text-[10.5px] font-extrabold cursor-pointer flex items-center gap-1" style="box-shadow:0 2px 0 #6B3F52;">
                 <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span data-i18n="scrapSavePng">Save Page PNG</span>
+                <span data-i18n="scrapSavePng">Save PNG</span>
               </button>
+              <select id="scrapPngMode" title="PNG export" class="px-2 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] text-[#6B3F52] text-[10.5px] font-extrabold cursor-pointer"><option value="spread">Spread</option><option value="left">Left page</option><option value="right">Right page</option></select>
               <button type="button" id="rlBtnPages" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] text-[#6B3F52] text-[10.5px] font-extrabold cursor-pointer">▦ Pages</button>
               <button type="button" id="rlBtnViewBook" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#F3EEFA] text-[#5D4285] text-[10.5px] font-extrabold cursor-pointer">View Book</button>
               <button type="button" id="rlBtnExportVideo" class="px-3 py-1.5 rounded-full border border-[#6B3F52]/30 bg-[#FFF6DC] text-[#7A5724] text-[10.5px] font-extrabold cursor-pointer">Export Video</button>
@@ -5082,13 +5085,13 @@
           <!-- Pages / Book / Backup bar (additive) -->
           <div id="rlPagesBar" class="rl-pages-bar hidden space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="pixel-font text-[9px] text-[#6B3F52]">BOOK PAGES</span>
+              <span class="pixel-font text-[9px] text-[#6B3F52]">BOOK SPREADS</span>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" id="rlBtnNewPage" class="rl-chip">+ New Page</button>
-                <button type="button" id="rlBtnDupPage" class="rl-chip">Duplicate</button>
+                <button type="button" id="rlBtnNewPage" class="rl-chip">+ New Spread</button>
+                <button type="button" id="rlBtnDupPage" class="rl-chip">Duplicate Spread</button>
                 <button type="button" id="rlBtnMovePageLeft" class="rl-chip" title="Move page left">← Move</button>
                 <button type="button" id="rlBtnMovePageRight" class="rl-chip" title="Move page right">Move →</button>
-                <button type="button" id="rlBtnDeletePage" class="rl-chip" style="background:#FFE8EE;color:#B8325D">Delete Page</button>
+                <button type="button" id="rlBtnDeletePage" class="rl-chip" style="background:#FFE8EE;color:#B8325D">Delete Spread</button>
               </div>
             </div>
             <div id="rlThumbStrip" class="rl-thumb-strip"></div>
@@ -5107,7 +5110,7 @@
                 <button type="button" class="rl-chip" id="rlFilterClear">Clear filter</button>
               </div>
               <div id="rlDateFilterCount" class="text-[11px] font-extrabold" style="color:#946A7D"></div>
-              <label class="rl-field" style="max-width:220px">This page's date
+              <label class="rl-field" style="max-width:220px">This spread's date
                 <input id="rlPageDateInput" type="date" />
               </label>
             </div>
@@ -5157,7 +5160,7 @@
                 </span>
                 <span id="rlPenSwatches" class="flex items-center gap-1 pt-1"></span>
               </label>
-              <label class="rl-field">Index tab label for this page
+              <label class="rl-field">Index tab label for this spread
                 <input id="rlPageTabLabel" type="text" maxlength="14" placeholder="Jan / Travel / ♡" />
               </label>
               <div class="space-y-2 pt-3">
@@ -5166,9 +5169,6 @@
                 </label>
                 <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
                   <input id="rlShowCoverTitle" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" /> Show title text on front cover
-                </label>
-                <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
-                  <input id="rlStrapToggle" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Elastic closure strap
                 </label>
                 <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#6B3F52]">
                   <input id="rlPenToggle" type="checkbox" checked class="w-4 h-4 accent-[#F48DA9]" /> Pen beside book
@@ -5190,6 +5190,11 @@
               <span data-i18n="scrapPencilOnly">Pencil Only Draw</span>
             </label>
             <div class="flex items-center gap-1 flex-wrap">
+              <span class="flex items-center gap-1" id="rlBgSideToggle">
+                <button type="button" data-bg-side="L" class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer border-[#6B3F52] bg-[#F48DA9] text-white">Left</button>
+                <button type="button" data-bg-side="R" class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]">Right</button>
+                <button type="button" data-bg-side="B" class="px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]">Both ♡</button>
+              </span>
               <span id="rlPaperBtns" class="flex items-center gap-1 flex-wrap"></span>
               <label class="ml-1 px-2.5 py-0.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] hover:bg-[#FADCE6] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer inline-flex items-center gap-1">
                 <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5236,8 +5241,13 @@
 
           <!-- High-DPI Canvas Box (touch-action: none strictly here!) + Interactive Layer Stage -->
           <div id="scrapCanvasBox" class="scrap-canvas-box scrap-paper-cream">
-            <canvas id="scrapCanvas" class="w-full h-full block"></canvas>
-            <div id="scrapOverlayStage" class="absolute inset-0 pointer-events-none"></div>
+            <div id="scrapPaperL" class="scrap-paper-half left"></div>
+            <div id="scrapPaperR" class="scrap-paper-half right"></div>
+            <canvas id="scrapCanvas" class="w-full h-full block" style="position:relative;z-index:1"></canvas>
+            <div class="scrap-spread-gutter"></div>
+            <button type="button" id="scrapSideL" class="scrap-side-chip is-active" style="left:10px">◐ Left page</button>
+            <button type="button" id="scrapSideR" class="scrap-side-chip" style="right:10px">Right page ◑</button>
+            <div id="scrapOverlayStage" class="absolute inset-0 pointer-events-none" style="z-index:4"></div>
             <!-- Live Washi Draw-to-Lay Preview Ghost -->
             <div id="scrapWashiPreviewGhost" class="scrap-washi-preview-ghost hidden"></div>
           </div>
@@ -5523,7 +5533,7 @@
               <span id="rlBookIndicator" class="text-[12px] font-black text-[#6B3F52]">Cover</span>
               <button type="button" id="rlBookNext">Next ›</button>
               <button type="button" id="rlBookZoom">1-Page Zoom</button>
-              <button type="button" id="rlBookEditPage" style="display:none;background:#F48DA9;color:#FFFDFB;border-color:#B96B88">✎ Edit this page</button>
+              <button type="button" id="rlBookEditPage" style="display:none;background:#F48DA9;color:#FFFDFB;border-color:#B96B88">✎ Edit this spread</button>
               <button type="button" id="rlBookEdit" style="background:#6B3F52;color:#FFFDFB">✎ Edit Scrapbook</button>
               <button type="button" id="rlBookClose">✕ Close</button>
             </div>
@@ -27182,7 +27192,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
       const scrap = {
         date: typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10),
+        rightDate: "",
+        activeSide: "L",
+        bgBoth: false,
         paper: "cream",
+        paperRight: "cream",
         tool: "pen",
         color: "#6B3F52",
         size: 4,
@@ -27224,6 +27238,80 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       function cloneItems(list) {
         try { return JSON.parse(JSON.stringify(list || [])); } catch { return []; }
       }
+      // ---- Spread editor (v30): two portrait pages side by side ----
+      // Editor items use spread coords (x 0..100 across both pages); storage
+      // stays one record per page (x 0..100 per page) for sync/backup compat.
+      function rlLegacyFillRec(rec) {
+        if (!rec || typeof rec !== "object") return rec;
+        const out = JSON.parse(JSON.stringify(rec));
+        if (out.spreadV >= 2) return out;
+        const items = Array.isArray(out.items) ? out.items : [];
+        out._legacyStroke = out.pageAspect !== "3:4";
+        if (items.length) {
+          let minX = 100, maxX = 0, minY = 100, maxY = 0;
+          items.forEach(it => {
+            const hw = Math.min(45, ((it.type === "washi" ? (it.length || 240) : (it.baseW || 120) * (it.scale || 1)) / 640) * 50);
+            const hh = Math.min(45, hw * 0.75);
+            minX = Math.min(minX, (it.x || 50) - hw); maxX = Math.max(maxX, (it.x || 50) + hw);
+            minY = Math.min(minY, (it.y || 50) - hh); maxY = Math.max(maxY, (it.y || 50) + hh);
+          });
+          const bw = Math.max(8, maxX - minX), bh = Math.max(8, maxY - minY);
+          const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+          if (out.pageAspect !== "3:4" || bh < 52 || cy > 62 || cy < 38) {
+            const k = Math.max(1, Math.min(1.9, Math.min(90 / bw, 90 / bh)));
+            if (k > 1.08 || Math.abs(cy - 50) > 10 || Math.abs(cx - 50) > 10) {
+              items.forEach(it => {
+                it.x = Math.max(4, Math.min(96, 50 + ((it.x || 50) - cx) * k));
+                it.y = Math.max(4, Math.min(96, 50 + ((it.y || 50) - cy) * k));
+                if (it.type === "washi") { it.length = Math.round((it.length || 240) * k); it.width = Math.round((it.width || 34) * Math.min(k, 1.4)); }
+                else it.scale = Number(((it.scale || 1) * k).toFixed(3));
+              });
+              out.migratedV30 = true;
+            }
+          }
+        }
+        out.spreadV = 2;
+        out.pageAspect = "3:4";
+        return out;
+      }
+      function rlStrokeHalfUrl(side) {
+        try {
+          if (!scrapCanvas || !scrapCanvas.width) return "";
+          const hw = Math.floor(scrapCanvas.width / 2);
+          const c = document.createElement("canvas");
+          c.width = hw; c.height = scrapCanvas.height;
+          c.getContext("2d").drawImage(scrapCanvas, side === "R" ? hw : 0, 0, hw, scrapCanvas.height, 0, 0, hw, scrapCanvas.height);
+          const u = c.toDataURL("image/webp", 0.84);
+          return u && u.length >= 24 ? u : c.toDataURL("image/png");
+        } catch { return ""; }
+      }
+      function rlSplitSpreadRecs() {
+        const mk = side => {
+          const items = (scrap.items || []).filter(it => (side === "L" ? (it.x || 0) < 50 : (it.x || 0) >= 50)).map(it => {
+            const c = JSON.parse(JSON.stringify(it));
+            delete c._side;
+            c.x = Math.max(2, Math.min(98, side === "L" ? c.x * 2 : (c.x - 50) * 2));
+            return c;
+          });
+          return {
+            date: side === "L" ? scrap.date : (scrap.rightDate || scrap.date + "__r"),
+            pageAspect: "3:4", spreadV: 2,
+            paper: side === "L" ? scrap.paper : scrap.paperRight,
+            strokeDataUrl: rlStrokeHalfUrl(side),
+            items, updatedAt: Date.now()
+          };
+        };
+        return { left: mk("L"), right: mk("R") };
+      }
+      window.__rlSplitSpreadRecs = rlSplitSpreadRecs;
+      window.__rlLegacyFillRec = rlLegacyFillRec;
+      function rlSetActiveSide(side) {
+        scrap.activeSide = side === "R" ? "R" : "L";
+        document.getElementById("scrapSideL")?.classList.toggle("is-active", scrap.activeSide === "L");
+        document.getElementById("scrapSideR")?.classList.toggle("is-active", scrap.activeSide === "R");
+        applyScrapPaperClass();
+      }
+
 
       function nextZIndex(preferTop) {
         let maxZ = 10;
@@ -27375,7 +27463,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       function captureScrapSnapshot() {
         let strokeUrl = "";
         try { if (scrapCanvas && scrapCanvas.width > 0) strokeUrl = scrapCanvas.toDataURL("image/png"); } catch {}
-        return { strokeUrl, items: cloneItems(scrap.items), paper: scrap.paper };
+        return { strokeUrl, items: cloneItems(scrap.items), paper: scrap.paper, paperRight: scrap.paperRight };
       }
 
       function pushScrapUndo() {
@@ -27395,17 +27483,24 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (r) r.style.opacity = scrap.redoStack.length > 0 ? "1" : "0.45";
       }
 
-      function restoreScrapCanvasFromUrl(url) {
+      function restoreScrapCanvasFromUrl(url, side, legacy) {
         if (!scrapCanvas || !scrapCtx || !scrapBox) return Promise.resolve();
         const rect = scrapBox.getBoundingClientRect();
-        scrapCtx.clearRect(0, 0, rect.width, rect.height);
+        if (!side) scrapCtx.clearRect(0, 0, rect.width, rect.height);
         if (!url) return Promise.resolve();
         return new Promise(resolve => {
           const im = new Image();
           im.onload = () => {
             scrapCtx.globalCompositeOperation = "source-over";
             scrapCtx.globalAlpha = 1;
-            scrapCtx.drawImage(im, 0, 0, rect.width, rect.height);
+            if (side) {
+              const hw = rect.width / 2, dx = side === "R" ? hw : 0;
+              if (legacy && im.width > im.height) {
+                // Old landscape stroke: cover-crop center into portrait half.
+                const sw = im.height * 0.75, sx = (im.width - sw) / 2;
+                scrapCtx.drawImage(im, sx, 0, sw, im.height, dx, 0, hw, rect.height);
+              } else scrapCtx.drawImage(im, dx, 0, hw, rect.height);
+            } else scrapCtx.drawImage(im, 0, 0, rect.width, rect.height);
             resolve();
           };
           im.onerror = () => resolve();
@@ -27416,6 +27511,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       async function applyScrapSnapshot(snap) {
         if (!snap) return;
         scrap.paper = snap.paper || "cream";
+        scrap.paperRight = snap.paperRight || scrap.paper;
         scrap.items = cloneItems(snap.items);
         if (scrap.selectedId && !scrap.items.some(x => x.id === scrap.selectedId)) {
           scrap.selectedId = "";
@@ -27618,19 +27714,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!scrapBox) return;
         [...scrapBox.classList].filter(c => c.startsWith("scrap-paper-")).forEach(c => scrapBox.classList.remove(c));
         scrapBox.classList.add("scrap-paper-" + (scrap.paper || "cream"));
-        try { scrapBox.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paper || "cream") + ")"; scrapBox.style.backgroundSize = "148px 148px"; } catch {}
+        try {
+          scrapBox.style.backgroundImage = "none";
+          const hl = document.getElementById("scrapPaperL"), hr = document.getElementById("scrapPaperR");
+          if (hl) hl.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paper || "cream") + ")";
+          if (hr) hr.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paperRight || scrap.paper || "cream") + ")";
+        } catch {}
+        document.querySelectorAll("[data-bg-side]").forEach(b => {
+          const on = scrap.bgBoth ? b.dataset.bgSide === "B" : b.dataset.bgSide === scrap.activeSide;
+          b.className = "px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]");
+        });
         const btnWrap = document.getElementById("rlPaperBtns");
         if (btnWrap && !btnWrap.children.length) {
           Object.entries(RL_PAPERS).forEach(([key, def]) => {
             const b = document.createElement("button");
-            b.type = "button"; b.dataset.scrapPaper = key; b.title = def.label;
+            b.type = "button"; b.className = "scrap-paper-btn"; b.dataset.scrapPaper = key; b.title = def.label;
             b.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(107,63,82,.35);vertical-align:-3px;margin-right:4px;background-size:cover"></span>' + def.label;
             try { b.querySelector("span").style.backgroundImage = "url(" + rlPaperTileUrl(key) + ")"; } catch {}
             btnWrap.appendChild(b);
           });
         }
         document.querySelectorAll(".scrap-paper-btn").forEach(b => {
-          const on = b.dataset.scrapPaper === scrap.paper;
+          const on = b.dataset.scrapPaper === (scrap.activeSide === "R" && !scrap.bgBoth ? scrap.paperRight : scrap.paper);
           b.className = "scrap-paper-btn px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]");
         });
       }
@@ -27654,23 +27759,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (scrap.saveTimer) clearTimeout(scrap.saveTimer);
         scrap.saveTimer = setTimeout(async () => {
           if (!scrapCanvas || typeof window.idbSetScrapbook !== "function") return;
-          let strokeUrl = "";
-          try { strokeUrl = scrapCanvas.toDataURL("image/webp", 0.84); } catch {}
-          if (!strokeUrl || strokeUrl.length < 24) {
-            try { strokeUrl = scrapCanvas.toDataURL("image/png"); } catch {}
-          }
-          const rec = {
-            date: scrap.date,
-            pageAspect: "3:4",
-            paper: scrap.paper,
-            strokeDataUrl: strokeUrl,
-            items: scrap.items,
-            updatedAt: Date.now()
-          };
-          await window.idbSetScrapbook(scrap.date, rec);
+          const { left, right } = rlSplitSpreadRecs();
+          await window.idbSetScrapbook(left.date, left);
+          await window.idbSetScrapbook(right.date, right);
           if (st) st.textContent = locW("Tersimpan di IndexedDB ♡", "Saved in IndexedDB ♡");
           renderScrapRecentStrip();
-          if (typeof window.__rlOnScrapSaved === "function") window.__rlOnScrapSaved(rec);
+          if (typeof window.__rlOnScrapSaved === "function") {
+            window.__rlOnScrapSaved(left);
+            window.__rlOnScrapSaved(right);
+          }
         }, 500);
       }
 
@@ -27679,7 +27776,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!strip || typeof window.idbListScrapbookDates !== "function") return;
         const dates = await window.idbListScrapbookDates();
         const today = typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10);
-        const uniq = Array.from(new Set([today, scrap.date, ...dates])).sort().reverse().slice(0, 10);
+        const uniq = Array.from(new Set([today, scrap.date, ...dates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))])).sort().reverse().slice(0, 10);
         strip.innerHTML = uniq.map(d => {
           const on = d === scrap.date;
           const saved = dates.includes(d);
@@ -27826,7 +27923,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!scrapStage || !scrapBox) return;
         const boxRect = scrapBox.getBoundingClientRect();
         const boxW = Math.max(240, boxRect.width || 640);
-        const washiScale = boxW / 640;
+        const edScale = (boxW / 2) / 640;
+        const washiScale = edScale;
 
         const sorted = [...scrap.items].map((it, idx) => normalizeItem(it, idx)).sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
 
@@ -27866,7 +27964,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '</g>' +
               '</svg>';
           } else if (it.type === "frame") {
-            const wPx = Math.round((it.baseW || 175) * (it.scale || 1));
+            const wPx = Math.round((it.baseW || 175) * (it.scale || 1) * edScale);
             const hPx = Math.round(wPx / Math.max(0.25, it.aspectRatio || 1));
             const openings = Array.isArray(it.openings) ? it.openings : [];
             const slots = Array.isArray(it.slots) ? it.slots : [];
@@ -27896,10 +27994,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '<img src="' + esc(it.src) + '" alt="" draggable="false" class="relative z-[2] w-full h-full object-contain block pointer-events-none" />' +
               '</div>';
           } else if (it.type === "mini_note") {
-            const wPx = Math.round((it.baseW || 170) * (it.scale || 1));
+            const wPx = Math.round((it.baseW || 170) * (it.scale || 1) * edScale);
             const hPx = Math.round(wPx / Math.max(0.25, it.aspectRatio || 1));
             const sa = it.safeArea || { top: 16, right: 14, bottom: 14, left: 14 };
-            const scaledFont = Math.max(8, Number(((it.fontSize || 16) * (it.scale || 1)).toFixed(1)));
+            const scaledFont = Math.max(8, Number(((it.fontSize || 16) * (it.scale || 1) * edScale).toFixed(1)));
             const textStyle =
               'top:' + sa.top + '%;right:' + sa.right + '%;bottom:' + sa.bottom + '%;left:' + sa.left + '%;' +
               'font-family:' + getFontCss(it.fontFamily || "Patrick Hand") + ';' +
@@ -27917,9 +28015,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '<div class="scrap-note-text" style="' + textStyle + '">' + displayTxt + '</div>' +
               '</div>';
           } else if (it.type === "text") {
-            const wPx = Math.round((it.baseW || 230) * (it.scale || 1));
+            const wPx = Math.round((it.baseW || 230) * (it.scale || 1) * edScale);
             const hPx = Math.round(wPx / Math.max(0.3, rlTextAspect(it)));
-            const scaledFont = Math.max(9, (it.fontSize || 30) * (it.scale || 1));
+            const scaledFont = Math.max(9, (it.fontSize || 30) * (it.scale || 1) * edScale);
             const arc = it.arc || 0;
             const rawTxt = (it.text && it.text.length) ? it.text : "Double-tap to write...";
             let txtHtml;
@@ -27956,14 +28054,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
             innerHtml = '<div class="pointer-events-none" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;' + (it.flipX ? 'transform:scaleX(-1);' : '') + '"><div style="' + textStyle + 'width:100%">' + txtHtml + "</div></div>";
           } else if (it.type === "photo") {
-            const wPx = Math.round((it.baseW || 155) * (it.scale || 1));
+            const wPx = Math.round((it.baseW || 155) * (it.scale || 1) * edScale);
             const ar = Math.max(0.2, (it.cropMeta && it.cropMeta.aspectRatio) || it.aspectRatio || 1);
             const hPx = Math.round(wPx / ar);
             boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
             innerHtml = '<div class="relative w-full h-full pointer-events-none">' + rlPhotoInnerHtml(it) + '</div>';
           } else {
             // Sticker
-            const wPx = Math.round((it.baseW || 96) * (it.scale || 1));
+            const wPx = Math.round((it.baseW || 96) * (it.scale || 1) * edScale);
             boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
             innerHtml = '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-auto block pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />';
           }
@@ -28212,7 +28310,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const offsets = [[0, 0], [4, -3], [-4, 3], [5, 4], [-5, -4], [2, 5], [-3, -5]];
         const o = offsets[scrap.insertScatterIdx % offsets.length];
         scrap.insertScatterIdx++;
-        return { x: 50 + o[0], y: 50 + o[1] };
+        const baseX = scrap.activeSide === "R" ? 75 : 25;
+        return { x: baseX + o[0] / 2, y: 50 + o[1] };
       }
 
       function insertManifestItem(kind, assetId, dropX, dropY) {
@@ -28671,6 +28770,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         lastTapInfo = { id, ts: now };
 
         scrap.selectedId = id;
+        rlSetActiveSide((it.x || 0) < 50 ? "L" : "R");
         if (it.type !== scrap.activeInspector) scrap.activeInspector = "";
         // Strict Draw vs Select/Edit: grabbing any object pauses the brush.
         if (scrap.tool !== "select" || scrap.washiDrawMode) {
@@ -28732,7 +28832,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
         if (handleEl) {
           const hType = handleEl.dataset.scrapHandle;
-          const washiScale = Math.max(240, boxR.width) / 640;
+          const washiScale = (Math.max(240, boxR.width) / 2) / 640;
           if (hType === "resize") {
             activeOp = {
               mode: "resize",
@@ -29274,6 +29374,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
       scrapCanvas?.addEventListener("pointerdown", e => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
+        try { const r = scrapCanvas.getBoundingClientRect(); rlSetActiveSide(e.clientX - r.left < r.width / 2 ? "L" : "R"); } catch {}
 
         // Deselect cleanly when tapping empty canvas (commits Mini Note editing)
         if (typeof window.__rlCommitNoteEdit === "function") window.__rlCommitNoteEdit();
@@ -29374,7 +29475,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const dy = st.y1 - st.y0;
           const dist = Math.hypot(dx, dy);
           if (dist >= 24) {
-            const washiScale = Math.max(240, r.width) / 640;
+            const washiScale = (Math.max(240, r.width) / 2) / 640;
             const midX = (st.x0 + st.x1) / 2;
             const midY = (st.y0 + st.y1) / 2;
             const pat = findWashiPattern(scrap.activeWashiPatternId);
@@ -29417,15 +29518,32 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       // -----------------------------------------------------------------------
       // PAGE LOADING, TOOLBAR, SWATCHES, DATE NAV
       // -----------------------------------------------------------------------
-      async function loadScrapbookDate(dateIso) {
-        scrap.date = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
+      async function loadScrapbookDate(dateIso, side) {
+        let wantId = dateIso || (typeof todayIso === "function" ? todayIso() : new Date().toISOString().slice(0, 10));
+        // Resolve the spread (left+right pair) containing the requested page.
+        let leftId = wantId, rightId = wantId + "__r", wantSide = side || "";
+        try {
+          if (typeof rlAllPageIds === "function") {
+            const ids = await rlAllPageIds();
+            const i = ids.indexOf(wantId);
+            if (i >= 0) {
+              const start = i - (i % 2);
+              leftId = ids[start];
+              rightId = ids[start + 1] || leftId + "__r";
+              if (!wantSide) wantSide = i % 2 ? "R" : "L";
+            }
+          }
+        } catch {}
+        scrap.date = leftId;
+        scrap.rightDate = rightId;
         const di = document.getElementById("scrapDateInput");
-        if (di) di.value = /^\d{4}-\d{2}-\d{2}$/.test(scrap.date) ? scrap.date : "";
+        if (di) di.value = (typeof rlPageDate === "function") ? rlPageDate(scrap.date, null) : (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date) ? scrap.date : "");
         resizeScrapCanvas(false);
         scrap.selectedId = "";
         scrap.activeInspector = "";
         scrap.items = [];
         scrap.paper = "cream";
+        scrap.paperRight = "cream";
         scrap.undoStack = [];
         scrap.redoStack = [];
         if (scrapCanvas && scrapCtx && scrapBox) {
@@ -29433,13 +29551,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           scrapCtx.clearRect(0, 0, r.width, r.height);
         }
         if (typeof window.idbGetScrapbook === "function") {
-          const rec = await window.idbGetScrapbook(scrap.date);
-          if (rec && typeof rec === "object") {
-            scrap.paper = rec.paper || "cream";
-            scrap.items = Array.isArray(rec.items) ? rec.items.map((x, i) => normalizeItem(x, i)) : [];
-            if (rec.strokeDataUrl) await restoreScrapCanvasFromUrl(rec.strokeDataUrl);
-          }
+          const rawL = await window.idbGetScrapbook(scrap.date);
+          const rawR = await window.idbGetScrapbook(scrap.rightDate);
+          const recL = rawL ? rlLegacyFillRec(rawL) : null;
+          const recR = rawR ? rlLegacyFillRec(rawR) : null;
+          if (recL) scrap.paper = recL.paper || "cream";
+          scrap.paperRight = recR ? (recR.paper || "cream") : scrap.paper;
+          const mergeSide = (rec, side) => (rec && Array.isArray(rec.items) ? rec.items : []).map((x, i) => {
+            const it = normalizeItem(x, i);
+            it.x = side === "L" ? it.x / 2 : 50 + it.x / 2;
+            it._side = side;
+            return it;
+          });
+          scrap.items = [...mergeSide(recL, "L"), ...mergeSide(recR, "R")];
+          if (recL && recL.strokeDataUrl) await restoreScrapCanvasFromUrl(recL.strokeDataUrl, "L", recL._legacyStroke);
+          if (recR && recR.strokeDataUrl) await restoreScrapCanvasFromUrl(recR.strokeDataUrl, "R", recR._legacyStroke);
+          // Persist legacy-fill migration once so sync/backup carry filled layout.
+          if ((rawL && !(rawL.spreadV >= 2)) || (rawR && !(rawR.spreadV >= 2))) scheduleScrapSave();
         }
+        rlSetActiveSide(wantSide === "R" ? "R" : "L");
         applyScrapPaperClass();
         renderScrapOverlayItems();
         syncInspectors();
@@ -29489,9 +29619,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (scrapBox) scrapBox.style.touchAction = scrap.pencilOnly ? "pan-y" : "none";
         showToast(scrap.pencilOnly ? locW("Mode Apple Pencil aktif — jari bisa scroll dengan aman ♡", "Pencil Only ON — fingers scroll safely ♡") : locW("Mode gambar bebas (jari & Pencil) ♡", "Free draw mode (finger & Pencil) ♡"));
       });
+      document.querySelectorAll("[data-bg-side]").forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.bgSide === "B") scrap.bgBoth = true;
+        else { scrap.bgBoth = false; rlSetActiveSide(b.dataset.bgSide); }
+        applyScrapPaperClass();
+      }));
+      document.getElementById("scrapSideL")?.addEventListener("click", () => { scrap.bgBoth = false; rlSetActiveSide("L"); });
+      document.getElementById("scrapSideR")?.addEventListener("click", () => { scrap.bgBoth = false; rlSetActiveSide("R"); });
       document.addEventListener("click", e => {
         const b = e.target.closest(".scrap-paper-btn"); if (!b) return;
-        sfx.click(); scrap.paper = b.dataset.scrapPaper || "cream"; applyScrapPaperClass(); pushScrapUndo(); scheduleScrapSave();
+        sfx.click();
+        const pk = b.dataset.scrapPaper || "cream";
+        if (scrap.bgBoth) { scrap.paper = pk; scrap.paperRight = pk; }
+        else if (scrap.activeSide === "R") scrap.paperRight = pk;
+        else scrap.paper = pk;
+        applyScrapPaperClass(); pushScrapUndo(); scheduleScrapSave();
       });
       document.querySelectorAll(".scrap-tool-btn").forEach(b => b.addEventListener("click", () => {
         sfx.click();
@@ -29542,8 +29684,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         d.setDate(d.getDate() + deltaDays);
         return d.toISOString().slice(0, 10);
       }
-      document.getElementById("btnScrapPrevDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, -1)); });
-      document.getElementById("btnScrapNextDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, 1)); });
+      document.getElementById("btnScrapPrevDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, -2)); });
+      document.getElementById("btnScrapNextDay")?.addEventListener("click", () => { sfx.click(); if (/^\d{4}-\d{2}-\d{2}$/.test(scrap.date)) loadScrapbookDate(shiftIsoDate(scrap.date, 2)); });
       document.getElementById("scrapDateInput")?.addEventListener("change", e => { if (e.target.value) loadScrapbookDate(e.target.value); });
       document.getElementById("scrapRecentStrip")?.addEventListener("click", e => {
         const d = e.target.closest("[data-scrap-jump]")?.dataset.scrapJump;
@@ -29591,13 +29733,22 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       document.getElementById("btnScrapSavePng")?.addEventListener("click", async () => {
         if (!scrapCanvas || !scrapBox) return;
         try { if (window.__rlEnsureFonts) await window.__rlEnsureFonts(); if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+        const pngMode = document.getElementById("scrapPngMode")?.value || "spread";
+        if (pngMode === "left" || pngMode === "right") {
+          const recs = rlSplitSpreadRecs();
+          const rec = pngMode === "left" ? recs.left : recs.right;
+          const page = await rlRenderPageCanvas(rec, 1200, 1600);
+          const okP = await shareOrDownloadCanvasPng(page, "roselock-scrapbook-" + rec.date + ".png", "RoseLock Scrapbook " + rec.date);
+          if (okP) { sfx.done(); showToast(locW("Halaman tersimpan PNG ♡", "Page saved as PNG ♡")); }
+          return;
+        }
 
         const r = scrapBox.getBoundingClientRect();
-        const w = Math.max(960, Math.round(r.width * 2));
-        const h = Math.max(720, Math.round(r.height * 2));
-        const scaleX = w / Math.max(1, r.width);
-        const scaleY = h / Math.max(1, r.height);
-        const washiScale = (Math.max(240, r.width) / 640) * scaleX;
+        const w = Math.max(1440, Math.round(r.width * 2));
+        const h = Math.round(w * 2 / 3);
+        const scaleX = (w / 2) / 640;
+        const scaleY = h / 853;
+        const washiScale = scaleX;
 
         const out = document.createElement("canvas");
         out.width = w; out.height = h;
@@ -29605,8 +29756,15 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.fillStyle = "#FFFDFB";
         ctx.fillRect(0, 0, w, h);
 
-        // 1. Paper Background
-        rlDrawPaper(ctx, w, h, scrap.paper || "cream", scaleX);
+        // 1. Paper Backgrounds (left + right) + center gutter
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w / 2, h); ctx.clip();
+        rlDrawPaper(ctx, w / 2, h, scrap.paper || "cream", scaleX); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.rect(w / 2, 0, w / 2, h); ctx.clip();
+        ctx.translate(w / 2, 0);
+        rlDrawPaper(ctx, w / 2, h, scrap.paperRight || scrap.paper || "cream", scaleX); ctx.restore();
+        const gut = ctx.createLinearGradient(w / 2 - 26, 0, w / 2 + 26, 0);
+        gut.addColorStop(0, "rgba(78,42,58,0)"); gut.addColorStop(0.5, "rgba(78,42,58,.28)"); gut.addColorStop(1, "rgba(78,42,58,0)");
+        ctx.fillStyle = gut; ctx.fillRect(w / 2 - 26, 0, 52, h);
 
         // 2. Drawing Strokes Layer
         ctx.drawImage(scrapCanvas, 0, 0, w, h);
@@ -29806,9 +29964,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.fillStyle = "#946A7D";
         ctx.font = "bold " + Math.round(11 * scaleX) + "px monospace";
         ctx.textAlign = "right";
-        ctx.fillText("ROSELOCK SCRAPBOOK · " + scrap.date, w - 14 * scaleX, h - 12 * scaleY);
+        ctx.fillText("ROSELOCK SCRAPBOOK · " + scrap.date + " ♡ " + (scrap.rightDate || ""), w - 14 * scaleX, h - 12 * scaleY);
 
-        const ok = await shareOrDownloadCanvasPng(out, "roselock-scrapbook-" + scrap.date + ".png", "RoseLock Scrapbook " + scrap.date);
+        const ok = await shareOrDownloadCanvasPng(out, "roselock-scrapbook-spread-" + scrap.date + ".png", "RoseLock Scrapbook spread " + scrap.date);
         if (ok) { sfx.done(); showToast(locW("Halaman Scrapbook tersimpan PNG ♡", "Scrapbook page saved as PNG ♡")); }
       });
 
@@ -29831,7 +29989,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           tabs: {},
           pageDates: {},
           dateFilter: { from: "", to: "" },
-          cover: { title: "My Cozy Scrapbook", subtitle: "", journalTitle: "", showTitle: false, theme: "roselock-signature", photoSrc: "", deskPattern: "theme", coverColor: "#D98CA6", useCustomCoverColor: false, strap: true, pen: true, penColor: "" },
+          cover: { title: "My Cozy Scrapbook", subtitle: "", journalTitle: "", showTitle: false, theme: "roselock-signature", photoSrc: "", deskPattern: "theme", coverColor: "#D98CA6", useCustomCoverColor: false, strap: false, pen: true, penColor: "" },
           back: { enabled: true, text: "Thank you for flipping through ♡" }
         };
       }
@@ -29847,7 +30005,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             tabs: (raw.tabs && typeof raw.tabs === "object") ? raw.tabs : {},
             pageDates: (raw.pageDates && typeof raw.pageDates === "object") ? raw.pageDates : {},
             dateFilter: Object.assign({ from: "", to: "" }, raw.dateFilter || {}),
-            cover: Object.assign({}, d.cover, raw.cover || {}),
+            cover: Object.assign({}, d.cover, raw.cover || {}, { strap: false }),
             back: Object.assign({}, d.back, raw.back || {})
           };
         } catch { return rlDefaultBook(); }
@@ -29867,30 +30025,57 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       async function rlAllPageIds() {
         let dates = [];
         try { if (typeof window.idbListScrapbookDates === "function") dates = await window.idbListScrapbookDates(); } catch {}
-        const set = new Set([...(rlBook.order || []), ...dates, scrap.date]);
+        const set = new Set([...(rlBook.order || []), ...dates, scrap.date, scrap.rightDate].filter(Boolean));
         const ordered = (rlBook.order || []).filter(id => set.has(id));
         const rest = [...set].filter(id => !ordered.includes(id)).sort();
-        return [...ordered, ...rest];
+        const ids = [...ordered, ...rest];
+        // One spread = 2 pages with the SAME date. Group pages by spread date
+        // (group order = first appearance in book order), pair sequentially
+        // within the date; a lone page gets a blank matching partner page.
+        const groups = new Map();
+        ids.forEach(id => {
+          const d = rlPageDate(id, null);
+          if (!groups.has(d)) groups.set(d, []);
+          groups.get(d).push(id);
+        });
+        const paired = [];
+        groups.forEach(g => {
+          const used = new Set();
+          g.forEach(id => {
+            if (used.has(id)) return;
+            const base = id.replace(/__r$/, "");
+            if (id.endsWith("__r") && g.includes(base) && !used.has(base)) {
+              paired.push(base, id); used.add(base); used.add(id); return;
+            }
+            let right = null;
+            if (g.includes(id + "__r") && !used.has(id + "__r")) right = id + "__r";
+            else right = g.find(x => x !== id && !used.has(x) && !x.endsWith("__r")) || null;
+            paired.push(id, right || id + "__r");
+            used.add(id); if (right) used.add(right);
+          });
+        });
+        return paired;
       }
       async function rlLoadRec(id) {
-        if (id === scrap.date) {
-          let strokeUrl = "";
-          try { strokeUrl = scrapCanvas ? scrapCanvas.toDataURL("image/webp", 0.84) : ""; } catch {}
-          return { date: id, paper: scrap.paper, strokeDataUrl: strokeUrl, items: cloneItems(scrap.items), updatedAt: Date.now() };
+        if (id === scrap.date || (scrap.rightDate && id === scrap.rightDate)) {
+          const recs = rlSplitSpreadRecs();
+          return id === scrap.date ? recs.left : recs.right;
         }
         try {
           if (typeof window.idbGetScrapbook === "function") {
             const rec = await window.idbGetScrapbook(id);
-            if (rec) return rec;
+            if (rec) return rlLegacyFillRec(rec);
           }
         } catch {}
-        return { date: id, paper: "cream", strokeDataUrl: "", items: [], updatedAt: 0 };
+        return { date: id, pageAspect: "3:4", spreadV: 2, paper: "cream", strokeDataUrl: "", items: [], updatedAt: 0 };
       }
       async function rlSaveRec(id, rec) {
         if (typeof window.idbSetScrapbook === "function") await window.idbSetScrapbook(id, rec);
       }
       function rlPageDate(id, rec) {
         if (rlBook.pageDates && /^\d{4}-\d{2}-\d{2}$/.test(rlBook.pageDates[id] || "")) return rlBook.pageDates[id];
+        const baseId = String(id).replace(/__r$/, "");
+        if (baseId !== id && rlBook.pageDates && /^\d{4}-\d{2}-\d{2}$/.test(rlBook.pageDates[baseId] || "")) return rlBook.pageDates[baseId];
         const m = String(id).match(/(\d{4}-\d{2}-\d{2})/);
         if (m) return m[1];
         if (rec && rec.updatedAt) return new Date(rec.updatedAt).toISOString().slice(0, 10);
@@ -29901,9 +30086,12 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const f = rlBook.dateFilter || {};
         if (!f.from && !f.to) return ids;
         const out = [];
-        for (const id of ids) {
-          const d = rlPageDate(id, id === scrap.date ? null : await rlLoadRec(id));
-          if ((!f.from || d >= f.from) && (!f.to || d <= f.to)) out.push(id);
+        for (let i = 0; i < ids.length; i += 2) {
+          const pair = ids.slice(i, i + 2);
+          // Whole spread included by its single spread date.
+          const d = rlPageDate(pair[0], (pair[0] === scrap.date || pair[0] === scrap.rightDate) ? null : await rlLoadRec(pair[0]));
+          const match = (!f.from || d >= f.from) && (!f.to || d <= f.to);
+          if (match) out.push(...pair);
         }
         return out;
       }
@@ -29914,8 +30102,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const inc = await rlFilteredPageIds();
         const f = rlBook.dateFilter || {};
         el.textContent = (!f.from && !f.to)
-          ? inc.length + " pages included (all)"
-          : inc.length + " of " + all.length + " pages included" + (inc.length === 0 ? " — no pages in this range ♡" : "");
+          ? (inc.length / 2) + " spreads included (all)"
+          : (inc.length / 2) + " of " + (all.length / 2) + " spreads included" + (inc.length === 0 ? " — no spreads in this range ♡" : "");
         el.style.color = inc.length === 0 ? "#B8325D" : "#946A7D";
       }
       function rlPageLabel(id, idx) {
@@ -29926,6 +30114,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       // Faithful offscreen page renderer (paper, strokes, items, crop/shape,
       // frames, mini-note fonts, washi) — zero selection UI. Page = 4:3.
       async function rlRenderPageCanvas(rec, W, H) {
+        rec = rlLegacyFillRec(rec);
         W = W || 960; H = H || Math.round(W * 4 / 3); // portrait journal page 3:4
         try { if (window.__rlEnsureFonts) await window.__rlEnsureFonts(); if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
         const out = document.createElement("canvas");
@@ -29936,7 +30125,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         rlDrawPaper(ctx, W, H, (rec && rec.paper) || "cream", scaleX);
         if (rec && rec.strokeDataUrl) {
           const strokeImg = await loadImgSafe(rec.strokeDataUrl);
-          if (strokeImg) ctx.drawImage(strokeImg, 0, 0, W, H);
+          if (strokeImg && rec._legacyStroke && strokeImg.width > strokeImg.height) {
+            const sw = strokeImg.height * (W / H), sx = (strokeImg.width - sw) / 2;
+            ctx.drawImage(strokeImg, sx, 0, sw, strokeImg.height, 0, 0, W, H);
+          } else if (strokeImg) ctx.drawImage(strokeImg, 0, 0, W, H);
         }
         const items = (rec && Array.isArray(rec.items)) ? rec.items : [];
         const sorted = [...items].map((it, i) => normalizeItem(JSON.parse(JSON.stringify(it)), i)).sort((a, b) => (a.zIndex || 10) - (b.zIndex || 10));
@@ -30137,12 +30329,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             ctx.restore();
           }
         }
-        if (rlBook.cover.strap) {
-          ctx.fillStyle = t.strap;
-          ctx.fillRect(W * 0.855, 0, Math.max(6, W * 0.018), H);
-          ctx.fillStyle = "rgba(255,255,255,.18)";
-          ctx.fillRect(W * 0.855, 0, Math.max(2, W * 0.005), H);
-        }
         return out;
       }
       function rlDrawLining(ctx, W, H, t) {
@@ -30277,7 +30463,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.globalAlpha = 1;
         ctx.strokeStyle = "rgba(232,201,138,.55)"; ctx.lineWidth = Math.max(1.5, W * 0.003);
         ctx.strokeRect(W * 0.058, H * 0.058, W * 0.884, H * 0.884);
-        if (rlBook.cover.strap) { ctx.fillStyle = t.strap; ctx.fillRect(W * 0.10, 0, Math.max(6, W * 0.018), H); }
         return out;
       }
       function rlDeskPatternName() {
@@ -30629,7 +30814,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         rlUpdateDateFilterCount();
         const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
         chk("rlBackEnabled", rlBook.back.enabled);
-        chk("rlStrapToggle", rlBook.cover.strap);
         chk("rlShowCoverTitle", rlBook.cover.showTitle);
         document.querySelectorAll("[data-rl-theme-thumb]").forEach(b => {
           b.style.borderColor = b.dataset.rlThemeThumb === rlBook.cover.theme ? "#F48DA9" : "rgba(107,63,82,.25)";
@@ -30701,11 +30885,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           applyFilter();
         }));
         document.getElementById("rlPageDateInput")?.addEventListener("change", e => {
-          if (e.target.value) { rlBook.pageDates[scrap.date] = e.target.value; rlSaveBook(); rlUpdateDateFilterCount(); showToast(locW("Tanggal halaman disimpan ♡", "Page date saved ♡")); }
+          if (e.target.value) { rlBook.pageDates[scrap.date] = e.target.value; if (scrap.rightDate) rlBook.pageDates[scrap.rightDate] = e.target.value; rlSaveBook(); rlUpdateDateFilterCount(); showToast(locW("Tanggal spread disimpan ♡", "Spread date saved ♡")); }
         });
         const bindChk = (id, apply) => document.getElementById(id)?.addEventListener("change", e => { apply(e.target.checked); rlSaveBook(); });
         bindChk("rlBackEnabled", v => rlBook.back.enabled = v);
-        bindChk("rlStrapToggle", v => rlBook.cover.strap = v);
         bindChk("rlShowCoverTitle", v => rlBook.cover.showTitle = v);
         bindChk("rlPenToggle", v => rlBook.cover.pen = v);
         bindChk("rlCoverColorUse", v => rlBook.cover.useCustomCoverColor = v);
@@ -30719,36 +30902,50 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           });
           e.target.value = "";
         });
+        const rlNewPageId = () => "page_" + new Date().toISOString().slice(0, 10) + "_" + Math.random().toString(36).slice(2, 7);
+        const rlBlankRec = id => ({ date: id, pageAspect: "3:4", spreadV: 2, paper: "cream", strokeDataUrl: "", items: [], updatedAt: Date.now() });
         document.getElementById("rlBtnNewPage")?.addEventListener("click", async () => {
           const ids = await rlAllPageIds();
-          const id = "page_" + new Date().toISOString().slice(0, 10) + "_" + Math.random().toString(36).slice(2, 7);
-          await rlSaveRec(id, { date: id, paper: "cream", strokeDataUrl: "", items: [], updatedAt: Date.now() });
-          rlBook.order = [...ids, id];
+          const today = new Date().toISOString().slice(0, 10);
+          // New spread = today's date pair (extra same-date spread if today exists).
+          const idL = ids.includes(today) ? rlNewPageId() : today;
+          const idR = idL + "__r";
+          if (idL !== today) { rlBook.pageDates[idL] = today; rlBook.pageDates[idR] = today; }
+          await rlSaveRec(idL, rlBlankRec(idL));
+          await rlSaveRec(idR, rlBlankRec(idR));
+          rlBook.order = [...ids, idL, idR];
           rlSaveBook();
-          await loadScrapbookDate(id);
+          await loadScrapbookDate(idL);
           await rlRenderPagesBar();
         });
         document.getElementById("rlBtnDupPage")?.addEventListener("click", async () => {
           const ids = await rlAllPageIds();
-          const rec = await rlLoadRec(scrap.date);
-          const id = "page_" + new Date().toISOString().slice(0, 10) + "_" + Math.random().toString(36).slice(2, 7);
-          const copy = JSON.parse(JSON.stringify(rec));
-          copy.date = id; copy.updatedAt = Date.now();
-          await rlSaveRec(id, copy);
           const at = ids.indexOf(scrap.date);
-          rlBook.order = [...ids.slice(0, at + 1), id, ...ids.slice(at + 1)];
-          if (rlBook.tabs[scrap.date]) rlBook.tabs[id] = rlBook.tabs[scrap.date];
+          const pair = [scrap.date, scrap.rightDate || ids[at + 1]].filter(Boolean);
+          const idL = rlNewPageId(), idR = idL + "__r";
+          const copies = [];
+          for (const [srcId, dstId] of [[pair[0], idL], [pair[1], idR]]) {
+            const rec = srcId ? await rlLoadRec(srcId) : rlBlankRec(dstId);
+            const copy = JSON.parse(JSON.stringify(rec));
+            copy.date = dstId; copy.updatedAt = Date.now();
+            await rlSaveRec(dstId, copy);
+            copies.push(copy);
+          }
+          const insertAt = at >= 0 ? at + 2 : ids.length;
+          rlBook.order = [...ids.slice(0, insertAt), idL, idR, ...ids.slice(insertAt)];
+          if (rlBook.tabs[scrap.date]) rlBook.tabs[idL] = rlBook.tabs[scrap.date];
           rlSaveBook();
-          if (typeof window.__rlPushPageSync === "function") window.__rlPushPageSync(copy);
+          if (typeof window.__rlPushPageSync === "function") copies.forEach(c => window.__rlPushPageSync(c));
           await rlRenderPagesBar();
-          showToast(locW("Halaman diduplikat ♡", "Page duplicated ♡"));
+          showToast(locW("Spread diduplikat ♡", "Spread duplicated ♡"));
         });
         const move = async dir => {
           const ids = await rlAllPageIds();
           const i = ids.indexOf(scrap.date);
-          const j = i + dir;
-          if (i < 0 || j < 0 || j >= ids.length) return;
-          [ids[i], ids[j]] = [ids[j], ids[i]];
+          const start = i - (i % 2), j = start + dir * 2;
+          if (i < 0 || j < 0 || j + 1 >= ids.length + 1 || j >= ids.length) return;
+          const pairA = ids.slice(start, start + 2), pairB = ids.slice(j, j + 2);
+          ids.splice(Math.min(start, j), 4, ...(dir < 0 ? [...pairA, ...pairB] : [...pairB, ...pairA]));
           rlBook.order = ids;
           rlSaveBook();
           await rlRenderPagesBar();
@@ -30757,25 +30954,27 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.getElementById("rlBtnMovePageRight")?.addEventListener("click", () => move(1));
         document.getElementById("rlBtnDeletePage")?.addEventListener("click", async () => {
           const ids = await rlAllPageIds();
-          if (ids.length <= 1) { showToast(locW("Minimal 1 halaman ya ♡", "Keep at least 1 page ♡")); return; }
-          const id = scrap.date;
-          const rec = await rlLoadRec(id);
-          const idx = ids.indexOf(id);
-          const tab = rlBook.tabs[id];
-          if (typeof window.idbDelScrapbook === "function") await window.idbDelScrapbook(id);
-          rlBook.order = ids.filter(x => x !== id);
-          delete rlBook.tabs[id];
+          if (ids.length <= 2) { showToast(locW("Minimal 1 spread ya ♡", "Keep at least 1 spread ♡")); return; }
+          const idx = ids.indexOf(scrap.date);
+          const start = idx - (idx % 2);
+          const pair = ids.slice(start, start + 2);
+          const recs = [];
+          for (const id of pair) recs.push(await rlLoadRec(id));
+          const tab = rlBook.tabs[pair[0]];
+          if (typeof window.idbDelScrapbook === "function") for (const id of pair) await window.idbDelScrapbook(id);
+          rlBook.order = ids.filter(x => !pair.includes(x));
+          delete rlBook.tabs[pair[0]];
           rlSaveBook();
-          const nextId = rlBook.order[Math.min(idx, rlBook.order.length - 1)];
+          const nextId = rlBook.order[Math.min(start, rlBook.order.length - 1)];
           await loadScrapbookDate(nextId);
           await rlRenderPagesBar();
           if (typeof window.__rlShowUndo === "function") {
-            window.__rlShowUndo("Page deleted ♡", async () => {
-              await rlSaveRec(id, rec);
-              rlBook.order = [...rlBook.order.slice(0, idx), id, ...rlBook.order.slice(idx)];
-              if (tab) rlBook.tabs[id] = tab;
+            window.__rlShowUndo("Spread deleted ♡", async () => {
+              for (let k = 0; k < pair.length; k++) await rlSaveRec(pair[k], recs[k]);
+              rlBook.order = [...rlBook.order.slice(0, start), ...pair, ...rlBook.order.slice(start)];
+              if (tab) rlBook.tabs[pair[0]] = tab;
               rlSaveBook();
-              await loadScrapbookDate(id);
+              await loadScrapbookDate(pair[0]);
               await rlRenderPagesBar();
             });
           }
@@ -30791,9 +30990,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const ids = await rlFilteredPageIds();
         const pageH = Math.round(pageW * 4 / 3);
         const pages = [];
-        for (const id of ids) {
-          const rec = await rlLoadRec(id);
-          pages.push({ id, canvas: await rlRenderPageCanvas(rec, pageW, pageH) });
+        for (let pi = 0; pi < ids.length; pi++) {
+          const rec = await rlLoadRec(ids[pi]);
+          if (rlIsEmptyRec(rec) && pi % 2 === 1 && pages[pi - 1]) rec.paper = pages[pi - 1].paper || rec.paper;
+          pages.push({ id: ids[pi], paper: rec.paper, canvas: await rlRenderPageCanvas(rec, pageW, pageH) });
         }
         const cover = await rlRenderCoverCanvas(pageW, pageH, { includePhoto: opts.includePhoto });
         const inside = await rlRenderInsideCoverCanvas(pageW, pageH);
@@ -30856,7 +31056,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const stageW = stage.clientWidth || Math.min(window.innerWidth * 0.96, 980);
         const stageH = stage.clientHeight || window.innerHeight * 0.72;
         const pageAR = 3 / 4; // portrait journal page
-        let pageH = Math.min(stageH, (closed ? stageW * 0.62 : stageW / 2) / pageAR);
+        let pageH = Math.min(stageH * 0.985, (closed ? stageW * 0.8 : stageW * 0.495) / pageAR);
         let pageW = pageH * pageAR;
         if (st.zoom1 && !closed) { pageW = Math.min(stageW * 0.94, stageH * pageAR); pageH = pageW / pageAR; }
         spreadEl.innerHTML = "";
@@ -31186,7 +31386,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         deskTex.repeat.set(5, 3.6);
         const desk = new THREE.Mesh(new THREE.PlaneGeometry(30, 20),
           new THREE.MeshStandardMaterial({ map: deskTex, roughness: 0.96, metalness: 0 }));
-        desk.position.z = -0.34; desk.receiveShadow = true; scene.add(desk);
+        desk.position.z = -0.46; desk.receiveShadow = true; scene.add(desk);
         // Soft vignette so the desk edges fall away gently
         const vigC = document.createElement("canvas"); vigC.width = vigC.height = 256;
         const vigCtx = vigC.getContext("2d");
@@ -31195,7 +31395,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         vigCtx.fillStyle = vg2; vigCtx.fillRect(0, 0, 256, 256);
         const vig = new THREE.Mesh(new THREE.PlaneGeometry(30, 20),
           new THREE.MeshBasicMaterial({ map: rlMakeCanvasTex(THREE, vigC, renderer), transparent: true, depthWrite: false }));
-        vig.position.z = -0.33; scene.add(vig);
+        vig.position.z = -0.45; scene.add(vig);
 
         const bookGroup = new THREE.Group(); scene.add(bookGroup);
         const coverBase = rlCoverColor();
@@ -31282,15 +31482,6 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         const coverHinge = mkCover(book.cover, book.inside);
         coverHinge.position.z = 0.045;
-        // Elastic closure band riding on the front cover
-        let strap = null;
-        if (rlBook.cover.strap) {
-          strap = new THREE.Mesh(new THREE.BoxGeometry(0.035, PH + 0.09, 0.012),
-            new THREE.MeshStandardMaterial({ color: new THREE.Color(t.strap), roughness: 0.55 }));
-          strap.position.set(PW * 0.86, 0, 0.078);
-          strap.castShadow = true;
-          coverHinge.add(strap);
-        }
         // Binder clip + clipped cluster accent on the cover
         const clipGroup = new THREE.Group();
         if (opts.includePhoto !== false && rlBook.cover.photoSrc) {
@@ -31413,7 +31604,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const vFov = THREE.MathUtils.degToRad(camera.fov) / 2;
           const dH = (needH / 2) / Math.tan(vFov);
           const dW = (needW / 2) / (Math.tan(vFov) * aspect);
-          return Math.max(dH, dW) * 1.04;
+          return Math.max(dH, dW) * 1.015;
         }
         // frame: same shape as rlDrawBookFrame frames + {zoom1, zoomSide}
         function setFrame(frame) {
@@ -31506,13 +31697,18 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           bookGroup.position.x = bookX;
           bookGroup.rotation.set(-0.07 + (orbit.rx || 0), (orbit.ry || 0), closedKind ? -0.015 : -0.006);
           bookGroup.position.y = 0.02;
+          // Lift clear of the desk plane at any tilt so corners never sink/clip.
+          const lift = 0.12 + Math.abs(Math.sin(orbit.rx || 0)) * 1.05 +
+            Math.abs(Math.sin(orbit.ry || 0)) * (closedKind ? 0.85 : 1.6);
+          bookGroup.position.z = lift;
           // Pen
           const penAlpha = (frame.penAlpha == null ? 0 : frame.penAlpha);
           penGroup.visible = penAlpha > 0.01 && rlBook.cover.pen && opts.includePhoto !== false;
           if (penGroup.visible) {
             penMats.forEach(m => { m.opacity = penAlpha; });
-            penGroup.position.x = bookX + PW + 0.42 + (frame.penSlide3D || 0);
+            penGroup.position.x = bookX + PW + 0.34 + (frame.penSlide3D || 0);
             penGroup.position.y = -0.02;
+            penGroup.position.z = 0.10 + Math.abs(Math.sin(orbit.rx || 0)) * 0.9;
           }
           // Tabs shift sides with progress
           tabMeshes.forEach(m => {
@@ -31523,11 +31719,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           });
           // Camera fit
           const aspect = camera.aspect;
-          let needW = closedKind ? 4.7 : PW * 2 + 2.1;
-          let needH = PH + 1.55;
+          let needW = closedKind ? PW + 1.3 : PW * 2 + 0.62;
+          let needH = PH + 0.52;
           let targetX = closedKind ? 0.18 : 0;
           if (frame.zoom1 && !closedKind) {
-            needW = PW + 0.5; needH = PH + 0.6;
+            needW = PW + 0.34; needH = PH + 0.4;
             targetX = frame.zoomSide === "left" ? -PW / 2 : PW / 2;
           }
           camDist = fitCamera(needW, needH, aspect);
@@ -31552,7 +31748,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
         }
         return { canvas: renderer.domElement, renderer, scene, camera, setFrame, render, resize, dispose, tabMeshes,
-          setOrbit(rx, ry) { orbit.rx = Math.max(-0.32, Math.min(0.32, rx)); orbit.ry = Math.max(-0.5, Math.min(0.5, ry)); },
+          setOrbit(rx, ry) { orbit.rx = Math.max(-0.2, Math.min(0.24, rx)); orbit.ry = Math.max(-0.4, Math.min(0.4, ry)); },
           getOrbit() { return orbit; } };
       }
 
@@ -31735,13 +31931,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const opening = frame.coverOpen != null;
         const closing = frame.closing != null;
         // Book geometry: spread centered; closed book narrower + pen beside.
-        const maxBookW = W * 0.96, maxBookH = H * 0.86;
+        const maxBookW = W * 0.985, maxBookH = H * 0.94;
         let pageH = Math.min(maxBookH, (maxBookW / 2) / (3 / 4));
         let pageW = pageH * 3 / 4;
         let bookW = pageW * 2;
         let cx = W / 2;
         if (closedKind && !opening && !closing) {
-          pageH = Math.min(maxBookH, (W * 0.62) / (3 / 4));
+          pageH = Math.min(maxBookH, (W * 0.74) / (3 / 4));
           pageW = pageH * 3 / 4;
           bookW = pageW;
           cx = W * 0.46;
