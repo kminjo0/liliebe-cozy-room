@@ -33815,13 +33815,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
   "firestoreDatabaseId": "roselock-db"
 };
   const $ = (t, css, html) => { const e=document.createElement(t); if(css)e.style.cssText=css; if(html!=null)e.innerHTML=html; return e; };
-  const gate = $("div","position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#FFF1F5,#FDE7EF 55%,#FFF8EE);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit");
+  const gate = $("div","position:fixed;inset:0;z-index:20000;background:repeating-linear-gradient(0deg,rgba(244,141,169,.14) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,rgba(244,141,169,.14) 0 26px,transparent 26px 52px),linear-gradient(160deg,#FFF1F5,#FDE7EF 55%,#FFF8EE);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit");
   gate.id="rlLicenseGate";
-  gate.innerHTML = `<div style="max-width:380px;width:100%;background:#FFFDFB;border:2px solid #6B3F52;border-radius:28px;box-shadow:0 6px 0 rgba(107,63,82,.25);padding:28px 24px;text-align:center;color:#4E2A3A">
-    <div style="font-size:34px">🎀</div>
+  gate.innerHTML = `<div style="max-width:380px;width:100%;background:#FFFDFB;border:2px solid #6B3F52;border-radius:28px;box-shadow:0 18px 44px rgba(107,63,82,.22);padding:14px 24px 26px;margin-top:44px;text-align:center;color:#4E2A3A">
+    <img src="./assets/preview/icons/ribbon.svg" alt="" style="width:92px;margin:-58px auto 0;display:block">
     <div style="font-size:22px;font-weight:900;margin:4px 0">RoseLock</div>
     <p style="font-size:13px;font-weight:700;color:#946A7D;line-height:1.55;margin:0 0 16px">Planner & scrapbook cozy by Liliebe Studio ♡<br>Masuk dengan Google, lalu masukkan kode akses dari pembelian Lynk kamu.</p>
-    <button id="rlGateLogin" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #6B3F52">Masuk dengan Google</button>
+    <button id="rlGateLogin" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #6B3F52"><span style="background:#fff;color:#4285F4;border-radius:50%;padding:2px 7px;margin-right:8px;font-weight:900">G</span>Masuk dengan Google</button>
     <div id="rlGateUser" style="display:none;font-size:12px;font-weight:800;color:#6B3F52;margin-bottom:10px"></div>
     <div id="rlGateClaim" style="display:none">
       <input id="rlGateCode" placeholder="ROSE-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border-radius:16px;border:2px dashed #F48DA9;background:#FFF1F5;text-align:center;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#4E2A3A;outline:none;margin-bottom:10px">
