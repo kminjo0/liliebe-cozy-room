@@ -32022,7 +32022,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               leafFront.material.map = texFor(frontC); leafFront.material.needsUpdate = true;
               leafBack.material.map = texFor(backC); leafBack.material.needsUpdate = true;
               const angle = forward ? p * Math.PI : (1 - p) * Math.PI;
-              deformLeaf(angle, 0.7 * Math.sin(Math.PI * p));
+              deformLeaf(angle, 1.15 * Math.sin(Math.PI * Math.pow(p, 0.92)));
               const shade = 1 - 0.13 * Math.sin(Math.PI * p);
               leafFront.material.color.setScalar(shade);
               leafBack.material.color.setScalar(shade);
@@ -32233,28 +32233,28 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         st.turning = true;
         const finish = () => { st.index = nextIndex; st.turning = false; rlRenderBookView(); };
         if (cur.kind === "closed" && nextIndex > from) {
-          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 1180, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: from, coverOpen: p, penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
         } else if (nxt.kind === "closed") {
-          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 1180, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: from, closing: p, closingTo: "front", penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
         } else if (cur.kind === "back" && nxt.kind === "closing") {
           // Reopen from the back cover: reverse of the closing swing.
-          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 1180, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: nextIndex, closing: 1 - p, closingTo: "back",
               penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
         } else if (cur.kind === "back") {
           finish();
         } else if (nxt.kind === "back") {
-          rlBook3DTween = { t0: performance.now(), dur: 900, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 1180, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: from, closing: p, closingTo: "back",
               penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
         } else if (Math.abs(nextIndex - from) === 1 && !st.zoom1) {
-          rlBook3DTween = { t0: performance.now(), dur: 720, done: finish,
+          rlBook3DTween = { t0: performance.now(), dur: 980, done: finish,
             apply: p => rlBook3D.setFrame(rlBookFrameForState({
               spreadIndex: nextIndex, turn: p, turnFrom: from, penAlpha: 0 })) };
         } else {
