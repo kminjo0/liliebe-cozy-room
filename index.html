@@ -7132,6 +7132,7 @@
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" opacity="0.22"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.6 10.2c2.9-.9 6.3-.8 8.9.6M8.3 13.1c2.3-.7 5-.6 7.3.5M9.1 15.8c1.8-.5 3.9-.4 5.5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             <span data-i18n="tabSpotify">Spotify Player</span>
           </button>
+          <button type="button" data-audio-tab="youtube" class="audio-tab-btn sp-seg-btn"><span>YouTube Music</span></button>
           <button type="button" data-audio-tab="noise" class="audio-tab-btn sp-seg-btn">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="tabFocusNoise">Focus Noise &amp; SFX</span>
@@ -7415,7 +7416,13 @@
         </div>
 
         <!-- AUDIO TAB 2: OFFLINE FOCUS SOUNDSCAPES & UI SFX -->
-        <div id="audioPaneNoise" class="hidden space-y-3">
+        <div id="audioPaneYoutube" class="hidden space-y-2.5">
+<div class="flex gap-2"><input id="ytMusicUrl" type="url" placeholder="Paste link YouTube / playlist..." class="flex-1 min-w-0 font-bold px-3 py-2 bg-[#FFFDFB] rounded-xl border-0 outline-none text-[#4E2A3A] text-xs"><button type="button" id="ytMusicPlay" class="soft-btn px-3 py-2 text-[11px] font-extrabold" style="background:#FFD6E5;color:#B9325E;">Play ♡</button></div>
+<div id="ytMusicWrap" class="hidden relative rounded-2xl overflow-hidden" style="aspect-ratio:16/9;background:#000"><iframe id="ytMusicFrame" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<button type="button" id="ytMusicClose" class="hidden soft-btn px-3 py-1.5 text-[11px] font-extrabold">Tutup jendela ✕</button>
+<div class="text-[10px] font-bold text-[#946A7D]">Tempel link video/playlist YouTube, putar di sini, jendelanya bisa ditutup kapan aja ♡</div>
+</div>
+<div id="audioPaneNoise" class="hidden space-y-3">
           <div class="bg-[#FFF9E8] rounded-2xl p-3 flex items-center justify-between gap-2">
             <div>
               <div class="font-title text-xs text-[#4E2A3A]" data-i18n="sfxTitle">UI Sound Effects (Clicks, Chimes, Chest)</div>
@@ -23295,9 +23302,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     }
 
     function switchAudioStudioTab(tab) {
-      const t = tab === "noise" ? "noise" : "spotify";
+      const t = (tab === "noise" || tab === "youtube") ? tab : "spotify";
       document.getElementById("audioPaneSpotify")?.classList.toggle("hidden", t !== "spotify");
       document.getElementById("audioPaneNoise")?.classList.toggle("hidden", t !== "noise");
+      document.getElementById("audioPaneYoutube")?.classList.toggle("hidden", t !== "youtube");
       document.querySelectorAll(".audio-tab-btn").forEach(b => {
         const on = b.dataset.audioTab === t;
         b.classList.toggle("active", on);
@@ -23312,6 +23320,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     }
     window.switchAudioStudioTab = switchAudioStudioTab;
+document.addEventListener("click",e=>{
+ if(e.target.id==="ytMusicPlay"){const u=document.getElementById("ytMusicUrl").value.trim();let src="";const list=u.match(/[?&]list=([\w-]+)/);const vid=u.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);if(list)src="https://www.youtube-nocookie.com/embed/videoseries?list="+list[1]+"&autoplay=1&playsinline=1";else if(vid)src="https://www.youtube-nocookie.com/embed/"+vid[1]+"?autoplay=1&playsinline=1&rel=0";if(!src){showToast("Link YouTube-nya nggak kebaca");return}document.getElementById("ytMusicFrame").src=src;document.getElementById("ytMusicWrap").classList.remove("hidden");document.getElementById("ytMusicClose").classList.remove("hidden");try{localStorage.setItem("rlYtMusicUrl",u)}catch(_){}}
+ if(e.target.id==="ytMusicClose"){document.getElementById("ytMusicFrame").src="";document.getElementById("ytMusicWrap").classList.add("hidden");e.target.classList.add("hidden")}
+});
+
 
     function syncPomoSpotifySelect() {
       const sel = document.getElementById("pomoSpotifySelect");
