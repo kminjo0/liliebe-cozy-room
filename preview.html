@@ -143,6 +143,33 @@
   }
 #gallery .slide img{height:auto;max-height:420px;object-fit:contain;background:#FFF8EE}
 #gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible}#gallery .slide{flex:none;min-width:0;padding:8px}#gallery .slide img{width:100%;height:180px;object-fit:cover;object-position:top center;border-radius:14px}#gallery figcaption{padding:8px 2px 2px;font-size:13px}@media(min-width:768px){#gallery{grid-template-columns:repeat(4,1fr)}}
+
+.demo{background:#FFF8EE;border:1.5px solid #EBC3CE;border-radius:28px;padding:20px;margin:28px 0;box-shadow:0 8px 22px rgba(155,92,108,.12)}
+.roombox{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--room,#F3B8C6);transition:transform .2s}
+.roombox img{width:100%;display:block}
+.roombox .shade{position:absolute;inset:0;pointer-events:none;transition:.6s;background:linear-gradient(180deg,transparent,transparent)}
+.roombox.night .shade{background:radial-gradient(circle at 78% 32%,rgba(255,196,110,.55),transparent 45%),linear-gradient(180deg,rgba(38,32,86,.45),rgba(38,32,86,.25))}
+.bubble{position:absolute;top:12px;left:12px;background:#fff;border-radius:16px;padding:8px 12px;font-weight:800;font-size:13px;max-width:70%}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pills button{min-height:44px;border:1.5px solid #EBC3CE;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;color:#8E5A68;cursor:pointer}
+.sw{width:44px;height:44px;border-radius:50%!important;padding:0!important}
+.quest{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #F3CFDA;border-radius:16px;padding:12px;margin:8px 0;cursor:pointer;position:relative;font-weight:700}
+.quest input{width:24px;height:24px;accent-color:#E47D99}
+.quest.done span{text-decoration:line-through;opacity:.6}
+.xpbar{height:16px;background:#FBE3EA;border-radius:99px;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#F29AB2,#E47D99);transition:width .5s}
+.floatxp{position:absolute;right:14px;top:-6px;color:#E47D99;font-weight:900;animation:rise 1s forwards}
+@keyframes rise{to{transform:translateY(-26px);opacity:0}}
+.chest{display:none;background:#FFF1F5;border:2px dashed #E47D99;border-radius:20px;padding:16px;text-align:center;margin-top:14px}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#FFFDFB;border:2px solid var(--cover,#EBC3CE);border-radius:16px;overflow:hidden;min-height:190px;position:relative}
+.spread>div{padding:16px;background:repeating-linear-gradient(#fff,#fff 26px,#FBE3EA 27px)}
+.stk{position:absolute;font-size:34px;cursor:grab;touch-action:none;user-select:none}
+#gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}
+#gallery .slide{flex:0 0 86%;scroll-snap-align:center}
+@media(min-width:768px){#gallery .slide{flex-basis:46%}}
+.stickybar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;z-index:50}
+.stickybar a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:900;text-decoration:none}
+@media(max-width:767px){.stickybar.on{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -406,6 +433,7 @@ var sc=document.getElementById("showcase"),dots=document.querySelectorAll("#show
   "WhatsApp admin":"WhatsApp admin"
   };
 
+  Object.assign(EN,{"Coba mainkan dulu":"Try playing first","Ini preview interaktifnya — tap-tap aja, nggak perlu login.":"This is the interactive preview — just tap around, no login needed.","Siang / Malam":"Day / Night","Sapa Veve":"Wave at Veve","Tap tugasnya buat dapet XP!":"Tap tasks to try earning XP!","Peti Harta Terbuka!":"Treasure Chest Unlocked!","Ulangi checklist":"Reset checklist","Mini scrapbook spread":"Mini scrapbook spread","Bersihkan stiker":"Clear stickers","Coba Preview":"Try Preview","Beli di Lynk":"Buy on Lynk"});
   Object.assign(EN,{"Intip dalamnya sedikit":"A little peek inside","Geser buat lihat sebagian isinya. Sisanya? Biar kamu yang buka sendiri pas sudah punya akses.":"Swipe to see some of what is inside. The rest? That is for you to open once you have access."});
   Object.assign(EN,{
   "Dibuat ramah buat otak ADHD":"Made friendly for ADHD brains",
@@ -439,6 +467,28 @@ var sc=document.getElementById("showcase"),dots=document.querySelectorAll("#show
   document.getElementById("langEn").onclick=function(){setLang("en")};
   var saved="id";try{saved=localStorage.getItem("rlPreviewLang")||((navigator.language||"").indexOf("id")===0?"id":"en")}catch(e){}
   if(saved==="en")setLang("en");
+</script>
+
+<script>
+(function(){
+var tasks=[["Morning skincare",15,1],["20-minute pilates",20,1],["Product photos for content",15,0],["Feed the gecko & frog",10,0],["Today's scrapbook page",20,0]];
+var base=1205,xp=1240;
+function render(){var q=document.getElementById('quests');q.innerHTML='';tasks.forEach(function(t,i){var d=document.createElement('label');d.className='quest'+(t[2]?' done':'');d.innerHTML='<input type="checkbox" '+(t[2]?'checked':'')+'><span>'+t[0]+'</span><b style="margin-left:auto">+'+t[1]+' XP</b>';d.querySelector('input').onchange=function(e){t[2]=e.target.checked?1:0;xp=base+tasks.reduce(function(a,x){return a+(x[2]?x[1]:0)},0);var f=document.createElement('div');f.className='floatxp';f.textContent=(e.target.checked?'+':'-')+t[1]+' XP ✨';d.appendChild(f);setTimeout(render,650);upd()};q.appendChild(d)});upd()}
+function upd(){document.getElementById('xp').textContent=xp;document.getElementById('xpfill').style.width=Math.min(100,xp/1270*100)+'%';var up=xp>=1270;document.getElementById('lvl').textContent=up?'Level 13':'Level 12';document.getElementById('chest').style.display=(up||tasks.every(function(t){return t[2]}))?'block':'none'}
+document.getElementById('resetq').onclick=function(){tasks.forEach(function(t,i){t[2]=i<2?1:0});xp=1240;render()};
+render();
+var lines=["Hai! Coba ganti waktu & warna kamarnya!","Siap buat hari yang cozy?","Mode malam: waktunya wind down","Jangan lupa kasih makan Lily & Liebe ya!"],li=0;
+document.getElementById('wave').onclick=function(){li=(li+1)%lines.length;document.getElementById('bubble').textContent=lines[li]};
+document.getElementById('daynight').onclick=function(){var r=document.getElementById('roombox');r.classList.toggle('night');document.getElementById('bubble').textContent=r.classList.contains('night')?'Mode malam: waktunya wind down':'Siap buat hari yang cozy?'};
+document.querySelectorAll('[data-room]').forEach(function(b){b.onclick=function(){document.getElementById('roombox').style.setProperty('--room',b.dataset.room)}});
+var rb=document.getElementById('roombox');
+rb.addEventListener('pointermove',function(e){var r=rb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rb.style.transform='perspective(700px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)'});
+rb.addEventListener('pointerleave',function(){rb.style.transform=''});
+document.querySelectorAll('#stickers [data-stk]').forEach(function(b){b.onclick=function(){var sp=document.getElementById('spread'),el=document.createElement('div');el.className='stk';el.textContent=b.dataset.stk;el.style.left=(15+Math.random()*65)+'%';el.style.top=(15+Math.random()*60)+'%';sp.appendChild(el);el.onpointerdown=function(ev){el.setPointerCapture(ev.pointerId);var sx=ev.clientX-el.offsetLeft,sy=ev.clientY-el.offsetTop;el.onpointermove=function(m){el.style.left=(m.clientX-sx)+'px';el.style.top=(m.clientY-sy)+'px'};el.onpointerup=function(){el.onpointermove=null}}}});
+document.getElementById('clearstk').onclick=function(){document.querySelectorAll('.stk').forEach(function(e){e.remove()})};
+document.querySelectorAll('.cover img,.covers img').forEach(function(img){img.style.cursor='pointer';img.onclick=function(){document.getElementById('spread').style.setProperty('--cover','#E47D99');document.getElementById('try').scrollIntoView({behavior:'smooth'})}});
+addEventListener('scroll',function(){document.getElementById('stickybar').classList.toggle('on',scrollY>700)},{passive:true});
+})();
 </script>
 </body>
 </html>
