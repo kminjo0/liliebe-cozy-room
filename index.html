@@ -1773,7 +1773,7 @@
       user-select: none;
       box-shadow: inset 0 2px 10px rgba(107, 63, 82, 0.06);
     }
-    .scrap-paper-half { position:absolute; top:0; bottom:0; width:50%; background-size:148px 148px; pointer-events:none; }
+    .scrap-paper-half { position:absolute; top:0; bottom:0; width:50%; background-size:100% 100%; background-repeat:no-repeat; pointer-events:none; }
     .scrap-paper-half.left { left:0; } .scrap-paper-half.right { right:0; }
     .scrap-spread-gutter { position:absolute; left:50%; top:0; bottom:0; width:36px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(78,42,58,.16) 42%,rgba(78,42,58,.30) 50%,rgba(78,42,58,.16) 58%,transparent); pointer-events:none; z-index:2; }
     .scrap-side-chip { position:absolute; top:8px; z-index:3; padding:3px 10px; border-radius:999px; border:1.5px solid rgba(107,63,82,.35); background:rgba(255,253,251,.88); color:#6B3F52; font-size:9.5px; font-weight:900; cursor:pointer; }
@@ -27209,6 +27209,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         bgBoth: false,
         paper: "cream",
         paperRight: "cream",
+        paperCustom: null,
+        paperCustomRight: null,
         tool: "pen",
         color: "#6B3F52",
         size: 4,
@@ -27309,6 +27311,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             date: side === "L" ? scrap.date : (scrap.rightDate || scrap.date + "__r"),
             pageAspect: "3:4", spreadV: 2,
             paper: side === "L" ? scrap.paper : scrap.paperRight,
+            paperCustom: side === "L" ? scrap.paperCustom : scrap.paperCustomRight,
             strokeDataUrl: rlStrokeHalfUrl(side),
             items, updatedAt: Date.now()
           };
@@ -27475,7 +27478,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       function captureScrapSnapshot() {
         let strokeUrl = "";
         try { if (scrapCanvas && scrapCanvas.width > 0) strokeUrl = scrapCanvas.toDataURL("image/png"); } catch {}
-        return { strokeUrl, items: cloneItems(scrap.items), paper: scrap.paper, paperRight: scrap.paperRight };
+        return { strokeUrl, items: cloneItems(scrap.items), paper: scrap.paper, paperRight: scrap.paperRight, paperCustom: scrap.paperCustom, paperCustomRight: scrap.paperCustomRight };
       }
 
       function pushScrapUndo() {
@@ -27524,6 +27527,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (!snap) return;
         scrap.paper = snap.paper || "cream";
         scrap.paperRight = snap.paperRight || scrap.paper;
+        scrap.paperCustom = snap.paperCustom || null; scrap.paperCustomRight = snap.paperCustomRight || null;
         scrap.items = cloneItems(snap.items);
         if (scrap.selectedId && !scrap.items.some(x => x.id === scrap.selectedId)) {
           scrap.selectedId = "";
@@ -27568,7 +27572,35 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         scallop: { label: "Scallop", base: "#FFF9F4", motif: "scallop", c1: "rgba(244,190,205,.6)" }
       };
       function rlPaperDef(paper) { return RL_PAPERS[paper] || RL_PAPERS.cream; }
-      function rlDrawPaper(ctx, W, H, paper, unit) {
+      const rlCustomBgImgCache = {};
+      function rlCustomBgImg(src) {
+        if (!src) return null;
+        let im = rlCustomBgImgCache[src];
+        if (!im) { im = new Image(); im.src = src; rlCustomBgImgCache[src] = im; }
+        return (im.complete && im.naturalWidth) ? im : null;
+      }
+      function rlDrawPaper(ctx, W, H, paper, unit, custom) {
+        if (paper === "custom" && custom && custom.src) {
+          ctx.fillStyle = custom.base || "#FFF7FA"; ctx.fillRect(0, 0, W, H);
+          const im = rlCustomBgImg(custom.src);
+          if (im) {
+            const fit = custom.fit || "cover", sc = (custom.scale || 100) / 100;
+            ctx.save(); ctx.globalAlpha = Math.max(0.05, Math.min(1, (custom.opacity == null ? 100 : custom.opacity) / 100));
+            if (fit === "tile") {
+              const tw = W * 0.5 * sc, th = tw * im.naturalHeight / im.naturalWidth;
+              const ox = ((custom.posX || 50) / 100) * tw, oy = ((custom.posY || 50) / 100) * th;
+              for (let y = oy - th; y < H; y += th) for (let x = ox - tw; x < W; x += tw) ctx.drawImage(im, x, y, tw, th);
+            } else {
+              const k = (fit === "fit" ? Math.min(W / im.naturalWidth, H / im.naturalHeight) : Math.max(W / im.naturalWidth, H / im.naturalHeight)) * sc;
+              const dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+              const dx = (W - dw) * ((custom.posX == null ? 50 : custom.posX) / 100);
+              const dy = (H - dh) * ((custom.posY == null ? 50 : custom.posY) / 100);
+              ctx.drawImage(im, dx, dy, dw, dh);
+            }
+            ctx.restore();
+          }
+          return;
+        }
         const d = rlPaperDef(paper);
         const u = unit || (W / 640); // 1 unit = editor px at 640 wide
         ctx.fillStyle = d.base; ctx.fillRect(0, 0, W, H);
@@ -27656,9 +27688,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           ctx.strokeStyle = d.c1; ctx.setLineDash([7 * u, 6 * u]); ctx.lineWidth = 2 * u;
           ctx.strokeRect(26 * u, 26 * u, W - 52 * u, H - 52 * u); ctx.setLineDash([]);
         } else if (["hearts", "stars", "cherries", "strawberries", "bows", "floral"].includes(d.motif)) {
-          const sp = 74 * u;
-          for (let row = 0, y = sp * 0.55; y < H + sp; y += sp, row++)
-            for (let x = sp * 0.55 + (row % 2) * sp / 2; x < W + sp; x += sp) {
+          const sp = 96 * u;
+          ctx.save(); ctx.globalAlpha = 0.82;
+          for (let row = 0, y = sp * 0.62; y < H - sp * 0.35; y += sp, row++)
+            for (let x = sp * 0.62 + (row % 2) * sp / 2; x < W - sp * 0.35; x += sp) {
               const alt = (row + Math.round(x / sp)) % 2 === 0;
               if (d.motif === "hearts") heart(x, y, 11 * u, alt ? d.c1 : d.c2);
               else if (d.motif === "stars") star(x, y, 13 * u, alt ? d.c1 : d.c2);
@@ -27709,13 +27742,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 ctx.ellipse(x + 14 * u, y + 11 * u, 8 * u, 3.6 * u, 0.7, 0, Math.PI * 2); ctx.fill();
               }
             }
+          ctx.restore();
         }
       }
       const rlPaperTileCache = {};
       function rlPaperTileUrl(paper) {
         if (rlPaperTileCache[paper]) return rlPaperTileCache[paper];
-        const c = document.createElement("canvas"); c.width = 148; c.height = 148;
-        rlDrawPaper(c.getContext("2d"), 148, 148, paper, 148 / 640 * 2.2);
+        const c = document.createElement("canvas"); c.width = 480; c.height = 640;
+        rlDrawPaper(c.getContext("2d"), 480, 640, paper, 480 / 640);
         const url = c.toDataURL("image/png");
         rlPaperTileCache[paper] = url;
         return url;
@@ -27728,8 +27762,25 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         try {
           scrapBox.style.backgroundImage = "none";
           const hl = document.getElementById("scrapPaperL"), hr = document.getElementById("scrapPaperR");
-          if (hl) hl.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paper || "cream") + ")";
-          if (hr) hr.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paperRight || scrap.paper || "cream") + ")";
+          const setHalf = (el, paper, custom) => {
+            if (!el) return;
+            if (paper === "custom" && custom && custom.src) {
+              const sc = (custom.scale || 100) / 100;
+              el.style.backgroundColor = custom.base || "#FFF7FA";
+              el.style.backgroundImage = "url(" + custom.src + ")";
+              el.style.opacity = String(Math.max(0.05, Math.min(1, (custom.opacity == null ? 100 : custom.opacity) / 100)));
+              if ((custom.fit || "cover") === "tile") { el.style.backgroundRepeat = "repeat"; el.style.backgroundSize = (50 * sc) + "% auto"; }
+              else { el.style.backgroundRepeat = "no-repeat"; el.style.backgroundSize = (custom.fit === "fit" ? "contain" : "cover"); if (sc !== 1) el.style.backgroundSize = (sc * 100) + "% " + (sc * 100) + "%"; }
+              el.style.backgroundPosition = (custom.posX == null ? 50 : custom.posX) + "% " + (custom.posY == null ? 50 : custom.posY) + "%";
+            } else {
+              el.style.backgroundColor = ""; el.style.opacity = "1";
+              el.style.backgroundRepeat = "no-repeat"; el.style.backgroundSize = "100% 100%"; el.style.backgroundPosition = "0 0";
+              el.style.backgroundImage = "url(" + rlPaperTileUrl(paper || "cream") + ")";
+            }
+          };
+          setHalf(hl, scrap.paper, scrap.paperCustom);
+          setHalf(hr, scrap.paperRight || scrap.paper, scrap.paperCustomRight || scrap.paperCustom);
+          if (typeof window.__rlSyncCustomBgUI === "function") window.__rlSyncCustomBgUI();
         } catch {}
         document.querySelectorAll("[data-bg-side]").forEach(b => {
           const on = scrap.bgBoth ? b.dataset.bgSide === "B" : b.dataset.bgSide === scrap.activeSide;
@@ -29555,6 +29606,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         scrap.items = [];
         scrap.paper = "cream";
         scrap.paperRight = "cream";
+        scrap.paperCustom = null; scrap.paperCustomRight = null;
         scrap.undoStack = [];
         scrap.redoStack = [];
         if (scrapCanvas && scrapCtx && scrapBox) {
@@ -29566,8 +29618,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const rawR = await window.idbGetScrapbook(scrap.rightDate);
           const recL = rawL ? rlLegacyFillRec(rawL) : null;
           const recR = rawR ? rlLegacyFillRec(rawR) : null;
-          if (recL) scrap.paper = recL.paper || "cream";
+          if (recL) { scrap.paper = recL.paper || "cream"; scrap.paperCustom = recL.paperCustom || null; }
           scrap.paperRight = recR ? (recR.paper || "cream") : scrap.paper;
+          scrap.paperCustomRight = recR ? (recR.paperCustom || null) : scrap.paperCustom;
           const mergeSide = (rec, side) => (rec && Array.isArray(rec.items) ? rec.items : []).map((x, i) => {
             const it = normalizeItem(x, i);
             it.x = side === "L" ? it.x / 2 : 50 + it.x / 2;
@@ -29769,10 +29822,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
 
         // 1. Paper Backgrounds (left + right) + center gutter
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w / 2, h); ctx.clip();
-        rlDrawPaper(ctx, w / 2, h, scrap.paper || "cream", scaleX); ctx.restore();
+        rlDrawPaper(ctx, w / 2, h, scrap.paper || "cream", scaleX, scrap.paperCustom); ctx.restore();
         ctx.save(); ctx.beginPath(); ctx.rect(w / 2, 0, w / 2, h); ctx.clip();
         ctx.translate(w / 2, 0);
-        rlDrawPaper(ctx, w / 2, h, scrap.paperRight || scrap.paper || "cream", scaleX); ctx.restore();
+        rlDrawPaper(ctx, w / 2, h, scrap.paperRight || scrap.paper || "cream", scaleX, scrap.paperCustomRight || scrap.paperCustom); ctx.restore();
         const gut = ctx.createLinearGradient(w / 2 - 26, 0, w / 2 + 26, 0);
         gut.addColorStop(0, "rgba(78,42,58,0)"); gut.addColorStop(0.5, "rgba(78,42,58,.28)"); gut.addColorStop(1, "rgba(78,42,58,0)");
         ctx.fillStyle = gut; ctx.fillRect(w / 2 - 26, 0, 52, h);
@@ -30135,7 +30188,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const ctx = out.getContext("2d");
         const scaleX = W / 640, scaleY = H / 853;
         ctx.fillStyle = "#FFFDFB"; ctx.fillRect(0, 0, W, H);
-        rlDrawPaper(ctx, W, H, (rec && rec.paper) || "cream", scaleX);
+        rlDrawPaper(ctx, W, H, (rec && rec.paper) || "cream", scaleX, rec && rec.paperCustom);
         if (rec && rec.strokeDataUrl) {
           const strokeImg = await loadImgSafe(rec.strokeDataUrl);
           if (strokeImg && rec._legacyStroke && strokeImg.width > strokeImg.height) {
@@ -32795,6 +32848,99 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         drawer.appendChild(bgSection);
         const paperBtns = document.getElementById("rlPaperBtns");
         if (paperBtns) bgSection.appendChild(paperBtns);
+        // ---- Custom background upload + settings ----
+        const customWrap = document.createElement("div");
+        customWrap.innerHTML = `
+          <div class="text-[11px] font-black text-[#6B3F52] pt-4 pb-2">Background sendiri ♡</div>
+          <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border-2 border-dashed border-[#F48DA9] bg-[#FFF1F5] text-[#6B3F52] text-[11px] font-black cursor-pointer">
+            + Upload background
+            <input id="rlCustomBgInput" type="file" accept="image/*" class="hidden">
+          </label>
+          <div id="rlCustomBgLib" class="flex gap-2 flex-wrap pt-2"></div>
+          <div id="rlCustomBgSettings" class="hidden pt-3 space-y-2.5 text-[10.5px] font-extrabold text-[#6B3F52]">
+            <div class="flex gap-1" id="rlCustomBgFit">
+              <button type="button" data-fit="cover" class="flex-1 px-2 py-1.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] cursor-pointer">Cover</button>
+              <button type="button" data-fit="tile" class="flex-1 px-2 py-1.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] cursor-pointer">Tile</button>
+              <button type="button" data-fit="fit" class="flex-1 px-2 py-1.5 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] cursor-pointer">Fit</button>
+            </div>
+            <label class="block">Ukuran <span id="rlBgScaleVal"></span><input id="rlBgScale" type="range" min="30" max="250" value="100" class="w-full accent-[#F48DA9]"></label>
+            <label class="block">Opacity <span id="rlBgOpacityVal"></span><input id="rlBgOpacity" type="range" min="10" max="100" value="100" class="w-full accent-[#F48DA9]"></label>
+            <label class="block">Geser kiri-kanan<input id="rlBgPosX" type="range" min="0" max="100" value="50" class="w-full accent-[#F48DA9]"></label>
+            <label class="block">Geser atas-bawah<input id="rlBgPosY" type="range" min="0" max="100" value="50" class="w-full accent-[#F48DA9]"></label>
+            <label class="flex items-center gap-2">Warna dasar
+              <input id="rlBgBaseColor" type="color" value="#FFF7FA" class="w-8 h-8 rounded-full border border-[#6B3F52]/30 bg-transparent p-0 cursor-pointer">
+              <input id="rlBgBaseHex" type="text" value="#FFF7FA" maxlength="7" class="w-24 px-2 py-1 rounded-lg border border-[#6B3F52]/25 bg-[#FFFDFB] uppercase">
+            </label>
+            <p class="text-[9.5px] font-bold text-[#946A7D]">Setting berlaku buat sisi yang dipilih (Left / Right / Both di atas editor).</p>
+          </div>`;
+        bgSection.appendChild(customWrap);
+        const RL_BG_LIB_KEY = "rlCustomBgLib";
+        const bgLib = () => { try { const a = JSON.parse(localStorage.getItem(RL_BG_LIB_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } };
+        const curCustom = () => scrap.bgBoth || scrap.activeSide !== "R" ? scrap.paperCustom : scrap.paperCustomRight;
+        const setCustom = (obj) => {
+          if (scrap.bgBoth) { scrap.paper = "custom"; scrap.paperRight = "custom"; scrap.paperCustom = obj; scrap.paperCustomRight = obj; }
+          else if (scrap.activeSide === "R") { scrap.paperRight = "custom"; scrap.paperCustomRight = obj; }
+          else { scrap.paper = "custom"; scrap.paperCustom = obj; }
+          applyScrapPaperClass(); scheduleScrapSave();
+        };
+        function renderBgLib() {
+          const wrap = document.getElementById("rlCustomBgLib"); if (!wrap) return;
+          wrap.innerHTML = bgLib().map((src, i) =>
+            '<span class="relative inline-block"><img src="' + src + '" data-bg-lib="' + i + '" class="w-16 h-20 object-cover rounded-xl border-2 border-[#6B3F52]/25 cursor-pointer" alt="">' +
+            '<button type="button" data-bg-del="' + i + '" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#F48DA9] text-white border border-[#6B3F52] text-[10px] font-black cursor-pointer">✕</button></span>').join("");
+        }
+        window.__rlSyncCustomBgUI = function () {
+          const c = curCustom();
+          const box = document.getElementById("rlCustomBgSettings"); if (!box) return;
+          const active = (scrap.bgBoth || scrap.activeSide !== "R" ? scrap.paper : scrap.paperRight) === "custom" && c;
+          box.classList.toggle("hidden", !active);
+          if (!active) return;
+          document.querySelectorAll("#rlCustomBgFit [data-fit]").forEach(b => {
+            const on = b.dataset.fit === (c.fit || "cover");
+            b.style.background = on ? "#F48DA9" : "#FFFDFB"; b.style.color = on ? "#fff" : "#6B3F52";
+          });
+          const set = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
+          set("rlBgScale", c.scale || 100); set("rlBgOpacity", c.opacity == null ? 100 : c.opacity);
+          set("rlBgPosX", c.posX == null ? 50 : c.posX); set("rlBgPosY", c.posY == null ? 50 : c.posY);
+          set("rlBgBaseColor", c.base || "#FFF7FA"); set("rlBgBaseHex", c.base || "#FFF7FA");
+          const sv = document.getElementById("rlBgScaleVal"); if (sv) sv.textContent = (c.scale || 100) + "%";
+          const ov = document.getElementById("rlBgOpacityVal"); if (ov) ov.textContent = (c.opacity == null ? 100 : c.opacity) + "%";
+        };
+        document.getElementById("rlCustomBgInput").addEventListener("change", e => {
+          const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+          const url = URL.createObjectURL(f); const im = new Image();
+          im.onload = () => {
+            URL.revokeObjectURL(url);
+            const k = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight));
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            const src = c.toDataURL("image/jpeg", 0.82);
+            try { const lib = [src, ...bgLib().filter(x => x !== src)].slice(0, 6); localStorage.setItem(RL_BG_LIB_KEY, JSON.stringify(lib)); } catch {}
+            renderBgLib();
+            setCustom({ src, fit: "cover", scale: 100, opacity: 100, posX: 50, posY: 50, base: "#FFF7FA" });
+          };
+          im.src = url;
+        });
+        customWrap.addEventListener("click", e => {
+          const del = e.target.closest("[data-bg-del]");
+          if (del) { const lib = bgLib(); lib.splice(Number(del.dataset.bgDel), 1); try { localStorage.setItem(RL_BG_LIB_KEY, JSON.stringify(lib)); } catch {} renderBgLib(); return; }
+          const img = e.target.closest("[data-bg-lib]");
+          if (img) { const src = bgLib()[Number(img.dataset.bgLib)]; if (src) setCustom(Object.assign({ fit: "cover", scale: 100, opacity: 100, posX: 50, posY: 50, base: "#FFF7FA" }, curCustom() || {}, { src })); return; }
+          const fitBtn = e.target.closest("[data-fit]");
+          if (fitBtn && curCustom()) setCustom(Object.assign({}, curCustom(), { fit: fitBtn.dataset.fit }));
+        });
+        const bindRange = (id, key) => document.getElementById(id).addEventListener("input", e => {
+          if (curCustom()) setCustom(Object.assign({}, curCustom(), { [key]: Number(e.target.value) }));
+        });
+        bindRange("rlBgScale", "scale"); bindRange("rlBgOpacity", "opacity");
+        bindRange("rlBgPosX", "posX"); bindRange("rlBgPosY", "posY");
+        document.getElementById("rlBgBaseColor").addEventListener("input", e => { if (curCustom()) setCustom(Object.assign({}, curCustom(), { base: e.target.value.toUpperCase() })); });
+        document.getElementById("rlBgBaseHex").addEventListener("change", e => {
+          let v = e.target.value.trim(); if (v && v[0] !== "#") v = "#" + v;
+          if (/^#[0-9A-Fa-f]{6}$/.test(v) && curCustom()) setCustom(Object.assign({}, curCustom(), { base: v.toUpperCase() }));
+        });
+        renderBgLib();
         document.body.appendChild(drawer);
         const titles = { stickers: "Stickers ♡", frames: "Frames ♡", mini_notes: "Mini Notes ♡", washi: "Washi Tape ♡", backgrounds: "Backgrounds ♡" };
         function openPanel(cat) {
