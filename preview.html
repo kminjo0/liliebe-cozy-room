@@ -133,7 +133,7 @@
   
   
 
-  <div class="hero-top"><div class="hero-glow">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><div style="background:rgba(255,252,250,.92);border:1.5px solid #EBC3CE;border-radius:999px;padding:4px;display:flex;gap:4px;box-shadow:0 8px 22px rgba(155,92,108,.14)"><button id="langId" style="border:none;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;cursor:pointer;background:#E47D99;color:#fff">ID</button><button id="langEn" style="border:none;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;cursor:pointer;background:transparent;color:#8E5A68">EN</button></div></div><div class="hero-top"><div class="hero-glow">
   <span class="badge">by Liliebe Studio · @liliebestudio</span>
   <h1>Semua hari manismu,<br>satu <span class="pink">RoseLock</span> <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E47D99" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg></h1>
   <p class="hero-sub">Planner, cozy 3D room, pet care, dan scrapbook album aesthetic — dalam satu web app lucu yang sync antar iPad, iPhone, dan desktop.</p>
@@ -308,6 +308,77 @@
   document.getElementById("buyBtn2").href = LYNK_URL;
 var sc=document.getElementById("showcase"),dots=document.querySelectorAll("#showcaseDots i");
   if(sc){sc.addEventListener("scroll",function(){var i=Math.round(sc.scrollLeft/(sc.scrollWidth/3));dots.forEach(function(d,j){d.className=j===i?"on":"";});},{passive:true});}
+
+  var EN={
+  "Semua hari manismu,":"All your sweet days,","satu":"in one",
+  "Planner, cozy 3D room, pet care, dan scrapbook album aesthetic — dalam satu web app lucu yang sync antar iPad, iPhone, dan desktop.":"A planner, cozy 3D room, pet care, and aesthetic scrapbook album — in one cute web app that syncs across iPad, iPhone, and desktop.",
+  "3D Room lucu":"Cute 3D Room","Scrapbook aesthetic":"Aesthetic Scrapbook","Sync antar device":"Syncs across devices","Bisa di HP & iPad":"Works on phone & iPad",
+  "Beli di Lynk":"Buy on Lynk","Sudah punya kode? Masuk":"Have a code? Sign in",
+  "Sekali beli, akses selamanya pakai akun Google kamu. Tanpa install, langsung dari browser.":"Buy once, keep access forever with your Google account. No install, straight from your browser.",
+  "Planner & 3D Room":"Planner & 3D Room","Hardcover Journal":"Hardcover Journal",
+  "Hidup berserakan di 5 aplikasi?":"Life scattered across 5 apps?",
+  "Planner di satu app, foto di galeri, catatan pet di notes, OOTD di folder lain. Di RoseLock semuanya jadi satu tempat yang cozy — dan lucu dilihat tiap hari.":"Planner in one app, photos in your gallery, pet notes somewhere else, OOTD in another folder. RoseLock brings it all into one cozy place — cute to look at every day.",
+  "aplikasi jadi satu":"apps become one","stiker & alfabet":"stickers & alphabets","font lucu":"cute fonts","tema sampul album":"album cover themes",
+  "Paling sering dipakai":"Most loved features",
+  "Cozy 3D Room":"Cozy 3D Room","Kamar 3D lucu yang hidup bareng harimu":"A cute 3D room that lives with your day",
+  "Bukan planner kaku — kamu punya kamar clay miniature 3D dengan karakter chibi yang bisa didandani. Selesaikan routine, dapat XP, naik level, buka chest hadiah.":"Not a stiff planner — you get a 3D clay miniature room with a chibi character you can dress up. Finish routines, earn XP, level up, open reward chests.",
+  "Ganti tema, warna, dan dekorasi kamar":"Change room themes, colors, and decor","Dress up chibi + pose beranimasi":"Dress up your chibi + animated poses","Musik cozy & embed playlist Spotify":"Cozy music & Spotify playlist embed","Quest timer buat fokus":"Quest timer for focus",
+  "Level 12":"Level 12","Streak 9 hari":"9-day streak","Sedikit lagi naik level":"Almost at the next level",
+  "Scrapbook Album":"Scrapbook Album","Scrapbook aesthetic, jadi album 3D beneran":"An aesthetic scrapbook that becomes a real 3D album",
+  "Edit spread dua halaman per tanggal kayak buku fisik, tempel foto dan stiker, lalu flip albumnya dalam 3D di atas meja — dan export jadi video buat dibagikan.":"Edit two-page spreads by date like a physical book, stick photos and stickers, then flip your album in 3D on a desk — and export it as a video to share.",
+  "390+ stiker, frame kamera retro, washi tape":"390+ stickers, retro camera frames, washi tape","28 font lucu + efek teks bubblegum":"28 cute fonts + bubblegum text effects","Background motif atau upload gambarmu sendiri":"Pattern backgrounds or upload your own image","Crop foto jadi hati, arch, scallop, dan lainnya":"Crop photos into hearts, arches, scallops, and more","Export video & PNG, pilih rentang tanggal":"Export video & PNG, pick a date range",
+  "Planner & Routine":"Planner & Routine","Hari rapi, tanpa terasa kayak kerja":"A tidy day that never feels like work",
+  "Routine pagi sampai malam dipecah jadi mini steps kecil yang gampang dicentang. Tiap selesai dapat XP buat kamarmu.":"Morning-to-night routines broken into tiny steps that are easy to check off. Every finish earns XP for your room.",
+  "Today, Week, Calendar & Events":"Today, Week, Calendar & Events","Routine + mini steps + reward XP":"Routines + mini steps + XP rewards","Diet, meds, dan content planner kreator":"Diet, meds, and a creator content planner","Pomodoro timer cozy":"Cozy Pomodoro timer",
+  "Skincare pagi":"Morning skincare","Pilates 20 menit":"20-minute pilates","Foto produk buat konten":"Product photos for content","Feed gecko & frog":"Feed the gecko & frog","Scrapbook hari ini":"Today's scrapbook page",
+  "Pets & Closet":"Pets & Closet","Pet terawat, outfit tercatat":"Pets cared for, outfits recorded",
+  "Catat jadwal makan dan perawatan pet beneranmu — gecko, frog, tarantula, kucing — plus simpan OOTD dan katalog lemari digitalmu.":"Track feeding and care for your real pets — gecko, frog, tarantula, cat — plus save OOTDs and your digital wardrobe catalog.",
+  "Feeding tracker 7 hari per pet":"7-day feeding tracker per pet","Jurnal molt, nafsu makan, kunjungan vet":"Molt, appetite, and vet visit journal","OOTD harian & wardrobe planner":"Daily OOTD & wardrobe planner","Packing list buat trip":"Packing lists for trips",
+  "Lily · sudah makan ✓":"Lily · fed ✓","Liebe · misting ✓":"Liebe · misted ✓","Lulu · molt kemarin":"Lulu · molted yesterday","Semua pet aman dan kenyang":"All pets safe and full",
+  "4 tema sampul, satu set matching":"4 cover themes, one matching set",
+  "Pilih sampul favoritmu — halaman pertama dan penutup albumnya ikut menyesuaikan tema, kayak buku beneran.":"Pick your favorite cover — the opening and closing pages match the theme, like a real book.",
+  "Masih banyak lagi":"And so much more",
+  "Habits & Streak":"Habits & Streaks","Tracker kebiasaan harian yang bikin nagih buat konsisten.":"A daily habit tracker that makes consistency addictive.",
+  "Savings & Stock":"Savings & Stock","Catat tabungan dan stok jualanmu dalam satu tempat.":"Track your savings and shop stock in one place.",
+  "Vision Board":"Vision Board","Papan impian visual buat goals tahun ini.":"A visual dream board for this year's goals.",
+  "Stats & Receipt":"Stats & Receipt","Statistik mingguan dan struk rangkuman harimu yang lucu.":"Weekly stats and a cute receipt summary of your day.",
+  "Sync Antar Device":"Sync Across Devices","Login Google sekali, semua data nyambung di iPad, iPhone, desktop.":"Sign in with Google once, everything connects on iPad, iPhone, and desktop.",
+  "Datamu Milikmu":"Your Data Is Yours","Tersimpan di akun Google kamu sendiri, cuma kamu yang bisa lihat.":"Stored in your own Google account, only you can see it.",
+  "Mulai 3 langkah":"Start in 3 steps","Beli di Lynk":"Buy on Lynk","Klik tombol beli dan selesaikan pembayaran di Lynk.":"Tap the buy button and complete payment on Lynk.",
+  "Terima kode unik":"Receive your unique code","Kamu dapat kode akses pribadi, satu kode khusus buat kamu.":"You get a personal access code, one code just for you.",
+  "Aktivasi sekali":"Activate once","Masuk dengan Google, masukkan kode — akses nempel ke akunmu selamanya.":"Sign in with Google, enter the code — access stays with your account forever.",
+  "Tanya jawab":"Questions & answers",
+  "Perlu install aplikasi?":"Do I need to install an app?","Nggak. RoseLock jalan di browser dan bisa ditambah ke Home Screen iPad/iPhone biar kebuka kayak aplikasi biasa.":"No. RoseLock runs in your browser and can be added to your iPad/iPhone Home Screen so it opens like a regular app.",
+  "Bisa dipakai di berapa device?":"How many devices can I use?","Semua device kamu sendiri. Login akun Google yang sama, planner dan scrapbook langsung sync.":"All of your own devices. Sign in with the same Google account and your planner and scrapbook sync instantly.",
+  "Kodenya bisa dibagi ke teman?":"Can I share my code with a friend?","Kode nempel ke akun Google pertama yang aktivasi, jadi satu kode buat satu orang ya.":"The code binds to the first Google account that activates it, so one code is for one person.",
+  "Dataku aman?":"Is my data safe?","Data tersimpan di akun Google kamu sendiri dan hanya bisa diakses akunmu.":"Your data is stored in your own Google account and only your account can access it.",
+  "Masih bingung?":"Still unsure?","Chat admin aja, langsung nyambung ke WhatsApp Liliebe Studio.":"Just chat with admin, straight to Liliebe Studio's WhatsApp.",
+  "Bikin harimu lebih cozy hari ini":"Make your day cozier today","Beli di Lynk, aktivasi sekali, dan RoseLock jadi milikmu selamanya.":"Buy on Lynk, activate once, and RoseLock is yours forever.",
+  "Beli RoseLock di Lynk":"Buy RoseLock on Lynk","Chat admin":"Chat admin",
+  "RoseLock by Liliebe Studio dibuat dengan cinta oleh Veve":"RoseLock by Liliebe Studio, made with love by Veve",
+  "WhatsApp admin":"WhatsApp admin"
+  };
+  var orig=new Map();
+  function setLang(lang){
+    document.querySelectorAll("body *:not(script):not(style)").forEach(function(el){
+      el.childNodes.forEach(function(n){
+        if(n.nodeType!==3)return;
+        if(!orig.has(n))orig.set(n,n.textContent);
+        var key=orig.get(n).trim();
+        if(lang==="en"&&EN[key])n.textContent=orig.get(n).replace(key,EN[key]);
+        else n.textContent=orig.get(n);
+      });
+    });
+    document.documentElement.lang=lang;
+    try{localStorage.setItem("rlPreviewLang",lang)}catch(e){}
+    var a=document.getElementById("langId"),b=document.getElementById("langEn");
+    a.style.background=lang==="id"?"#E47D99":"transparent";a.style.color=lang==="id"?"#fff":"#8E5A68";
+    b.style.background=lang==="en"?"#E47D99":"transparent";b.style.color=lang==="en"?"#fff":"#8E5A68";
+  }
+  document.getElementById("langId").onclick=function(){setLang("id")};
+  document.getElementById("langEn").onclick=function(){setLang("en")};
+  var saved="id";try{saved=localStorage.getItem("rlPreviewLang")||((navigator.language||"").indexOf("id")===0?"id":"en")}catch(e){}
+  if(saved==="en")setLang("en");
 </script>
 </body>
 </html>
