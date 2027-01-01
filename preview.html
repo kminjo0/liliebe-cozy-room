@@ -123,12 +123,30 @@
     .hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
     .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
   }
+
+  .card .ico{width:72px;height:72px;border-radius:50%;background:#FFF1F5;display:grid;place-items:center;margin:0 auto 10px}
+  .card .ico img{width:60px;height:60px;object-fit:contain}
+  .card{text-align:center}
+  .chip .ic img{width:32px;height:32px}
+  @media(max-width:767px){
+    h2{margin:34px 0 6px}.feature{margin:22px 0;gap:16px}
+    .feature li:nth-child(n+4){display:none}
+    .bento{grid-template-columns:1fr 1fr;gap:10px}
+    .card{padding:14px 10px}.card p{font-size:12px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .marquee{margin:24px -18px 2px}
+    .steps{grid-template-columns:1fr;gap:0;background:#FFFDFB;border:1.5px solid #EBC3CE;border-radius:22px;padding:6px 16px;box-shadow:0 8px 22px rgba(155,92,108,.12)}
+    .step{border:none;border-bottom:1.5px dashed #F3CFDA;border-radius:0;padding:13px 2px;display:flex;gap:12px;align-items:flex-start;background:transparent}
+    .step:last-child{border-bottom:none}
+    .step .num{margin:0;flex:none}
+    .slide img{height:280px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <span class="float" style="top:120px;left:2%"><img src="./assets/preview/icons/ribbon.svg" alt=""></span>
-  <span class="float" style="top:520px;right:1%;animation-delay:.8s"><img src="./assets/preview/icons/ticket.svg" alt="" style="width:72px"></span>
+  <span class="float" style="top:520px;right:1%;animation-delay:.8s"><img src="./assets/preview/icons/stats-receipt.svg" alt="" style="width:72px"></span>
   
   
   
@@ -264,8 +282,8 @@
   <h2>Masih banyak lagi </h2>
   <div class="bento">
     <div class="card"><div class="ico"><img src="./assets/preview/icons/planner.svg" alt=""></div><h3>Habits & Streak</h3><p>Tracker kebiasaan harian yang bikin nagih buat konsisten.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/savings.svg" alt=""></div><h3>Savings & Stock</h3><p>Catat tabungan dan stok jualanmu dalam satu tempat.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/stats.svg" alt=""></div><h3>Vision Board</h3><p>Papan impian visual buat goals tahun ini.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/savings-stock.svg" alt=""></div><h3>Savings & Stock</h3><p>Catat tabungan dan stok jualanmu dalam satu tempat.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/vision-board.svg" alt=""></div><h3>Vision Board</h3><p>Papan impian visual buat goals tahun ini.</p></div>
     <div class="card"><div class="ico"><img src="./assets/preview/icons/ticket.svg" alt=""></div><h3>Stats & Receipt</h3><p>Statistik mingguan dan struk rangkuman harimu yang lucu.</p></div>
     <div class="card"><div class="ico"><img src="./assets/preview/icons/sync.svg" alt=""></div><h3>Sync Antar Device</h3><p>Login Google sekali, semua data nyambung di iPad, iPhone, desktop.</p></div>
     <div class="card"><div class="ico"><img src="./assets/preview/icons/journal.svg" alt=""></div><h3>Datamu Milikmu</h3><p>Tersimpan di akun Google kamu sendiri, cuma kamu yang bisa lihat.</p></div>
@@ -275,12 +293,12 @@
   <h2>Dibuat ramah buat otak ADHD</h2>
   <p class="lead">RoseLock awalnya dibuat Veve buat dirinya sendiri: planner yang nggak menghakimi pas hari lagi berantakan, dan bikin mulai terasa ringan.</p>
   <div class="bento">
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/planner.svg" alt=""></div><h3>Langkah super kecil</h3><p>Tugas besar dipecah jadi mini steps. Otak nggak perlu mikir "mulai dari mana", tinggal centang satu langkah kecil.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/ticket.svg" alt=""></div><h3>Dopamine dari XP</h3><p>Tiap centang dapat XP, level naik, chest kebuka. Reward kecil yang langsung terasa, bukan nunggu hasil akhir.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/room.svg" alt=""></div><h3>Visual, bukan daftar panjang</h3><p>Kamar 3D, warna lembut, dan ikon lucu bikin rencana kelihatan hidup, bukan tembok teks yang bikin overwhelmed.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/sync.svg" alt=""></div><h3>Body doubling cozy</h3><p>Karakter chibi dan pet nemenin kamu fokus, ada quest timer dan musik cozy buat nemenin mulai.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/journal.svg" alt=""></div><h3>Brain dump dulu, rapi belakangan</h3><p>Kepala penuh? Tumpahkan dulu ke brain dump, baru pilah pelan-pelan jadi rencana hari ini.</p></div>
-    <div class="card"><div class="ico"><img src="./assets/preview/icons/ribbon.svg" alt=""></div><h3>Tanpa rasa bersalah</h3><p>Kelewat sehari bukan gagal. Streak dan routine bisa dimulai lagi kapan aja, tanpa hukuman.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/tiny-steps.svg" alt=""></div><h3>Langkah super kecil</h3><p>Tugas besar dipecah jadi mini steps. Otak nggak perlu mikir "mulai dari mana", tinggal centang satu langkah kecil.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/xp-chest.svg" alt=""></div><h3>Dopamine dari XP</h3><p>Tiap centang dapat XP, level naik, chest kebuka. Reward kecil yang langsung terasa, bukan nunggu hasil akhir.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/visual-palette.svg" alt=""></div><h3>Visual, bukan daftar panjang</h3><p>Kamar 3D, warna lembut, dan ikon lucu bikin rencana kelihatan hidup, bukan tembok teks yang bikin overwhelmed.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/body-doubling.svg" alt=""></div><h3>Body doubling cozy</h3><p>Karakter chibi dan pet nemenin kamu fokus, ada quest timer dan musik cozy buat nemenin mulai.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/brain-dump.svg" alt=""></div><h3>Brain dump dulu, rapi belakangan</h3><p>Kepala penuh? Tumpahkan dulu ke brain dump, baru pilah pelan-pelan jadi rencana hari ini.</p></div>
+    <div class="card"><div class="ico"><img src="./assets/preview/icons/no-guilt.svg" alt=""></div><h3>Tanpa rasa bersalah</h3><p>Kelewat sehari bukan gagal. Streak dan routine bisa dimulai lagi kapan aja, tanpa hukuman.</p></div>
   </div>
   <p class="note" style="margin-top:14px">RoseLock adalah alat bantu harian yang ramah ADHD, bukan pengganti terapi atau pengobatan ya.</p>
 
@@ -297,7 +315,7 @@
     <details><summary>Bisa dipakai di berapa device?</summary><p>Semua device kamu sendiri. Login akun Google yang sama, planner dan scrapbook langsung sync.</p></details>
     <details><summary>Kodenya bisa dibagi ke teman?</summary><p>Kode nempel ke akun Google pertama yang aktivasi, jadi satu kode buat satu orang ya.</p></details>
     <details><summary>Dataku aman?</summary><p>Data tersimpan di akun Google kamu sendiri dan hanya bisa diakses akunmu.</p></details>
-    <details><summary>Masih bingung?</summary><p>Chat admin aja, langsung nyambung ke WhatsApp Liliebe Studio.</p></details>
+    
   </div>
 
   <div class="final">
