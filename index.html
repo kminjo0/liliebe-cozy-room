@@ -25991,144 +25991,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         window.print();
       });
       document.getElementById("btnCsDownloadHtml")?.addEventListener("click", () => {
-        const fullDoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(lastPrintedTitle) + '</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:24px auto;padding:24px;color:#3A2230;background:#fff;}</style></head><body>' + lastPrintedHtml + '<script>
-// RoseLock license gate (Lynk buyers): unique code -> bound to Google account
-(function(){
-  const ADMIN_EMAIL = "vevekim18@gmail.com";
-  const CFG = {
-  "apiKey": "AIzaSyAdF-kv_d3tfpxyfZnsVbTAc_LoWamnnbo",
-  "appId": "1:318304357316:web:8b58f02d4f0acc720a7291",
-  "authDomain": "curious-team-13zd3.firebaseapp.com",
-  "messagingSenderId": "318304357316",
-  "projectId": "curious-team-13zd3",
-  "projectNumber": "318304357316",
-  "storageBucket": "curious-team-13zd3.firebasestorage.app",
-  "version": "2",
-  "firestoreDatabaseId": "roselock-db"
-};
-  const $ = (t, css, html) => { const e=document.createElement(t); if(css)e.style.cssText=css; if(html!=null)e.innerHTML=html; return e; };
-  const gate = $("div","position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#FFF1F5,#FDE7EF 55%,#FFF8EE);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit");
-  gate.id="rlLicenseGate";
-  gate.innerHTML = `<div style="max-width:380px;width:100%;background:#FFFDFB;border:2px solid #6B3F52;border-radius:28px;box-shadow:0 6px 0 rgba(107,63,82,.25);padding:28px 24px;text-align:center;color:#4E2A3A">
-    <div style="font-size:34px">🎀</div>
-    <div style="font-size:22px;font-weight:900;margin:4px 0">RoseLock</div>
-    <p style="font-size:13px;font-weight:700;color:#946A7D;line-height:1.55;margin:0 0 16px">Planner & scrapbook cozy by Liliebe Studio ♡<br>Masuk dengan Google, lalu masukkan kode akses dari pembelian Lynk kamu.</p>
-    <button id="rlGateLogin" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #6B3F52">Masuk dengan Google</button>
-    <div id="rlGateUser" style="display:none;font-size:12px;font-weight:800;color:#6B3F52;margin-bottom:10px"></div>
-    <div id="rlGateClaim" style="display:none">
-      <input id="rlGateCode" placeholder="ROSE-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border-radius:16px;border:2px dashed #F48DA9;background:#FFF1F5;text-align:center;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#4E2A3A;outline:none;margin-bottom:10px">
-      <button id="rlGateActivate" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#6B3F52;color:#fff;font-weight:900;font-size:14px;cursor:pointer">Aktifkan Akses ♡</button>
-    </div>
-    <div id="rlGateMsg" style="font-size:12px;font-weight:800;color:#C2456E;min-height:18px;margin-top:12px;line-height:1.5"></div>
-    <p style="font-size:11px;font-weight:700;color:#B07E93;margin:6px 0 0">Belum punya kode? Beli RoseLock di Lynk Liliebe Studio ya ♡</p>
-  </div>`;
-  document.body.appendChild(gate);
-  const msg = t => { gate.querySelector("#rlGateMsg").textContent = t || ""; };
-  const norm = c => String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-  async function hash(code){
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(norm(code)));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  }
-  let auth, db, fs, user=null;
-  async function init(){
-    const base="https://www.gstatic.com/firebasejs/11.6.1/";
-    const [appM,authM,fsM]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
-    fs=fsM;
-    const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(CFG);
-    auth=authM.getAuth(app); db=fsM.getFirestore(app, CFG.firestoreDatabaseId);
-    gate.querySelector("#rlGateLogin").onclick=async()=>{
-      try{ const p=new authM.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); await authM.signInWithPopup(auth,p); }
-      catch(e){ msg("Login gagal, coba lagi ya ♡"); }
-    };
-    authM.onAuthStateChanged(auth, async u=>{
-      user=u;
-      if(!u){ gate.style.display="flex"; gate.querySelector("#rlGateLogin").style.display=""; gate.querySelector("#rlGateClaim").style.display="none"; gate.querySelector("#rlGateUser").style.display="none"; return; }
-      const email=(u.email||"").toLowerCase();
-      if(email===ADMIN_EMAIL){ unlock(); adminUI(); return; }
-      try{
-        const snap=await fs.getDoc(fs.doc(db,"users",u.uid,"entitlement","main"));
-        if(snap.exists() && snap.data().active!==false){ try{localStorage.setItem("rlEntitledUid",u.uid)}catch{} unlock(); return; }
-      }catch(e){ if(localStorage.getItem("rlEntitledUid")===u.uid){ unlock(); return; } }
-      gate.style.display="flex";
-      gate.querySelector("#rlGateLogin").style.display="none";
-      const gu=gate.querySelector("#rlGateUser"); gu.style.display=""; gu.textContent="Halo, "+(u.displayName||u.email)+" ♡";
-      gate.querySelector("#rlGateClaim").style.display="";
-    });
-    gate.querySelector("#rlGateActivate").onclick=async()=>{
-      const code=gate.querySelector("#rlGateCode").value;
-      if(norm(code).length<12){ msg("Kodenya belum lengkap ya ♡"); return; }
-      msg("Mengecek kode...");
-      try{
-        const h=await hash(code);
-        await fs.runTransaction(db, async tx=>{
-          const ref=fs.doc(db,"licenses",h);
-          const snap=await tx.get(ref);
-          if(!snap.exists()) throw new Error("notfound");
-          const d=snap.data();
-          if(d.active===false) throw new Error("revoked");
-          if(d.usedBy && d.usedBy!==user.uid) throw new Error("used");
-          if(!d.usedBy) tx.update(ref,{usedBy:user.uid,usedEmail:user.email||"",usedAt:fs.serverTimestamp()});
-          tx.set(fs.doc(db,"users",user.uid,"entitlement","main"),{active:true,licenseHash:h,email:user.email||"",activatedAt:fs.serverTimestamp()});
-        });
-        try{localStorage.setItem("rlEntitledUid",user.uid)}catch{}
-        msg(""); unlock();
-      }catch(e){
-        msg(e.message==="used"?"Kode ini sudah dipakai akun lain ♡":e.message==="revoked"?"Kode ini sudah tidak aktif, hubungi Liliebe Studio ya ♡":e.message==="notfound"?"Kode tidak ditemukan, cek lagi ya ♡":"Gagal aktivasi, cek koneksi lalu coba lagi ♡");
-      }
-    };
-  }
-  function unlock(){ gate.style.display="none"; }
-  function genCode(){
-    const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; const r=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>chars[b%chars.length]).join("");
-    return "ROSE-"+r(4)+"-"+r(4)+"-"+r(4);
-  }
-  function adminUI(){
-    if(document.getElementById("rlAdminBtn"))return;
-    const btn=$("button","position:fixed;left:12px;bottom:84px;z-index:19000;padding:8px 14px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 3px 0 rgba(107,63,82,.3)","Admin ♡");
-    btn.id="rlAdminBtn"; document.body.appendChild(btn);
-    const panel=$("div","position:fixed;inset:0;z-index:19500;background:rgba(78,42,58,.45);display:none;align-items:center;justify-content:center;padding:18px");
-    panel.innerHTML=`<div style="max-width:440px;width:100%;max-height:86dvh;overflow:auto;background:#FFFDFB;border:2px solid #6B3F52;border-radius:24px;padding:20px;color:#4E2A3A">
-      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Kode Akses Pembeli 🎀</b><button id="rlAdminClose" style="border:2px solid #6B3F52;background:#F48DA9;color:#fff;border-radius:999px;width:34px;height:34px;font-weight:900;cursor:pointer">✕</button></div>
-      <p style="font-size:12px;font-weight:700;color:#946A7D;line-height:1.5">Bikin kode, kirim 1 kode ke 1 pembeli Lynk. Kode nempel ke akun Google pembeli setelah aktivasi.</p>
-      <div style="display:flex;gap:8px;margin:10px 0">
-        <button data-gen="1" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;cursor:pointer">+1 Kode</button>
-        <button data-gen="5" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;cursor:pointer">+5 Kode</button>
-        <button data-gen="10" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;cursor:pointer">+10 Kode</button>
-      </div>
-      <div id="rlAdminNew" style="font-size:13px;font-weight:900;line-height:2"></div>
-      <div style="font-size:12px;font-weight:900;margin-top:14px">Kode terakhir</div>
-      <div id="rlAdminList" style="font-size:12px;font-weight:700;color:#6B3F52;line-height:1.9"></div>
-    </div>`;
-    document.body.appendChild(panel);
-    btn.onclick=()=>{panel.style.display="flex";listCodes();};
-    panel.querySelector("#rlAdminClose").onclick=()=>panel.style.display="none";
-    panel.addEventListener("click",async e=>{
-      const g=e.target.closest("[data-gen]");
-      if(g){
-        const n=Number(g.dataset.gen), out=[];
-        for(let i=0;i<n;i++){ const code=genCode(), h=await hash(code);
-          await fs.setDoc(fs.doc(db,"licenses",h),{code,active:true,usedBy:null,createdAt:fs.serverTimestamp()}); out.push(code); }
-        panel.querySelector("#rlAdminNew").innerHTML=out.map(c=>`<div>${c} <button data-copy="${c}" style="border:1.5px solid #6B3F52;background:#FFF1F5;border-radius:999px;padding:2px 10px;font-weight:900;cursor:pointer;color:#6B3F52">Copy</button></div>`).join("");
-        listCodes(); return;
-      }
-      const cp=e.target.closest("[data-copy]");
-      if(cp){ try{await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent="Copied ♡";}catch{} return; }
-      const rv=e.target.closest("[data-revoke]");
-      if(rv){ await fs.updateDoc(fs.doc(db,"licenses",rv.dataset.revoke),{active:false}); listCodes(); }
-    });
-    async function listCodes(){
-      const el=panel.querySelector("#rlAdminList"); el.textContent="Memuat...";
-      try{
-        const snap=await fs.getDocs(fs.query(fs.collection(db,"licenses"),fs.orderBy("createdAt","desc"),fs.limit(30)));
-        el.innerHTML=snap.docs.map(d=>{const x=d.data();return `<div>${x.code||"(kode)"} · ${x.active===false?"<span style='color:#C2456E'>nonaktif</span>":x.usedBy?"dipakai "+(x.usedEmail||""):"<span style='color:#2D8A56'>belum dipakai</span>"} ${x.active!==false?`<button data-revoke="${d.id}" style="border:1.5px solid #C2456E;background:#FFF;color:#C2456E;border-radius:999px;padding:1px 8px;font-weight:900;cursor:pointer">Cabut</button>`:""}</div>`}).join("")||"Belum ada kode ♡";
-      }catch(e){ el.textContent="Belum bisa memuat, pastikan firestore.rules terbaru sudah di-publish ya ♡"; }
-    }
-  }
-  init().catch(()=>{ msg("Butuh koneksi internet buat aktivasi ya ♡"); });
-})();
-
-</script>
-</body></html>';
+        const fullDoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(lastPrintedTitle) + '</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:24px auto;padding:24px;color:#3A2230;background:#fff;}</style></head><body>' + lastPrintedHtml + '</body></html>';
         const blob = new Blob([fullDoc], { type: "text/html" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -33940,5 +33803,143 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     })();
   </script>
+<script>
+// RoseLock license gate (Lynk buyers): unique code -> bound to Google account
+(function(){
+  const ADMIN_EMAIL = "vevekim18@gmail.com";
+  const CFG = {
+  "apiKey": "AIzaSyAdF-kv_d3tfpxyfZnsVbTAc_LoWamnnbo",
+  "appId": "1:318304357316:web:8b58f02d4f0acc720a7291",
+  "authDomain": "curious-team-13zd3.firebaseapp.com",
+  "messagingSenderId": "318304357316",
+  "projectId": "curious-team-13zd3",
+  "projectNumber": "318304357316",
+  "storageBucket": "curious-team-13zd3.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "roselock-db"
+};
+  const $ = (t, css, html) => { const e=document.createElement(t); if(css)e.style.cssText=css; if(html!=null)e.innerHTML=html; return e; };
+  const gate = $("div","position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#FFF1F5,#FDE7EF 55%,#FFF8EE);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit");
+  gate.id="rlLicenseGate";
+  gate.innerHTML = `<div style="max-width:380px;width:100%;background:#FFFDFB;border:2px solid #6B3F52;border-radius:28px;box-shadow:0 6px 0 rgba(107,63,82,.25);padding:28px 24px;text-align:center;color:#4E2A3A">
+    <div style="font-size:34px">🎀</div>
+    <div style="font-size:22px;font-weight:900;margin:4px 0">RoseLock</div>
+    <p style="font-size:13px;font-weight:700;color:#946A7D;line-height:1.55;margin:0 0 16px">Planner & scrapbook cozy by Liliebe Studio ♡<br>Masuk dengan Google, lalu masukkan kode akses dari pembelian Lynk kamu.</p>
+    <button id="rlGateLogin" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #6B3F52">Masuk dengan Google</button>
+    <div id="rlGateUser" style="display:none;font-size:12px;font-weight:800;color:#6B3F52;margin-bottom:10px"></div>
+    <div id="rlGateClaim" style="display:none">
+      <input id="rlGateCode" placeholder="ROSE-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border-radius:16px;border:2px dashed #F48DA9;background:#FFF1F5;text-align:center;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#4E2A3A;outline:none;margin-bottom:10px">
+      <button id="rlGateActivate" style="width:100%;padding:12px;border-radius:999px;border:2px solid #6B3F52;background:#6B3F52;color:#fff;font-weight:900;font-size:14px;cursor:pointer">Aktifkan Akses ♡</button>
+    </div>
+    <div id="rlGateMsg" style="font-size:12px;font-weight:800;color:#C2456E;min-height:18px;margin-top:12px;line-height:1.5"></div>
+    <a href="./preview.html" style="display:block;margin-top:12px;padding:11px;border-radius:999px;border:2px dashed #F48DA9;background:#FFF1F5;color:#6B3F52;font-weight:900;font-size:13px;text-decoration:none">Lihat Preview Dulu ♡</a><p style="font-size:11px;font-weight:700;color:#B07E93;margin:10px 0 0">Belum punya kode? Beli RoseLock di Lynk Liliebe Studio ya ♡</p>
+  </div>`;
+  document.body.appendChild(gate);
+  const msg = t => { gate.querySelector("#rlGateMsg").textContent = t || ""; };
+  const norm = c => String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  async function hash(code){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(norm(code)));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  let auth, db, fs, user=null;
+  async function init(){
+    const base="https://www.gstatic.com/firebasejs/11.6.1/";
+    const [appM,authM,fsM]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+    fs=fsM;
+    const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(CFG);
+    auth=authM.getAuth(app); db=fsM.getFirestore(app, CFG.firestoreDatabaseId);
+    gate.querySelector("#rlGateLogin").onclick=async()=>{
+      try{ const p=new authM.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); await authM.signInWithPopup(auth,p); }
+      catch(e){ msg("Login gagal, coba lagi ya ♡"); }
+    };
+    authM.onAuthStateChanged(auth, async u=>{
+      user=u;
+      if(!u){ gate.style.display="flex"; gate.querySelector("#rlGateLogin").style.display=""; gate.querySelector("#rlGateClaim").style.display="none"; gate.querySelector("#rlGateUser").style.display="none"; return; }
+      const email=(u.email||"").toLowerCase();
+      if(email===ADMIN_EMAIL){ unlock(); adminUI(); return; }
+      try{
+        const snap=await fs.getDoc(fs.doc(db,"users",u.uid,"entitlement","main"));
+        if(snap.exists() && snap.data().active!==false){ try{localStorage.setItem("rlEntitledUid",u.uid)}catch{} unlock(); return; }
+      }catch(e){ if(localStorage.getItem("rlEntitledUid")===u.uid){ unlock(); return; } }
+      gate.style.display="flex";
+      gate.querySelector("#rlGateLogin").style.display="none";
+      const gu=gate.querySelector("#rlGateUser"); gu.style.display=""; gu.textContent="Halo, "+(u.displayName||u.email)+" ♡";
+      gate.querySelector("#rlGateClaim").style.display="";
+    });
+    gate.querySelector("#rlGateActivate").onclick=async()=>{
+      const code=gate.querySelector("#rlGateCode").value;
+      if(norm(code).length<12){ msg("Kodenya belum lengkap ya ♡"); return; }
+      msg("Mengecek kode...");
+      try{
+        const h=await hash(code);
+        await fs.runTransaction(db, async tx=>{
+          const ref=fs.doc(db,"licenses",h);
+          const snap=await tx.get(ref);
+          if(!snap.exists()) throw new Error("notfound");
+          const d=snap.data();
+          if(d.active===false) throw new Error("revoked");
+          if(d.usedBy && d.usedBy!==user.uid) throw new Error("used");
+          if(!d.usedBy) tx.update(ref,{usedBy:user.uid,usedEmail:user.email||"",usedAt:fs.serverTimestamp()});
+          tx.set(fs.doc(db,"users",user.uid,"entitlement","main"),{active:true,licenseHash:h,email:user.email||"",activatedAt:fs.serverTimestamp()});
+        });
+        try{localStorage.setItem("rlEntitledUid",user.uid)}catch{}
+        msg(""); unlock();
+      }catch(e){
+        msg(e.message==="used"?"Kode ini sudah dipakai akun lain ♡":e.message==="revoked"?"Kode ini sudah tidak aktif, hubungi Liliebe Studio ya ♡":e.message==="notfound"?"Kode tidak ditemukan, cek lagi ya ♡":"Gagal aktivasi, cek koneksi lalu coba lagi ♡");
+      }
+    };
+  }
+  function unlock(){ gate.style.display="none"; }
+  function genCode(){
+    const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; const r=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>chars[b%chars.length]).join("");
+    return "ROSE-"+r(4)+"-"+r(4)+"-"+r(4);
+  }
+  function adminUI(){
+    if(document.getElementById("rlAdminBtn"))return;
+    const btn=$("button","position:fixed;left:12px;bottom:84px;z-index:19000;padding:8px 14px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 3px 0 rgba(107,63,82,.3)","Admin ♡");
+    btn.id="rlAdminBtn"; document.body.appendChild(btn);
+    const panel=$("div","position:fixed;inset:0;z-index:19500;background:rgba(78,42,58,.45);display:none;align-items:center;justify-content:center;padding:18px");
+    panel.innerHTML=`<div style="max-width:440px;width:100%;max-height:86dvh;overflow:auto;background:#FFFDFB;border:2px solid #6B3F52;border-radius:24px;padding:20px;color:#4E2A3A">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Kode Akses Pembeli 🎀</b><button id="rlAdminClose" style="border:2px solid #6B3F52;background:#F48DA9;color:#fff;border-radius:999px;width:34px;height:34px;font-weight:900;cursor:pointer">✕</button></div>
+      <p style="font-size:12px;font-weight:700;color:#946A7D;line-height:1.5">Bikin kode, kirim 1 kode ke 1 pembeli Lynk. Kode nempel ke akun Google pembeli setelah aktivasi.</p>
+      <div style="display:flex;gap:8px;margin:10px 0">
+        <button data-gen="1" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#F48DA9;color:#fff;font-weight:900;cursor:pointer">+1 Kode</button>
+        <button data-gen="5" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;cursor:pointer">+5 Kode</button>
+        <button data-gen="10" style="flex:1;padding:10px;border-radius:999px;border:2px solid #6B3F52;background:#FFF1F5;color:#6B3F52;font-weight:900;cursor:pointer">+10 Kode</button>
+      </div>
+      <div id="rlAdminNew" style="font-size:13px;font-weight:900;line-height:2"></div>
+      <div style="font-size:12px;font-weight:900;margin-top:14px">Kode terakhir</div>
+      <div id="rlAdminList" style="font-size:12px;font-weight:700;color:#6B3F52;line-height:1.9"></div>
+    </div>`;
+    document.body.appendChild(panel);
+    btn.onclick=()=>{panel.style.display="flex";listCodes();};
+    panel.querySelector("#rlAdminClose").onclick=()=>panel.style.display="none";
+    panel.addEventListener("click",async e=>{
+      const g=e.target.closest("[data-gen]");
+      if(g){
+        const n=Number(g.dataset.gen), out=[];
+        for(let i=0;i<n;i++){ const code=genCode(), h=await hash(code);
+          await fs.setDoc(fs.doc(db,"licenses",h),{code,active:true,usedBy:null,createdAt:fs.serverTimestamp()}); out.push(code); }
+        panel.querySelector("#rlAdminNew").innerHTML=out.map(c=>`<div>${c} <button data-copy="${c}" style="border:1.5px solid #6B3F52;background:#FFF1F5;border-radius:999px;padding:2px 10px;font-weight:900;cursor:pointer;color:#6B3F52">Copy</button></div>`).join("");
+        listCodes(); return;
+      }
+      const cp=e.target.closest("[data-copy]");
+      if(cp){ try{await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent="Copied ♡";}catch{} return; }
+      const rv=e.target.closest("[data-revoke]");
+      if(rv){ await fs.updateDoc(fs.doc(db,"licenses",rv.dataset.revoke),{active:false}); listCodes(); }
+    });
+    async function listCodes(){
+      const el=panel.querySelector("#rlAdminList"); el.textContent="Memuat...";
+      try{
+        const snap=await fs.getDocs(fs.query(fs.collection(db,"licenses"),fs.orderBy("createdAt","desc"),fs.limit(30)));
+        el.innerHTML=snap.docs.map(d=>{const x=d.data();return `<div>${x.code||"(kode)"} · ${x.active===false?"<span style='color:#C2456E'>nonaktif</span>":x.usedBy?"dipakai "+(x.usedEmail||""):"<span style='color:#2D8A56'>belum dipakai</span>"} ${x.active!==false?`<button data-revoke="${d.id}" style="border:1.5px solid #C2456E;background:#FFF;color:#C2456E;border-radius:999px;padding:1px 8px;font-weight:900;cursor:pointer">Cabut</button>`:""}</div>`}).join("")||"Belum ada kode ♡";
+      }catch(e){ el.textContent="Belum bisa memuat, pastikan firestore.rules terbaru sudah di-publish ya ♡"; }
+    }
+  }
+  init().catch(()=>{ msg("Butuh koneksi internet buat aktivasi ya ♡"); });
+})();
+
+
+</script>
 </body>
 </html>
