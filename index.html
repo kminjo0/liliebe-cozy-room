@@ -5128,6 +5128,13 @@
               <label class="rl-field">Cover color (custom)
                 <input id="rlCoverColor" type="color" value="#D98CA6" />
               </label>
+              <label class="rl-field">Pen color (HEX)
+                <span class="flex items-center gap-1.5">
+                  <input id="rlPenColor" type="color" value="#E2A18F" style="width:38px;height:28px;padding:0;border:none;background:none;cursor:pointer" />
+                  <input id="rlPenColorHex" type="text" maxlength="7" placeholder="#E2A18F" spellcheck="false" style="flex:1;min-width:0" />
+                </span>
+                <span id="rlPenSwatches" class="flex items-center gap-1 pt-1"></span>
+              </label>
               <label class="rl-field">Index tab label for this page
                 <input id="rlPageTabLabel" type="text" maxlength="14" placeholder="Jan / Travel / ♡" />
               </label>
@@ -5158,10 +5165,7 @@
               <span data-i18n="scrapPencilOnly">Pencil Only Draw</span>
             </label>
             <div class="flex items-center gap-1 flex-wrap">
-              <button type="button" data-scrap-paper="cream" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/25 bg-[#F48DA9] text-white text-[9.5px] font-extrabold cursor-pointer">Cream</button>
-              <button type="button" data-scrap-paper="dot" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Dot Grid</button>
-              <button type="button" data-scrap-paper="gingham" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Gingham</button>
-              <button type="button" data-scrap-paper="lined" class="scrap-paper-btn px-2 py-0.5 rounded-full border border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer">Lined</button>
+              <span id="rlPaperBtns" class="flex items-center gap-1 flex-wrap"></span>
               <label class="ml-1 px-2.5 py-0.5 rounded-full border border-[#6B3F52]/30 bg-[#FFFDFB] hover:bg-[#FADCE6] text-[#6B3F52] text-[9.5px] font-extrabold cursor-pointer inline-flex items-center gap-1">
                 <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n="scrapImportPhoto">+ Photo</span>
@@ -5321,6 +5325,49 @@
               </label>
             </div>
             <div id="scrapWashiSwapStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <!-- Contextual Inspector 4: Standalone Text -->
+          <div id="scrapTextInspector" class="scrap-inspector-card hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="pixel-font text-[9px] text-[#6B3F52]">TEXT EDITOR</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btnScrapTextDone" class="px-2.5 py-1 rounded-full border border-[#6B3F52] bg-[#F48DA9] text-white text-[10px] font-extrabold cursor-pointer">✓ Done</button>
+                <button type="button" id="btnScrapTextInspClose" class="w-6 h-6 rounded-full border border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52] text-[11px] font-black cursor-pointer">×</button>
+              </div>
+            </div>
+            <textarea id="scrapTextInput" rows="2" placeholder="Write something cute..." class="w-full rounded-xl border border-[#6B3F52]/30 bg-[#FFFDFB] px-3 py-2 text-[#4E2A3A] outline-none focus:border-[#F48DA9]" style="font-size:16px"></textarea>
+            <div class="space-y-1">
+              <span class="pixel-font text-[8px] text-[#946A7D]">FONT</span>
+              <div id="scrapTextFontList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-extrabold text-[#6B3F52]">
+              <label class="flex items-center gap-1.5">Size
+                <input id="scrapTextFontSize" type="range" min="14" max="72" value="34" class="w-24 accent-[#F48DA9] cursor-pointer" />
+                <span id="scrapTextFontSizeLbl">34</span>
+              </label>
+              <label class="flex items-center gap-1.5">Arc
+                <input id="scrapTextArc" type="range" min="-60" max="60" value="0" class="w-20 accent-[#F48DA9] cursor-pointer" />
+              </label>
+              <span class="flex items-center gap-1">
+                <button type="button" data-text-align="left" class="scrap-text-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] cursor-pointer">L</button>
+                <button type="button" data-text-align="center" class="scrap-text-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] cursor-pointer">C</button>
+                <button type="button" data-text-align="right" class="scrap-text-align-btn px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] cursor-pointer">R</button>
+                <button type="button" id="btnScrapTextBold" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] font-black cursor-pointer">B</button>
+                <button type="button" id="btnScrapTextItalic" class="px-2 py-1 rounded-lg border border-[#6B3F52]/20 bg-[#FFFDFB] italic cursor-pointer">I</button>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-extrabold text-[#6B3F52]">
+              <label class="flex items-center gap-1.5">Color
+                <input id="scrapTextColor" type="color" value="#B8325D" style="width:34px;height:26px;padding:0;border:none;background:none;cursor:pointer" />
+                <input id="scrapTextColorHex" type="text" maxlength="7" placeholder="#B8325D" spellcheck="false" class="w-20 rounded-lg border border-[#6B3F52]/30 px-2 py-1" style="font-size:12px" />
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="chkScrapTextOutline" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" checked /> Outline</label>
+              <label class="flex items-center gap-1.5">Outline color
+                <input id="scrapTextOutlineColor" type="color" value="#FFFDFB" style="width:30px;height:24px;padding:0;border:none;background:none;cursor:pointer" />
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="chkScrapTextShadow" type="checkbox" class="w-4 h-4 accent-[#F48DA9]" checked /> Shadow</label>
+            </div>
           </div>
 
           <!-- Docked Contextual Action Bar (above bottom drawer, never over canvas) -->
@@ -27110,6 +27157,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
 
       function getFontCss(fontId) {
+        try {
+          const f = RL_FONT_REGISTRY.find(x => x.id === fontId);
+          if (f) return f.css;
+        } catch {}
         const f = MINI_NOTE_FONTS.find(x => x.id === fontId);
         return f ? f.css : "'Patrick Hand', cursive";
       }
@@ -27303,10 +27354,206 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         scheduleScrapSave();
       }
 
+
+      // ---- Scrapbook page background motifs (procedural, no assets) ----
+      // Saved per page as rec.paper string; old values cream/dot/gingham/lined
+      // keep working. One renderer feeds editor tile, PNG export, View Book
+      // textures and Export Video, so backgrounds match everywhere.
+      const RL_PAPERS = {
+        cream: { label: "Cream", base: "#FFFDFB" },
+        dot: { label: "Dot Grid", base: "#FFFDFB", motif: "dotgrid", c1: "rgba(107,63,82,.24)" },
+        gingham: { label: "Gingham Pink", base: "#FFFDFB", motif: "gingham", c1: "rgba(250,190,210,.5)" },
+        "gingham-matcha": { label: "Gingham Matcha", base: "#FCFFF6", motif: "gingham", c1: "rgba(168,198,150,.5)" },
+        "gingham-blue": { label: "Gingham Blue", base: "#F8FBFF", motif: "gingham", c1: "rgba(165,195,235,.5)" },
+        "gingham-lilac": { label: "Gingham Lilac", base: "#FCF8FF", motif: "gingham", c1: "rgba(205,180,235,.5)" },
+        "gingham-butter": { label: "Gingham Butter", base: "#FFFEF4", motif: "gingham", c1: "rgba(246,220,150,.55)" },
+        "gingham-brown": { label: "Gingham Brown", base: "#FFF9F0", motif: "gingham", c1: "rgba(190,150,115,.45)" },
+        "gingham-bw": { label: "Gingham B/W", base: "#FFFFFF", motif: "gingham", c1: "rgba(60,55,60,.32)" },
+        lined: { label: "Lined", base: "#FFFDFB", motif: "lined", c1: "rgba(229,198,210,.72)" },
+        grid: { label: "Grid Notebook", base: "#FFFDFB", motif: "grid", c1: "rgba(170,195,225,.55)" },
+        polka: { label: "Polka Dots", base: "#FFF5F8", motif: "polka", c1: "rgba(244,141,169,.5)", c2: "rgba(255,255,255,.85)" },
+        stripes: { label: "Stripes", base: "#FFFBF2", motif: "stripes", c1: "rgba(244,180,200,.45)", c2: "rgba(190,220,190,.4)" },
+        plaid: { label: "Plaid Tartan", base: "#FFF8EE", motif: "plaid", c1: "rgba(200,110,130,.34)", c2: "rgba(120,160,110,.3)" },
+        lace: { label: "Lace Edge", base: "#FFFBF6", motif: "lace", c1: "rgba(232,190,205,.8)" },
+        hearts: { label: "Hearts", base: "#FFF7FA", motif: "hearts", c1: "rgba(240,130,165,.55)", c2: "rgba(250,190,210,.6)" },
+        stars: { label: "Stars", base: "#FFFBF0", motif: "stars", c1: "rgba(238,195,110,.65)", c2: "rgba(244,180,200,.55)" },
+        cherries: { label: "Cherries", base: "#FFFBF7", motif: "cherries", c1: "#D94F70", c2: "#7FA96B" },
+        strawberries: { label: "Strawberries", base: "#FFFAF7", motif: "strawberries", c1: "#E56B7E", c2: "#8FBC7A" },
+        bows: { label: "Bows", base: "#FFF8FB", motif: "bows", c1: "rgba(232,120,160,.6)" },
+        floral: { label: "Floral", base: "#FFFCF5", motif: "floral", c1: "rgba(240,150,175,.65)", c2: "rgba(250,215,150,.8)" },
+        checker: { label: "Checkerboard", base: "#FFF7F9", motif: "checker", c1: "rgba(244,170,195,.55)" },
+        scallop: { label: "Scallop", base: "#FFF9F4", motif: "scallop", c1: "rgba(244,190,205,.6)" }
+      };
+      function rlPaperDef(paper) { return RL_PAPERS[paper] || RL_PAPERS.cream; }
+      function rlDrawPaper(ctx, W, H, paper, unit) {
+        const d = rlPaperDef(paper);
+        const u = unit || (W / 640); // 1 unit = editor px at 640 wide
+        ctx.fillStyle = d.base; ctx.fillRect(0, 0, W, H);
+        if (!d.motif) return;
+        const heart = (x, y, s, col) => {
+          ctx.fillStyle = col; ctx.beginPath();
+          ctx.moveTo(x, y + s * 0.85);
+          ctx.bezierCurveTo(x - s * 1.25, y, x - s * 0.62, y - s * 1.05, x, y - s * 0.35);
+          ctx.bezierCurveTo(x + s * 0.62, y - s * 1.05, x + s * 1.25, y, x, y + s * 0.85);
+          ctx.fill();
+        };
+        const star = (x, y, s, col) => {
+          ctx.fillStyle = col; ctx.beginPath();
+          ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y);
+          ctx.quadraticCurveTo(x, y, x, y + s); ctx.quadraticCurveTo(x, y, x - s, y);
+          ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill();
+        };
+        if (d.motif === "gingham") {
+          ctx.fillStyle = d.c1;
+          const sz = 24 * u;
+          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+        } else if (d.motif === "dotgrid") {
+          ctx.fillStyle = d.c1;
+          const sp = 16 * u;
+          for (let y = sp; y < H; y += sp) for (let x = sp; x < W; x += sp) {
+            ctx.beginPath(); ctx.arc(x, y, 1.3 * u, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (d.motif === "lined") {
+          ctx.strokeStyle = d.c1; ctx.lineWidth = 1.5 * u;
+          const step = 26 * u;
+          for (let y = step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+          ctx.strokeStyle = "rgba(240,150,175,.5)";
+          ctx.beginPath(); ctx.moveTo(34 * u, 0); ctx.lineTo(34 * u, H); ctx.stroke();
+        } else if (d.motif === "grid") {
+          ctx.strokeStyle = d.c1; ctx.lineWidth = 1.1 * u;
+          const step = 22 * u;
+          for (let x = step; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+          for (let y = step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        } else if (d.motif === "polka") {
+          const sp = 52 * u;
+          for (let row = 0, y = sp / 2; y < H + sp; y += sp, row++)
+            for (let x = sp / 2 + (row % 2) * sp / 2; x < W + sp; x += sp) {
+              ctx.fillStyle = d.c1; ctx.beginPath(); ctx.arc(x, y, 11 * u, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = d.c2; ctx.beginPath(); ctx.arc(x - 3 * u, y - 3 * u, 3.5 * u, 0, Math.PI * 2); ctx.fill();
+            }
+        } else if (d.motif === "stripes") {
+          const sz = 34 * u;
+          for (let x = 0, i = 0; x < W; x += sz, i++) {
+            ctx.fillStyle = i % 2 ? d.c2 : d.c1; ctx.fillRect(x, 0, sz * 0.62, H);
+          }
+        } else if (d.motif === "plaid") {
+          const sz = 56 * u;
+          ctx.fillStyle = d.c1;
+          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
+          ctx.fillStyle = d.c2;
+          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
+          ctx.fillStyle = "rgba(255,253,251,.5)";
+          for (let x = sz; x < W; x += sz * 2) ctx.fillRect(x, 0, 2.5 * u, H);
+          for (let y = sz; y < H; y += sz * 2) ctx.fillRect(0, y, W, 2.5 * u);
+        } else if (d.motif === "checker") {
+          const sz = 42 * u; ctx.fillStyle = d.c1;
+          for (let y = 0, row = 0; y < H; y += sz, row++)
+            for (let x = (row % 2) * sz; x < W; x += sz * 2) ctx.fillRect(x, y, sz, sz);
+        } else if (d.motif === "scallop") {
+          const r = 30 * u; ctx.strokeStyle = d.c1; ctx.lineWidth = 3 * u;
+          for (let y = 0, row = 0; y < H + r; y += r * 0.92, row++)
+            for (let x = (row % 2) * r; x < W + r * 2; x += r * 2) {
+              ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI); ctx.stroke();
+            }
+        } else if (d.motif === "lace") {
+          ctx.fillStyle = "rgba(250,230,238,.55)"; ctx.fillRect(0, 0, W, H);
+          const r = 17 * u;
+          ctx.fillStyle = "#FFFDFB"; ctx.strokeStyle = d.c1; ctx.lineWidth = 2 * u;
+          const scallopRow = (y, flip) => {
+            for (let x = 0; x < W + r * 2; x += r * 2) {
+              ctx.beginPath(); ctx.arc(x, y, r, flip ? Math.PI : 0, flip ? Math.PI * 2 : Math.PI);
+              ctx.fill(); ctx.stroke();
+              ctx.beginPath(); ctx.arc(x, y + (flip ? -r * 0.55 : r * 0.55), 2.6 * u, 0, Math.PI * 2);
+              ctx.fillStyle = d.c1; ctx.fill(); ctx.fillStyle = "#FFFDFB";
+            }
+          };
+          scallopRow(2 * u, false); scallopRow(H - 2 * u, true);
+          ctx.save(); ctx.translate(2 * u, 0); ctx.rotate(Math.PI / 2); scallopRow(0, false); ctx.restore();
+          ctx.save(); ctx.translate(W - 2 * u, H); ctx.rotate(-Math.PI / 2); scallopRow(0, false); ctx.restore();
+          ctx.strokeStyle = d.c1; ctx.setLineDash([7 * u, 6 * u]); ctx.lineWidth = 2 * u;
+          ctx.strokeRect(26 * u, 26 * u, W - 52 * u, H - 52 * u); ctx.setLineDash([]);
+        } else if (["hearts", "stars", "cherries", "strawberries", "bows", "floral"].includes(d.motif)) {
+          const sp = 74 * u;
+          for (let row = 0, y = sp * 0.55; y < H + sp; y += sp, row++)
+            for (let x = sp * 0.55 + (row % 2) * sp / 2; x < W + sp; x += sp) {
+              const alt = (row + Math.round(x / sp)) % 2 === 0;
+              if (d.motif === "hearts") heart(x, y, 11 * u, alt ? d.c1 : d.c2);
+              else if (d.motif === "stars") star(x, y, 13 * u, alt ? d.c1 : d.c2);
+              else if (d.motif === "cherries") {
+                ctx.strokeStyle = d.c2; ctx.lineWidth = 2.4 * u;
+                ctx.beginPath(); ctx.moveTo(x + 8 * u, y - 15 * u);
+                ctx.quadraticCurveTo(x - 2 * u, y - 4 * u, x - 9 * u, y + 5 * u);
+                ctx.moveTo(x + 8 * u, y - 15 * u);
+                ctx.quadraticCurveTo(x + 13 * u, y - 2 * u, x + 10 * u, y + 9 * u); ctx.stroke();
+                ctx.fillStyle = d.c2;
+                ctx.beginPath(); ctx.ellipse(x + 13 * u, y - 16 * u, 9 * u, 4.5 * u, 0.5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = d.c1;
+                ctx.beginPath(); ctx.arc(x - 10 * u, y + 10 * u, 9.5 * u, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(x + 11 * u, y + 14 * u, 10.5 * u, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "rgba(255,255,255,.75)";
+                ctx.beginPath(); ctx.arc(x - 13 * u, y + 6 * u, 2.8 * u, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(x + 7 * u, y + 10 * u, 3 * u, 0, Math.PI * 2); ctx.fill();
+              } else if (d.motif === "strawberries") {
+                ctx.fillStyle = d.c1; ctx.beginPath();
+                ctx.moveTo(x, y + 17 * u);
+                ctx.bezierCurveTo(x - 15 * u, y + 2 * u, x - 11 * u, y - 10 * u, x, y - 9 * u);
+                ctx.bezierCurveTo(x + 11 * u, y - 10 * u, x + 15 * u, y + 2 * u, x, y + 17 * u);
+                ctx.fill();
+                ctx.fillStyle = d.c2;
+                [[-8, -10, -0.6], [0, -13, 0], [8, -10, 0.6]].forEach(([dx, dy, rot]) => {
+                  ctx.save(); ctx.translate(x + dx * u, y + dy * u); ctx.rotate(rot);
+                  ctx.beginPath(); ctx.ellipse(0, 0, 7 * u, 3.4 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                });
+                ctx.fillStyle = "rgba(255,255,255,.8)";
+                [[-5, -1], [4, 2], [-2, 8], [6, -5]].forEach(([dx, dy]) => {
+                  ctx.beginPath(); ctx.arc(x + dx * u, y + dy * u, 1.5 * u, 0, Math.PI * 2); ctx.fill();
+                });
+              } else if (d.motif === "bows") {
+                ctx.fillStyle = d.c1;
+                [[-1, -0.3], [1, 0.3]].forEach(([sgn, rot]) => {
+                  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+                  ctx.beginPath(); ctx.ellipse(sgn * 11 * u, 0, 12 * u, 6.5 * u, sgn * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+                });
+                ctx.beginPath(); ctx.arc(x, y, 4.6 * u, 0, Math.PI * 2); ctx.fill();
+              } else if (d.motif === "floral") {
+                for (let p = 0; p < 5; p++) {
+                  const a = (p / 5) * Math.PI * 2;
+                  ctx.fillStyle = d.c1; ctx.beginPath();
+                  ctx.ellipse(x + Math.cos(a) * 8 * u, y + Math.sin(a) * 8 * u, 7.5 * u, 5 * u, a, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.fillStyle = d.c2; ctx.beginPath(); ctx.arc(x, y, 4.6 * u, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "rgba(150,190,140,.6)"; ctx.beginPath();
+                ctx.ellipse(x + 14 * u, y + 11 * u, 8 * u, 3.6 * u, 0.7, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+        }
+      }
+      const rlPaperTileCache = {};
+      function rlPaperTileUrl(paper) {
+        if (rlPaperTileCache[paper]) return rlPaperTileCache[paper];
+        const c = document.createElement("canvas"); c.width = 148; c.height = 148;
+        rlDrawPaper(c.getContext("2d"), 148, 148, paper, 148 / 640 * 2.2);
+        const url = c.toDataURL("image/png");
+        rlPaperTileCache[paper] = url;
+        return url;
+      }
+
       function applyScrapPaperClass() {
         if (!scrapBox) return;
-        scrapBox.classList.remove("scrap-paper-cream", "scrap-paper-dot", "scrap-paper-gingham", "scrap-paper-lined");
+        [...scrapBox.classList].filter(c => c.startsWith("scrap-paper-")).forEach(c => scrapBox.classList.remove(c));
         scrapBox.classList.add("scrap-paper-" + (scrap.paper || "cream"));
+        try { scrapBox.style.backgroundImage = "url(" + rlPaperTileUrl(scrap.paper || "cream") + ")"; scrapBox.style.backgroundSize = "148px 148px"; } catch {}
+        const btnWrap = document.getElementById("rlPaperBtns");
+        if (btnWrap && !btnWrap.children.length) {
+          Object.entries(RL_PAPERS).forEach(([key, def]) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.dataset.scrapPaper = key; b.title = def.label;
+            b.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(107,63,82,.35);vertical-align:-3px;margin-right:4px;background-size:cover"></span>' + def.label;
+            try { b.querySelector("span").style.backgroundImage = "url(" + rlPaperTileUrl(key) + ")"; } catch {}
+            btnWrap.appendChild(b);
+          });
+        }
         document.querySelectorAll(".scrap-paper-btn").forEach(b => {
           const on = b.dataset.scrapPaper === scrap.paper;
           b.className = "scrap-paper-btn px-2 py-0.5 rounded-full border text-[9.5px] font-extrabold cursor-pointer " + (on ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/20 bg-[#FFFDFB] text-[#6B3F52]");
@@ -27594,6 +27841,33 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 '<img src="' + esc(it.src) + '" alt="" draggable="false" class="w-full h-full object-contain block pointer-events-none" style="' + (it.flipX ? 'transform:scaleX(-1);' : '') + '" />' +
                 '<div class="scrap-note-text" style="' + textStyle + '">' + displayTxt + '</div>' +
               '</div>';
+          } else if (it.type === "text") {
+            const wPx = Math.round((it.baseW || 230) * (it.scale || 1));
+            const hPx = Math.round(wPx / Math.max(0.3, rlTextAspect(it)));
+            const scaledFont = Math.max(9, (it.fontSize || 30) * (it.scale || 1));
+            const arc = it.arc || 0;
+            const rawTxt = (it.text && it.text.length) ? it.text : "Double-tap to write...";
+            let txtHtml;
+            if (arc) {
+              const chars = [...rawTxt.replace(/\n/g, " ")];
+              const mid = (chars.length - 1) / 2;
+              txtHtml = chars.map((ch, i) => {
+                const a = (i - mid) * (arc / 50) * 0.09;
+                const dy = -Math.sign(arc) * Math.abs(i - mid) * Math.abs(i - mid) * Math.abs(arc) * 0.012 * scaledFont / 10;
+                return '<span style="display:inline-block;transform:rotate(' + a.toFixed(3) + 'rad) translateY(' + dy.toFixed(1) + 'px)">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>";
+              }).join("");
+            } else {
+              txtHtml = esc(rawTxt).replace(/\n/g, "<br>");
+            }
+            const textStyle =
+              'font-family:' + getFontCss(it.fontFamily || "Caveat") + ';' +
+              'font-size:' + scaledFont + 'px;line-height:' + (it.lineHeight || 1.25) + ';' +
+              'color:' + (it.textColor || "#6B3F52") + ';text-align:' + (it.align || "center") + ';' +
+              'font-weight:' + (it.bold ? "700" : "500") + ';font-style:' + (it.italic ? "italic" : "normal") + ';' +
+              (it.outline ? '-webkit-text-stroke:' + Math.max(1, scaledFont * 0.07) + 'px ' + (it.outlineColor || "#FFFDFB") + ';paint-order:stroke fill;' : '') +
+              (it.shadow ? 'text-shadow:0 ' + Math.max(1, scaledFont * 0.06) + 'px ' + Math.max(2, scaledFont * 0.14) + 'px rgba(78,42,58,.45);' : '');
+            boxStyle = 'left:' + it.x + '%;top:' + it.y + '%;width:' + wPx + 'px;height:' + hPx + 'px;z-index:' + z + ';transform:translate(-50%,-50%) rotate(' + (it.rot || 0) + 'deg);';
+            innerHtml = '<div class="pointer-events-none" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;' + (it.flipX ? 'transform:scaleX(-1);' : '') + '"><div style="' + textStyle + 'width:100%">' + txtHtml + "</div></div>";
           } else if (it.type === "photo") {
             const wPx = Math.round((it.baseW || 155) * (it.scale || 1));
             const ar = Math.max(0.2, (it.cropMeta && it.cropMeta.aspectRatio) || it.aspectRatio || 1);
@@ -27648,9 +27922,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         const editBtn = document.getElementById("btnScrapFloatEdit");
         if (editBtn) {
-          const canEdit = it.type === "frame" || it.type === "mini_note" || it.type === "washi";
+          const canEdit = it.type === "frame" || it.type === "mini_note" || it.type === "washi" || it.type === "text";
           editBtn.classList.toggle("hidden", !canEdit);
-          editBtn.textContent = it.type === "frame" ? "Insert Photo" : (it.type === "mini_note" ? "Edit Text" : "Edit Washi");
+          editBtn.textContent = it.type === "frame" ? "Insert Photo" : (it.type === "mini_note" || it.type === "text" ? "Edit Text" : "Edit Washi");
         }
         const lockBtn = document.getElementById("btnScrapFloatLock");
         if (lockBtn) lockBtn.textContent = it.locked ? "Unlock" : "Lock";
@@ -27673,16 +27947,55 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const fInsp = document.getElementById("scrapFrameInspector");
         const nInsp = document.getElementById("scrapNoteInspector");
         const wInsp = document.getElementById("scrapWashiInspector");
+        const tInsp = document.getElementById("scrapTextInspector");
         if (!it) {
           scrap.activeInspector = "";
           fInsp?.classList.add("hidden");
           nInsp?.classList.add("hidden");
           wInsp?.classList.add("hidden");
+          tInsp?.classList.add("hidden");
           return;
         }
         fInsp?.classList.toggle("hidden", !(scrap.activeInspector === "frame" && it.type === "frame"));
         nInsp?.classList.toggle("hidden", !(scrap.activeInspector === "mini_note" && it.type === "mini_note"));
         wInsp?.classList.toggle("hidden", !(scrap.activeInspector === "washi" && it.type === "washi"));
+        tInsp?.classList.toggle("hidden", !(scrap.activeInspector === "text" && it.type === "text"));
+        if (scrap.activeInspector === "text" && it.type === "text") {
+          const ta = document.getElementById("scrapTextInput");
+          if (ta && document.activeElement !== ta) ta.value = it.text || "";
+          const fl = document.getElementById("scrapTextFontList");
+          if (fl) {
+            fl.innerHTML = RL_FONT_REGISTRY.map(f =>
+              '<button type="button" data-text-font="' + esc(f.id) + '" class="px-2.5 py-1 rounded-full border text-[11px] shrink-0 cursor-pointer ' +
+              (f.id === it.fontFamily ? "border-[#6B3F52] bg-[#F48DA9] text-white" : "border-[#6B3F52]/25 bg-[#FFFDFB] text-[#6B3F52]") +
+              '" style="font-family:' + f.css + '">' + esc(f.label) + "</button>").join("");
+          }
+          const fs = document.getElementById("scrapTextFontSize");
+          if (fs) fs.value = it.fontSize || 34;
+          const fsl = document.getElementById("scrapTextFontSizeLbl");
+          if (fsl) fsl.textContent = String(it.fontSize || 34);
+          const arcEl = document.getElementById("scrapTextArc");
+          if (arcEl) arcEl.value = it.arc || 0;
+          const col = document.getElementById("scrapTextColor");
+          if (col) col.value = it.textColor || "#B8325D";
+          const hex = document.getElementById("scrapTextColorHex");
+          if (hex && document.activeElement !== hex) hex.value = it.textColor || "";
+          const oc = document.getElementById("scrapTextOutlineColor");
+          if (oc) oc.value = it.outlineColor || "#FFFDFB";
+          const chkO = document.getElementById("chkScrapTextOutline");
+          if (chkO) chkO.checked = !!it.outline;
+          const chkS = document.getElementById("chkScrapTextShadow");
+          if (chkS) chkS.checked = !!it.shadow;
+          document.querySelectorAll(".scrap-text-align-btn").forEach(b => {
+            const on = b.dataset.textAlign === (it.align || "center");
+            b.style.background = on ? "#F48DA9" : "#FFFDFB";
+            b.style.color = on ? "#FFFDFB" : "#6B3F52";
+          });
+          const bb = document.getElementById("btnScrapTextBold");
+          const ib = document.getElementById("btnScrapTextItalic");
+          if (bb) { bb.style.background = it.bold ? "#F48DA9" : "#FFFDFB"; bb.style.color = it.bold ? "#FFFDFB" : "#6B3F52"; }
+          if (ib) { ib.style.background = it.italic ? "#F48DA9" : "#FFFDFB"; ib.style.color = it.italic ? "#FFFDFB" : "#6B3F52"; }
+        }
 
         if (scrap.activeInspector === "frame" && it.type === "frame") {
           const ops = it.openings || [];
@@ -28281,7 +28594,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           return;
         }
 
-        if (isDoubleTap && it.type === "mini_note") {
+        if (isDoubleTap && it.type === "text") {
+          scrap.activeInspector = "text";
+          syncInspectors();
+          setTimeout(() => document.getElementById("scrapTextInput")?.focus(), 40);
+        } else if (isDoubleTap && it.type === "mini_note") {
           scrap.activeInspector = "mini_note";
           renderScrapOverlayItems();
           syncInspectors();
@@ -28459,11 +28776,11 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const it = getSelectedItem();
         if (!it) return;
         sfx.click();
-        if (it.type === "frame" || it.type === "mini_note" || it.type === "washi") {
+        if (it.type === "frame" || it.type === "mini_note" || it.type === "washi" || it.type === "text") {
           scrap.activeInspector = (scrap.activeInspector === it.type) ? "" : it.type;
           syncInspectors();
           if (scrap.activeInspector === "mini_note") {
-            setTimeout(() => document.getElementById("scrapNoteTextInput")?.focus(), 40);
+            setTimeout(() => document.getElementById(it.type === "text" ? "scrapTextInput" : "scrapNoteTextInput")?.focus(), 40);
           }
         }
       });
@@ -28722,6 +29039,72 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         renderScrapOverlayItems();
         syncInspectors();
         scheduleScrapSave();
+      });
+
+      // Text Inspector
+      document.getElementById("btnScrapTextInspClose")?.addEventListener("click", () => { scrap.activeInspector = ""; syncInspectors(); });
+      document.getElementById("btnScrapTextDone")?.addEventListener("click", () => { scrap.activeInspector = ""; syncInspectors(); pushScrapUndo(); scheduleScrapSave(); });
+      document.getElementById("scrapTextInput")?.addEventListener("input", e => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "text") return;
+        it.text = e.target.value; it.aspectRatio = rlTextAspect(it);
+        renderScrapOverlayItems(); scheduleScrapSave();
+      });
+      document.getElementById("scrapTextInput")?.addEventListener("change", () => pushScrapUndo());
+      document.getElementById("scrapTextFontList")?.addEventListener("click", e => {
+        const f = e.target.closest("[data-text-font]")?.dataset.textFont;
+        const it = getSelectedItem();
+        if (!f || !it || it.type !== "text") return;
+        sfx.click(); it.fontFamily = f;
+        pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
+      });
+      const rlTextBind = (id, fn) => {
+        document.getElementById(id)?.addEventListener("input", e => {
+          const it = getSelectedItem();
+          if (!it || it.type !== "text") return;
+          fn(it, e.target); it.aspectRatio = rlTextAspect(it);
+          renderScrapOverlayItems();
+        });
+        document.getElementById(id)?.addEventListener("change", () => { pushScrapUndo(); scheduleScrapSave(); });
+      };
+      rlTextBind("scrapTextFontSize", (it, el) => { it.fontSize = parseInt(el.value, 10) || 34;
+        const lb = document.getElementById("scrapTextFontSizeLbl"); if (lb) lb.textContent = String(it.fontSize); });
+      rlTextBind("scrapTextArc", (it, el) => { it.arc = parseInt(el.value, 10) || 0; });
+      rlTextBind("scrapTextColor", (it, el) => { it.textColor = el.value.toUpperCase();
+        const hex = document.getElementById("scrapTextColorHex"); if (hex) hex.value = it.textColor; });
+      rlTextBind("scrapTextOutlineColor", (it, el) => { it.outlineColor = el.value.toUpperCase(); });
+      rlTextBind("chkScrapTextOutline", (it, el) => { it.outline = el.checked; });
+      rlTextBind("chkScrapTextShadow", (it, el) => { it.shadow = el.checked; });
+      document.getElementById("scrapTextColorHex")?.addEventListener("change", e => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "text") return;
+        let v = e.target.value.trim();
+        if (v && v[0] !== "#") v = "#" + v;
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+          it.textColor = v.toUpperCase();
+          pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
+        } else {
+          e.target.value = it.textColor || "";
+          showToast(locW("Format HEX-nya kayak #B8325D ya ♡", "Use HEX like #B8325D ♡"));
+        }
+      });
+      document.querySelectorAll(".scrap-text-align-btn").forEach(b => b.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "text") return;
+        sfx.click(); it.align = b.dataset.textAlign || "center";
+        pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
+      }));
+      document.getElementById("btnScrapTextBold")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "text") return;
+        sfx.click(); it.bold = !it.bold;
+        pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
+      });
+      document.getElementById("btnScrapTextItalic")?.addEventListener("click", () => {
+        const it = getSelectedItem();
+        if (!it || it.type !== "text") return;
+        sfx.click(); it.italic = !it.italic;
+        pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
       });
 
       // Washi Inspector
@@ -28998,9 +29381,10 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         if (scrapBox) scrapBox.style.touchAction = scrap.pencilOnly ? "pan-y" : "none";
         showToast(scrap.pencilOnly ? locW("Mode Apple Pencil aktif — jari bisa scroll dengan aman ♡", "Pencil Only ON — fingers scroll safely ♡") : locW("Mode gambar bebas (jari & Pencil) ♡", "Free draw mode (finger & Pencil) ♡"));
       });
-      document.querySelectorAll(".scrap-paper-btn").forEach(b => b.addEventListener("click", () => {
+      document.addEventListener("click", e => {
+        const b = e.target.closest(".scrap-paper-btn"); if (!b) return;
         sfx.click(); scrap.paper = b.dataset.scrapPaper || "cream"; applyScrapPaperClass(); pushScrapUndo(); scheduleScrapSave();
-      }));
+      });
       document.querySelectorAll(".scrap-tool-btn").forEach(b => b.addEventListener("click", () => {
         sfx.click();
         scrap.tool = b.dataset.scrapTool || "pen";
@@ -29114,27 +29498,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.fillRect(0, 0, w, h);
 
         // 1. Paper Background
-        if (scrap.paper === "dot") {
-          ctx.fillStyle = "rgba(107, 63, 82, 0.24)";
-          const sp = 16 * scaleX;
-          for (let y = sp; y < h; y += sp) {
-            for (let x = sp; x < w; x += sp) {
-              ctx.beginPath(); ctx.arc(x, y, 1.3 * scaleX, 0, Math.PI * 2); ctx.fill();
-            }
-          }
-        } else if (scrap.paper === "gingham") {
-          ctx.fillStyle = "rgba(250, 220, 230, 0.45)";
-          const sz = 24 * scaleX;
-          for (let x = 0; x < w; x += sz * 2) ctx.fillRect(x, 0, sz, h);
-          for (let y = 0; y < h; y += sz * 2) ctx.fillRect(0, y, w, sz);
-        } else if (scrap.paper === "lined") {
-          ctx.strokeStyle = "rgba(229, 198, 210, 0.72)";
-          ctx.lineWidth = 1.5 * scaleY;
-          const step = 26 * scaleY;
-          for (let y = step; y < h; y += step) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-          }
-        }
+        rlDrawPaper(ctx, w, h, scrap.paper || "cream", scaleX);
 
         // 2. Drawing Strokes Layer
         ctx.drawImage(scrapCanvas, 0, 0, w, h);
@@ -29301,6 +29665,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               ctx.restore();
             }
             ctx.restore();
+          } else if (it.type === "text") {
+            rlDrawTextItem(ctx, it, cx, cy, scaleX);
           } else if (it.type === "photo") {
             const im = await loadImgSafe(it.originalSrc || it.src);
             if (!im) continue;
@@ -29344,7 +29710,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       // =====================================================================
       const RL_BOOK_KEY = "roselock_scrapbook_book_v1";
       const RL_THEMES = {
-        "roselock-signature": { label: "RoseLock Signature", cover: "#D98CA6", coverDark: "#B96B88", lining: "#FCEEF2", mat: "#FFF1F5", matStripe: "rgba(244,141,169,.35)", matPattern: "gingham", pen: "#D9A05B", penName: "rose-gold", strap: "#6B3F52", titleColor: "#FFFDFB" },
+        "roselock-signature": { label: "RoseLock Signature", cover: "#D98CA6", coverDark: "#B96B88", lining: "#FCEEF2", mat: "#FFF1F5", matStripe: "rgba(244,141,169,.35)", matPattern: "gingham", pen: "#E2A18F", penName: "rose-gold", strap: "#6B3F52", titleColor: "#FFFDFB" },
         "cherry-vintage": { label: "Cherry Vintage", cover: "#7A1F2E", coverDark: "#571523", lining: "#F7E8D8", mat: "#F3EAD8", matStripe: "rgba(90,120,80,.4)", matPattern: "tartan", pen: "#B08D3E", penName: "antique brass", strap: "#2E2A26", titleColor: "#F7E8D8" },
         "dark-rose": { label: "Dark Rose", cover: "#2B2329", coverDark: "#171216", lining: "#3A2A33", mat: "#33302F", matStripe: "rgba(180,140,160,.28)", matPattern: "tartan", pen: "#C0C4CC", penName: "silver", strap: "#0E0B0D", titleColor: "#E8C9D4" },
         "cream-coquette": { label: "Cream Coquette", cover: "#F1E4D0", coverDark: "#DCC7A8", lining: "#FFF6E8", mat: "#F7EFE0", matStripe: "rgba(210,180,140,.45)", matPattern: "gingham", pen: "#D9B36A", penName: "pearl/gold", strap: "#B98A5E", titleColor: "#6B4A3A" }
@@ -29355,7 +29721,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           updatedAt: 0,
           order: [],
           tabs: {},
-          cover: { title: "My Cozy Scrapbook", subtitle: "", journalTitle: "", theme: "roselock-signature", photoSrc: "", deskPattern: "theme", coverColor: "#D98CA6", useCustomCoverColor: false, strap: true, pen: true },
+          cover: { title: "My Cozy Scrapbook", subtitle: "", journalTitle: "", theme: "roselock-signature", photoSrc: "", deskPattern: "theme", coverColor: "#D98CA6", useCustomCoverColor: false, strap: true, pen: true, penColor: "" },
           back: { enabled: true, text: "Thank you for flipping through ♡" }
         };
       }
@@ -29426,21 +29792,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const ctx = out.getContext("2d");
         const scaleX = W / 640, scaleY = H / 853;
         ctx.fillStyle = "#FFFDFB"; ctx.fillRect(0, 0, W, H);
-        const paper = (rec && rec.paper) || "cream";
-        if (paper === "dot") {
-          ctx.fillStyle = "rgba(107,63,82,0.24)";
-          const sp = 16 * scaleX;
-          for (let y = sp; y < H; y += sp) for (let x = sp; x < W; x += sp) { ctx.beginPath(); ctx.arc(x, y, 1.3 * scaleX, 0, Math.PI * 2); ctx.fill(); }
-        } else if (paper === "gingham") {
-          ctx.fillStyle = "rgba(250,220,230,0.45)";
-          const sz = 24 * scaleX;
-          for (let x = 0; x < W; x += sz * 2) ctx.fillRect(x, 0, sz, H);
-          for (let y = 0; y < H; y += sz * 2) ctx.fillRect(0, y, W, sz);
-        } else if (paper === "lined") {
-          ctx.strokeStyle = "rgba(229,198,210,0.72)"; ctx.lineWidth = 1.5 * scaleY;
-          const step = 26 * scaleY;
-          for (let y = step; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-        }
+        rlDrawPaper(ctx, W, H, (rec && rec.paper) || "cream", scaleX);
         if (rec && rec.strokeDataUrl) {
           const strokeImg = await loadImgSafe(rec.strokeDataUrl);
           if (strokeImg) ctx.drawImage(strokeImg, 0, 0, W, H);
@@ -29556,6 +29908,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               ctx.restore();
             }
             ctx.restore();
+          } else if (it.type === "text") {
+            rlDrawTextItem(ctx, it, cx, cy, scaleX);
           } else if (it.type === "photo") {
             const im = await loadImgSafe(it.originalSrc || it.src);
             if (!im) continue;
@@ -29600,8 +29954,13 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.globalAlpha = 0.06; ctx.fillStyle = "#000";
         for (let i = 0; i < 900; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
         ctx.globalAlpha = 1;
-        ctx.strokeStyle = "rgba(255,253,251,.55)"; ctx.lineWidth = Math.max(2, W * 0.004);
-        ctx.strokeRect(W * 0.045, H * 0.045, W * 0.91, H * 0.91);
+        // debossed double border with soft gold-foil inner line
+        ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = Math.max(2, W * 0.005);
+        ctx.strokeRect(W * 0.04, H * 0.04, W * 0.92, H * 0.92);
+        ctx.strokeStyle = "rgba(232,201,138,.75)"; ctx.lineWidth = Math.max(1.5, W * 0.003);
+        ctx.strokeRect(W * 0.058, H * 0.058, W * 0.884, H * 0.884);
+        ctx.strokeStyle = "rgba(255,253,251,.35)";
+        ctx.strokeRect(W * 0.04 + 2, H * 0.04 + 2, W * 0.92, H * 0.92);
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillStyle = t.titleColor;
         ctx.font = "700 " + Math.round(W * 0.085) + "px 'Cormorant Garamond', serif";
@@ -29611,6 +29970,52 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           ctx.globalAlpha = 0.9;
           rlWrapCentered(ctx, rlBook.cover.subtitle, W / 2, y + H * 0.03, W * 0.8, W * 0.055);
           ctx.globalAlpha = 1;
+        }
+        if (!(opts.includePhoto !== false && rlBook.cover.photoSrc)) {
+          // Coquette sticker cluster so a photo-less cover never looks plain:
+          // lace doily, satin bow, hearts, sparkles, washi tape.
+          const cx0 = W / 2, cy0 = H * 0.56, R = W * 0.21;
+          ctx.save();
+          ctx.fillStyle = "rgba(255,253,251,.92)";
+          ctx.beginPath();
+          for (let i = 0; i < 28; i++) {
+            const a = (i / 28) * Math.PI * 2, rr = R * (i % 2 ? 0.93 : 1.04);
+            const px = cx0 + Math.cos(a) * rr, py = cy0 + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.shadowColor = "rgba(60,25,45,.3)"; ctx.shadowBlur = 16; ctx.shadowOffsetY = 7; ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = "rgba(217,140,166,.65)"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.arc(cx0, cy0, R * 0.8, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          const heart = (hx, hy, hs, col) => {
+            ctx.fillStyle = col; ctx.beginPath();
+            ctx.moveTo(hx, hy + hs * 0.85);
+            ctx.bezierCurveTo(hx - hs * 1.25, hy, hx - hs * 0.62, hy - hs * 1.05, hx, hy - hs * 0.35);
+            ctx.bezierCurveTo(hx + hs * 0.62, hy - hs * 1.05, hx + hs * 1.25, hy, hx, hy + hs * 0.85);
+            ctx.fill();
+          };
+          heart(cx0, cy0 + R * 0.08, R * 0.42, "#E56B93");
+          heart(cx0 - R * 0.52, cy0 - R * 0.42, R * 0.2, "#F6B8CC");
+          heart(cx0 + R * 0.55, cy0 - R * 0.3, R * 0.16, "#FFF1F5");
+          // satin bow
+          ctx.fillStyle = "#C94F78";
+          [[-1, -0.32], [1, 0.32]].forEach(([sgn, rot]) => {
+            ctx.save(); ctx.translate(cx0, cy0 - R * 0.78); ctx.rotate(rot);
+            ctx.beginPath(); ctx.ellipse(sgn * R * 0.3, 0, R * 0.32, R * 0.17, sgn * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          });
+          ctx.beginPath(); ctx.arc(cx0, cy0 - R * 0.78, R * 0.13, 0, Math.PI * 2); ctx.fillStyle = "#E56B93"; ctx.fill();
+          ctx.fillStyle = "rgba(255,241,245,.85)";
+          ctx.save(); ctx.translate(cx0 - R * 0.72, cy0 - R * 0.95); ctx.rotate(-0.6);
+          ctx.fillRect(-R * 0.34, -R * 0.09, R * 0.68, R * 0.18); ctx.restore();
+          ctx.fillStyle = "rgba(232,201,138,.95)";
+          [[-0.95, 0.25], [0.95, 0.45], [0.72, -0.78]].forEach(([dx, dy]) => {
+            const sx = cx0 + dx * R, sy = cy0 + dy * R, sr = R * 0.11;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy - sr); ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+            ctx.quadraticCurveTo(sx, sy, sx, sy + sr); ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+            ctx.quadraticCurveTo(sx, sy, sx, sy - sr); ctx.fill();
+          });
+          ctx.restore();
         }
         if (opts.includePhoto !== false && rlBook.cover.photoSrc) {
           const im = await loadImgSafe(rlBook.cover.photoSrc);
@@ -29631,9 +30036,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         }
         if (rlBook.cover.strap) {
           ctx.fillStyle = t.strap;
-          ctx.fillRect(W * 0.88, 0, Math.max(6, W * 0.018), H);
+          ctx.fillRect(W * 0.855, 0, Math.max(6, W * 0.018), H);
           ctx.fillStyle = "rgba(255,255,255,.18)";
-          ctx.fillRect(W * 0.88, 0, Math.max(2, W * 0.005), H);
+          ctx.fillRect(W * 0.855, 0, Math.max(2, W * 0.005), H);
         }
         ctx.font = "700 " + Math.round(W * 0.032) + "px 'Quicksand', sans-serif";
         ctx.fillStyle = t.titleColor; ctx.globalAlpha = 0.85;
@@ -29714,6 +30119,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const t = rlTheme();
         ctx.fillStyle = t.mat; ctx.fillRect(0, 0, W, H);
         const pat = rlDeskPatternName();
+        ctx.globalAlpha = 0.45;
         ctx.fillStyle = t.matStripe;
         if (pat === "gingham") {
           const sz = Math.max(18, W * 0.035);
@@ -29731,6 +30137,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const sp = Math.max(26, W * 0.05);
           for (let y = sp / 2; y < H; y += sp) for (let x = sp / 2; x < W; x += sp) { ctx.beginPath(); ctx.arc(x, y, sp * 0.14, 0, Math.PI * 2); ctx.fill(); }
         }
+        ctx.globalAlpha = 1;
       }
       function rlDrawPen(ctx, x, y, len, angle, alpha) {
         const t = rlTheme();
@@ -29739,7 +30146,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         ctx.translate(x, y); ctx.rotate(angle || 0);
         ctx.shadowColor = "rgba(56,30,50,.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
         const w = Math.max(10, len * 0.055);
-        ctx.fillStyle = t.pen;
+        ctx.fillStyle = rlBook.cover.penColor || t.pen;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(-w / 2, -len / 2, w, len * 0.86, w / 2); else ctx.rect(-w / 2, -len / 2, w, len * 0.86);
         ctx.fill();
@@ -30045,6 +30452,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         set("rlCoverTheme", rlBook.cover.theme);
         set("rlDeskPattern", rlBook.cover.deskPattern);
         set("rlCoverColor", rlBook.cover.coverColor);
+        set("rlPenColor", rlBook.cover.penColor || rlTheme().pen);
+        set("rlPenColorHex", rlBook.cover.penColor || "");
         set("rlBackText", rlBook.back.text);
         const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
         chk("rlBackEnabled", rlBook.back.enabled);
@@ -30068,6 +30477,29 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.getElementById("rlCoverTheme")?.addEventListener("change", e => { rlBook.cover.theme = e.target.value; rlSaveBook(); });
         document.getElementById("rlDeskPattern")?.addEventListener("change", e => { rlBook.cover.deskPattern = e.target.value; rlSaveBook(); });
         document.getElementById("rlCoverColor")?.addEventListener("input", e => { rlBook.cover.coverColor = e.target.value; rlSaveBook(); });
+        const rlSetPenColor = hex => {
+          if (!/^#[0-9a-fA-F]{6}$/.test(hex || "")) return false;
+          rlBook.cover.penColor = hex.toUpperCase(); rlSaveBook();
+          const pc = document.getElementById("rlPenColor"); if (pc) pc.value = rlBook.cover.penColor;
+          const ph = document.getElementById("rlPenColorHex"); if (ph && document.activeElement !== ph) ph.value = rlBook.cover.penColor;
+          return true;
+        };
+        document.getElementById("rlPenColor")?.addEventListener("input", e => rlSetPenColor(e.target.value));
+        document.getElementById("rlPenColorHex")?.addEventListener("change", e => {
+          let v = e.target.value.trim();
+          if (v && v[0] !== "#") v = "#" + v;
+          if (!rlSetPenColor(v)) { e.target.value = rlBook.cover.penColor || ""; showToast(locW("Format HEX-nya kayak #E2A18F ya ♡", "Use HEX like #E2A18F ♡")); }
+        });
+        const swWrap = document.getElementById("rlPenSwatches");
+        if (swWrap && !swWrap.children.length) {
+          ["#E2A18F", "#D9A05B", "#C0C4CC", "#F48DA9", "#B96B88", "#7A1F2E", "#2B2329", "#A8C696", "#A5C3EB", "#CDB4EB"].forEach(hex => {
+            const b = document.createElement("button");
+            b.type = "button"; b.title = hex; b.setAttribute("aria-label", "Pen " + hex);
+            b.style.cssText = "width:20px;height:20px;border-radius:999px;border:2px solid rgba(107,63,82,.35);cursor:pointer;background:" + hex;
+            b.addEventListener("click", () => rlSetPenColor(hex));
+            swWrap.appendChild(b);
+          });
+        }
         const bindChk = (id, apply) => document.getElementById(id)?.addEventListener("change", e => { apply(e.target.checked); rlSaveBook(); });
         bindChk("rlBackEnabled", v => rlBook.back.enabled = v);
         bindChk("rlStrapToggle", v => rlBook.cover.strap = v);
@@ -30186,7 +30618,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         c.style.width = "100%"; c.style.height = "100%"; c.style.display = "block";
         return c;
       }
-      function rlRenderBookView() {
+      function rlRenderBookViewCSS() {
         const st = rlBookState;
         if (!st) return;
         const spreadEl = document.getElementById("rlBookSpread");
@@ -30286,7 +30718,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.getElementById("rlBookOpen").style.display = spread.kind === "closed" ? "" : "none";
         document.getElementById("rlBookZoom").textContent = st.zoom1 ? "2-Page Spread" : "1-Page Zoom";
       }
-      function rlBookTurnTo(nextIndex) {
+      function rlBookTurnToCSS(nextIndex) {
         const st = rlBookState;
         if (!st || st.turning) return;
         const total = st.book.spreads.length;
@@ -30350,6 +30782,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           const modal = document.getElementById("rlBookModal");
           modal.classList.remove("hidden");
           document.getElementById("rlBookIndicator").textContent = "Preparing journal…";
+          rlBook3DStop();
           const book = await rlBuildBookPages(840);
           rlBookState = { book, index: 0, turning: false, zoom1: window.innerWidth < 560 ? false : false, zoomSide: "right" };
           rlRenderBookView();
@@ -30357,6 +30790,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         document.getElementById("rlBookClose")?.addEventListener("click", () => {
           document.getElementById("rlBookModal").classList.add("hidden");
           rlBookState = null;
+          rlBook3DStop();
         });
         document.getElementById("rlBookOpen")?.addEventListener("click", () => rlBookTurnTo(1));
         document.getElementById("rlBookNext")?.addEventListener("click", () => { if (rlBookState) rlBookTurnTo(rlBookState.index + 1); });
@@ -30370,6 +30804,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         let touchX = null;
         stage.addEventListener("pointerdown", e => { touchX = e.clientX; });
         stage.addEventListener("pointerup", e => {
+          if (window.__rlDragAt && Date.now() - window.__rlDragAt < 350) { touchX = null; return; }
           if (!rlBookState || touchX == null) return;
           const dx = e.clientX - touchX;
           touchX = null;
@@ -30382,6 +30817,753 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         });
         window.addEventListener("resize", () => { if (rlBookState) rlRenderBookView(); });
       })();
+
+
+      // ---- Three.js hardcover journal (real 3D; CSS book above is fallback) ----
+      // THREE r188 is already bundled inline for the cozy room, so this works
+      // offline in the PWA with no CDN. Page textures reuse the faithful
+      // offscreen page canvases (stickers/frames/notes/washi/crop).
+      function rlBook3DAvailable() {
+        try {
+          if (!window.THREE) return false;
+          const c = document.createElement("canvas");
+          return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+        } catch { return false; }
+      }
+      function rlShadeHex(hex, f) {
+        const n = parseInt(String(hex || "#D98CA6").replace("#", ""), 16);
+        const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * f)));
+        const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * f)));
+        const b = Math.min(255, Math.max(0, Math.round((n & 255) * f)));
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+      function rlMakeCanvasTex(THREE, canvas, renderer) {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+        return tex;
+      }
+      // Soft, low-contrast fabric desk mat (the old stark gingham read as ugly).
+      function rlDeskMatCanvas() {
+        const t = rlTheme();
+        const c = document.createElement("canvas"); c.width = c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = t.mat; ctx.fillRect(0, 0, 512, 512);
+        const pat = rlDeskPatternName();
+        ctx.globalAlpha = 0.5; ctx.fillStyle = t.matStripe;
+        if (pat === "tartan") {
+          for (let x = 0; x < 512; x += 128) ctx.fillRect(x, 0, 56, 512);
+          ctx.globalAlpha = 0.38;
+          for (let y = 0; y < 512; y += 128) ctx.fillRect(0, y, 512, 56);
+          ctx.globalAlpha = 0.5; ctx.fillStyle = "rgba(255,253,251,.5)";
+          for (let x = 60; x < 512; x += 128) ctx.fillRect(x, 0, 3, 512);
+          for (let y = 60; y < 512; y += 128) ctx.fillRect(0, y, 512, 3);
+        } else if (pat === "dots") {
+          for (let y = 32; y < 512; y += 64) for (let x = 32; x < 512; x += 64) { ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); }
+        } else if (pat !== "plain") {
+          for (let x = 0; x < 512; x += 128) ctx.fillRect(x, 0, 64, 512);
+          for (let y = 0; y < 512; y += 128) ctx.fillRect(0, y, 512, 64);
+        }
+        ctx.globalAlpha = 1;
+        // woven fabric grain
+        for (let i = 0; i < 5200; i++) {
+          ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,.05)" : "rgba(90,50,70,.045)";
+          ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 1);
+        }
+        return c;
+      }
+      function rlLeatherCanvas(base, dark) {
+        const c = document.createElement("canvas"); c.width = c.height = 384;
+        const ctx = c.getContext("2d");
+        const g = ctx.createLinearGradient(0, 0, 384, 384);
+        g.addColorStop(0, rlShadeHex(base, 1.08)); g.addColorStop(0.55, base); g.addColorStop(1, dark);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 384, 384);
+        for (let i = 0; i < 9000; i++) {
+          ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,.05)" : "rgba(40,15,30,.06)";
+          ctx.beginPath(); ctx.arc(Math.random() * 384, Math.random() * 384, Math.random() * 1.8 + 0.4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(40,15,30,.05)"; ctx.lineWidth = 1;
+        for (let i = 0; i < 130; i++) {
+          const x = Math.random() * 384, y = Math.random() * 384;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (Math.random() - 0.5) * 26, y + (Math.random() - 0.5) * 26); ctx.stroke();
+        }
+        return c;
+      }
+      function rlPageEdgeCanvas() {
+        const c = document.createElement("canvas"); c.width = 128; c.height = 512;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FBF3E4"; ctx.fillRect(0, 0, 128, 512);
+        for (let x = 0; x < 128; x += 2) {
+          ctx.fillStyle = (x / 2) % 2 ? "rgba(190,160,140,.55)" : "rgba(255,253,248,.9)";
+          ctx.fillRect(x, 0, 1, 512);
+        }
+        return c;
+      }
+      function rlTabCanvas(label, color) {
+        const c = document.createElement("canvas"); c.width = 96; c.height = 288;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = color;
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(2, 2, 92, 284, 26); ctx.fill(); } else ctx.fillRect(0, 0, 96, 288);
+        ctx.strokeStyle = "rgba(107,63,82,.4)"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.save(); ctx.translate(48, 144); ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = "#6B3F52"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "900 34px 'Nunito', sans-serif";
+        ctx.fillText(String(label).slice(0, 18), 0, 0);
+        ctx.restore();
+        return c;
+      }
+      function rlRoundedRectShape(THREE, w, h, r) {
+        const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+
+      // Scene factory shared by View Book preview and Export Video so the
+      // exported video looks exactly like the preview.
+      function rlCreateBook3D(book, opts) {
+        opts = opts || {};
+        const THREE = window.THREE;
+        const t = rlTheme();
+        const PW = 1.5, PH = 2.0; // portrait page 3:4
+        const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        renderer.setSize(opts.width || 960, opts.height || 720, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(rlShadeHex(t.mat, 0.96));
+        const camera = new THREE.PerspectiveCamera(34, (opts.width || 960) / (opts.height || 720), 0.1, 60);
+        camera.position.set(0, -0.35, 7.4);
+        // Warm cozy lighting
+        scene.add(new THREE.HemisphereLight(0xfff4e6, 0xd9b8c4, 0.95));
+        const sun = new THREE.DirectionalLight(0xffe9d2, 1.55);
+        sun.position.set(2.6, 3.4, 6.5);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.camera.left = -4; sun.shadow.camera.right = 4;
+        sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4;
+        sun.shadow.camera.far = 20; sun.shadow.bias = -0.0004; sun.shadow.radius = 6;
+        scene.add(sun);
+        const fill = new THREE.DirectionalLight(0xffd9e6, 0.45);
+        fill.position.set(-4, -1, 5); scene.add(fill);
+        // Coquette stage backdrop (reference: pink draped curtains, cream
+        // striped wall, hanging charms, pastel balloons along the bottom).
+        // Non-default themes tint the stage from their mat/cover colors.
+        const isSig = !rlBook.cover.theme || rlBook.cover.theme === "roselock-signature";
+        const curtainCol = isSig ? "#F2A7C3" : rlShadeHex(t.cover, 1.25);
+        const curtainDark = isSig ? "#DE7FA6" : t.coverDark;
+        const wallBase = isSig ? "#FFF6E3" : t.mat;
+        scene.background = new THREE.Color(rlShadeHex(wallBase, 0.98));
+        const wallC = document.createElement("canvas"); wallC.width = wallC.height = 512;
+        { const wctx = wallC.getContext("2d");
+          wctx.fillStyle = wallBase; wctx.fillRect(0, 0, 512, 512);
+          wctx.fillStyle = isSig ? "rgba(246,205,150,.20)" : t.matStripe;
+          for (let x = 0; x < 512; x += 64) wctx.fillRect(x, 0, 26, 512);
+          const vg = wctx.createRadialGradient(256, 230, 60, 256, 256, 380);
+          vg.addColorStop(0, "rgba(255,252,240,.5)"); vg.addColorStop(1, "rgba(190,130,150,.18)");
+          wctx.fillStyle = vg; wctx.fillRect(0, 0, 512, 512);
+        }
+        const wallTex = rlMakeCanvasTex(THREE, wallC, renderer);
+        wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(2.4, 1.6);
+        const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 20),
+          new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.97 }));
+        wall.position.z = -1.55; wall.receiveShadow = true; scene.add(wall);
+        // Soft floor the book floats above
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 9),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color(rlShadeHex(wallBase, 0.93)), roughness: 0.95 }));
+        floor.rotation.x = -Math.PI / 2.6; floor.position.set(0, -2.75, 0.4);
+        floor.receiveShadow = true; scene.add(floor);
+        // Draped curtains: folded plane, gathered toward the tie-back
+        function curtainMesh(w, h, folds, phase) {
+          const geo = new THREE.PlaneGeometry(w, h, 72, 24);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i), y = pos.getY(i);
+            const u = x / w + 0.5, v = y / h + 0.5;
+            const gather = 0.55 + 0.45 * Math.abs(v - 0.42) * 1.7;
+            pos.setX(i, x * Math.min(1.15, gather));
+            pos.setZ(i, Math.sin(u * Math.PI * folds + phase) * 0.14 * (0.5 + 0.5 * Math.abs(v - 0.42))
+              + Math.sin(v * Math.PI) * 0.1);
+          }
+          geo.computeVertexNormals();
+          const cC = document.createElement("canvas"); cC.width = 256; cC.height = 256;
+          const cctx = cC.getContext("2d");
+          const cg = cctx.createLinearGradient(0, 0, 256, 0);
+          cg.addColorStop(0, curtainDark); cg.addColorStop(0.5, rlShadeHex(curtainCol, 1.14)); cg.addColorStop(1, curtainDark);
+          cctx.fillStyle = cg; cctx.fillRect(0, 0, 256, 256);
+          for (let i = 0; i < 2600; i++) {
+            cctx.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,.06)" : "rgba(120,40,80,.05)";
+            cctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 1);
+          }
+          const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+            map: rlMakeCanvasTex(THREE, cC, renderer), roughness: 0.58, metalness: 0.03,
+            side: THREE.DoubleSide }));
+          m.castShadow = true; m.receiveShadow = true;
+          return m;
+        }
+        const stageGroup = new THREE.Group(); scene.add(stageGroup);
+        const curtL = curtainMesh(1.55, 6.4, 9, 0); curtL.position.set(-2.62, 0.25, -0.55); stageGroup.add(curtL);
+        const curtR = curtainMesh(1.55, 6.4, 9, 2.1); curtR.position.set(2.62, 0.25, -0.55); curtR.scale.x = -1; stageGroup.add(curtR);
+        // Scalloped valance across the top
+        const valance = curtainMesh(7.6, 1.15, 22, 1.2);
+        valance.position.set(0, 2.48, -0.42); stageGroup.add(valance);
+        const valTrim = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12),
+          new THREE.MeshStandardMaterial({ color: 0xfff6ee, roughness: 0.35, metalness: 0.2 }));
+        for (let i = 0; i < 13; i++) {
+          const bead = valTrim.clone();
+          bead.position.set(-3.3 + i * 0.55, 1.94 - Math.abs(Math.sin(i * 1.7)) * 0.06, -0.3);
+          bead.scale.set(1, 1.3, 0.8); stageGroup.add(bead);
+        }
+        // Hanging bead charms with heart/star drops
+        const charmCols = [0xf6b8cc, 0xfff1f5, 0xe8c98a, 0xd8ead3];
+        [-2.35, -1.95, 1.95, 2.35].forEach((cx, ci) => {
+          const len = 0.85 + (ci % 2) * 0.4;
+          const string = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, len, 6),
+            new THREE.MeshStandardMaterial({ color: 0xc9a0b4, roughness: 0.6 }));
+          string.position.set(cx, 2.1 - len / 2, -0.28); stageGroup.add(string);
+          for (let i = 0; i < 6; i++) {
+            const b = new THREE.Mesh(new THREE.SphereGeometry(0.028, 14, 12),
+              new THREE.MeshStandardMaterial({ color: charmCols[(ci + i) % 4], roughness: 0.25, metalness: 0.35 }));
+            b.position.set(cx, 2.05 - (i / 6) * len, -0.28); stageGroup.add(b);
+          }
+          const drop = new THREE.Mesh(new THREE.OctahedronGeometry(0.075),
+            new THREE.MeshStandardMaterial({ color: ci % 2 ? 0xe56b93 : 0xe8c98a, roughness: 0.22, metalness: 0.55 }));
+          drop.scale.y = 1.5; drop.position.set(cx, 2.02 - len, -0.28); stageGroup.add(drop);
+        });
+        // Pastel balloons along the bottom edge
+        const balloonCols = ["#FADCE6", "#D8EAD3", "#FFF0C2", "#DCE9F7", "#EADCF7", "#FFE3D3", "#F6B8CC"];
+        for (let i = 0; i < 17; i++) {
+          const r = 0.16 + ((i * 37) % 10) / 90;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 18),
+            new THREE.MeshStandardMaterial({ color: new THREE.Color(balloonCols[i % balloonCols.length]),
+              roughness: 0.32, metalness: 0.05, transparent: true, opacity: 0.92 }));
+          b.scale.y = 1.18;
+          b.position.set(-3.5 + i * 0.44 + ((i * 53) % 10) / 60, -2.02 + ((i * 29) % 10) / 55, -0.75 + ((i * 17) % 10) / 40);
+          b.castShadow = true; stageGroup.add(b);
+        }
+        // Sparkle dust
+        for (let i = 0; i < 26; i++) {
+          const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.02 + (i % 3) * 0.008),
+            new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.75 }));
+          sp.position.set(-3 + (i * 0.47) % 6, -1.6 + (i * 0.61) % 3.6, -0.9 + (i % 5) * 0.16);
+          stageGroup.add(sp);
+        }
+
+        const bookGroup = new THREE.Group(); scene.add(bookGroup);
+        const coverBase = rlCoverColor();
+        const leatherTex = rlMakeCanvasTex(THREE, rlLeatherCanvas(coverBase, t.coverDark), renderer);
+        const leatherMat = new THREE.MeshStandardMaterial({ map: leatherTex, roughness: 0.62, metalness: 0.04 });
+        const edgeTex = rlMakeCanvasTex(THREE, rlPageEdgeCanvas(), renderer);
+        edgeTex.wrapS = edgeTex.wrapT = THREE.RepeatWrapping;
+        const edgeMat = new THREE.MeshStandardMaterial({ map: edgeTex, roughness: 0.92 });
+        const paperMat = new THREE.MeshStandardMaterial({ color: 0xfffdf6, roughness: 0.94 });
+
+        function pageTexture(canvas) { return canvas ? rlMakeCanvasTex(THREE, canvas, renderer) : null; }
+        function curvedPageGeo(side) {
+          // Static page with a gentle gutter dip near the spine.
+          const geo = new THREE.PlaneGeometry(PW, PH, 28, 1);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i); // -PW/2..PW/2, spine at side edge
+            const u = side === "left" ? (PW / 2 - x) / PW : (x + PW / 2) / PW; // 0 spine -> 1 outer
+            pos.setZ(i, 0.028 * Math.sin(Math.min(1, u) * Math.PI * 0.72) - 0.012 * Math.exp(-u * 9));
+          }
+          geo.computeVertexNormals();
+          return geo;
+        }
+        function mkStaticPage(side) {
+          const m = new THREE.Mesh(curvedPageGeo(side),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0 }));
+          m.position.x = side === "left" ? -PW / 2 : PW / 2;
+          m.castShadow = true; m.receiveShadow = true;
+          bookGroup.add(m);
+          return m;
+        }
+        // Paper blocks (thickness shifts with progress)
+        function mkBlock(side) {
+          const geo = new THREE.BoxGeometry(PW - 0.015, PH - 0.02, 0.09);
+          const mats = [edgeMat, edgeMat, edgeMat, edgeMat, paperMat, leatherMat];
+          const m = new THREE.Mesh(geo, mats);
+          m.position.set(side === "left" ? -PW / 2 : PW / 2, 0, -0.055);
+          m.castShadow = true; m.receiveShadow = true;
+          bookGroup.add(m);
+          return m;
+        }
+        const blockL = mkBlock("left"), blockR = mkBlock("right");
+        // Back board under the paper block, peeking out as hardcover edge
+        const backBoard = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW * 2 + 0.07, PH + 0.07, 0.055),
+            { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }),
+          leatherMat);
+        backBoard.position.z = -0.155; backBoard.castShadow = true; backBoard.receiveShadow = true;
+        bookGroup.add(backBoard);
+        const pageL = mkStaticPage("left"), pageR = mkStaticPage("right");
+        // Gutter shadow
+        const gutC = document.createElement("canvas"); gutC.width = 128; gutC.height = 16;
+        const gutCtx = gutC.getContext("2d");
+        const gg = gutCtx.createLinearGradient(0, 0, 128, 0);
+        gg.addColorStop(0, "rgba(70,35,55,0)"); gg.addColorStop(0.5, "rgba(70,35,55,.34)"); gg.addColorStop(1, "rgba(70,35,55,0)");
+        gutCtx.fillStyle = gg; gutCtx.fillRect(0, 0, 128, 16);
+        const gutter = new THREE.Mesh(new THREE.PlaneGeometry(0.24, PH),
+          new THREE.MeshBasicMaterial({ map: rlMakeCanvasTex(THREE, gutC, renderer), transparent: true, depthWrite: false }));
+        gutter.position.z = 0.035; bookGroup.add(gutter);
+
+        // Front cover on a spine hinge (board + printed front + lining back)
+        function mkCover(frontCanvas, insideCanvas) {
+          const hinge = new THREE.Group();
+          const board = new THREE.Mesh(
+            new THREE.ExtrudeGeometry(rlRoundedRectShape(THREE, PW + 0.045, PH + 0.06, 0.05),
+              { depth: 0.05, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 2 }),
+            leatherMat);
+          board.position.set(PW / 2, 0, 0);
+          board.castShadow = true; board.receiveShadow = true;
+          hinge.add(board);
+          const front = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035),
+            new THREE.MeshStandardMaterial({ map: pageTexture(frontCanvas), roughness: 0.58, metalness: 0.05 }));
+          front.position.set(PW / 2, 0, 0.066);
+          hinge.add(front);
+          if (insideCanvas) {
+            const inside = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.02, PH + 0.035),
+              new THREE.MeshStandardMaterial({ map: pageTexture(insideCanvas), roughness: 0.85 }));
+            inside.rotation.y = Math.PI;
+            inside.position.set(PW / 2, 0, -0.002);
+            hinge.add(inside);
+          }
+          bookGroup.add(hinge);
+          return hinge;
+        }
+        const coverHinge = mkCover(book.cover, book.inside);
+        coverHinge.position.z = 0.045;
+        // Elastic closure band riding on the front cover
+        let strap = null;
+        if (rlBook.cover.strap) {
+          strap = new THREE.Mesh(new THREE.BoxGeometry(0.035, PH + 0.09, 0.012),
+            new THREE.MeshStandardMaterial({ color: new THREE.Color(t.strap), roughness: 0.55 }));
+          strap.position.set(PW * 0.86, 0, 0.078);
+          strap.castShadow = true;
+          coverHinge.add(strap);
+        }
+        // Binder clip + clipped cluster accent on the cover
+        const clipGroup = new THREE.Group();
+        if (opts.includePhoto !== false) {
+          const clipBody = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.075, 0.055),
+            new THREE.MeshStandardMaterial({ color: 0x2e2a2e, roughness: 0.4, metalness: 0.55 }));
+          clipBody.castShadow = true; clipGroup.add(clipBody);
+          const wireMat = new THREE.MeshStandardMaterial({ color: 0xd7dbe2, roughness: 0.22, metalness: 0.95 });
+          [-0.055, 0.055].forEach(dx => {
+            const wire = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.0075, 10, 28, Math.PI), wireMat);
+            wire.position.set(dx, 0.045, 0.01); wire.castShadow = true; clipGroup.add(wire);
+          });
+          clipGroup.position.set(PW / 2, PH * 0.17, 0.105);
+          coverHinge.add(clipGroup);
+        }
+        // Back cover (closed end state) — separate hinge shown at the end
+        const backHinge = book.back ? mkCover(book.back, null) : null;
+        if (backHinge) { backHinge.visible = false; backHinge.position.z = 0.045; }
+
+        // Turning leaf: bending plane, double-sided textures
+        const leafSegs = 36;
+        function leafGeo(flipU) {
+          const geo = new THREE.PlaneGeometry(PW, PH, leafSegs, 1);
+          geo.translate(PW / 2, 0, 0); // hinge at x=0, extends +x
+          if (flipU) {
+            const uv = geo.attributes.uv;
+            for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+          }
+          return geo;
+        }
+        const leafFront = new THREE.Mesh(leafGeo(false),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, side: THREE.FrontSide }));
+        const leafBack = new THREE.Mesh(leafGeo(true),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, side: THREE.BackSide }));
+        leafFront.castShadow = true; leafBack.castShadow = true;
+        const leaf = new THREE.Group();
+        leaf.add(leafFront); leaf.add(leafBack);
+        leaf.position.z = 0.045; leaf.visible = false;
+        bookGroup.add(leaf);
+        const leafBase = [];
+        { const p = leafFront.geometry.attributes.position;
+          for (let i = 0; i < p.count; i++) leafBase.push(p.getX(i)); }
+        function deformLeaf(angle, bendAmt) {
+          [leafFront, leafBack].forEach(mesh => {
+            const pos = mesh.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              const x = leafBase[i];
+              const u = x / PW;
+              const phi = angle - bendAmt * Math.pow(u, 1.6);
+              pos.setX(i, Math.cos(phi) * x);
+              pos.setZ(i, Math.sin(phi) * x + 0.02 * Math.sin(Math.PI * Math.min(1, angle / Math.PI)) * u);
+            }
+            pos.needsUpdate = true;
+            mesh.geometry.computeVertexNormals();
+          });
+        }
+
+        // Elegant pen: rose-gold barrel, cap, clip, ring, nib cone (not a pencil)
+        const penGroup = new THREE.Group();
+        const penMats = [];
+        function penMat(color, rough, metal) {
+          const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: rough, metalness: metal, transparent: true });
+          penMats.push(m); return m;
+        }
+        {
+          const penCol = rlBook.cover.penColor || t.pen;
+          const barrelMat = penMat(penCol, 0.3, 0.78);
+          const darkMat = penMat(rlShadeHex(penCol, 0.72), 0.34, 0.8);
+          const pearlMat = penMat("#FFF6EE", 0.32, 0.25);
+          const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.056, 0.94, 28), barrelMat);
+          barrel.position.y = -0.12; penGroup.add(barrel);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.46, 28), darkMat);
+          cap.position.y = 0.58; penGroup.add(cap);
+          const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), pearlMat);
+          capTop.scale.y = 0.55; capTop.position.y = 0.825; penGroup.add(capTop);
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.049, 0.009, 12, 32), pearlMat);
+          ring.rotation.x = Math.PI / 2; ring.position.y = 0.36; penGroup.add(ring);
+          const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.034, 0.17, 28), darkMat);
+          grip.position.y = -0.675; penGroup.add(grip);
+          const nib = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.17, 28), penMat("#E8C98A", 0.2, 0.95));
+          nib.rotation.x = Math.PI; nib.position.y = -0.845; penGroup.add(nib);
+          const clip = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.4, 0.012), barrelMat);
+          clip.position.set(0.058, 0.6, 0.012); penGroup.add(clip);
+          const clipEnd = new THREE.Mesh(new THREE.SphereGeometry(0.02, 16, 12), pearlMat);
+          clipEnd.position.set(0.058, 0.4, 0.012); penGroup.add(clipEnd);
+          penGroup.traverse(o => { if (o.isMesh) o.castShadow = true; });
+          penGroup.rotation.z = 0.1;
+          penGroup.position.set(PW + 0.42, -0.02, 0.02);
+          scene.add(penGroup);
+        }
+
+        // Index tabs
+        const tabMeshes = [];
+        const tabColors = ["#FADCE6", "#D8EAD3", "#FFF0C2", "#DCE9F7", "#EADCF7", "#FFE3D3"];
+        if (opts.showTabs !== false) {
+          book.ids.forEach((id, i) => {
+            const label = rlBook.tabs[id];
+            if (!label) return;
+            const m = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.34, 0.014),
+              new THREE.MeshStandardMaterial({ map: rlMakeCanvasTex(THREE, rlTabCanvas(label, tabColors[i % tabColors.length]), renderer), roughness: 0.85 }));
+            m.userData.spreadIdx = 2 + Math.floor(i / 2);
+            m.userData.tabIndex = i;
+            m.castShadow = true;
+            bookGroup.add(m); tabMeshes.push(m);
+          });
+        }
+
+        const texCache = new Map();
+        function texFor(canvas) {
+          if (!canvas) return null;
+          if (!texCache.has(canvas)) texCache.set(canvas, pageTexture(canvas));
+          return texCache.get(canvas);
+        }
+        function setPage(mesh, canvas) {
+          mesh.visible = !!canvas;
+          if (canvas) { mesh.material.map = texFor(canvas); mesh.material.needsUpdate = true; }
+        }
+        let camDist = 7.4, camX = 0, camY = -0.35;
+        const orbit = { rx: 0, ry: 0 };
+        function fitCamera(needW, needH, aspect) {
+          const vFov = THREE.MathUtils.degToRad(camera.fov) / 2;
+          const dH = (needH / 2) / Math.tan(vFov);
+          const dW = (needW / 2) / (Math.tan(vFov) * aspect);
+          return Math.max(dH, dW) * 1.04;
+        }
+        // frame: same shape as rlDrawBookFrame frames + {zoom1, zoomSide}
+        function setFrame(frame) {
+          const spreads = book.spreads;
+          const spread = spreads[Math.max(0, Math.min(spreads.length - 1, frame.spreadIndex))];
+          const opening = frame.coverOpen != null;
+          const closing = frame.closing != null;
+          const total = spreads.length;
+          const progress = total <= 1 ? 0 : frame.spreadIndex / (total - 1);
+          const closedKind = (spread.kind === "closed" || spread.kind === "back") && !opening && !closing;
+          // Underlying spread
+          let under = spread;
+          if (opening) under = spreads[1];
+          else if (closing && frame.spreadIndex > 0 && spreads[frame.spreadIndex].kind !== "back") under = spreads[frame.spreadIndex];
+          const uc = rlSpreadCanvases(book, under);
+          const showPages = !closedKind;
+          pageL.visible = showPages && !!uc.left;
+          pageR.visible = showPages && !!uc.right;
+          if (showPages) { setPage(pageL, uc.left); setPage(pageR, uc.right); }
+          blockL.visible = blockR.visible = backBoard.visible = showPages || closing || opening;
+          gutter.visible = showPages;
+          const lt = 0.35 + progress * 1.15, rt = 0.35 + (1 - progress) * 1.15;
+          blockL.scale.z = lt; blockL.position.z = -0.02 - 0.045 * lt;
+          blockR.scale.z = rt; blockR.position.z = -0.02 - 0.045 * rt;
+          // Covers
+          coverHinge.visible = false;
+          if (backHinge) backHinge.visible = false;
+          leaf.visible = false;
+          let bookX = 0;
+          if (spread.kind === "closed" && !opening && !closing) {
+            coverHinge.visible = true;
+            coverHinge.rotation.y = 0;
+            bookX = -PW / 2 + 0.12;
+            blockL.visible = blockR.visible = backBoard.visible = false;
+            // closed paper block under cover
+            blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, -0.075);
+            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = PW / 2;
+          } else if (opening) {
+            const p = frame.coverOpen;
+            coverHinge.visible = true;
+            coverHinge.rotation.y = -p * Math.PI;
+            bookX = (-PW / 2 + 0.12) * (1 - p);
+            backBoard.scale.x = 0.515 + 0.485 * p; backBoard.position.x = (PW / 2) * (1 - p);
+          } else if (closing) {
+            const p = frame.closing;
+            const toBack = spreads[Math.min(total - 1, frame.spreadIndex + 1)] &&
+              spreads[Math.min(total - 1, frame.spreadIndex + 1)].kind === "back" && frame.spreadIndex > 1;
+            if (toBack && backHinge) {
+              // Right-side pages + back board swing over to the left, then settle centered.
+              backHinge.visible = true;
+              backHinge.rotation.y = -p * Math.PI;
+              bookX = (-PW / 2 + 0.12) * p;
+              backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
+              if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
+            } else {
+              coverHinge.visible = true;
+              coverHinge.rotation.y = -(1 - p) * Math.PI;
+              bookX = (-PW / 2 + 0.12) * p;
+              backBoard.scale.x = 1 - 0.485 * p; backBoard.position.x = (PW / 2) * p;
+              if (p > 0.98) { pageL.visible = pageR.visible = false; blockL.visible = false; gutter.visible = false; }
+            }
+          } else if (spread.kind === "back") {
+            if (backHinge) { backHinge.visible = true; backHinge.rotation.y = 0; }
+            bookX = -PW / 2 + 0.12;
+            blockL.visible = false; gutter.visible = false;
+            blockR.visible = true; blockR.scale.z = 1.5; blockR.position.set(PW / 2, 0, -0.075);
+            backBoard.visible = true; backBoard.scale.x = 0.515; backBoard.position.x = PW / 2;
+          } else {
+            backBoard.scale.x = 1; backBoard.position.x = 0;
+            if (frame.turn != null && frame.turnFrom != null) {
+              const from = spreads[frame.turnFrom];
+              const fc = rlSpreadCanvases(book, from);
+              const forward = frame.spreadIndex > frame.turnFrom;
+              const p = frame.turn;
+              leaf.visible = true;
+              const frontC = forward ? fc.right : fc.left;
+              const backC = forward ? uc.left : uc.right;
+              leafFront.material.map = texFor(frontC); leafFront.material.needsUpdate = true;
+              leafBack.material.map = texFor(backC); leafBack.material.needsUpdate = true;
+              const angle = forward ? p * Math.PI : (1 - p) * Math.PI;
+              deformLeaf(angle, 0.55 * Math.sin(Math.PI * p));
+              // Hide the static page the leaf is covering at the extremes
+              if (forward && p < 0.5) pageR.visible = false;
+              if (!forward && p < 0.5) pageL.visible = false;
+            }
+          }
+          if (!closedKind && !opening && !closing && spread.kind !== "back") {
+            backBoard.scale.x = 1; backBoard.position.x = 0;
+          }
+          bookGroup.position.x = bookX;
+          const sway = Math.sin((frame.time || 0) * 0.7) * 0.022;
+          bookGroup.rotation.set(-0.14 + (orbit.rx || 0), sway + (orbit.ry || 0),
+            (closedKind ? -0.02 : -0.008) + Math.sin((frame.time || 0) * 0.5) * 0.006);
+          bookGroup.position.y = 0.06 + Math.sin((frame.time || 0) * 0.9) * 0.025;
+          // Pen
+          const penAlpha = (frame.penAlpha == null ? 0 : frame.penAlpha);
+          penGroup.visible = penAlpha > 0.01 && rlBook.cover.pen && opts.includePhoto !== false;
+          if (penGroup.visible) {
+            penMats.forEach(m => { m.opacity = penAlpha; });
+            penGroup.position.x = bookX + PW + 0.42 + (frame.penSlide3D || 0);
+            penGroup.position.y = -0.02;
+          }
+          // Tabs shift sides with progress
+          tabMeshes.forEach(m => {
+            const onRight = m.userData.spreadIdx > frame.spreadIndex;
+            m.visible = showPages && !closing;
+            m.position.set(onRight ? PW + 0.045 : -PW - 0.045,
+              PH * (0.34 - (m.userData.tabIndex % 6) * 0.135), -0.03);
+          });
+          // Camera fit
+          const aspect = camera.aspect;
+          let needW = closedKind ? 4.7 : PW * 2 + 2.1;
+          let needH = PH + 1.55;
+          let targetX = closedKind ? 0.18 : 0;
+          if (frame.zoom1 && !closedKind) {
+            needW = PW + 0.5; needH = PH + 0.6;
+            targetX = frame.zoomSide === "left" ? -PW / 2 : PW / 2;
+          }
+          camDist = fitCamera(needW, needH, aspect);
+          camX = targetX;
+          camera.position.set(camX, camY, camDist);
+          camera.lookAt(camX, 0.02, 0);
+        }
+        function render() { renderer.render(scene, camera); }
+        function resize(w, h) {
+          renderer.setSize(w, h, false);
+          camera.aspect = w / Math.max(1, h);
+          camera.updateProjectionMatrix();
+        }
+        function dispose() {
+          scene.traverse(o => {
+            if (o.geometry) o.geometry.dispose();
+            if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+              if (m.map) m.map.dispose(); m.dispose();
+            });
+          });
+          renderer.dispose();
+          if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+        }
+        return { canvas: renderer.domElement, renderer, scene, camera, setFrame, render, resize, dispose, tabMeshes,
+          setOrbit(rx, ry) { orbit.rx = Math.max(-0.32, Math.min(0.32, rx)); orbit.ry = Math.max(-0.5, Math.min(0.5, ry)); },
+          getOrbit() { return orbit; } };
+      }
+
+      // Preview wiring (3D with CSS fallback)
+      let rlBook3D = null, rlBook3DRaf = 0, rlBook3DTween = null;
+      function rlBook3DStop() {
+        if (rlBook3DRaf) cancelAnimationFrame(rlBook3DRaf);
+        rlBook3DRaf = 0; rlBook3DTween = null;
+        if (rlBook3D) { rlBook3D.dispose(); rlBook3D = null; }
+      }
+      function rlBookFrameForState(extra) {
+        const st = rlBookState;
+        const spread = st.book.spreads[st.index];
+        return Object.assign({
+          spreadIndex: st.index, turn: null, turnFrom: null, coverOpen: null, closing: null,
+          penAlpha: spread.kind === "closed" ? 1 : 0, penSlide3D: 0, showTabs: true,
+          zoom1: st.zoom1, zoomSide: st.zoomSide
+        }, extra || {});
+      }
+      function rlRenderBookView() {
+        const st = rlBookState;
+        if (!st) return;
+        if (!rlBook3DAvailable()) { rlRenderBookViewCSS(); return; }
+        try {
+          const stage = document.getElementById("rlBookStage");
+          const modal = document.getElementById("rlBookModal");
+          modal.style.background = rlShadeHex(rlTheme().mat, 0.96);
+          modal.style.backgroundImage = "none";
+          if (!rlBook3D) {
+            rlBook3D = rlCreateBook3D(st.book, {
+              width: stage.clientWidth || 960, height: stage.clientHeight || 640, showTabs: true
+            });
+            const spreadEl = document.getElementById("rlBookSpread");
+            spreadEl.innerHTML = ""; spreadEl.style.width = "100%"; spreadEl.style.height = "100%";
+            rlBook3D.canvas.style.cssText = "width:100%;height:100%;display:block;border-radius:18px;touch-action:pan-y;";
+            spreadEl.appendChild(rlBook3D.canvas);
+            // Free interactive 3D: drag page edge to scrub a flip, drag the
+            // middle to orbit/tilt, tap index tabs to jump.
+            let drag = null;
+            rlBook3D.canvas.style.touchAction = "none";
+            rlBook3D.canvas.addEventListener("pointerdown", ev => {
+              if (!rlBookState || rlBookState.turning) return;
+              const r = rlBook3D.canvas.getBoundingClientRect();
+              drag = { x: ev.clientX, y: ev.clientY, rel: (ev.clientX - r.left) / r.width,
+                w: r.width, mode: null, p: 0, orbit0: Object.assign({}, rlBook3D.getOrbit()) };
+              rlBook3D.canvas.setPointerCapture(ev.pointerId);
+            });
+            rlBook3D.canvas.addEventListener("pointermove", ev => {
+              if (!drag || !rlBookState) return;
+              const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+              const st = rlBookState, total = st.book.spreads.length;
+              if (!drag.mode && Math.hypot(dx, dy) > 12) {
+                if (drag.rel > 0.58 && dx < 0 && st.index < total - 1 &&
+                    st.book.spreads[st.index].kind !== "closed" && st.book.spreads[st.index + 1].kind !== "back") drag.mode = "flipF";
+                else if (drag.rel < 0.42 && dx > 0 && st.index > 1) drag.mode = "flipB";
+                else drag.mode = "orbit";
+              }
+              if (drag.mode === "flipF" || drag.mode === "flipB") {
+                const fwd = drag.mode === "flipF";
+                drag.p = Math.max(0, Math.min(1, Math.abs(dx) / (drag.w * 0.45)));
+                rlBook3D.setFrame(rlBookFrameForState({
+                  spreadIndex: fwd ? st.index + 1 : st.index - 1,
+                  turn: drag.p, turnFrom: st.index, penAlpha: 0, time: performance.now() / 1000 }));
+              } else if (drag.mode === "orbit") {
+                rlBook3D.setOrbit(drag.orbit0.rx + dy * 0.0035, drag.orbit0.ry + dx * 0.004);
+                rlBook3D.setFrame(rlBookFrameForState({ time: performance.now() / 1000 }));
+              }
+            });
+            rlBook3D.canvas.addEventListener("pointerup", ev => {
+              const wasDrag = drag && drag.mode;
+              if (drag && (drag.mode === "flipF" || drag.mode === "flipB")) {
+                window.__rlDragAt = Date.now();
+                const target = rlBookState.index + (drag.mode === "flipF" ? 1 : -1);
+                const p = drag.p; drag = null;
+                if (p > 0.32) rlBookTurnTo(target); else rlRenderBookView();
+                return;
+              }
+              drag = null;
+              if (wasDrag === "orbit") { window.__rlDragAt = Date.now(); return; }
+              if (!rlBookState || rlBookState.turning) return;
+              const r = rlBook3D.canvas.getBoundingClientRect();
+              const nx = ((ev.clientX - r.left) / r.width) * 2 - 1;
+              const ny = -(((ev.clientY - r.top) / r.height) * 2 - 1);
+              const ray = new window.THREE.Raycaster();
+              ray.setFromCamera(new window.THREE.Vector2(nx, ny), rlBook3D.camera);
+              const hit = ray.intersectObjects(rlBook3D.tabMeshes.filter(m => m.visible))[0];
+              if (hit) { window.__rlDragAt = Date.now(); rlBookGoTo(hit.object.userData.spreadIdx); }
+            });
+            const loop = () => {
+              if (!rlBook3D) return;
+              if (rlBook3DTween) {
+                const tw = rlBook3DTween;
+                const p = Math.min(1, (performance.now() - tw.t0) / tw.dur);
+                tw.apply(rlEaseInOut(p));
+                if (p >= 1) { rlBook3DTween = null; tw.done && tw.done(); }
+              }
+              if (!rlBook3DTween && rlBookState && !rlBookState.turning)
+                rlBook3D.setFrame(rlBookFrameForState({ time: performance.now() / 1000 }));
+              rlBook3D.render();
+              rlBook3DRaf = requestAnimationFrame(loop);
+            };
+            loop();
+          }
+          rlBook3D.resize(stage.clientWidth || 960, stage.clientHeight || 640);
+          if (!rlBook3DTween) rlBook3D.setFrame(rlBookFrameForState());
+          const spread = st.book.spreads[st.index];
+          document.getElementById("rlBookIndicator").textContent =
+            spread.label + "  ·  " + (st.index + 1) + " / " + st.book.spreads.length;
+          document.getElementById("rlBookOpen").style.display = spread.kind === "closed" ? "" : "none";
+          document.getElementById("rlBookZoom").textContent = st.zoom1 ? "2-Page Spread" : "1-Page Zoom";
+        } catch (err) {
+          console.warn("3D book failed, falling back to CSS book", err);
+          rlBook3DStop();
+          rlRenderBookViewCSS();
+        }
+      }
+      function rlBookTurnTo(nextIndex) {
+        const st = rlBookState;
+        if (!st || st.turning) return;
+        if (!rlBook3DAvailable() || !rlBook3D) { rlBookTurnToCSS(nextIndex); return; }
+        const total = st.book.spreads.length;
+        nextIndex = Math.max(0, Math.min(total - 1, nextIndex));
+        if (nextIndex === st.index) return;
+        const cur = st.book.spreads[st.index];
+        const nxt = st.book.spreads[nextIndex];
+        const from = st.index;
+        st.turning = true;
+        const finish = () => { st.index = nextIndex; st.turning = false; rlRenderBookView(); };
+        if (cur.kind === "closed" && nextIndex > from) {
+          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+            apply: p => rlBook3D.setFrame(rlBookFrameForState({
+              spreadIndex: from, coverOpen: p, penAlpha: 1 - p, penSlide3D: p * 0.55 })) };
+        } else if (nxt.kind === "closed") {
+          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+            apply: p => rlBook3D.setFrame(rlBookFrameForState({
+              spreadIndex: from, closing: p, penAlpha: p, penSlide3D: (1 - p) * 0.55 })) };
+        } else if (cur.kind === "back") {
+          finish();
+        } else if (nxt.kind === "back") {
+          rlBook3DTween = { t0: performance.now(), dur: 820, done: finish,
+            apply: p => rlBook3D.setFrame(rlBookFrameForState({
+              spreadIndex: from, closing: p, penAlpha: 0 })) };
+        } else if (Math.abs(nextIndex - from) === 1 && !st.zoom1) {
+          rlBook3DTween = { t0: performance.now(), dur: 640, done: finish,
+            apply: p => rlBook3D.setFrame(rlBookFrameForState({
+              spreadIndex: nextIndex, turn: p, turnFrom: from, penAlpha: 0 })) };
+        } else {
+          finish();
+        }
+      }
 
       // ---- Export Video (canvas + MediaRecorder, 100% client-side) ----
       let rlVideoBlobUrl = "";
@@ -30607,9 +31789,14 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
               segments.push({ type: "hold", dur: 0.8, spreadIndex: 0 });
             }
             const totalDur = segments.reduce((a, s) => a + s.dur, 0);
-            const canvas = document.createElement("canvas");
-            canvas.width = W; canvas.height = H;
-            const ctx = canvas.getContext("2d");
+            let book3d = null;
+            if (rlBook3DAvailable()) {
+              try { book3d = rlCreateBook3D(book, { width: W, height: H, showTabs, includePhoto: includePenPhotos }); }
+              catch (e) { console.warn("3D video fallback to 2D", e); book3d = null; }
+            }
+            const canvas = book3d ? book3d.canvas : document.createElement("canvas");
+            if (!book3d) { canvas.width = W; canvas.height = H; }
+            const ctx = book3d ? null : canvas.getContext("2d");
             const stream = canvas.captureStream(30);
             let audioCtx = null, audioDest = null;
             if (soundOn) {
@@ -30675,13 +31862,21 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
                 } else if (seg.spreadIndex === 0) {
                   frame.penAlpha = includePenPhotos ? 1 : 0;
                 }
-                rlDrawBookFrame(ctx, W, H, book, frame);
+                if (book3d) {
+                  frame.penSlide3D = (frame.penSlide || 0) / W * 3.2;
+                  frame.time = elapsed;
+                  book3d.setFrame(frame);
+                  book3d.render();
+                } else {
+                  rlDrawBookFrame(ctx, W, H, book, frame);
+                }
                 requestAnimationFrame(tick);
               };
               requestAnimationFrame(tick);
             });
             recorder.stop();
             await done;
+            if (book3d) book3d.dispose();
             if (audioCtx) { try { audioCtx.close(); } catch {} }
             const ext = mime.includes("mp4") ? "mp4" : "webm";
             const blob = new Blob(chunks, { type: mime.split(";")[0] });
@@ -30710,6 +31905,206 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
             startBtn.disabled = false;
           }
         });
+      })();
+
+      window.__rlJournal3D = { create: rlCreateBook3D, build: rlBuildBookPages, available: rlBook3DAvailable, drawPaper: rlDrawPaper, papers: RL_PAPERS };
+
+
+      // ---- Standalone Text tool + font registry ----
+      // Add her cute font files later via:
+      //   rlRegisterFont({ id:"My Font", label:"My Font", src:"assets/fonts/my.woff2" })
+      // (or css:"'My Font', cursive" if already loaded). Registry feeds the
+      // Text inspector, Mini Notes, canvas/PNG/View Book/video rendering.
+      const RL_FONT_REGISTRY = [...MINI_NOTE_FONTS];
+      function rlRegisterFont(def) {
+        if (!def || !def.id) return;
+        const entry = { id: def.id, label: def.label || def.id,
+          css: def.css || ("'" + def.id + "', cursive"), src: def.src || "" };
+        const i = RL_FONT_REGISTRY.findIndex(f => f.id === entry.id);
+        if (i >= 0) RL_FONT_REGISTRY[i] = entry; else RL_FONT_REGISTRY.push(entry);
+        if (entry.src && window.FontFace) {
+          try {
+            const ff = new FontFace(entry.id, "url(" + entry.src + ")");
+            ff.load().then(f => { document.fonts.add(f); renderScrapOverlayItems(); }).catch(() => {});
+          } catch {}
+        }
+      }
+      window.rlRegisterFont = rlRegisterFont;
+      function rlTextAspect(it) {
+        const lines = String(it.text || "Text").split("\n").length;
+        const h = Math.max(28, lines * (it.fontSize || 30) * (it.lineHeight || 1.25) + 14);
+        return (it.baseW || 230) / h;
+      }
+      function rlDrawTextItem(ctx, it, cx, cy, scaleX) {
+        const iw = (it.baseW || 230) * (it.scale || 1) * scaleX;
+        const pxFont = Math.max(10, (it.fontSize || 30) * (it.scale || 1) * scaleX);
+        const lh = pxFont * (it.lineHeight || 1.25);
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(((it.rot || 0) * Math.PI) / 180);
+        if (it.flipX) ctx.scale(-1, 1);
+        ctx.font = (it.italic ? "italic " : "") + (it.bold ? "700 " : "500 ") + pxFont + "px " + getFontCss(it.fontFamily || "Caveat");
+        ctx.textBaseline = "middle";
+        ctx.textAlign = it.align || "center";
+        if (it.shadow) { ctx.shadowColor = "rgba(78,42,58,.45)"; ctx.shadowBlur = pxFont * 0.14; ctx.shadowOffsetY = pxFont * 0.07; }
+        const lines = [];
+        String(it.text || "").split("\n").forEach(part => {
+          wrapCanvasLines(ctx, part || " ", iw).forEach(l => lines.push(l));
+        });
+        const y0 = -((lines.length - 1) * lh) / 2;
+        const tx = it.align === "left" ? -iw / 2 : (it.align === "right" ? iw / 2 : 0);
+        lines.forEach((ln, li) => {
+          const y = y0 + li * lh;
+          if (it.arc) {
+            const chars = [...ln];
+            const totalW = ctx.measureText(ln).width;
+            const R = Math.max(totalW * 1.4, pxFont * 6) / Math.max(0.25, Math.abs(it.arc) / 50);
+            const dir = it.arc > 0 ? 1 : -1;
+            let acc = -totalW / 2;
+            ctx.textAlign = "center";
+            chars.forEach(ch => {
+              const cw = ctx.measureText(ch).width;
+              const a = (acc + cw / 2) / R;
+              ctx.save();
+              ctx.translate(tx + Math.sin(a) * R, y - dir * (R - Math.cos(a) * R));
+              ctx.rotate(dir * a);
+              if (it.outline) { ctx.lineWidth = pxFont * 0.16; ctx.strokeStyle = it.outlineColor || "#FFFDFB"; ctx.lineJoin = "round"; ctx.strokeText(ch, 0, 0); }
+              ctx.fillStyle = it.textColor || "#6B3F52"; ctx.fillText(ch, 0, 0);
+              ctx.restore();
+              acc += cw;
+            });
+            ctx.textAlign = it.align || "center";
+          } else {
+            if (it.outline) { ctx.lineWidth = pxFont * 0.16; ctx.strokeStyle = it.outlineColor || "#FFFDFB"; ctx.lineJoin = "round"; ctx.strokeText(ln, tx, y); }
+            ctx.fillStyle = it.textColor || "#6B3F52";
+            ctx.fillText(ln, tx, y);
+          }
+        });
+        ctx.restore();
+      }
+      function rlInsertTextItem() {
+        const pos = getScatterCoords();
+        const item = {
+          id: "txt_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+          type: "text", text: "your text ♡", fontFamily: "Caveat", fontSize: 34,
+          lineHeight: 1.25, align: "center", bold: true, italic: false,
+          textColor: "#B8325D", outline: true, outlineColor: "#FFFDFB",
+          shadow: true, arc: 0,
+          x: pos.x, y: pos.y, baseW: 230, scale: 1, rot: 0, flipX: false,
+          locked: false, zIndex: nextZIndex(true)
+        };
+        item.aspectRatio = rlTextAspect(item);
+        scrap.items.push(item);
+        scrap.selectedId = item.id;
+        scrap.activeInspector = "text";
+        scrap.tool = "select"; syncToolButtons();
+        pushScrapUndo(); renderScrapOverlayItems(); syncInspectors(); scheduleScrapSave();
+        setTimeout(() => document.getElementById("scrapTextInput")?.focus(), 60);
+      }
+      window.__rlInsertText = rlInsertTextItem;
+
+      // ---- Side rail + slide-over asset panel (replaces bottom drawer) ----
+      (function initScrapSideRail() {
+        const canvasBox = document.getElementById("scrapCanvasBox");
+        const drawer = document.getElementById("scrapAssetDrawer");
+        if (!canvasBox || !drawer || document.getElementById("rlSideRail")) return;
+        const style = document.createElement("style");
+        style.textContent = `
+          .rl-canvas-row{display:flex;gap:8px;align-items:stretch}
+          .rl-canvas-row>#scrapCanvasBox{flex:1;min-width:0}
+          .rl-side-rail{display:flex;flex-direction:column;gap:6px;padding:6px 4px;border:1.8px solid #6B3F52;border-radius:16px;background:#FFF1F5;box-shadow:0 3px 0 rgba(107,63,82,.14);align-self:flex-start;position:sticky;top:8px}
+          .rl-rail-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:8px 2px;border-radius:12px;border:1.5px solid transparent;background:rgba(255,253,251,.85);color:#6B3F52;font-size:8.5px;font-weight:900;cursor:pointer;touch-action:manipulation;line-height:1.1}
+          .rl-rail-btn.is-active{background:#F48DA9;color:#FFFDFB;border-color:#6B3F52;box-shadow:0 2px 0 #6B3F52}
+          .rl-side-panel{position:fixed;top:0;right:0;bottom:0;width:min(348px,88vw);z-index:10010;border-radius:20px 0 0 20px;transform:translateX(105%);transition:transform .32s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-18px 0 44px rgba(78,42,58,.32)}
+          .rl-side-panel.is-open{transform:translateX(0)}
+          .rl-side-panel #scrapDrawerBody{flex:1;overflow-y:auto;min-height:0}
+          .rl-side-panel .scrap-thumb-grid,.rl-side-panel .scrap-washi-grid{max-height:none}
+          .rl-side-panel .scrap-drawer-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+          .rl-panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#FFF1F5;border-bottom:1.5px dashed #E5C6D2;font-weight:900;color:#6B3F52;font-size:12px}
+          .rl-panel-close{width:30px;height:30px;border-radius:999px;border:1.5px solid #6B3F52;background:#FFFDFB;color:#6B3F52;font-weight:900;cursor:pointer}
+          #rlBgSection{padding:12px;overflow-y:auto}
+          .rl-side-panel .hidden{display:none !important}
+          #rlBgSection #rlPaperBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+          #rlBgSection .scrap-paper-btn{text-align:left;padding:7px 8px;font-size:10.5px}
+          @media (max-width:560px){.rl-rail-btn{width:44px;font-size:7.5px;padding:7px 1px}}
+        `;
+        document.head.appendChild(style);
+        const row = document.createElement("div");
+        row.className = "rl-canvas-row";
+        canvasBox.parentNode.insertBefore(row, canvasBox);
+        row.appendChild(canvasBox);
+        const rail = document.createElement("div");
+        rail.id = "rlSideRail"; rail.className = "rl-side-rail";
+        rail.setAttribute("role", "toolbar"); rail.setAttribute("aria-label", "Scrapbook assets");
+        const cats = [
+          ["stickers", "Stickers", "M12 3l2.6 5.6L21 9.4l-4.5 4.2 1.1 6.2L12 16.8 6.4 19.8l1.1-6.2L3 9.4l6.4-.8L12 3Z"],
+          ["frames", "Frames", "M3.5 4.5h17v15h-17zM7 8h10v8H7z"],
+          ["mini_notes", "Mini Notes", "M5 4h14v12l-4 4H5V4ZM8.5 9h7M8.5 13h5"],
+          ["washi", "Washi", "M4 14.5 14.5 4l5.5 5.5L9.5 20 4 14.5Z"],
+          ["backgrounds", "Backgrounds", "M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"],
+          ["text", "Text", "M5 5h14M12 5v14M9 19h6"]
+        ];
+        cats.forEach(([key, label, d]) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "rl-rail-btn"; b.dataset.rlRail = key;
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d +
+            '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span>' + label + "</span>";
+          rail.appendChild(b);
+        });
+        row.appendChild(rail);
+        // Drawer becomes the slide-over panel
+        drawer.classList.add("rl-side-panel");
+        const head = document.createElement("div");
+        head.className = "rl-panel-head";
+        head.innerHTML = '<span id="rlPanelTitle">Stickers ♡</span><button type="button" class="rl-panel-close" id="rlPanelClose" aria-label="Close panel">✕</button>';
+        drawer.insertBefore(head, drawer.firstChild);
+        const bgSection = document.createElement("div");
+        bgSection.id = "rlBgSection"; bgSection.classList.add("hidden");
+        bgSection.innerHTML = '<div class="text-[11px] font-black text-[#6B3F52] pb-2">Page background ♡</div>';
+        drawer.appendChild(bgSection);
+        const paperBtns = document.getElementById("rlPaperBtns");
+        if (paperBtns) bgSection.appendChild(paperBtns);
+        document.body.appendChild(drawer);
+        const titles = { stickers: "Stickers ♡", frames: "Frames ♡", mini_notes: "Mini Notes ♡", washi: "Washi Tape ♡", backgrounds: "Backgrounds ♡" };
+        function openPanel(cat) {
+          document.querySelectorAll(".rl-rail-btn").forEach(b =>
+            b.classList.toggle("is-active", b.dataset.rlRail === cat));
+          document.getElementById("rlPanelTitle").textContent = titles[cat] || "Assets ♡";
+          const isBg = cat === "backgrounds";
+          bgSection.classList.toggle("hidden", !isBg);
+          drawer.querySelector(".scrap-drawer-tabs").style.display = isBg ? "none" : "";
+          ["scrapDrawerFilters", "scrapDrawerTipBar", "scrapDrawerBody"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = isBg ? "none" : "";
+          });
+          const tog = document.getElementById("btnScrapDrawerToggle");
+          if (tog && tog.parentElement) tog.parentElement.style.display = isBg ? "none" : "";
+          if (!isBg) {
+            scrap.drawerTab = cat;
+            scrap.drawerOpen = true;
+            renderScrapDrawer();
+          } else {
+            applyScrapPaperClass();
+          }
+          drawer.classList.add("is-open");
+        }
+        function closePanel() {
+          drawer.classList.remove("is-open");
+          document.querySelectorAll(".rl-rail-btn").forEach(b => b.classList.remove("is-active"));
+        }
+        rail.addEventListener("click", e => {
+          const b = e.target.closest("[data-rl-rail]");
+          if (!b) return;
+          sfx.click();
+          if (b.dataset.rlRail === "text") { closePanel(); rlInsertTextItem(); return; }
+          if (drawer.classList.contains("is-open") && b.classList.contains("is-active")) closePanel();
+          else openPanel(b.dataset.rlRail);
+        });
+        document.getElementById("rlPanelClose").addEventListener("click", closePanel);
+        document.getElementById("btnScrapDrawerToggle")?.addEventListener("click", () => {
+          if (!scrap.drawerOpen) closePanel();
+        });
+        window.__rlOpenAssetPanel = openPanel;
+        window.__rlCloseAssetPanel = closePanel;
       })();
 
       // ---- JSON Backup Export / Import (move iPad pages to iPhone safely) ----
