@@ -1,5 +1,5 @@
 // RoseLock Service Worker — PWA Shell Cache + Real Background Web Push Notifications (iOS 16.4+, Android, Desktop)
-const CACHE_NAME = "roselock-pwa-v37";
+const CACHE_NAME = "roselock-pwa-v38";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
