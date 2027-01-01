@@ -30339,7 +30339,8 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, rlCoverColor()); grad.addColorStop(1, t.coverDark);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-        if (t.art && !rlBook.cover.useCustomCoverColor) {
+        if (t.art) {
+          if (!window.RL_COVER_ART) { try { await new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="./covers.js?v=1"; sc.onload=res; sc.onerror=res; document.head.appendChild(sc); }); } catch {} }
           const artImg = await loadImgSafe((window.RL_COVER_ART||{})[(t.art||"").match(/cover_([a-z_]+)\.svg/)?.[1]] || t.art);
           if (artImg) { ctx.drawImage(artImg, 0, 0, W, H); }
         }
@@ -30512,7 +30513,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         const t = rlTheme();
         const out = document.createElement("canvas"); out.width = W; out.height = H;
         const ctx = out.getContext("2d");
-        const useArt = !!(t.art && !rlBook.cover.useCustomCoverColor);
+        const useArt = !!t.art;
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, rlCoverColor()); grad.addColorStop(1, t.coverDark);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
@@ -30520,6 +30521,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           // Same theme art as the front cover, with the centre medallion
           // covered by a plain themed panel so the back keeps the ornate
           // filigree border but reads as a back cover, not a second front.
+          if (!window.RL_COVER_ART) { try { await new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="./covers.js?v=1"; sc.onload=res; sc.onerror=res; document.head.appendChild(sc); }); } catch {} }
           const artImg = await loadImgSafe((window.RL_COVER_ART||{})[(t.art||"").match(/cover_([a-z_]+)\.svg/)?.[1]] || t.art);
           if (artImg) {
             ctx.drawImage(artImg, 0, 0, W, H);
