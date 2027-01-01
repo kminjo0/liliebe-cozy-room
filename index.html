@@ -2596,16 +2596,6 @@
             <path d="M15.2 18.2 L16.8 18.2 L17.3 21.5 L14.7 21.5 Z" fill="#6B3F52"/>
           </svg>
         </button>
-        <button id="btnUtilPets" class="hdr-util-btn bg-[#EDF8F1]" title="Pets & Terrarium">
-          <span data-icon-slot="liebe" data-icon-size="22"></span>
-          <span id="utilPetBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#C8F28B] border border-[#3E2030] pixel-font text-[8px] font-bold text-[#2F5123] flex items-center justify-center">2</span>
-        </button>
-        <button id="btnUtilHabits" class="hdr-util-btn bg-[#F3EEFA]" title="Daily Habits">
-          <span data-icon-slot="checklist" data-icon-size="20"></span>
-        </button>
-        <button id="btnOpenDressUp" class="hdr-util-btn bg-[#FCEEF2]" title="Dress Up & 3D Themes">
-          <span data-icon-slot="bow" data-icon-size="22"></span>
-        </button>
         <button id="btnSoundToggle" class="hdr-util-btn bg-[#FFF6DC]" title="Audio SFX & Focus Noise (Brown Noise / Rain)">
           <span data-icon-slot="speaker" data-icon-size="20"></span>
           <span id="soundMuteDot" class="hidden absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full bg-[#E86D98]"></span>
@@ -12064,9 +12054,9 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
     titleInput.addEventListener("blur", commitRoomTitle);
     titleInput.addEventListener("keydown", e => { if (e.key === "Enter") commitRoomTitle(); if (e.key === "Escape") { titleInput.classList.add("hidden"); titleBtn.classList.remove("hidden"); } });
 
-    document.getElementById("btnUtilPets").addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
-    document.getElementById("btnUtilHabits").addEventListener("click", () => { sfx.click(); switchMainTab("journal", "habits"); });
-    document.getElementById("btnOpenDressUp").addEventListener("click", () => { sfx.click(); openWin("winDressUp"); });
+    document.getElementById("btnUtilPets")?.addEventListener("click", () => { sfx.click(); switchMainTab("pets"); });
+    document.getElementById("btnUtilHabits")?.addEventListener("click", () => { sfx.click(); switchMainTab("journal", "habits"); });
+    document.getElementById("btnOpenDressUp")?.addEventListener("click", () => { sfx.click(); openWin("winDressUp"); });
     document.getElementById("btnHeroPetFeed").addEventListener("click", () => {
       sfx.click();
       const isCloset = typeof window.getRoomCornerMode === "function" && window.getRoomCornerMode() === "wardrobe";
