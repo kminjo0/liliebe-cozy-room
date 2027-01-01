@@ -30330,7 +30330,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         lines.forEach((ln, i) => ctx.fillText(ln, cx, y + i * lineH));
         return y + lines.length * lineH;
       }
-      async function rlRenderCoverCanvas(W, H, opts) {
+            async function rlRenderCoverCanvas(W, H, opts) {
         opts = opts || {};
         try { if (window.__rlEnsureFonts) await window.__rlEnsureFonts(); if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
         const t = rlTheme();
@@ -30340,7 +30340,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
         grad.addColorStop(0, rlCoverColor()); grad.addColorStop(1, t.coverDark);
         ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
         if (t.art && !rlBook.cover.useCustomCoverColor) {
-          const artImg = await loadImgSafe(t.art);
+          const artImg = await loadImgSafe((window.RL_COVER_ART||{})[(t.art||"").match(/cover_([a-z_]+)\.svg/)?.[1]] || t.art);
           if (artImg) { ctx.drawImage(artImg, 0, 0, W, H); }
         }
         // subtle leather grain
@@ -30520,7 +30520,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
           // Same theme art as the front cover, with the centre medallion
           // covered by a plain themed panel so the back keeps the ornate
           // filigree border but reads as a back cover, not a second front.
-          const artImg = await loadImgSafe(t.art);
+          const artImg = await loadImgSafe((window.RL_COVER_ART||{})[(t.art||"").match(/cover_([a-z_]+)\.svg/)?.[1]] || t.art);
           if (artImg) {
             ctx.drawImage(artImg, 0, 0, W, H);
             // Oval plaque over the front medallion: themed gradient, accent
@@ -33803,6 +33803,7 @@ function yu(){let t=null,e=!1,i=null,n=null;function r(e,s){n=t.requestAnimation
       }
     })();
   </script>
+<script src="./covers.js?v=1"></script>
 <script>
 // RoseLock license gate (Lynk buyers): unique code -> bound to Google account
 (function(){
