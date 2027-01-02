@@ -3967,7 +3967,7 @@
                 </div>
 
                 <!-- Add / Edit Content Form -->
-                <form id="contentEntryForm" class="hidden bg-[#F3EEFA]/70 rounded-2xl p-3 space-y-2.5">
+                <form id="contentEntryForm" class="hidden bg-[#F3EEFA]/70 rounded-2xl p-3 space-y-2.5" style="box-sizing:border-box;max-width:100%;overflow:hidden"><style>#contentEntryForm input,#contentEntryForm select,#contentEntryForm textarea{box-sizing:border-box;max-width:100%;min-width:0}#contentEntryForm .grid>*{min-width:0}</style>
                   <div class="flex items-center justify-between">
                     <span id="cntFormHeading" class="font-title text-xs text-[#4E2A3A]">+ Plan New Content / Social Post</span>
                     <button type="button" id="btnCancelContentForm" class="text-[11px] font-extrabold text-[#946A7D] bg-transparent border-0 cursor-pointer">Cancel</button>
@@ -4052,7 +4052,8 @@
                       <input id="cntPhotoInput" type="file" accept="image/*" class="w-full text-[10px] font-bold text-[#6B3F52]" />
                     </div>
                   </div>
-                  <button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Content Plan ♡</button>
+                  <label class="flex items-center gap-2 text-[11px] font-extrabold text-[#4E2A3A] cursor-pointer"><input id="cntReminder" type="checkbox" checked class="w-4 h-4 accent-[#E87FA8]"><span id="cntReminderLbl">Reminder upload content</span></label>
+<button type="submit" class="w-full soft-btn mint py-2 text-xs font-extrabold">Save Content Plan ♡</button>
                 </form>
 
                 <!-- Content Cards List (default) -->
@@ -33975,5 +33976,8 @@ btn.onclick=()=>{render();box.style.display=box.style.display==="none"?"block":"
 document.body.appendChild(btn);document.body.appendChild(box);
 }catch(e){}})();
 </script>
-</body>
+<script>(function(){try{var lang=(localStorage.getItem("liliebe_lang")||"id")==="en"?"en":"id";var lbl=document.getElementById("cntReminderLbl");if(lbl)lbl.textContent=lang==="en"?"Remind me to upload this content":"Ingatkan aku upload content ini";
+document.getElementById("contentEntryForm")?.addEventListener("submit",function(){var cb=document.getElementById("cntReminder");if(cb&&cb.checked&&"Notification"in window&&Notification.permission==="default")Notification.requestPermission();});
+setInterval(function(){try{if(!("Notification"in window)||Notification.permission!=="granted")return;var raw=localStorage.getItem("liliebe_content_posts")||localStorage.getItem("contentPosts")||"[]";var arr=JSON.parse(raw);var now=new Date();arr.forEach(function(c){if(!c.date||c.stage==="Posted")return;var t=new Date(c.date+"T"+(c.time||"18:00"));if(Math.abs(now-t)<60000){var k="rlCntReminded_"+(c.id||c.title)+c.date;if(!localStorage.getItem(k)){localStorage.setItem(k,"1");new Notification(lang==="en"?"Time to upload content ♡":"Waktunya upload content ♡",{body:(c.title||"")+" · "+(c.platform||"")});}}});}catch(e){}},30000);
+}catch(e){}})();</script></body>
 </html>
