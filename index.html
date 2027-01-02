@@ -33953,18 +33953,20 @@ document.addEventListener("click",e=>{
 
 <script>
 (function(){try{
-var PRESETS={Islam:["Subuh","Dzuhur","Ashar","Maghrib","Isya","Dzikir / Doa"],Kristen:["Doa pagi","Baca Alkitab","Ibadah / Kebaktian","Doa malam"],Katolik:["Doa pagi","Rosario","Misa","Doa malam"],Hindu:["Sembahyang pagi","Tri Sandhya","Sembahyang malam"],Buddha:["Meditasi pagi","Puja / Paritta","Meditasi malam"],Konghucu:["Doa pagi","Sembahyang leluhur","Doa malam"],Lainnya:["Ibadah pagi","Refleksi / Meditasi","Ibadah malam"]};
+var LANG=(localStorage.getItem("liliebe_lang")||"id")==="en"?"en":"id";
+var PRESETS=LANG==="en"?{Islam:["Fajr","Dhuhr","Asr","Maghrib","Isha","Dhikr / Dua"],Christian:["Morning prayer","Read the Bible","Worship service","Night prayer"],Catholic:["Morning prayer","Rosary","Mass","Night prayer"],Hindu:["Morning prayer","Tri Sandhya","Night prayer"],Buddhist:["Morning meditation","Puja / Paritta","Night meditation"],Confucian:["Morning prayer","Ancestral prayer","Night prayer"],Other:["Morning worship","Reflection / Meditation","Night worship"]}:{Islam:["Subuh","Dzuhur","Ashar","Maghrib","Isya","Dzikir / Doa"],Kristen:["Doa pagi","Baca Alkitab","Ibadah / Kebaktian","Doa malam"],Katolik:["Doa pagi","Rosario","Misa","Doa malam"],Hindu:["Sembahyang pagi","Tri Sandhya","Sembahyang malam"],Buddha:["Meditasi pagi","Puja / Paritta","Meditasi malam"],Konghucu:["Doa pagi","Sembahyang leluhur","Doa malam"],Lainnya:["Ibadah pagi","Refleksi / Meditasi","Ibadah malam"]};
+var T=LANG==="en"?{sub:"For every religion, pick what fits you ♡",add:"Add your own worship...",close:"Close"}:{sub:"'+T.sub+'",add:"Tambah ibadah sendiri...",close:"Tutup"};
 var key="rlWorship",today=new Date().toISOString().slice(0,10);
 var st=JSON.parse(localStorage.getItem(key)||"{}"); if(st.date!==today){st={date:today,religion:st.religion||"Islam",done:{},custom:st.custom||[]}}
 function save(){localStorage.setItem(key,JSON.stringify(st))}
 var btn=document.createElement("button");btn.innerHTML='<img src="assets/preview/icons/sacred-light.svg" style="width:26px;height:26px;vertical-align:-7px"> Sacred Light';btn.style.cssText="position:fixed;right:14px;bottom:92px;z-index:9998;background:#FFF1F5;color:#8A4B63;border:1.5px solid #EBC3CE;border-radius:999px;padding:9px 14px;font-weight:800;box-shadow:0 8px 24px rgba(180,90,120,.25);cursor:pointer";
 var box=document.createElement("div");box.style.cssText="display:none;position:fixed;right:14px;bottom:140px;z-index:9999;width:min(320px,calc(100vw - 28px));background:#FFFBF7;border:1.5px solid #EBC3CE;border-radius:22px;padding:16px;box-shadow:0 18px 44px rgba(120,60,90,.28);color:#4E2A3A;font-family:inherit";
 function render(){var items=(PRESETS[st.religion]||[]).concat(st.custom||[]);
-box.innerHTML='<div style="font-weight:900;font-size:16px">Sacred Light ♡</div><div style="font-size:11px;opacity:.75;margin:4px 0 10px">Untuk semua agama, pilih yang sesuai kamu ♡</div>'+
+box.innerHTML='<div style="font-weight:900;font-size:16px">Sacred Light ♡</div><div style="font-size:11px;opacity:.75;margin:4px 0 10px">'+T.sub+'</div>'+
 '<select id="rlWRel" style="width:100%;padding:8px;border-radius:12px;border:1.5px solid #EBC3CE;margin-bottom:10px;font-weight:700">'+Object.keys(PRESETS).map(r=>'<option '+(r===st.religion?'selected':'')+'>'+r+'</option>').join('')+'</select>'+
 items.map((it,i)=>'<label style="display:flex;gap:8px;align-items:center;padding:7px 0;font-weight:700;font-size:13px"><input type="checkbox" data-w="'+i+'" '+(st.done[st.religion+it]?'checked':'')+'> '+it+'</label>').join('')+
-'<div style="display:flex;gap:6px;margin-top:10px"><input id="rlWCustom" placeholder="Tambah ibadah sendiri..." style="flex:1;min-width:0;padding:8px;border-radius:12px;border:1.5px solid #EBC3CE"><button id="rlWAdd" style="background:#F29AB2;color:#fff;border:0;border-radius:12px;padding:8px 12px;font-weight:800">+</button></div>'+
-'<button id="rlWClose" style="margin-top:12px;width:100%;background:#FFF1F5;border:1.5px solid #EBC3CE;border-radius:999px;padding:8px;font-weight:800">Tutup</button>';
+'<div style="display:flex;gap:6px;margin-top:10px"><input id="rlWCustom" placeholder="'+T.add+'" style="flex:1;min-width:0;padding:8px;border-radius:12px;border:1.5px solid #EBC3CE"><button id="rlWAdd" style="background:#F29AB2;color:#fff;border:0;border-radius:12px;padding:8px 12px;font-weight:800">+</button></div>'+
+'<button id="rlWClose" style="margin-top:12px;width:100%;background:#FFF1F5;border:1.5px solid #EBC3CE;border-radius:999px;padding:8px;font-weight:800">'+T.close+'</button>';
 box.querySelector("#rlWRel").onchange=e=>{st.religion=e.target.value;save();render()};
 box.querySelectorAll("[data-w]").forEach(c=>c.onchange=()=>{st.done[st.religion+items[+c.dataset.w]]=c.checked;save()});
 box.querySelector("#rlWAdd").onclick=()=>{var v=box.querySelector("#rlWCustom").value.trim();if(v){st.custom.push(v);save();render()}};
